@@ -454,6 +454,7 @@
     "searchLabel": "Search or scan a product",
     "searchPlaceholderOn": "Type a product name, scan a barcode, or scroll below to browse…",
     "searchPlaceholderOff": "Pick a customer above to start billing…",
+    "searchPlaceholderStart": "Press Start sale to add items…",
     "addNewItem": "+ Add new item",
     "results": {
       "item": "Item",

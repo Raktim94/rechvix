@@ -24,7 +24,7 @@ import layout from "../DashboardPage.module.css";
 import { CancelDocumentModal } from "./CancelDocumentModal";
 import { CreateReturnModal } from "./CreateReturnModal";
 import styles from "./SalesDetailPage.module.css";
-import { CONVERTIBLE_TARGETS, DOCUMENT_TYPE_LABELS, EWB_ELIGIBLE_TYPES, PAYABLE_TYPES, type SalesDocument, type SalesDocumentLine } from "./types";
+import { CONVERTIBLE_TARGETS, DOCUMENT_TYPE_LABELS, EWB_ELIGIBLE_TYPES, PAYABLE_TYPES, PAYMENT_LABELS, PAYMENT_TONES, paymentState, type SalesDocument, type SalesDocumentLine } from "./types";
 
 export function SalesDetailPage({ id }: { id: string }) {
   const { t } = useTranslation();
@@ -121,6 +121,21 @@ export function SalesDetailPage({ id }: { id: string }) {
         <div>
           <h1>{document.DocumentNumber || "Draft sale"}</h1>
           <p className={layout.subtitle}>{DOCUMENT_TYPE_LABELS[document.DocumentType]}</p>
+          {(() => {
+            // Paid / unpaid and what is still owed, up where the invoice number is, so nobody has to scroll to learn it.
+            // Paid so far comes from the receipts list, the same data the payment panel refreshes, so the badge changes the moment a payment is recorded.
+            if (!receipts.data || !document.GrandTotalAmount) return null;
+            const paid = receipts.data.reduce((sum, r) => sum + Number(r.Amount.amount), 0);
+            const state = paymentState({ ...document, PaidAmount: String(paid) });
+            if (!state) return null;
+            const owed = Math.max(0, Number(document.GrandTotalAmount.amount) - paid);
+            return (
+              <p className={layout.subtitle} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <span className={ui.badge} data-tone={PAYMENT_TONES[state]}>{PAYMENT_LABELS[state]}</span>
+                {state !== "PAID" ? <span>Balance due {formatMoney({ amount: owed.toFixed(2), currency: document.GrandTotalAmount.currency })}</span> : null}
+              </p>
+            );
+          })()}
         </div>
         {document.Status === "DRAFT" ? (
           <Link to="/sales/new" search={{ resume: document.ID }} className={ui.btnPrimary}>

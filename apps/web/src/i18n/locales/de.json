@@ -454,6 +454,7 @@
     "searchLabel": "Produkt suchen oder scannen",
     "searchPlaceholderOn": "Produktnamen eingeben, Barcode scannen oder unten blättern…",
     "searchPlaceholderOff": "Wählen Sie oben einen Kunden, um mit der Abrechnung zu beginnen…",
+    "searchPlaceholderStart": "Wählen Sie oben einen Kunden, um mit der Abrechnung zu beginnen…",
     "addNewItem": "+ Neuen Artikel hinzufügen",
     "results": {
       "item": "Artikel",

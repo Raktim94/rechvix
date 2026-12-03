@@ -388,3 +388,18 @@
   gap: var(--space-3);
   padding-top: var(--space-3);
 }
+
+/* Phones: drop the secondary columns so item, quantity, rate, discount and amount fit without sideways scrolling. */
+@media (max-width: 640px) {
+  .hideSm {
+    display: none;
+  }
+  .itemCell {
+    min-width: 0;
+  }
+  .lineGrid td,
+  .lineGrid th {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}

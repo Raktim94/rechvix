@@ -790,7 +790,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
                 id="product-search"
                 ref={searchInputRef}
                 className={`${ui.input} ${styles.searchInput}`}
-                placeholder={documentId ? t("billing.searchPlaceholderOn") : t("billing.searchPlaceholderOff")}
+                placeholder={documentId ? t("billing.searchPlaceholderOn") : customer ? t("billing.searchPlaceholderStart") : t("billing.searchPlaceholderOff")}
                 value={productQuery}
                 disabled={!documentId}
                 onChange={(e) => setProductQuery(e.target.value)}
@@ -891,23 +891,23 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
                 <table className={`${ui.table} ${styles.lineGrid}`}>
                   <thead>
                     <tr>
-                      <th scope="col" className={styles.colNum}>
+                      <th scope="col" className={`${styles.colNum} ${styles.hideSm}`}>
                         #
                       </th>
                       <th scope="col">{t("billing.col.item")}</th>
-                      <th scope="col">{isIndia ? "HSN/SAC" : t("billing.col.taxCategory")}</th>
+                      <th scope="col" className={styles.hideSm}>{isIndia ? "HSN/SAC" : t("billing.col.taxCategory")}</th>
                       {isIndia ? (
-                        <th scope="col" className={styles.colRight}>
+                        <th scope="col" className={`${styles.colRight} ${styles.hideSm}`}>
                           {t("billing.col.gst")}
                         </th>
                       ) : null}
                       <th scope="col" className={styles.colRight}>
                         {t("billing.col.qty")}
                       </th>
-                      <th scope="col" className={styles.colRight}>
+                      <th scope="col" className={`${styles.colRight} ${styles.hideSm}`}>
                         {t("billing.col.rate")}
                       </th>
-                      <th scope="col" className={styles.colRight}>
+                      <th scope="col" className={`${styles.colRight} ${styles.hideSm}`}>
                         {t("billing.col.discount")}
                       </th>
                       <th scope="col" className={styles.colRight}>
@@ -919,19 +919,19 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
                   <tbody>
                     {lines.map((l) => (
                       <tr key={l.ID}>
-                        <td className={`num ${styles.colNum}`}>{l.LineNumber}</td>
+                        <td className={`num ${styles.colNum} ${styles.hideSm}`}>{l.LineNumber}</td>
                         <td className={styles.itemCell}>{nameByVariant[l.ProductVariantID] ?? doc.data?.line_names?.[l.ProductVariantID] ?? <span className={ui.muted}>{t("billing.itemN", { n: l.LineNumber })}</span>}</td>
-                        <td className={styles.hsnCell}>{l.HSNSACCode || "—"}</td>
+                        <td className={`${styles.hsnCell} ${styles.hideSm}`}>{l.HSNSACCode || "—"}</td>
                         {isIndia ? (
-                          <td className={`num ${styles.colRight}`}>
+                          <td className={`num ${styles.colRight} ${styles.hideSm}`}>
                             <LineGstRate hsnSacCode={l.HSNSACCode} />
                           </td>
                         ) : null}
                         <td className={`num ${styles.colRight}`}>
                           <EditableQty line={l} disabled={updateLine.isPending} onCommit={(quantity) => updateLine.mutate({ line: l, quantity })} />
                         </td>
-                        <td className={`num ${styles.colRight}`}>{formatMoney(l.UnitPrice)}</td>
-                        <td className={`num ${styles.colRight}`}>
+                        <td className={`num ${styles.colRight} ${styles.hideSm}`}>{formatMoney(l.UnitPrice)}</td>
+                        <td className={`num ${styles.colRight} ${styles.hideSm}`}>
                           <EditableDiscount line={l} disabled={updateLine.isPending} onCommit={(discount) => updateLine.mutate({ line: l, discount })} />
                         </td>
                         <td className={`num ${styles.colRight} ${styles.amountCell}`}>{formatMoney(l.LineTotal)}</td>
@@ -952,13 +952,13 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
                   </tbody>
                   <tfoot>
                     <tr className={styles.gridTotalRow}>
-                      <td />
+                      <td className={styles.hideSm} />
                       <td>{t("billing.total")}</td>
-                      <td />
-                      <td />
+                      <td className={styles.hideSm} />
+                      {isIndia ? <td className={styles.hideSm} /> : null}
                       <td className={`num ${styles.colRight}`}>{lines.reduce((sum, l) => sum + Number(l.Quantity), 0)}</td>
-                      <td />
-                      <td />
+                      <td className={styles.hideSm} />
+                      <td className={styles.hideSm} />
                       <td className={`num ${styles.colRight} ${styles.amountCell}`}>
                         {formatMoney({ amount: String(runningSubtotal), currency: currencyCode })}
                       </td>

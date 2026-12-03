@@ -455,6 +455,7 @@
     "searchLabel": "Rechercher ou scanner un produit",
     "searchPlaceholderOn": "Saisissez un nom de produit, scannez un code-barres ou faites défiler pour parcourir…",
     "searchPlaceholderOff": "Choisissez un client ci-dessus pour commencer la facturation…",
+    "searchPlaceholderStart": "Choisissez un client ci-dessus pour commencer la facturation…",
     "addNewItem": "+ Ajouter un nouvel article",
     "results": {
       "item": "Article",

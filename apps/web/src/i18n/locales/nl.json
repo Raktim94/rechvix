@@ -454,6 +454,7 @@
     "searchLabel": "Product zoeken of scannen",
     "searchPlaceholderOn": "Typ een productnaam, scan een streepjescode of scroll hieronder om te bladeren…",
     "searchPlaceholderOff": "Kies hierboven een klant om te beginnen met factureren…",
+    "searchPlaceholderStart": "Kies hierboven een klant om te beginnen met factureren…",
     "addNewItem": "+ Nieuw artikel toevoegen",
     "results": {
       "item": "Artikel",
