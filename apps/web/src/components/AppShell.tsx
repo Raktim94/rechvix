@@ -5,7 +5,7 @@ import styles from "./AppShell.module.css";
 import { CommandPalette } from "./CommandPalette";
 import { CompanySwitcher } from "./CompanySwitcher";
 import { Logo } from "./Logo";
-import { MoonIcon, PlusIcon, SearchIcon, SunIcon } from "./icons";
+import { MoonIcon, SearchIcon, SunIcon } from "./icons";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { useAuth } from "../auth/AuthProvider";
 import { useTheme } from "../theme/ThemeProvider";
@@ -175,7 +175,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-label={t("shell.createMore")}
             title={t("shell.createMore")}
           >
-            <PlusIcon />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="19" cy="12" r="1.8" />
+            </svg>
           </button>
           {createOpen ? (
             <div className={styles.userDropdown} role="menu">

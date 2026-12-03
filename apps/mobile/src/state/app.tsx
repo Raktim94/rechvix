@@ -15,6 +15,7 @@ import { cancelSyncedInvoice, type Cancelled } from "../sync/correct";
 import { issueCreditNote, type Credited, type ReturnPick } from "../sync/creditNote";
 import { migrate } from "../db/schema";
 import type { Db } from "../db/types";
+import { clearQuickLogin } from "../lib/quickLogin";
 import { normalizeServer, probeServer } from "../lib/server";
 import { SyncEngine, type SyncResult } from "../sync/engine";
 
@@ -263,6 +264,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (c.pending + c.syncing + c.failed > 0) return "Some sales haven't reached the server yet. Sync them first, or they would be lost.";
     try { await api.post("/auth/logout"); } catch { /* best effort */ }
     await clearSession();
+    await clearQuickLogin(); // signing out on purpose means the next person must type the password
     setSessionExpired(false);
     return null;
   }, [api, clearSession]);
@@ -272,6 +274,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const d = dbRef.current!;
     try { await api.post("/auth/logout"); } catch { /* best effort */ }
     await clearSession();
+    await clearQuickLogin();
     for (const k of ["server", "last_sync_at", "last_pull_at"]) await kvDel(d, k);
     serverRef.current = null;
     setServer(null);

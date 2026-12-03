@@ -28,3 +28,17 @@ export async function probeServer(base: string, fetchImpl: typeof fetch = fetch,
     clearTimeout(timer);
   }
 }
+
+/** What a "connect a phone" QR code holds: the server address, as a plain URL (so a camera app can open it too). Returns the normalised
+ *  server base, or null if the code is something else (an item barcode, a random link, text). Anything after the host is dropped. */
+export function parsePairingCode(data: string): string | null {
+  const s = data.trim();
+  if (!/^https?:\/\/[^\s/]+/i.test(s)) return null;
+  try {
+    const u = new URL(s);
+    if (!u.hostname) return null;
+    return normalizeServer(u.origin);
+  } catch {
+    return null;
+  }
+}

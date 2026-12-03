@@ -5,6 +5,7 @@ import { OnlinePaymentsSettings } from "../../components/OnlinePayPanels";
 import { PriceRulePanel } from "../../components/PriceRulePanel";
 import { DocumentStatusSettings } from "../../components/DocumentStatuses";
 import { RemindersPanel } from "../../components/RemindersPanel";
+import { ConnectPhonePanel } from "../../components/ConnectPhonePanel";
 import { SyncPanel } from "../../components/SyncPanel";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -1267,6 +1268,7 @@ export function SettingsPage() {
       <LabelsFieldsSettings />
 
       <RemindersPanel />
+      <ConnectPhonePanel />
       <SyncPanel />
 
       <ChangePasswordPanel />

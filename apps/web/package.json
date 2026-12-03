@@ -24,6 +24,7 @@
     "echarts": "^6.1.0",
     "echarts-for-react": "^3.0.6",
     "i18next": "^26.5.4",
+    "qrcode": "^1.5.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.87.0",
@@ -34,6 +35,7 @@
   "devDependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
     "@types/node": "^26.6.10",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.3.0",
