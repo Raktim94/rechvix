@@ -50,7 +50,7 @@ function withSigning(config) {
     if (g.includes("rvStoreFile")) return c; // already applied
     g = g.replace(/(\n\s*signingConfigs \{)/, `${SIGNING_HELPERS}$1\n${RELEASE_SIGNING}`);
     // Only the release buildType's signing line; the debug one stays on the debug key.
-    g = g.replace(/(release \{[\s\S]*?)signingConfig signingConfigs\.debug/, "$1signingConfig rvStoreFile ? signingConfigs.release : signingConfigs.debug");
+    g = g.replace(/(buildTypes \{[\s\S]*?\n\s+release \{[\s\S]*?)signingConfig signingConfigs\.debug/, "$1signingConfig rvStoreFile ? signingConfigs.release : signingConfigs.debug");
     c.modResults.contents = g;
     return c;
   });
