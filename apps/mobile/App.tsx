@@ -48,7 +48,7 @@ function Splash() {
 }
 
 function Shell() {
-  const { phase, linking, sessionExpired, linked } = useApp();
+  const { phase, linking, sessionExpired, linked, cancelLinking } = useApp();
   const c = usePalette();
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>("home");
@@ -69,6 +69,7 @@ function Shell() {
 
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (linking) { cancelLinking(); return true; }
       if (itemEditor !== undefined) { setItemEditor(undefined); return true; }
       if (custEditor !== undefined) { setCustEditor(undefined); return true; }
       if (profileOpen) { setProfileOpen(false); return true; }
@@ -87,7 +88,7 @@ function Shell() {
       return false;
     });
     return () => sub.remove();
-  }, [sale, customers, tab, profileOpen, itemEditor, custEditor, designOpen, itemsOpen, ledger, quotesOpen, expensesOpen, suppliersOpen, quote, dayBookOpen, reportsOpen]);
+  }, [linking, cancelLinking, sale, customers, tab, profileOpen, itemEditor, custEditor, designOpen, itemsOpen, ledger, quotesOpen, expensesOpen, suppliersOpen, quote, dayBookOpen, reportsOpen]);
 
   if (phase === "boot") return <Splash />;
   // Linking comes before the welcome screen: a first-time user who chooses "my server" signs in here, and the app builds their business from it.
