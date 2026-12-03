@@ -7,11 +7,11 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#f6f7f5",
+    "backgroundColor": "#290248",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#f6f7f5"
+      "backgroundColor": "#290248"
     },
     "ios": {
       "bundleIdentifier": "in.nodedr.rechvix",
@@ -29,7 +29,7 @@
       "package": "in.nodedr.rechvix",
       "versionCode": 13,
       "adaptiveIcon": {
-        "backgroundColor": "#ffffff",
+        "backgroundColor": "#290248",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png"
       },
