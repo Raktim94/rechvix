@@ -356,7 +356,7 @@ function Strip({ summary, today }: { summary: DashboardSummary; today: { yesterd
 
   return (
     <section className={styles.strip} aria-label={t("dashboard.balances", { defaultValue: "Today and balances" })}>
-      <div className={styles.cell}>
+      <Link to="/sales" className={styles.cell}>
         <span className={styles.eyebrow}>{t("dashboard.todaysSales")}</span>
         <span className={styles.cellValue}>{formatMoneyWhole(summary.TodaySales)}</span>
         <span className={styles.cellHint}>
@@ -364,15 +364,15 @@ function Strip({ summary, today }: { summary: DashboardSummary; today: { yesterd
             ? t("dashboard.noYesterday", { defaultValue: "No sales yesterday to compare" })
             : `${vsYesterday >= 0 ? "▲" : "▼"} ${formatPercent(vsYesterday)} ${t("dashboard.vsYesterday", { defaultValue: "vs yesterday" })}`}
         </span>
-      </div>
-      <div className={styles.cell}>
+      </Link>
+      <Link to="/sales" className={styles.cell}>
         <span className={styles.eyebrow}>{t("dashboard.todaysCollections")}</span>
         <span className={styles.cellValue}>{formatMoneyWhole(summary.TodayCollections)}</span>
         <span className={styles.cellHint}>
           {sales > 0 ? t("dashboard.ofSales", { defaultValue: "{{pct}}% of today's sales", pct: Math.round((collected / sales) * 100) }) : t("dashboard.noSalesToday", { defaultValue: "No sales yet today" })}
         </span>
-      </div>
-      <div className={styles.cell}>
+      </Link>
+      <Link to="/sales" className={styles.cell}>
         <span className={styles.eyebrow}>{t("dashboard.toCollect", { defaultValue: "To collect" })}</span>
         <span className={styles.cellValue}>{formatMoneyWhole(summary.OutstandingReceivable)}</span>
         {overdue > 0 ? (
@@ -387,21 +387,21 @@ function Strip({ summary, today }: { summary: DashboardSummary; today: { yesterd
         ) : (
           <span className={styles.cellHint}>{receivable > 0 ? t("dashboard.nothingOverdue", { defaultValue: "Nothing overdue" }) : t("dashboard.nothingOwed", { defaultValue: "Nobody owes you" })}</span>
         )}
-      </div>
-      <div className={styles.cell}>
+      </Link>
+      <Link to="/purchases" className={styles.cell}>
         <span className={styles.eyebrow}>{t("dashboard.toPay", { defaultValue: "To pay" })}</span>
         <span className={styles.cellValue}>{formatMoneyWhole(summary.OutstandingPayable)}</span>
         <span className={styles.cellHint}>
           {t("dashboard.purchasesToday", { defaultValue: "Bought today: {{amount}}", amount: formatMoneyWhole({ amount: summary.TodayPurchases.amount, currency }) })}
         </span>
-      </div>
-      <div className={styles.cell}>
+      </Link>
+      <Link to="/inventory" className={styles.cell}>
         <span className={styles.eyebrow}>{t("dashboard.currentStockValue")}</span>
         <span className={styles.cellValue}>{formatMoneyWhole(summary.CurrentStockValue)}</span>
         <span className={styles.cellHint} data-tone={summary.LowStockCount > 0 ? "negative" : undefined}>
           {summary.LowStockCount > 0 ? t("dashboard.lowStockCount", { defaultValue: "{{count}} low on stock", count: summary.LowStockCount }) : t("dashboard.stockHealthy", { defaultValue: "Nothing low on stock" })}
         </span>
-      </div>
+      </Link>
     </section>
   );
 }
@@ -470,6 +470,12 @@ export function DashboardPage() {
 
       <SetupChecklist />
 
+      {dashboard.data ? (
+        <Strip summary={dashboard.data} today={{ yesterday, sales: moneyToApproxNumber(dashboard.data.TodaySales) }} />
+      ) : dashboard.isPending ? (
+        <div className={styles.skeleton} style={{ height: 112 }} aria-hidden="true" />
+      ) : null}
+
       <QuickAccess />
 
       {dashboard.isError ? (
@@ -485,12 +491,6 @@ export function DashboardPage() {
         <Hero trend={trend} days={days} currency={currency} dark={theme === "dark"} />
         <Attention summary={dashboard.data} overdueFollowUps={followUps.data?.overdue ?? 0} />
       </div>
-
-      {dashboard.data ? (
-        <Strip summary={dashboard.data} today={{ yesterday, sales: moneyToApproxNumber(dashboard.data.TodaySales) }} />
-      ) : dashboard.isPending ? (
-        <div className={styles.skeleton} style={{ height: 112 }} aria-hidden="true" />
-      ) : null}
 
       <div className={styles.lowerRow}>
         <div className={styles.panel}>

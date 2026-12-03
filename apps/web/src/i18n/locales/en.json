@@ -420,7 +420,7 @@
     "change": "Change",
     "crmLoadFailed": "The CRM customer could not be loaded. Search for a customer below, or",
     "retryInline": "retry",
-    "customerPlaceholder": "Search customer by name or phone…",
+    "customerPlaceholder": "Customer name or phone",
     "customerResults": "Customer results",
     "noMatch": "No match for “{{query}}”.",
     "newCustomer": "+ New customer",

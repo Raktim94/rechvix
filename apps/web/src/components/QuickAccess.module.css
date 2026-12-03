@@ -1,18 +1,22 @@
 .row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-3);
 }
 
+/* Small screens: one scrollable row of 44px+ chips, so the money figures stay on the first screen. */
 @media (max-width: 1023px) {
   .row {
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: var(--space-1);
   }
-}
-
-@media (max-width: 480px) {
-  .row {
-    grid-template-columns: repeat(2, 1fr);
+  .row > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
   }
 }
 

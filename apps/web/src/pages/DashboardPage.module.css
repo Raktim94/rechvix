@@ -505,3 +505,16 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+/* Figure cells are links to the list behind the number. */
+a.cell {
+  color: inherit;
+  text-decoration: none;
+}
+a.cell:hover {
+  background: var(--color-surface-2, rgba(15, 110, 92, 0.05));
+}
+a.cell:focus-visible {
+  outline: 2px solid var(--color-focus, var(--color-accent));
+  outline-offset: -2px;
+}
