@@ -3,7 +3,7 @@
     "name": "Rechvix",
     "slug": "rechvix",
     "scheme": "rechvix",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -27,7 +27,7 @@
     },
     "android": {
       "package": "in.nodedr.rechvix",
-      "versionCode": 12,
+      "versionCode": 13,
       "adaptiveIcon": {
         "backgroundColor": "#ffffff",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -60,7 +60,8 @@
       ],
       "expo-sharing",
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      "./plugins/withProductionRelease"
     ]
   }
 }

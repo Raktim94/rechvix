@@ -143,7 +143,7 @@ function Shell() {
           return (
             <Tap key={t.key} label={t.label} onPress={() => go(t.key)} style={{ flex: 1, minHeight: 62, alignItems: "center", justifyContent: "center", gap: 3 }}>
               <Icon name={on ? t.on : t.off} size={23} color={on ? c.barActive : c.barText} />
-              <T v="small" color={on ? c.barActive : c.barText} style={{ fontSize: 11, fontFamily: "IBMPlexSans_600SemiBold" }}>{t.label}</T>
+              <T v="small" color={on ? c.barActive : c.barText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontSize: 11, fontFamily: "IBMPlexSans_600SemiBold" }}>{t.label}</T>
             </Tap>
           );
         })}
