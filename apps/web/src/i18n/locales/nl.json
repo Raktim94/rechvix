@@ -420,7 +420,8 @@
       "status": "Status",
       "date": "Datum",
       "total": "Totaal",
-      "actions": "Acties"
+      "actions": "Acties",
+      "balance": "Openstaand"
     },
     "billNote": "Pakbon {{number}} factureren",
     "draftNumber": "(concept)",
@@ -2445,5 +2446,8 @@
     "legendReceived": "Laatste 6 maanden. Groen is ontvangen van klanten.",
     "legendBoth": "Laatste 6 maanden. Groen is ontvangen van klanten, oranje is betaald aan leveranciers.",
     "legendLimited": "Betalingen aan leveranciers worden niet getoond wanneer uw toegang tot enkele bedrijven beperkt is."
+  },
+  "appShell": {
+    "breadcrumb": "Kruimelpad"
   }
 }

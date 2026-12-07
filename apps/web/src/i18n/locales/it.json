@@ -421,7 +421,8 @@
       "status": "Stato",
       "date": "Data",
       "total": "Totale",
-      "actions": "Azioni"
+      "actions": "Azioni",
+      "balance": "Da incassare"
     },
     "billNote": "Fattura il documento di trasporto {{number}}",
     "draftNumber": "(bozza)",
@@ -2446,5 +2447,8 @@
     "legendReceived": "Ultimi 6 mesi. Il verde indica gli incassi dai clienti.",
     "legendBoth": "Ultimi 6 mesi. Il verde indica gli incassi dai clienti, l'ambra i pagamenti ai fornitori.",
     "legendLimited": "I pagamenti ai fornitori non sono mostrati quando il tuo accesso è limitato ad alcune aziende."
+  },
+  "appShell": {
+    "breadcrumb": "Percorso di navigazione"
   }
 }

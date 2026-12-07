@@ -421,7 +421,8 @@
       "status": "Statut",
       "date": "Date",
       "total": "Total",
-      "actions": "Actions"
+      "actions": "Actions",
+      "balance": "Solde dû"
     },
     "billNote": "Facturer le bon de livraison {{number}}",
     "draftNumber": "(brouillon)",
@@ -2446,5 +2447,8 @@
     "legendReceived": "6 derniers mois. Le vert correspond aux encaissements clients.",
     "legendBoth": "6 derniers mois. Le vert correspond aux encaissements clients, l'ambre aux paiements fournisseurs.",
     "legendLimited": "Les paiements fournisseurs ne sont pas affichés lorsque votre accès est limité à certaines sociétés."
+  },
+  "appShell": {
+    "breadcrumb": "Fil d'Ariane"
   }
 }

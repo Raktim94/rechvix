@@ -420,7 +420,8 @@
       "status": "Estado",
       "date": "Fecha",
       "total": "Total",
-      "actions": "Acciones"
+      "actions": "Acciones",
+      "balance": "Pendiente"
     },
     "billNote": "Facturar el albarán {{number}}",
     "draftNumber": "(borrador)",
@@ -2445,5 +2446,8 @@
     "legendReceived": "Últimos 6 meses. El verde es lo cobrado a clientes.",
     "legendBoth": "Últimos 6 meses. El verde es lo cobrado a clientes y el ámbar lo pagado a proveedores.",
     "legendLimited": "Los pagos a proveedores no se muestran cuando tu acceso se limita a algunas empresas."
+  },
+  "appShell": {
+    "breadcrumb": "Ruta de navegación"
   }
 }

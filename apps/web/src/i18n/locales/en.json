@@ -420,7 +420,8 @@
       "status": "Status",
       "date": "Date",
       "total": "Total",
-      "actions": "Actions"
+      "actions": "Actions",
+      "balance": "Balance due"
     },
     "billNote": "Bill delivery note {{number}}",
     "draftNumber": "(draft)",
@@ -2445,5 +2446,8 @@
     "legendReceived": "Last 6 months. Green is received from customers.",
     "legendBoth": "Last 6 months. Green is received from customers, amber is paid to suppliers.",
     "legendLimited": "Supplier payments are not shown when your access is limited to some companies."
+  },
+  "appShell": {
+    "breadcrumb": "Breadcrumb"
   }
 }

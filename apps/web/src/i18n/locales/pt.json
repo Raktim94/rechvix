@@ -421,7 +421,8 @@
       "status": "Estado",
       "date": "Data",
       "total": "Total",
-      "actions": "Ações"
+      "actions": "Ações",
+      "balance": "Em dívida"
     },
     "billNote": "Faturar a guia de remessa {{number}}",
     "draftNumber": "(rascunho)",
@@ -2446,5 +2447,8 @@
     "legendReceived": "Últimos 6 meses. O verde é o recebido de clientes.",
     "legendBoth": "Últimos 6 meses. O verde é o recebido de clientes, o âmbar o pago a fornecedores.",
     "legendLimited": "Os pagamentos a fornecedores não são mostrados quando o seu acesso está limitado a algumas empresas."
+  },
+  "appShell": {
+    "breadcrumb": "Caminho de navegação"
   }
 }

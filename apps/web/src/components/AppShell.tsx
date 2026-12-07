@@ -44,6 +44,18 @@ export function AppShell({ children }: { children: ReactNode }) {
     document.title = match ? `${navLabel(t, match, country)} · rechvix` : "rechvix";
   }, [pathname, t, country]);
 
+  // Breadcrumb above the page: Home › Group › Page (the page is a link on detail screens).
+  const crumb = (() => {
+    if (pathname === "/") return null;
+    for (const g of NAV_GROUPS) {
+      const item = g.items
+        .filter((i) => i.to !== "/" && (pathname === i.to || pathname.startsWith(`${i.to}/`)))
+        .sort((a, b) => b.to.length - a.to.length)[0];
+      if (item) return { group: t(g.titleKey), item, label: navLabel(t, item, country), deeper: pathname !== item.to };
+    }
+    return null;
+  })();
+
   useEffect(() => {
     if (!menuOpen && !createOpen) return;
     const onClick = (e: MouseEvent) => {
@@ -240,6 +252,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
 
       <main id="main-content" className={styles.main} tabIndex={-1}>
+        {crumb ? (
+          <nav className={styles.crumbs} aria-label={t("appShell.breadcrumb")}>
+            <Link to="/" className={styles.crumbLink}>{t("nav.item.dashboard")}</Link>
+            <span aria-hidden="true">›</span>
+            <span>{crumb.group}</span>
+            <span aria-hidden="true">›</span>
+            {crumb.deeper ? <Link to={crumb.item.to} className={styles.crumbLink}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
+          </nav>
+        ) : null}
         {children}
       </main>
 

@@ -9,6 +9,13 @@ import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
 import { formatLocale } from "../../i18n";
 import { formatMoney } from "../../lib/money";
+
+/** What is still owed on a finalized receivable document ("—" when nothing is owed or it is not a receivable). */
+function balanceOf(d: SalesDocument): string {
+  if (!paymentState(d) || !d.GrandTotalAmount) return "—";
+  const left = Number(d.GrandTotalAmount.amount) - Number(d.PaidAmount ?? "0");
+  return left > 0.004 ? formatMoney({ amount: left.toFixed(2), currency: d.GrandTotalAmount.currency }) : "—";
+}
 import type { Party } from "../../lib/partyTypes";
 import { useOrgContext } from "../../lib/useOrgContext";
 import { withLegalEntity } from "../../lib/useReportTable";
@@ -302,11 +309,12 @@ export function SalesListPage() {
                 <tr>
                   <th scope="col"><span className="srOnly">{t("salesList.col.select")}</span></th>
                   <th scope="col">{t("salesList.col.number")}</th>
+                  <th scope="col">{t("salesList.col.date")}</th>
+                  <th scope="col">{t("salesList.col.status")}</th>
                   <th scope="col">{t("salesList.col.customer")}</th>
                   <th scope="col">{t("salesList.col.type")}</th>
-                  <th scope="col">{t("salesList.col.status")}</th>
-                  <th scope="col">{t("salesList.col.date")}</th>
-                  <th scope="col">{t("salesList.col.total")}</th>
+                  <th scope="col" className="num" style={{ textAlign: "right" }}>{t("salesList.col.total")}</th>
+                  <th scope="col" className="num" style={{ textAlign: "right" }}>{t("salesList.col.balance")}</th>
                   <th scope="col"><span className="srOnly">{t("salesList.col.actions")}</span></th>
                 </tr>
               </thead>
@@ -338,8 +346,7 @@ export function SalesListPage() {
                         {d.DocumentNumber || t("salesList.draftNumber")}
                       </Link>
                     </td>
-                    <td data-label={t("salesList.col.customer")}>{customerNameById.get(d.CustomerPartyID) ?? "—"}</td>
-                    <td data-label={t("salesList.col.type")}>{t(`salesList.type.${d.DocumentType}`)}</td>
+                    <td data-label={t("salesList.col.date")}>{new Date(d.IssueDate).toLocaleDateString(formatLocale())}</td>
                     <td>
                       {/* A finalized invoice's useful state is whether it is paid, so the
                           payment badge replaces the plain "Finalized" one. */}
@@ -352,8 +359,10 @@ export function SalesListPage() {
                       )}
                       {workflowByDoc.get(d.ID) ? <> <StatusBadge name={workflowByDoc.get(d.ID)!.name} color={workflowByDoc.get(d.ID)!.color} /></> : null}
                     </td>
-                    <td data-label={t("salesList.col.date")}>{new Date(d.IssueDate).toLocaleDateString(formatLocale())}</td>
-                    <td className="num" data-end>{d.GrandTotalAmount ? formatMoney(d.GrandTotalAmount) : "—"}</td>
+                    <td data-label={t("salesList.col.customer")}>{customerNameById.get(d.CustomerPartyID) ?? "—"}</td>
+                    <td data-label={t("salesList.col.type")}>{t(`salesList.type.${d.DocumentType}`)}</td>
+                    <td className="num" data-end style={{ textAlign: "right" }}>{d.GrandTotalAmount ? formatMoney(d.GrandTotalAmount) : "—"}</td>
+                    <td className="num" data-label={t("salesList.col.balance")} style={{ textAlign: "right" }}>{balanceOf(d)}</td>
                     <td>
                       {d.Status !== "DRAFT" ? (
                         <div style={{ display: "flex", gap: 4 }}>

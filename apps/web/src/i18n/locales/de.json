@@ -420,7 +420,8 @@
       "status": "Status",
       "date": "Datum",
       "total": "Gesamt",
-      "actions": "Aktionen"
+      "actions": "Aktionen",
+      "balance": "Offen"
     },
     "billNote": "Lieferschein {{number}} abrechnen",
     "draftNumber": "(Entwurf)",
@@ -2445,5 +2446,8 @@
     "legendReceived": "Letzte 6 Monate. Grün sind Zahlungseingänge von Kunden.",
     "legendBoth": "Letzte 6 Monate. Grün sind Zahlungseingänge von Kunden, Bernstein Zahlungen an Lieferanten.",
     "legendLimited": "Zahlungen an Lieferanten werden nicht angezeigt, wenn Ihr Zugriff auf einzelne Unternehmen beschränkt ist."
+  },
+  "appShell": {
+    "breadcrumb": "Brotkrumen-Navigation"
   }
 }
