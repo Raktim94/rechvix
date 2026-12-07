@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -67,7 +68,7 @@ function ExportPanel() {
       await downloadPost("/backup/export", "rechvix-backup.nodedrbackup");
       setDone(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not create a backup.");
+      setError(err instanceof ApiError ? err.message : i18n.t("msgs.backupPage.couldNotCreateABackup"));
     } finally {
       setBusy(false);
     }
@@ -81,7 +82,7 @@ function ExportPanel() {
       </p>
       <div className={ui.formActions}>
         <button type="button" className={ui.btnPrimary} disabled={busy} onClick={() => void handleExport()}>
-          {busy ? "Preparing backup…" : "Download backup"}
+          {busy ? i18n.t("msgs.backupPage.preparingBackup") : i18n.t("msgs.backupPage.downloadBackup")}
         </button>
       </div>
       {error ? (
@@ -110,7 +111,7 @@ function RestorePanel() {
     },
     onError: (err) => {
       setHeader(null);
-      setError(err instanceof ApiError ? err.message : "Could not read this file.");
+      setError(err instanceof ApiError ? err.message : i18n.t("msgs.backupPage.couldNotReadThisFile"));
     },
   });
 
@@ -121,7 +122,7 @@ function RestorePanel() {
       setError(null);
     },
     onError: (err) => {
-      setError(err instanceof ApiError ? err.message : "Restore failed.");
+      setError(err instanceof ApiError ? err.message : i18n.t("msgs.backupPage.restoreFailed"));
     },
   });
 
@@ -175,7 +176,7 @@ function RestorePanel() {
       {header ? (
         <div className={ui.field} style={{ maxWidth: 360, marginBottom: 12 }}>
           <label htmlFor="restore-confirm">
-            Type <strong>{RESTORE_CONFIRM_PHRASE}</strong> to confirm
+            <Trans i18nKey="tail.typeToConfirm" values={{ phrase: RESTORE_CONFIRM_PHRASE }} components={{ b: <strong /> }} />
           </label>
           <input
             id="restore-confirm"
@@ -194,7 +195,7 @@ function RestorePanel() {
           disabled={!canRestore || restore.isPending}
           onClick={() => file && restore.mutate(file)}
         >
-          {restore.isPending ? "Restoring…" : "Restore now — this cannot be undone"}
+          {restore.isPending ? "Restoring…" : i18n.t("msgs.backupPage.restoreNowThisCannotBe")}
         </button>
       </div>
       {error ? (

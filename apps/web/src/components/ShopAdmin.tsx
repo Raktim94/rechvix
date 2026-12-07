@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -48,7 +49,7 @@ export function ShopAdmin() {
           <button type="submit" className={ui.btnPrimary} disabled={save.isPending || !f.title.trim() || !f.slug.trim()}>{save.isPending ? "Saving…" : "Save"}</button>
           {save.isSuccess ? <span role="status">{t("shopAdmin.saved")}</span> : null}
         </div>
-        {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : "Could not save."}</p> : null}
+        {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : i18n.t("msgs.shopAdmin.couldNotSave")}</p> : null}
       </form>
       {f.enabled && url ? <p>{t("shopAdmin.yourShop")} <a href={url} target="_blank" rel="noreferrer">{url}<span className="srOnly"> {t("shopAdmin.opensInANewTab")}</span></a></p> : null}
 
@@ -117,7 +118,7 @@ function ShopOrders({ orders, loading }: { orders: ShopOrder[]; loading: boolean
           </button>
         ))}
       </div>
-      {err ? <p role="alert" style={{ color: "var(--color-negative)" }}>{err instanceof ApiError ? err.message : "Could not update the order."}</p> : null}
+      {err ? <p role="alert" style={{ color: "var(--color-negative)" }}>{err instanceof ApiError ? err.message : i18n.t("msgs.shopAdmin.couldNotUpdateTheOrder")}</p> : null}
       {shown.length === 0 ? <p className={ui.muted}>{t("shopAdmin.noOrdersInThisStage")}</p> : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>

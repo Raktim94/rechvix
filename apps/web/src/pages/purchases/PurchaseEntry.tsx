@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { QuickAddItemModal, type NewItem } from "../../components/QuickAddItemModal";
@@ -209,7 +210,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
       return doc.ID;
     },
     onSuccess: (id) => onSaved(id),
-    onError: (e) => setError(e instanceof ApiError ? e.message : e instanceof Error ? e.message : "Could not save this purchase."),
+    onError: (e) => setError(e instanceof ApiError ? e.message : e instanceof Error ? e.message : i18n.t("msgs.purchaseEntry.couldNotSaveThisPurchase")),
   });
 
   // Ctrl+Enter saves from anywhere in the grid.
@@ -344,7 +345,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
                     {suppliers.isPending ? <li className={styles.hint}>{t("purchaseEntry.loading")}</li> : supplierList.length === 0 ? <li className={styles.hint}>{t("purchaseEntry.noSupplierFound")}</li> : null}
                     <li>
                       <button type="button" className={styles.addOption} onClick={() => setAddSupplier(true)}>
-                        + Add party{supplierQuery.trim() ? ` “${supplierQuery.trim()}”` : ""}
+                        {t("tail.addParty")}{supplierQuery.trim() ? ` “${supplierQuery.trim()}”` : ""}
                       </button>
                     </li>
                   </ul>
@@ -418,7 +419,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
                         ))}
                         <li>
                           <button type="button" className={styles.addOption} onMouseDown={(e) => e.preventDefault()} onClick={() => setItemModal({ rowKey: r.key, name: r.query.trim() })}>
-                            + Add new item{r.query.trim() ? ` “${r.query.trim()}”` : ""}
+                            {t("tail.addNewItem")}{r.query.trim() ? ` “${r.query.trim()}”` : ""}
                           </button>
                         </li>
                       </ul>
@@ -480,7 +481,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
         </div>
         <div className={styles.foot}>
           <button type="button" className={ui.btnSecondary} onClick={() => focusCell(nextRow(rows[rows.length - 1]?.key ?? 0), "item")}>
-            + Add row
+            {t("tail.addRow")}
           </button>
           <dl className={styles.totals}>
             {discountTotal > 0 ? (
@@ -524,7 +525,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
             save.mutate(true);
           }}
         >
-          {save.isPending ? "Saving…" : "Save purchase"}
+          {save.isPending ? "Saving…" : i18n.t("msgs.purchaseEntry.savePurchase")}
         </button>
       </div>
 

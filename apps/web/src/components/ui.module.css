@@ -144,6 +144,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-4);
+  align-items: start;
+}
+
+/* Buttons that sit directly in a form grid keep their natural height instead of
+   stretching to match the tallest field next to them. */
+.formGrid > button {
+  align-self: start;
+  justify-self: start;
 }
 
 .table {

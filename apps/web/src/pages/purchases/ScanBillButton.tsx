@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import i18n from "../../i18n";
 import ui from "../../components/ui.module.css";
 import { parseBillText, type ParsedBill } from "../../lib/billParser";
 import { runOcr } from "../../lib/ocr";
@@ -37,7 +38,7 @@ export function ScanBillButton() {
       setParsedBill(parseBillText(text));
       setReviewOpen(true);
     } catch (err) {
-      setScanError(err instanceof Error ? err.message : "Could not read this image.");
+      setScanError(err instanceof Error ? err.message : i18n.t("msgs.scanBillButton.couldNotReadThisImage"));
     } finally {
       setScanning(false);
     }
@@ -58,7 +59,7 @@ export function ScanBillButton() {
         }}
       />
       <button type="button" className={ui.btnSecondary} disabled={scanning} onClick={() => inputRef.current?.click()}>
-        {scanning ? `Scanning… ${Math.round(scanProgress * 100)}%` : "Scan distributor bill"}
+        {scanning ? `Scanning… ${Math.round(scanProgress * 100)}%` : i18n.t("msgs.scanBillButton.scanDistributorBill")}
       </button>
       {scanError || commitScan.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
@@ -71,7 +72,7 @@ export function ScanBillButton() {
         parsedBill={parsedBill}
         currencyCode={org.organisation?.DefaultCurrencyCode || "INR"}
         committing={commitScan.isPending}
-        onCommitted={(result) => commitScan.mutate({ ...result, notes: "Created from a scanned distributor bill." })}
+        onCommitted={(result) => commitScan.mutate({ ...result, notes: i18n.t("msgs.scanBillButton.createdFromAScannedDistributor") })}
       />
     </>
   );

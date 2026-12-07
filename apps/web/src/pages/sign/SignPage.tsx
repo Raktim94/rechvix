@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -102,7 +103,7 @@ export function SignPage({ token }: { token: string }) {
                 <button type="button" className={ui.btnSecondary} disabled={submit.isPending} onClick={() => submit.mutate(true)}>{t("sign.declineTheDocument")}</button>
               </div>
             ) : null}
-            {submit.isError ? <p role="alert">{submit.error instanceof ApiError ? submit.error.message : "Could not record your answer."}</p> : null}
+            {submit.isError ? <p role="alert">{submit.error instanceof ApiError ? submit.error.message : i18n.t("msgs.signPage.couldNotRecordYourAnswer")}</p> : null}
           </form>
           <p className={ui.muted}>{t("sign.yourNameTheTimeYour")}</p>
         </section>

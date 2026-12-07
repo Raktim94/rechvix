@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -94,12 +95,12 @@ export function StaffPage() {
           </div>
           <div className={ui.formActions} style={{ marginTop: 16 }}>
             <button type="submit" className={ui.btnPrimary} disabled={!name.trim() || create.isPending}>
-              {create.isPending ? "Adding…" : "Add staff member"}
+              {create.isPending ? "Adding…" : i18n.t("msgs.staffPage.addStaffMember")}
             </button>
           </div>
           {create.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {create.error instanceof ApiError ? create.error.message : "Could not add this staff member."}
+              {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.staffPage.couldNotAddThisStaff")}
             </p>
           ) : null}
         </form>

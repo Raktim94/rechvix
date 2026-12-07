@@ -219,7 +219,9 @@
     "passwordsMismatch": "Le password non corrispondono",
     "countryRequired": "Seleziona un Paese",
     "currencyRequired": "Seleziona una valuta",
-    "failed": "Impossibile completare la configurazione. Riprova."
+    "failed": "Impossibile completare la configurazione. Riprova.",
+    "defaultBranch": "Filiale principale",
+    "defaultWarehouse": "Magazzino principale"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -255,7 +257,43 @@
     "amount": "Importo",
     "outstandingReceivableVsPayable": "Crediti in sospeso vs debiti in sospeso",
     "receivable": "Da incassare",
-    "payable": "Da pagare"
+    "payable": "Da pagare",
+    "insightFirst": "Le vendite sono iniziate: ancora nulla da confrontare con i {{days}} giorni precedenti.",
+    "insightFlat": "Le vendite sono in linea con i {{days}} giorni precedenti.",
+    "insightUp": "Le vendite sono aumentate del {{pct}} rispetto ai {{days}} giorni precedenti.",
+    "insightDown": "Le vendite sono diminuite del {{pct}} rispetto ai {{days}} giorni precedenti.",
+    "salesPeriod": "Vendite, ultimi {{days}} giorni",
+    "vsPrevious": "rispetto ai {{days}} giorni precedenti",
+    "thisPeriod": "Questo periodo",
+    "previousPeriod": "Periodo precedente",
+    "attOverdue": "Clienti in ritardo",
+    "attOverdueHint": "Sollecita questi per primi",
+    "attFollowUps": "Follow-up CRM in ritardo",
+    "attFollowUpsHint": "Lead in attesa di risposta",
+    "attLowStock": "Articoli con scorte basse",
+    "attLowStockHint": "Riordina prima di finire",
+    "attAbsent": "Personale assente oggi",
+    "attTasks": "Attività in scadenza oggi",
+    "attention": "Richiede la tua attenzione",
+    "allClear": "Niente in ritardo, in esaurimento o in attesa. Contabilità e magazzino sono tranquilli.",
+    "balances": "Oggi e saldi",
+    "noYesterday": "Nessuna vendita ieri da confrontare",
+    "vsYesterday": "rispetto a ieri",
+    "ofSales": "{{pct}}% delle vendite di oggi",
+    "noSalesToday": "Ancora nessuna vendita oggi",
+    "toCollect": "Da incassare",
+    "overdue": "scaduto",
+    "nothingOverdue": "Niente in ritardo",
+    "nothingOwed": "Nessuno ti deve nulla",
+    "toPay": "Da pagare",
+    "purchasesToday": "Acquistato oggi: {{amount}}",
+    "lowStockCount": "{{count}} con scorte basse",
+    "stockHealthy": "Nessuna scorta bassa",
+    "period": "Periodo",
+    "daysShort": "{{count}} giorni",
+    "refreshing": "Aggiornamento…",
+    "refresh": "Aggiorna",
+    "asOf": "Saldi al {{time}}. Le vendite sono per data fattura, in {{currency}}."
   },
   "quick": {
     "label": "Accesso rapido",
@@ -948,7 +986,9 @@
     "defaultTerms": "Termini e condizioni predefiniti",
     "twoFa": "2FA",
     "branchesWarehouses": "Filiali e magazzini",
-    "gstEwayBill": "GST ed e-Way Bill"
+    "gstEwayBill": "GST ed e-Way Bill",
+    "retailModeBrowser": "Modalità negozio (questo browser)",
+    "bookCurrency": "{{code}} — valuta contabile"
   },
   "catalogue": {
     "type": "Tipo",
@@ -1912,7 +1952,20 @@
     "getStarted": "Inizia",
     "hide": "Nascondi",
     "setupProgress": "Avanzamento della configurazione",
-    "done": "(fatto)"
+    "done": "(fatto)",
+    "stateTitle": "Imposta lo stato della tua attività",
+    "stateHint": "Necessario per applicare correttamente CGST + SGST o IGST. Aggiungi qui anche il tuo GSTIN se sei registrato.",
+    "stateCta": "Apri impostazioni",
+    "itemsTitle": "Aggiungi i tuoi articoli",
+    "itemsHint": "Digitali o importa un foglio di calcolo da Vyapar, Tally o Excel.",
+    "itemsCta": "Aggiungi articoli",
+    "partiesTitle": "Aggiungi un cliente",
+    "partiesHint": "Facoltativo per le vendite per contanti: «Cliente di passaggio / Vendita per contanti» funziona senza.",
+    "partiesCta": "Aggiungi contatto",
+    "saleTitle": "Crea la tua prima fattura",
+    "saleHint": "Scegli un cliente, scansiona o cerca gli articoli e finalizza. Premi Ctrl+Invio per fare in fretta.",
+    "saleCta": "Nuova vendita",
+    "progress": "{{done}} passaggi su {{total}} completati. Prossimo: {{next}}"
   },
   "shopAdmin": {
     "onlineShopAndClientArea": "Negozio online e area cliente",
@@ -2051,5 +2104,347 @@
   "cancelDoc": {
     "purchaseBody": "Questo annulla l'acquisto: la giacenza viene riscalata e la fattura stornata dalla contabilità. Il documento resta registrato come <b>ANNULLATO</b> e non si può ripristinare.",
     "invoiceBody": "Questo annulla la fattura: la giacenza viene ripristinata e la vendita stornata dalla contabilità. Il documento resta registrato come <b>ANNULLATO</b> e non si può ripristinare."
+  },
+  "invoice": {
+    "previewFailed": "Impossibile caricare l'anteprima della fattura.",
+    "issued": "Emessa",
+    "due": "Scadenza",
+    "placeOfSupply": "Luogo di fornitura",
+    "reference": "Il vostro riferimento",
+    "total": "Totale",
+    "from": "Da",
+    "billedTo": "Fatturato a",
+    "item": "Articolo",
+    "qty": "Q.tà",
+    "rate": "Prezzo",
+    "amount": "Importo",
+    "payTo": "Pagare a",
+    "subtotal": "Subtotale",
+    "paid": "Totale pagato",
+    "balanceDue": "Saldo dovuto",
+    "paymentStatus": "Stato",
+    "signatory": "Firmatario autorizzato"
+  },
+  "msgs": {
+    "bankReconciliationPanel": {
+      "thatFileIsOver4": "Il file supera i 4 MB. Esporta un intervallo di date più breve."
+    },
+    "companySwitcher": {
+      "couldNotCreateThisCompany": "Impossibile creare questa azienda.",
+      "createCompany": "Crea azienda"
+    },
+    "documentStatuses": {
+      "couldNotChangeTheStatus": "Impossibile cambiare lo stato.",
+      "somethingWentWrong": "Qualcosa è andato storto."
+    },
+    "eInvoiceCard": {
+      "fixedItRetryNow": "Corretto — riprova ora",
+      "retryNow": "Riprova ora",
+      "retryFailed": "Il nuovo tentativo non è riuscito."
+    },
+    "emailDocumentPanel": {
+      "couldNotQueueTheEmail": "Impossibile mettere in coda l'e-mail."
+    },
+    "ewayBillCard": {
+      "couldNotSaveTheseDetails": "Impossibile salvare questi dati.",
+      "couldNotPrepareTheE": "Impossibile preparare l'e-Way Bill.",
+      "couldNotSaveThisE": "Impossibile salvare questo numero e-Way Bill."
+    },
+    "fixedAssetsPanel": {
+      "assetAdded": "Cespite aggiunto.",
+      "assetDisposedOfAndThe": "Cespite dismesso e utile o perdita contabilizzati."
+    },
+    "importPanel": {
+      "pleaseChooseACsvXlsx": "Scegli un file .csv, .xlsx o .xml di Tally.",
+      "couldNotReadThisFile": "Impossibile leggere questo file.",
+      "couldNotProcessThisFile": "Impossibile elaborare questo file.",
+      "importFromCsvExcel": "Importa da CSV/Excel",
+      "chooseAColumn": "Scegli una colonna…"
+    },
+    "onlinePayPanels": {
+      "cardPaymentsStripe": "Pagamenti con carta (Stripe)",
+      "secretKey": "Chiave segreta",
+      "clientSecret": "Segreto client",
+      "couldNotSave": "Impossibile salvare.",
+      "couldNotCreateTheLink": "Impossibile creare il link."
+    },
+    "passwordInput": {
+      "hidePassword": "Nascondi password",
+      "showPassword": "Mostra password"
+    },
+    "paymentPanel": {
+      "paymentReceived": "Pagamento ricevuto",
+      "paymentMade": "Pagamento effettuato",
+      "depositedTo": "Accreditato su",
+      "paidFrom": "Pagato da",
+      "couldNotRecordThisPayment": "Impossibile registrare questo pagamento.",
+      "couldNotReverseThisPayment": "Impossibile stornare questo pagamento."
+    },
+    "priceRulePanel": {
+      "couldNotSave": "Impossibile salvare."
+    },
+    "quickAddItemModal": {
+      "couldNotSaveThisItem": "Impossibile salvare questo articolo.",
+      "saveItem": "Salva articolo"
+    },
+    "recurringPanel": {
+      "couldNotScheduleThisInvoice": "Impossibile pianificare questa fattura."
+    },
+    "remindersPanel": {
+      "couldNotSave": "Impossibile salvare."
+    },
+    "shopAdmin": {
+      "couldNotSave": "Impossibile salvare.",
+      "couldNotUpdateTheOrder": "Impossibile aggiornare l'ordine."
+    },
+    "signatureRequestPanel": {
+      "couldNotCreateTheRequest": "Impossibile creare la richiesta."
+    },
+    "syncPanel": {
+      "couldNotSync": "Impossibile sincronizzare.",
+      "couldNotConnect": "Impossibile connettersi."
+    },
+    "forgotPasswordPage": {
+      "somethingWentWrongPleaseTry": "Qualcosa è andato storto. Riprova.",
+      "sendResetLink": "Invia link di reimpostazione"
+    },
+    "loginPage": {
+      "somethingWentWrongPleaseTry": "Qualcosa è andato storto. Riprova."
+    },
+    "resetPasswordPage": {
+      "useAtLeast12Characters": "Usa almeno 12 caratteri",
+      "confirmYourPassword": "Conferma la password",
+      "passwordsDoNotMatch": "Le password non coincidono",
+      "couldNotResetYourPassword": "Impossibile reimpostare la password. Riprova.",
+      "resetPassword": "Reimposta password"
+    },
+    "backupPage": {
+      "couldNotCreateABackup": "Impossibile creare il backup.",
+      "preparingBackup": "Preparazione del backup…",
+      "downloadBackup": "Scarica il backup",
+      "couldNotReadThisFile": "Impossibile leggere questo file.",
+      "restoreFailed": "Ripristino non riuscito.",
+      "restoreNowThisCannotBe": "Ripristina ora: non si può annullare"
+    },
+    "cataloguePage": {
+      "recordAdjustment": "Registra rettifica",
+      "couldNotRecordThisAdjustment": "Impossibile registrare questa rettifica.",
+      "editProduct": "Modifica prodotto",
+      "newProduct": "Nuovo prodotto",
+      "addCommonUnitsPcsKg": "Aggiungi unità comuni (PCS, KG, LTR, BOX e altre)",
+      "couldNotAddDefaultUnits": "Impossibile aggiungere le unità predefinite.",
+      "saveChanges": "Salva modifiche",
+      "couldNotSaveThisProduct": "Impossibile salvare questo prodotto.",
+      "couldNotSaveTheseChanges": "Impossibile salvare queste modifiche.",
+      "confirmDelete": "Conferma eliminazione",
+      "confirmRestore": "Conferma ripristino",
+      "couldNotDeleteTheseProducts": "Impossibile eliminare questi prodotti.",
+      "couldNotRestoreTheseProducts": "Impossibile ripristinare questi prodotti."
+    },
+    "contactDetailPage": {
+      "taxRegistration": "Registrazione fiscale",
+      "taxId": "Partita IVA / ID fiscale",
+      "noGstinOnFileAdd": "Nessun GSTIN registrato: aggiungine uno sotto per stabilire lo stato di questo contatto ai fini GST.",
+      "noTaxIdOnFile": "Nessun ID fiscale registrato: aggiungine uno sotto per fatturare questo contatto come azienda (necessario per vendite intra-UE senza IVA).",
+      "addGstin": "Aggiungi GSTIN",
+      "addTaxId": "Aggiungi ID fiscale",
+      "couldNotAddThisRegistration": "Impossibile aggiungere questa registrazione.",
+      "thisBrowserCannotShareA": "Questo browser non può condividere la posizione.",
+      "locationWasNotShared": "La posizione non è stata condivisa.",
+      "stateRegion": "Stato / regione",
+      "postalCode": "CAP",
+      "addAddress": "Aggiungi indirizzo",
+      "couldNotAddThisAddress": "Impossibile aggiungere questo indirizzo.",
+      "couldNotRecordThis": "Impossibile registrare questo."
+    },
+    "crmInsights": {
+      "formerUser": "Ex utente"
+    },
+    "crmPage": {
+      "thePipeline": "La pipeline"
+    },
+    "myDay": {
+      "pastItsExpectedCloseDate": "Oltre la data di chiusura prevista",
+      "noWayToReachThem": "Ancora nessun modo di contattarli; aggiungi telefono o e-mail"
+    },
+    "newLeadDialog": {
+      "couldNotAddTheLead": "Impossibile aggiungere il lead.",
+      "addLead": "Aggiungi lead"
+    },
+    "opportunityDrawer": {
+      "makeThisACustomer": "Rendi cliente",
+      "somethingWentWrong": "Qualcosa è andato storto."
+    },
+    "expenseAttachments": {
+      "couldNotReadThisFile": "Impossibile leggere questo file.",
+      "couldNotUploadThisFile": "Impossibile caricare questo file.",
+      "fileIsTooLargePlease": "File troppo grande: usane uno sotto gli 8 MB.",
+      "pleaseAttachAPngJpeg": "Allega un file PNG, JPEG, WEBP o PDF."
+    },
+    "gstPage": {
+      "overridingTheNationalDefault": "Sostituisce il valore nazionale predefinito.",
+      "couldNotSaveThisThreshold": "Impossibile salvare questa soglia.",
+      "removeGoBackToMock": "Rimuovi: torna al simulato",
+      "saveCredentials": "Salva credenziali",
+      "couldNotSaveTheseCredentials": "Impossibile salvare queste credenziali.",
+      "couldNotRemoveTheseCredentials": "Impossibile rimuovere queste credenziali.",
+      "couldNotSaveThisTax": "Impossibile salvare questa aliquota.",
+      "couldNotPrepareThisBatch": "Impossibile preparare questo lotto."
+    },
+    "importPage": {
+      "over90Days": "Oltre 90 giorni"
+    },
+    "integrationsPage": {
+      "createKey": "Crea chiave",
+      "couldNotCreateThisKey": "Impossibile creare questa chiave.",
+      "registerWebhook": "Registra webhook",
+      "couldNotRegisterThisWebhook": "Impossibile registrare questo webhook."
+    },
+    "cancelPurchaseModal": {
+      "couldNotCancelThisDocument": "Impossibile annullare questo documento.",
+      "cancelPurchase": "Annulla acquisto"
+    },
+    "importAiMarkdownButton": {
+      "couldNotReadThisFile": "Impossibile leggere questo file.",
+      "copyPrompt": "Copia prompt",
+      "createdFromAnAiParsed": "Creato da una fattura del distributore analizzata con IA."
+    },
+    "purchaseEntry": {
+      "couldNotSaveThisPurchase": "Impossibile salvare questo acquisto.",
+      "savePurchase": "Salva acquisto"
+    },
+    "purchaseScanReviewModal": {
+      "couldNotCreateThisProduct": "Impossibile creare questo prodotto.",
+      "taxId": "Partita IVA / ID fiscale",
+      "couldNotCreateThisSupplier": "Impossibile creare questo fornitore.",
+      "createPurchaseFromThisBill": "Crea acquisto da questa fattura"
+    },
+    "scanBillButton": {
+      "couldNotReadThisImage": "Impossibile leggere questa immagine.",
+      "scanDistributorBill": "Scansiona fattura del distributore",
+      "createdFromAScannedDistributor": "Creato da una fattura del distributore scansionata."
+    },
+    "cancelDocumentModal": {
+      "couldNotCancelThisDocument": "Impossibile annullare questo documento.",
+      "cancelInvoice": "Annulla fattura"
+    },
+    "createReturnModal": {
+      "couldNotCreateThisReturn": "Impossibile creare questo reso."
+    },
+    "salesDetailPage": {
+      "draftSale": "Vendita in bozza",
+      "addAPhoneNumberFor": "Aggiungi un numero di telefono per questo cliente per condividere su WhatsApp",
+      "sharePdf": "Condividi PDF",
+      "couldNotCreateAShare": "Impossibile creare un link di condivisione.",
+      "couldNotConvertThisDocument": "Impossibile convertire questo documento."
+    },
+    "sepaPage": {
+      "couldNotSave": "Impossibile salvare.",
+      "couldNotAddTheMandate": "Impossibile aggiungere il mandato.",
+      "somethingWentWrong": "Qualcosa è andato storto.",
+      "couldNotCreateTheFile": "Impossibile creare il file."
+    },
+    "servicePage": {
+      "thisBrowserCannotShareA": "Questo browser non può condividere la posizione.",
+      "locationWasNotShared": "La posizione non è stata condivisa.",
+      "somethingWentWrong": "Qualcosa è andato storto.",
+      "couldNotCreateTheIncident": "Impossibile creare l'intervento.",
+      "couldNotAddThisEquipment": "Impossibile aggiungere questa attrezzatura.",
+      "couldNotAddThePlan": "Impossibile aggiungere il piano."
+    },
+    "settingsPage": {
+      "nameIsRequired": "Il nome è obbligatorio",
+      "emailIsRequired": "L'e-mail è obbligatoria",
+      "enterAValidEmailAddress": "Inserisci un indirizzo e-mail valido",
+      "useAtLeast12Characters": "Usa almeno 12 caratteri",
+      "confirmThePassword": "Conferma la password",
+      "passwordsDoNotMatch": "Le password non coincidono",
+      "everyCompanyCheckedThisMember": "Tutte le aziende selezionate: questo membro le vede tutte, comprese quelle aggiunte in seguito.",
+      "restrictedToTheCheckedCompanies": "Limitato alle sole aziende selezionate.",
+      "couldNotSaveCompanyAccess": "Impossibile salvare l'accesso alle aziende.",
+      "couldNotAddThisTeam": "Impossibile aggiungere questo membro del team. Riprova.",
+      "addTeamMember": "Aggiungi membro del team",
+      "allCompanies": "Tutte le aziende",
+      "saveGstDetails": "Salva dati GST",
+      "couldNotSaveGstDetails": "Impossibile salvare i dati GST.",
+      "logoImageIsTooLarge": "L'immagine del logo è troppo grande: usa un file sotto i 2 MB.",
+      "couldNotReadThisFile": "Impossibile leggere questo file.",
+      "changeLogo": "Cambia logo",
+      "uploadLogo": "Carica logo",
+      "accountNumber": "Numero di conto",
+      "saveInvoiceBranding": "Salva personalizzazione fatture",
+      "couldNotSaveInvoiceBranding": "Impossibile salvare la personalizzazione delle fatture.",
+      "changePassword": "Cambia password",
+      "couldNotChangeYourPassword": "Impossibile cambiare la password.",
+      "couldNotAddThisBank": "Impossibile aggiungere questo conto bancario.",
+      "couldNotAddThisWarehouse": "Impossibile aggiungere questo magazzino.",
+      "couldNotAddThisBranch": "Impossibile aggiungere questa filiale.",
+      "currencyPreferenceSaved": "Preferenza valuta salvata.",
+      "browserStorageIsUnavailableThis": "L'archiviazione del browser non è disponibile: impossibile salvare la preferenza.",
+      "couldNotSaveInvoiceLanguage": "Impossibile salvare la lingua della fattura."
+    },
+    "portalPage": {
+      "couldNotSendTheLink": "Impossibile inviare il link.",
+      "couldNotDoThat": "Impossibile farlo."
+    },
+    "shopPage": {
+      "couldNotSendTheOrder": "Impossibile inviare l'ordine."
+    },
+    "signPage": {
+      "couldNotRecordYourAnswer": "Impossibile registrare la tua risposta."
+    },
+    "calendarPage": {
+      "couldNotAddThisTask": "Impossibile aggiungere questa attività.",
+      "addTask": "Aggiungi attività"
+    },
+    "staffPage": {
+      "addStaffMember": "Aggiungi membro del personale",
+      "couldNotAddThisStaff": "Impossibile aggiungere questo membro del personale."
+    }
+  },
+  "tail": {
+    "newApiKey": "+ Nuova chiave API",
+    "newWebhook": "+ Nuovo webhook",
+    "newTask": "+ Nuova attività",
+    "newProduct": "+ Nuovo prodotto",
+    "newBankAccount": "+ Nuovo conto bancario",
+    "newWarehouse": "+ Nuovo magazzino",
+    "newBranch": "+ Nuova filiale",
+    "addTeamMember": "+ Aggiungi membro del team",
+    "addParty": "+ Aggiungi controparte",
+    "addNewItem": "+ Aggiungi nuovo articolo",
+    "addRow": "+ Aggiungi riga",
+    "createAsNewProduct": "+ Crea «{{query}}» come nuovo prodotto",
+    "recordPaymentReceived": "+ Registra pagamento ricevuto",
+    "recordPaymentMade": "+ Registra pagamento effettuato",
+    "saveAndAddAnother": "Salva e aggiungine un altro",
+    "copied": "Copiato!",
+    "copyPromptStep": "Copia il prompt qui sotto e incollalo nella stessa chat.",
+    "currentStock": "Giacenza attuale:",
+    "activityLoadFailed": "Impossibile caricare l'attività.",
+    "officialPortal": "Portale ufficiale:",
+    "portalDidntOpen": "Il portale non si è aperto?",
+    "ewayPrepared": "Abbiamo preparato il tuo file{{name}} e aperto il portale ufficiale e-Way Bill in una nuova scheda. Lì vai su <b>e-Waybill → Generate Bulk</b>, scegli il file preparato, poi torna qui e inserisci il numero e-Way Bill ricevuto.",
+    "expectedColumns": "Colonne attese (la prima riga è l'intestazione): <c>{{columns}}</c>",
+    "typeToConfirm": "Digita <b>{{phrase}}</b> per confermare",
+    "resetTokenMissing": "A questo link manca il token di reimpostazione. Richiedine uno nuovo dalla pagina <link>Reimposta password</link>.",
+    "eWayThreshold": "Una fattura richiede un e-Way Bill quando il valore della spedizione supera questo importo.",
+    "eWayDefault": "Attualmente si usa il valore nazionale (₹50.000, salvo regola specifica dello stato).",
+    "gstSubtitle": "Aliquote, impostazioni e-Way Bill e riepiloghi di dichiarazione",
+    "gstSubtitleFor": "Aliquote, impostazioni e-Way Bill e riepiloghi di dichiarazione per {{name}}.",
+    "gstr3bNote": "Non è un invio, né include tutte le caselle del modulo ufficiale: sono mostrati solo le cessioni imponibili (3.1) e il credito d'imposta sugli acquisti (4(A)(5)), le uniche cifre calcolabili da vendite e acquisti finalizzati. Reverse charge, importazioni e storni ITC non sono tracciati e vengono omessi invece di mostrare uno zero presunto: discutili a parte con il tuo commercialista.",
+    "openingBalancesIntro": "Quanto ogni cliente ti deve ancora e quanto devi a ogni fornitore il giorno di avvio. Diventano scritture reali nella tua contabilità (contro il capitale di apertura), così mastri, scadenzario e dashboard sono corretti dal primo giorno. Un contatto può avere un solo saldo iniziale, quindi ricaricare un file è sicuro. Importa prima i contatti.",
+    "apiKeysIntro": "Permette a un'app o script esterno di chiamare l'API NodeDR Business (<c>/api/v1/...</c>) per conto di questa attività, limitatamente a ciò che consenti sotto.",
+    "webhooksIntro": "Notifica il tuo server (firmato HMAC, così puoi verificare che provenga da qui) quando succede qualcosa in questa attività.",
+    "existingSupplier": "Fornitore esistente",
+    "matchesExactly": "{{label}} corrisponde esattamente",
+    "usingExistingSupplier": "Uso del fornitore esistente <b>{{name}}</b>.",
+    "customerLabel": "Cliente: <b>{{name}}</b>",
+    "issueDateLabel": "Data di emissione: <b>{{date}}</b>",
+    "logoHelp": "PNG, JPEG o GIF, qualsiasi forma o dimensione (max 2 MB): ridimensionato e centrato automaticamente.",
+    "settingsGstPointer": "Aliquote, modalità e-Way Bill, veicoli e trasportatori si trovano nella pagina <link>GST / Imposte</link>.",
+    "legendReceived": "Ultimi 6 mesi. Il verde indica gli incassi dai clienti.",
+    "legendBoth": "Ultimi 6 mesi. Il verde indica gli incassi dai clienti, l'ambra i pagamenti ai fornitori.",
+    "legendLimited": "I pagamenti ai fornitori non sono mostrati quando il tuo accesso è limitato ad alcune aziende."
   }
 }

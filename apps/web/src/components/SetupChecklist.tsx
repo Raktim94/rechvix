@@ -69,36 +69,36 @@ export function SetupChecklist() {
   if (isIndia) {
     steps.push({
       key: "state",
-      title: "Set your business state",
-      hint: "Needed to charge CGST + SGST or IGST correctly. Add your GSTIN here too if you are registered.",
+      title: t("setupChecklist.stateTitle"),
+      hint: t("setupChecklist.stateHint"),
       to: "/settings",
-      cta: "Open settings",
+      cta: t("setupChecklist.stateCta"),
       done: !!org.legalEntity.GSTStateCode,
     });
   }
   steps.push(
     {
       key: "items",
-      title: "Add your items",
-      hint: "Type them in, or import a spreadsheet from Vyapar, Tally or Excel.",
+      title: t("setupChecklist.itemsTitle"),
+      hint: t("setupChecklist.itemsHint"),
       to: "/catalogue",
-      cta: "Add items",
+      cta: t("setupChecklist.itemsCta"),
       done: (products.data?.length ?? 0) > 0,
     },
     {
       key: "parties",
-      title: "Add a customer",
-      hint: "Optional for cash sales: Walk-in / Cash sale works without one.",
+      title: t("setupChecklist.partiesTitle"),
+      hint: t("setupChecklist.partiesHint"),
       to: "/contacts",
-      cta: "Add contact",
+      cta: t("setupChecklist.partiesCta"),
       done: (parties.data ?? []).some((p) => p.LegalName !== "Walk-in Customer"),
     },
     {
       key: "sale",
-      title: "Create your first invoice",
-      hint: "Pick a customer, scan or search items, and finalize. Press Ctrl+Enter to finish quickly.",
+      title: t("setupChecklist.saleTitle"),
+      hint: t("setupChecklist.saleHint"),
       to: "/sales/new",
-      cta: "New sale",
+      cta: t("setupChecklist.saleCta"),
       done: (sales.data ?? []).some((d) => d.Status === "FINALIZED"),
     },
   );
@@ -116,7 +116,7 @@ export function SetupChecklist() {
         <div>
           <h2 id="setup-title">{t("setupChecklist.getStarted")}</h2>
           <p className={styles.sub}>
-            {doneCount} of {steps.length} steps done. Next: {next.title.toLowerCase()}.
+            {t("setupChecklist.progress", { done: doneCount, total: steps.length, next: next.title })}
           </p>
         </div>
         <button

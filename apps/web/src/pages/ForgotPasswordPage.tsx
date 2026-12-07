@@ -1,4 +1,5 @@
 import { useState } from "react";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -35,7 +36,7 @@ export function ForgotPasswordPage() {
       await api.post("/auth/password-reset/request", { email: values.email });
       setDone(true);
     } catch (err) {
-      setServerError(err instanceof ApiError ? err.message : "Something went wrong. Please try again.");
+      setServerError(err instanceof ApiError ? err.message : i18n.t("msgs.forgotPasswordPage.somethingWentWrongPleaseTry"));
     }
   };
 
@@ -68,7 +69,7 @@ export function ForgotPasswordPage() {
               {errors.email ? <p className={styles.error}>{errors.email.message}</p> : null}
             </div>
             <button type="submit" className={styles.submit} disabled={isSubmitting}>
-              {isSubmitting ? "Sending…" : "Send reset link"}
+              {isSubmitting ? "Sending…" : i18n.t("msgs.forgotPasswordPage.sendResetLink")}
             </button>
           </form>
         )}

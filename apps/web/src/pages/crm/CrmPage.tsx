@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useMemo, useState } from "react";
 import { useAuth } from "../../auth/AuthProvider";
@@ -407,7 +408,7 @@ export function CrmPage() {
       </div>
 
       {opps.isError || stages.isError ? (
-        <ErrorBanner what="The pipeline" onRetry={() => void Promise.all([opps.refetch(), stages.refetch()])} />
+        <ErrorBanner what={i18n.t("msgs.crmPage.thePipeline")} onRetry={() => void Promise.all([opps.refetch(), stages.refetch()])} />
       ) : !opps.data || !stages.data ? (
         <div className={layout.skeleton} style={{ height: 260 }} aria-hidden="true" />
       ) : all.length === 0 ? (

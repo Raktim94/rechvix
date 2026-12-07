@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { formatMoneyWhole } from "../../lib/money";
 import ui from "../../components/ui.module.css";
@@ -46,7 +47,7 @@ export function CrmInsights({ opps, stages, owners }: { opps: Opp[]; stages: Sta
     const names = new Map(owners.map((o) => [o.id, o.name]));
     const m = new Map<string, Opp[]>();
     for (const o of opps) {
-      const k = o.owner_user_id ? (names.get(o.owner_user_id) ?? "Former user") : "Unassigned";
+      const k = o.owner_user_id ? (names.get(o.owner_user_id) ?? i18n.t("msgs.crmInsights.formerUser")) : "Unassigned";
       m.set(k, [...(m.get(k) ?? []), o]);
     }
     return [...m.entries()].sort((a, b) => b[1].length - a[1].length);

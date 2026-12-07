@@ -219,7 +219,9 @@
     "passwordsMismatch": "पासवर्ड मेल नहीं खाते",
     "countryRequired": "देश चुनें",
     "currencyRequired": "मुद्रा चुनें",
-    "failed": "सेटअप पूरा नहीं हो सका। कृपया फिर कोशिश करें।"
+    "failed": "सेटअप पूरा नहीं हो सका। कृपया फिर कोशिश करें।",
+    "defaultBranch": "मुख्य शाखा",
+    "defaultWarehouse": "मुख्य गोदाम"
   },
   "dashboard": {
     "title": "डैशबोर्ड",
@@ -254,7 +256,43 @@
     "amount": "राशि",
     "outstandingReceivableVsPayable": "बकाया प्राप्य बनाम देय",
     "receivable": "प्राप्य",
-    "payable": "देय"
+    "payable": "देय",
+    "insightFirst": "बिक्री शुरू हो गई है: पिछले {{days}} दिनों से तुलना के लिए अभी कुछ नहीं है।",
+    "insightFlat": "बिक्री पिछले {{days}} दिनों के बराबर है।",
+    "insightUp": "बिक्री पिछले {{days}} दिनों से {{pct}} बढ़ी है।",
+    "insightDown": "बिक्री पिछले {{days}} दिनों से {{pct}} घटी है।",
+    "salesPeriod": "बिक्री, पिछले {{days}} दिन",
+    "vsPrevious": "पिछले {{days}} दिनों की तुलना में",
+    "thisPeriod": "यह अवधि",
+    "previousPeriod": "पिछली अवधि",
+    "attOverdue": "ग्राहकों का भुगतान लंबित है",
+    "attOverdueHint": "पहले इन्हें याद दिलाएँ",
+    "attFollowUps": "CRM फ़ॉलो-अप लंबित हैं",
+    "attFollowUpsHint": "लीड्स जवाब का इंतज़ार कर रही हैं",
+    "attLowStock": "आइटम का स्टॉक कम है",
+    "attLowStockHint": "खत्म होने से पहले दोबारा मँगाएँ",
+    "attAbsent": "आज अनुपस्थित स्टाफ",
+    "attTasks": "आज देय कार्य",
+    "attention": "आपके ध्यान की ज़रूरत",
+    "allClear": "कुछ भी लंबित, कम या प्रतीक्षा में नहीं है। खाते और स्टॉक शांत हैं।",
+    "balances": "आज और शेष",
+    "noYesterday": "तुलना के लिए कल कोई बिक्री नहीं",
+    "vsYesterday": "कल की तुलना में",
+    "ofSales": "आज की बिक्री का {{pct}}%",
+    "noSalesToday": "आज अभी तक कोई बिक्री नहीं",
+    "toCollect": "वसूली योग्य",
+    "overdue": "लंबित",
+    "nothingOverdue": "कुछ भी लंबित नहीं",
+    "nothingOwed": "आपका किसी पर बकाया नहीं",
+    "toPay": "देय",
+    "purchasesToday": "आज खरीदा: {{amount}}",
+    "lowStockCount": "{{count}} का स्टॉक कम",
+    "stockHealthy": "कोई स्टॉक कम नहीं",
+    "period": "अवधि",
+    "daysShort": "{{count}} दिन",
+    "refreshing": "रिफ्रेश हो रहा है…",
+    "refresh": "रिफ्रेश",
+    "asOf": "शेष {{time}} तक। बिक्री इनवॉइस तिथि के अनुसार, {{currency}} में।"
   },
   "quick": {
     "label": "त्वरित पहुँच",
@@ -947,7 +985,9 @@
     "defaultTerms": "डिफ़ॉल्ट नियम और शर्तें",
     "twoFa": "2FA",
     "branchesWarehouses": "शाखाएँ और गोदाम",
-    "gstEwayBill": "GST और e-Way Bill"
+    "gstEwayBill": "GST और e-Way Bill",
+    "retailModeBrowser": "रिटेल मोड (यह ब्राउज़र)",
+    "bookCurrency": "{{code}} — बही मुद्रा"
   },
   "catalogue": {
     "type": "प्रकार",
@@ -1911,7 +1951,20 @@
     "getStarted": "शुरू करें",
     "hide": "छिपाएं",
     "setupProgress": "सेटअप प्रगति",
-    "done": "(पूर्ण)"
+    "done": "(पूर्ण)",
+    "stateTitle": "अपने व्यवसाय का राज्य सेट करें",
+    "stateHint": "CGST + SGST या IGST सही लगाने के लिए ज़रूरी। यदि आप पंजीकृत हैं तो यहाँ अपना GSTIN भी जोड़ें।",
+    "stateCta": "सेटिंग्स खोलें",
+    "itemsTitle": "अपने आइटम जोड़ें",
+    "itemsHint": "उन्हें टाइप करें, या Vyapar, Tally या Excel की स्प्रेडशीट इम्पोर्ट करें।",
+    "itemsCta": "आइटम जोड़ें",
+    "partiesTitle": "ग्राहक जोड़ें",
+    "partiesHint": "नकद बिक्री के लिए वैकल्पिक: Walk-in / Cash sale बिना ग्राहक के भी चलता है।",
+    "partiesCta": "संपर्क जोड़ें",
+    "saleTitle": "अपना पहला इनवॉइस बनाएँ",
+    "saleHint": "ग्राहक चुनें, आइटम स्कैन या खोजें और अंतिम करें। जल्दी खत्म करने के लिए Ctrl+Enter दबाएँ।",
+    "saleCta": "नई बिक्री",
+    "progress": "{{total}} में से {{done}} चरण पूरे। अगला: {{next}}"
   },
   "shopAdmin": {
     "onlineShopAndClientArea": "ऑनलाइन दुकान और क्लाइंट क्षेत्र",
@@ -2050,5 +2103,347 @@
   "cancelDoc": {
     "purchaseBody": "इससे खरीद रद्द हो जाती है: स्टॉक वापस घटाया जाता है और बिल खातों से उलट दिया जाता है। दस्तावेज़ <b>रद्द</b> के रूप में रिकॉर्ड में रहता है — इसे वापस नहीं किया जा सकता।",
     "invoiceBody": "इससे इनवॉइस रद्द हो जाता है: स्टॉक वापस जोड़ा जाता है और बिक्री खातों से उलट दी जाती है। दस्तावेज़ <b>रद्द</b> के रूप में रिकॉर्ड में रहता है — इसे वापस नहीं किया जा सकता।"
+  },
+  "invoice": {
+    "previewFailed": "इनवॉइस का पूर्वावलोकन लोड नहीं हो सका।",
+    "issued": "जारी",
+    "due": "देय तिथि",
+    "placeOfSupply": "आपूर्ति का स्थान",
+    "reference": "आपका संदर्भ",
+    "total": "कुल",
+    "from": "प्रेषक",
+    "billedTo": "बिल प्राप्तकर्ता",
+    "item": "आइटम",
+    "qty": "मात्रा",
+    "rate": "दर",
+    "amount": "राशि",
+    "payTo": "भुगतान करें",
+    "subtotal": "उप-योग",
+    "paid": "कुल भुगतान",
+    "balanceDue": "बकाया शेष",
+    "paymentStatus": "स्थिति",
+    "signatory": "अधिकृत हस्ताक्षरकर्ता"
+  },
+  "msgs": {
+    "bankReconciliationPanel": {
+      "thatFileIsOver4": "वह फ़ाइल 4 MB से बड़ी है। छोटी तारीख़ सीमा निर्यात करें।"
+    },
+    "companySwitcher": {
+      "couldNotCreateThisCompany": "यह कंपनी नहीं बनाई जा सकी।",
+      "createCompany": "कंपनी बनाएँ"
+    },
+    "documentStatuses": {
+      "couldNotChangeTheStatus": "स्थिति बदली नहीं जा सकी।",
+      "somethingWentWrong": "कुछ गड़बड़ हो गई।"
+    },
+    "eInvoiceCard": {
+      "fixedItRetryNow": "ठीक कर दिया — अभी दोबारा कोशिश करें",
+      "retryNow": "अभी दोबारा कोशिश करें",
+      "retryFailed": "दोबारा कोशिश विफल रही।"
+    },
+    "emailDocumentPanel": {
+      "couldNotQueueTheEmail": "ईमेल कतार में नहीं जोड़ा जा सका।"
+    },
+    "ewayBillCard": {
+      "couldNotSaveTheseDetails": "ये विवरण सहेजे नहीं जा सके।",
+      "couldNotPrepareTheE": "e-Way Bill तैयार नहीं किया जा सका।",
+      "couldNotSaveThisE": "यह e-Way Bill नंबर सहेजा नहीं जा सका।"
+    },
+    "fixedAssetsPanel": {
+      "assetAdded": "संपत्ति जोड़ी गई।",
+      "assetDisposedOfAndThe": "संपत्ति का निपटान हुआ और लाभ या हानि दर्ज की गई।"
+    },
+    "importPanel": {
+      "pleaseChooseACsvXlsx": "कृपया .csv, .xlsx या Tally .xml फ़ाइल चुनें।",
+      "couldNotReadThisFile": "यह फ़ाइल पढ़ी नहीं जा सकी।",
+      "couldNotProcessThisFile": "यह फ़ाइल प्रोसेस नहीं हो सकी।",
+      "importFromCsvExcel": "CSV/Excel से आयात करें",
+      "chooseAColumn": "कॉलम चुनें…"
+    },
+    "onlinePayPanels": {
+      "cardPaymentsStripe": "कार्ड भुगतान (Stripe)",
+      "secretKey": "सीक्रेट की",
+      "clientSecret": "क्लाइंट सीक्रेट",
+      "couldNotSave": "सहेजा नहीं जा सका।",
+      "couldNotCreateTheLink": "लिंक नहीं बनाया जा सका।"
+    },
+    "passwordInput": {
+      "hidePassword": "पासवर्ड छिपाएँ",
+      "showPassword": "पासवर्ड दिखाएँ"
+    },
+    "paymentPanel": {
+      "paymentReceived": "भुगतान प्राप्त",
+      "paymentMade": "भुगतान किया गया",
+      "depositedTo": "जमा किया गया",
+      "paidFrom": "से भुगतान",
+      "couldNotRecordThisPayment": "यह भुगतान दर्ज नहीं हो सका।",
+      "couldNotReverseThisPayment": "यह भुगतान उलटा नहीं जा सका।"
+    },
+    "priceRulePanel": {
+      "couldNotSave": "सहेजा नहीं जा सका।"
+    },
+    "quickAddItemModal": {
+      "couldNotSaveThisItem": "यह आइटम सहेजा नहीं जा सका।",
+      "saveItem": "आइटम सहेजें"
+    },
+    "recurringPanel": {
+      "couldNotScheduleThisInvoice": "यह इनवॉइस शेड्यूल नहीं हो सका।"
+    },
+    "remindersPanel": {
+      "couldNotSave": "सहेजा नहीं जा सका।"
+    },
+    "shopAdmin": {
+      "couldNotSave": "सहेजा नहीं जा सका।",
+      "couldNotUpdateTheOrder": "ऑर्डर अपडेट नहीं हो सका।"
+    },
+    "signatureRequestPanel": {
+      "couldNotCreateTheRequest": "अनुरोध नहीं बनाया जा सका।"
+    },
+    "syncPanel": {
+      "couldNotSync": "सिंक नहीं हो सका।",
+      "couldNotConnect": "कनेक्ट नहीं हो सका।"
+    },
+    "forgotPasswordPage": {
+      "somethingWentWrongPleaseTry": "कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।",
+      "sendResetLink": "रीसेट लिंक भेजें"
+    },
+    "loginPage": {
+      "somethingWentWrongPleaseTry": "कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।"
+    },
+    "resetPasswordPage": {
+      "useAtLeast12Characters": "कम से कम 12 अक्षर रखें",
+      "confirmYourPassword": "अपने पासवर्ड की पुष्टि करें",
+      "passwordsDoNotMatch": "पासवर्ड मेल नहीं खाते",
+      "couldNotResetYourPassword": "आपका पासवर्ड रीसेट नहीं हो सका। कृपया दोबारा कोशिश करें।",
+      "resetPassword": "पासवर्ड रीसेट करें"
+    },
+    "backupPage": {
+      "couldNotCreateABackup": "बैकअप नहीं बनाया जा सका।",
+      "preparingBackup": "बैकअप तैयार हो रहा है…",
+      "downloadBackup": "बैकअप डाउनलोड करें",
+      "couldNotReadThisFile": "यह फ़ाइल पढ़ी नहीं जा सकी।",
+      "restoreFailed": "रीस्टोर विफल रहा।",
+      "restoreNowThisCannotBe": "अभी रीस्टोर करें — इसे वापस नहीं किया जा सकता"
+    },
+    "cataloguePage": {
+      "recordAdjustment": "समायोजन दर्ज करें",
+      "couldNotRecordThisAdjustment": "यह समायोजन दर्ज नहीं हो सका।",
+      "editProduct": "उत्पाद संपादित करें",
+      "newProduct": "नया उत्पाद",
+      "addCommonUnitsPcsKg": "सामान्य इकाइयाँ जोड़ें (PCS, KG, LTR, BOX आदि)",
+      "couldNotAddDefaultUnits": "डिफ़ॉल्ट इकाइयाँ जोड़ी नहीं जा सकीं।",
+      "saveChanges": "बदलाव सहेजें",
+      "couldNotSaveThisProduct": "यह उत्पाद सहेजा नहीं जा सका।",
+      "couldNotSaveTheseChanges": "ये बदलाव सहेजे नहीं जा सके।",
+      "confirmDelete": "हटाने की पुष्टि करें",
+      "confirmRestore": "रीस्टोर की पुष्टि करें",
+      "couldNotDeleteTheseProducts": "ये उत्पाद हटाए नहीं जा सके।",
+      "couldNotRestoreTheseProducts": "ये उत्पाद रीस्टोर नहीं हो सके।"
+    },
+    "contactDetailPage": {
+      "taxRegistration": "कर पंजीकरण",
+      "taxId": "कर आईडी",
+      "noGstinOnFileAdd": "कोई GSTIN दर्ज नहीं है — GST के लिए इस संपर्क का राज्य तय करने हेतु नीचे एक जोड़ें।",
+      "noTaxIdOnFile": "कोई कर आईडी दर्ज नहीं है — इस संपर्क को व्यवसाय के रूप में इनवॉइस करने हेतु नीचे एक जोड़ें (VAT के बिना EU सीमा-पार बिक्री के लिए ज़रूरी)।",
+      "addGstin": "GSTIN जोड़ें",
+      "addTaxId": "कर आईडी जोड़ें",
+      "couldNotAddThisRegistration": "यह पंजीकरण जोड़ा नहीं जा सका।",
+      "thisBrowserCannotShareA": "यह ब्राउज़र स्थान साझा नहीं कर सकता।",
+      "locationWasNotShared": "स्थान साझा नहीं किया गया।",
+      "stateRegion": "राज्य / क्षेत्र",
+      "postalCode": "पिन कोड",
+      "addAddress": "पता जोड़ें",
+      "couldNotAddThisAddress": "यह पता जोड़ा नहीं जा सका।",
+      "couldNotRecordThis": "यह दर्ज नहीं हो सका।"
+    },
+    "crmInsights": {
+      "formerUser": "पूर्व उपयोगकर्ता"
+    },
+    "crmPage": {
+      "thePipeline": "पाइपलाइन"
+    },
+    "myDay": {
+      "pastItsExpectedCloseDate": "अपेक्षित समापन तिथि निकल चुकी",
+      "noWayToReachThem": "अभी संपर्क का कोई तरीका नहीं; फ़ोन या ईमेल जोड़ें"
+    },
+    "newLeadDialog": {
+      "couldNotAddTheLead": "लीड जोड़ी नहीं जा सकी।",
+      "addLead": "लीड जोड़ें"
+    },
+    "opportunityDrawer": {
+      "makeThisACustomer": "इसे ग्राहक बनाएँ",
+      "somethingWentWrong": "कुछ गड़बड़ हो गई।"
+    },
+    "expenseAttachments": {
+      "couldNotReadThisFile": "यह फ़ाइल पढ़ी नहीं जा सकी।",
+      "couldNotUploadThisFile": "यह फ़ाइल अपलोड नहीं हो सकी।",
+      "fileIsTooLargePlease": "फ़ाइल बहुत बड़ी है — कृपया 8 MB से छोटी फ़ाइल उपयोग करें।",
+      "pleaseAttachAPngJpeg": "कृपया PNG, JPEG, WEBP या PDF फ़ाइल संलग्न करें।"
+    },
+    "gstPage": {
+      "overridingTheNationalDefault": "राष्ट्रीय डिफ़ॉल्ट को बदल रहा है।",
+      "couldNotSaveThisThreshold": "यह सीमा सहेजी नहीं जा सकी।",
+      "removeGoBackToMock": "हटाएँ — नकली मोड पर लौटें",
+      "saveCredentials": "क्रेडेंशियल सहेजें",
+      "couldNotSaveTheseCredentials": "ये क्रेडेंशियल सहेजे नहीं जा सके।",
+      "couldNotRemoveTheseCredentials": "ये क्रेडेंशियल हटाए नहीं जा सके।",
+      "couldNotSaveThisTax": "यह कर दर सहेजी नहीं जा सकी।",
+      "couldNotPrepareThisBatch": "यह बैच तैयार नहीं हो सका।"
+    },
+    "importPage": {
+      "over90Days": "90 दिनों से अधिक"
+    },
+    "integrationsPage": {
+      "createKey": "की बनाएँ",
+      "couldNotCreateThisKey": "यह की नहीं बनाई जा सकी।",
+      "registerWebhook": "वेबहुक पंजीकृत करें",
+      "couldNotRegisterThisWebhook": "यह वेबहुक पंजीकृत नहीं हो सका।"
+    },
+    "cancelPurchaseModal": {
+      "couldNotCancelThisDocument": "यह दस्तावेज़ रद्द नहीं हो सका।",
+      "cancelPurchase": "खरीद रद्द करें"
+    },
+    "importAiMarkdownButton": {
+      "couldNotReadThisFile": "यह फ़ाइल पढ़ी नहीं जा सकी।",
+      "copyPrompt": "प्रॉम्प्ट कॉपी करें",
+      "createdFromAnAiParsed": "AI से पार्स किए गए वितरक बिल से बनाया गया।"
+    },
+    "purchaseEntry": {
+      "couldNotSaveThisPurchase": "यह खरीद सहेजी नहीं जा सकी।",
+      "savePurchase": "खरीद सहेजें"
+    },
+    "purchaseScanReviewModal": {
+      "couldNotCreateThisProduct": "यह उत्पाद नहीं बनाया जा सका।",
+      "taxId": "कर आईडी",
+      "couldNotCreateThisSupplier": "यह आपूर्तिकर्ता नहीं बनाया जा सका।",
+      "createPurchaseFromThisBill": "इस बिल से खरीद बनाएँ"
+    },
+    "scanBillButton": {
+      "couldNotReadThisImage": "यह छवि पढ़ी नहीं जा सकी।",
+      "scanDistributorBill": "वितरक बिल स्कैन करें",
+      "createdFromAScannedDistributor": "स्कैन किए गए वितरक बिल से बनाया गया।"
+    },
+    "cancelDocumentModal": {
+      "couldNotCancelThisDocument": "यह दस्तावेज़ रद्द नहीं हो सका।",
+      "cancelInvoice": "इनवॉइस रद्द करें"
+    },
+    "createReturnModal": {
+      "couldNotCreateThisReturn": "यह वापसी नहीं बनाई जा सकी।"
+    },
+    "salesDetailPage": {
+      "draftSale": "ड्राफ़्ट बिक्री",
+      "addAPhoneNumberFor": "WhatsApp से भेजने के लिए इस ग्राहक का फ़ोन नंबर जोड़ें",
+      "sharePdf": "PDF साझा करें",
+      "couldNotCreateAShare": "साझा लिंक नहीं बनाया जा सका।",
+      "couldNotConvertThisDocument": "यह दस्तावेज़ बदला नहीं जा सका।"
+    },
+    "sepaPage": {
+      "couldNotSave": "सहेजा नहीं जा सका।",
+      "couldNotAddTheMandate": "जनादेश (मैंडेट) जोड़ा नहीं जा सका।",
+      "somethingWentWrong": "कुछ गड़बड़ हो गई।",
+      "couldNotCreateTheFile": "फ़ाइल नहीं बनाई जा सकी।"
+    },
+    "servicePage": {
+      "thisBrowserCannotShareA": "यह ब्राउज़र स्थान साझा नहीं कर सकता।",
+      "locationWasNotShared": "स्थान साझा नहीं किया गया।",
+      "somethingWentWrong": "कुछ गड़बड़ हो गई।",
+      "couldNotCreateTheIncident": "घटना नहीं बनाई जा सकी।",
+      "couldNotAddThisEquipment": "यह उपकरण जोड़ा नहीं जा सका।",
+      "couldNotAddThePlan": "प्लान जोड़ा नहीं जा सका।"
+    },
+    "settingsPage": {
+      "nameIsRequired": "नाम आवश्यक है",
+      "emailIsRequired": "ईमेल आवश्यक है",
+      "enterAValidEmailAddress": "मान्य ईमेल पता दर्ज करें",
+      "useAtLeast12Characters": "कम से कम 12 अक्षर रखें",
+      "confirmThePassword": "पासवर्ड की पुष्टि करें",
+      "passwordsDoNotMatch": "पासवर्ड मेल नहीं खाते",
+      "everyCompanyCheckedThisMember": "सभी कंपनियाँ चुनी गई हैं — यह सदस्य सभी देखता है, बाद में जोड़ी गई कंपनी भी।",
+      "restrictedToTheCheckedCompanies": "केवल चुनी गई कंपनियों तक सीमित।",
+      "couldNotSaveCompanyAccess": "कंपनी एक्सेस सहेजा नहीं जा सका।",
+      "couldNotAddThisTeam": "यह टीम सदस्य जोड़ा नहीं जा सका। कृपया दोबारा कोशिश करें।",
+      "addTeamMember": "टीम सदस्य जोड़ें",
+      "allCompanies": "सभी कंपनियाँ",
+      "saveGstDetails": "GST विवरण सहेजें",
+      "couldNotSaveGstDetails": "GST विवरण सहेजे नहीं जा सके।",
+      "logoImageIsTooLarge": "लोगो छवि बहुत बड़ी है — कृपया 2 MB से छोटी फ़ाइल उपयोग करें।",
+      "couldNotReadThisFile": "यह फ़ाइल पढ़ी नहीं जा सकी।",
+      "changeLogo": "लोगो बदलें",
+      "uploadLogo": "लोगो अपलोड करें",
+      "accountNumber": "खाता संख्या",
+      "saveInvoiceBranding": "इनवॉइस ब्रांडिंग सहेजें",
+      "couldNotSaveInvoiceBranding": "इनवॉइस ब्रांडिंग सहेजी नहीं जा सकी।",
+      "changePassword": "पासवर्ड बदलें",
+      "couldNotChangeYourPassword": "आपका पासवर्ड बदला नहीं जा सका।",
+      "couldNotAddThisBank": "यह बैंक खाता जोड़ा नहीं जा सका।",
+      "couldNotAddThisWarehouse": "यह गोदाम जोड़ा नहीं जा सका।",
+      "couldNotAddThisBranch": "यह शाखा जोड़ी नहीं जा सकी।",
+      "currencyPreferenceSaved": "मुद्रा वरीयता सहेजी गई।",
+      "browserStorageIsUnavailableThis": "ब्राउज़र स्टोरेज उपलब्ध नहीं है; यह वरीयता सहेजी नहीं जा सकी।",
+      "couldNotSaveInvoiceLanguage": "इनवॉइस भाषा सहेजी नहीं जा सकी।"
+    },
+    "portalPage": {
+      "couldNotSendTheLink": "लिंक भेजा नहीं जा सका।",
+      "couldNotDoThat": "यह नहीं हो सका।"
+    },
+    "shopPage": {
+      "couldNotSendTheOrder": "ऑर्डर भेजा नहीं जा सका।"
+    },
+    "signPage": {
+      "couldNotRecordYourAnswer": "आपका उत्तर दर्ज नहीं हो सका।"
+    },
+    "calendarPage": {
+      "couldNotAddThisTask": "यह कार्य जोड़ा नहीं जा सका।",
+      "addTask": "कार्य जोड़ें"
+    },
+    "staffPage": {
+      "addStaffMember": "स्टाफ सदस्य जोड़ें",
+      "couldNotAddThisStaff": "यह स्टाफ सदस्य जोड़ा नहीं जा सका।"
+    }
+  },
+  "tail": {
+    "newApiKey": "+ नई API की",
+    "newWebhook": "+ नया वेबहुक",
+    "newTask": "+ नया कार्य",
+    "newProduct": "+ नया उत्पाद",
+    "newBankAccount": "+ नया बैंक खाता",
+    "newWarehouse": "+ नया गोदाम",
+    "newBranch": "+ नई शाखा",
+    "addTeamMember": "+ टीम सदस्य जोड़ें",
+    "addParty": "+ पक्ष जोड़ें",
+    "addNewItem": "+ नया आइटम जोड़ें",
+    "addRow": "+ पंक्ति जोड़ें",
+    "createAsNewProduct": "+ \"{{query}}\" को नए उत्पाद के रूप में बनाएँ",
+    "recordPaymentReceived": "+ प्राप्त भुगतान दर्ज करें",
+    "recordPaymentMade": "+ किया गया भुगतान दर्ज करें",
+    "saveAndAddAnother": "सहेजें और एक और जोड़ें",
+    "copied": "कॉपी हो गया!",
+    "copyPromptStep": "नीचे का प्रॉम्प्ट कॉपी करें और उसी चैट में पेस्ट करें।",
+    "currentStock": "वर्तमान स्टॉक:",
+    "activityLoadFailed": "गतिविधि लोड नहीं हो सकी।",
+    "officialPortal": "आधिकारिक पोर्टल:",
+    "portalDidntOpen": "पोर्टल नहीं खुला?",
+    "ewayPrepared": "हमने आपकी फ़ाइल{{name}} तैयार की और आधिकारिक e-Way Bill पोर्टल नए टैब में खोला। वहाँ <b>e-Waybill → Generate Bulk</b> पर जाएँ, तैयार फ़ाइल चुनें, फिर यहाँ लौटकर मिला हुआ e-Way Bill नंबर दर्ज करें।",
+    "expectedColumns": "अपेक्षित कॉलम (पहली पंक्ति हेडर है): <c>{{columns}}</c>",
+    "typeToConfirm": "पुष्टि के लिए <b>{{phrase}}</b> टाइप करें",
+    "resetTokenMissing": "इस लिंक में रीसेट टोकन नहीं है। <link>पासवर्ड रीसेट</link> पेज से नया मँगाएँ।",
+    "eWayThreshold": "इस राशि से अधिक माल मूल्य होने पर इनवॉइस के लिए e-Way Bill ज़रूरी है।",
+    "eWayDefault": "फ़िलहाल राष्ट्रीय डिफ़ॉल्ट (₹50,000, जब तक कोई राज्य-विशेष नियम लागू न हो) उपयोग हो रहा है।",
+    "gstSubtitle": "कर दरें, e-Way Bill सेटिंग्स और फ़ाइलिंग सारांश",
+    "gstSubtitleFor": "{{name}} के लिए कर दरें, e-Way Bill सेटिंग्स और फ़ाइलिंग सारांश।",
+    "gstr3bNote": "यह फ़ाइलिंग नहीं है — और सरकारी फ़ॉर्म के सभी खाने नहीं: केवल बाहरी करयोग्य आपूर्ति (3.1) और खरीद पर इनपुट टैक्स क्रेडिट (4(A)(5)) दिखाए गए हैं, क्योंकि ऐप केवल इन्हें ही आपकी अंतिम बिक्री और खरीद से निकाल सकता है। रिवर्स चार्ज, आयात और ITC उलटफेर ट्रैक नहीं होते और अनुमानित शून्य दिखाने के बजाय छोड़ दिए गए हैं — इन्हें अलग से अपने CA से देखें।",
+    "openingBalancesIntro": "शुरुआत के दिन हर ग्राहक पर आपका कितना बकाया है और आप पर हर आपूर्तिकर्ता का कितना। ये आपके खातों में असली प्रविष्टियाँ बन जाती हैं (ओपनिंग बैलेंस इक्विटी के सामने), ताकि बही, एजिंग और डैशबोर्ड पहले दिन से सही हों। एक संपर्क को केवल एक ओपनिंग बैलेंस मिल सकता है, इसलिए फ़ाइल दोबारा चलाना सुरक्षित है। पहले अपने संपर्क इम्पोर्ट करें।",
+    "apiKeysIntro": "किसी बाहरी ऐप या स्क्रिप्ट को इस व्यवसाय की ओर से NodeDR Business API (<c>/api/v1/...</c>) कॉल करने देता है, केवल उतना जितना आप नीचे अनुमति दें।",
+    "webhooksIntro": "इस व्यवसाय में कुछ होने पर आपके अपने सर्वर को सूचित करता है (HMAC-हस्ताक्षरित, ताकि आप जाँच सकें कि यह यहीं से आया)।",
+    "existingSupplier": "मौजूदा आपूर्तिकर्ता",
+    "matchesExactly": "{{label}} बिल्कुल मेल खाता है",
+    "usingExistingSupplier": "मौजूदा आपूर्तिकर्ता <b>{{name}}</b> उपयोग हो रहा है।",
+    "customerLabel": "ग्राहक: <b>{{name}}</b>",
+    "issueDateLabel": "जारी तिथि: <b>{{date}}</b>",
+    "logoHelp": "PNG, JPEG या GIF, किसी भी आकार का (अधिकतम 2 MB) — अपने-आप रीसाइज़ और केंद्रित होता है।",
+    "settingsGstPointer": "कर दरें, e-Way Bill मोड, वाहन और ट्रांसपोर्टर <link>GST / कर</link> पेज पर हैं।",
+    "legendReceived": "पिछले 6 महीने। हरा रंग ग्राहकों से प्राप्त राशि है।",
+    "legendBoth": "पिछले 6 महीने। हरा रंग ग्राहकों से प्राप्त, अंबर रंग आपूर्तिकर्ताओं को भुगतान है।",
+    "legendLimited": "जब आपका एक्सेस कुछ कंपनियों तक सीमित हो तो आपूर्तिकर्ता भुगतान नहीं दिखाए जाते।"
   }
 }

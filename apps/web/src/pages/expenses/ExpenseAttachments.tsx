@@ -1,4 +1,5 @@
 import { PaperclipIcon } from "../../components/icons";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -29,7 +30,7 @@ export function readFileAsBase64(file: File): Promise<string> {
       const dataUrl = reader.result as string;
       resolve(dataUrl.slice(dataUrl.indexOf(",") + 1));
     };
-    reader.onerror = () => reject(new Error("Could not read this file."));
+    reader.onerror = () => reject(new Error(i18n.t("msgs.expenseAttachments.couldNotReadThisFile")));
     reader.readAsDataURL(file);
   });
 }
@@ -59,7 +60,7 @@ export function ExpenseAttachments({ journalId }: { journalId: string }) {
       });
     },
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["expense-attachments", journalId] }),
-    onError: (err) => setError(err instanceof ApiError ? err.message : "Could not upload this file."),
+    onError: (err) => setError(err instanceof ApiError ? err.message : i18n.t("msgs.expenseAttachments.couldNotUploadThisFile")),
   });
 
   const remove = useMutation({
@@ -71,11 +72,11 @@ export function ExpenseAttachments({ journalId }: { journalId: string }) {
     setError(null);
     if (!file) return;
     if (file.size > MAX_ATTACHMENT_BYTES) {
-      setError("File is too large — please use one under 8MB.");
+      setError(i18n.t("msgs.expenseAttachments.fileIsTooLargePlease"));
       return;
     }
     if (!ALLOWED_TYPES.has(file.type)) {
-      setError("Please attach a PNG, JPEG, WEBP, or PDF file.");
+      setError(i18n.t("msgs.expenseAttachments.pleaseAttachAPngJpeg"));
       return;
     }
     upload.mutate(file);

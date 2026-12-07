@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { humanize } from "../../lib/humanize";
@@ -119,7 +120,7 @@ function StockChangeSection({ variantId, warehouseId, baseUOMID }: { variantId: 
     <div className={ui.field} style={{ gridColumn: "1 / -1" }}>
       <label>Stock (in {warehouseId ? "your current warehouse" : "—"})</label>
       <p style={{ margin: "0 0 8px" }}>
-        Current stock:{" "}
+        {t("tail.currentStock")}{" "}
         <strong className="num">{balance.isPending ? "…" : balance.isError ? "—" : Number(balance.data?.QuantityOnHand ?? "0")}</strong>
       </p>
       <div className={ui.formGrid}>
@@ -141,12 +142,12 @@ function StockChangeSection({ variantId, warehouseId, baseUOMID }: { variantId: 
           <input id="edit-stock-reason" className={ui.input} value={adjReason} onChange={(e) => setAdjReason(e.target.value)} />
         </div>
         <button type="button" className={ui.btnSecondary} disabled={!adjQty || adjust.isPending} onClick={() => adjust.mutate()}>
-          {adjust.isPending ? "Saving…" : "Record adjustment"}
+          {adjust.isPending ? "Saving…" : i18n.t("msgs.cataloguePage.recordAdjustment")}
         </button>
       </div>
       {adjust.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {adjust.error instanceof ApiError ? adjust.error.message : "Could not record this adjustment."}
+          {adjust.error instanceof ApiError ? adjust.error.message : i18n.t("msgs.cataloguePage.couldNotRecordThisAdjustment")}
         </p>
       ) : null}
     </div>
@@ -515,7 +516,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
             }
           }}
         >
-          + New product
+          {t("tail.newProduct")}
         </button>
       </div>
 
@@ -526,7 +527,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
 
       {showForm ? (
         <div className={layout.panel} ref={formRef}>
-          <h2 style={{ marginTop: 0 }}>{editingId ? "Edit product" : "New product"}</h2>
+          <h2 style={{ marginTop: 0 }}>{editingId ? i18n.t("msgs.cataloguePage.editProduct") : i18n.t("msgs.cataloguePage.newProduct")}</h2>
           {units.data && units.data.length === 0 ? (
             <div style={{ marginBottom: 16 }}>
               <p className={ui.muted} style={{ marginBottom: 8 }}>
@@ -534,11 +535,11 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                 import doesn't need this step — it creates whatever unit code each row asks for automatically.)
               </p>
               <button type="button" className={ui.btnPrimary} disabled={addDefaultUnits.isPending} onClick={() => addDefaultUnits.mutate()} style={{ marginBottom: 12 }}>
-                {addDefaultUnits.isPending ? "Adding…" : "Add common units (PCS, KG, LTR, BOX, and more)"}
+                {addDefaultUnits.isPending ? "Adding…" : i18n.t("msgs.cataloguePage.addCommonUnitsPcsKg")}
               </button>
               {addDefaultUnits.isError ? (
                 <p role="alert" style={{ color: "var(--color-negative)", marginBottom: 12 }}>
-                  {addDefaultUnits.error instanceof ApiError ? addDefaultUnits.error.message : "Could not add default units."}
+                  {addDefaultUnits.error instanceof ApiError ? addDefaultUnits.error.message : i18n.t("msgs.cataloguePage.couldNotAddDefaultUnits")}
                 </p>
               ) : null}
               <div className={ui.formGrid}>
@@ -757,7 +758,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
             {editingId ? (
               <>
                 <button type="button" className={ui.btnPrimary} disabled={!name || !unitId || updateProduct.isPending} onClick={() => updateProduct.mutate()}>
-                  {updateProduct.isPending ? "Saving…" : "Save changes"}
+                  {updateProduct.isPending ? "Saving…" : i18n.t("msgs.cataloguePage.saveChanges")}
                 </button>
                 <button type="button" className={ui.btnSecondary} onClick={closeForm}>
                   {t("catalogue.cancel")}
@@ -776,12 +777,12 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
           </div>
           {createProduct.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {createProduct.error instanceof ApiError ? createProduct.error.message : "Could not save this product."}
+              {createProduct.error instanceof ApiError ? createProduct.error.message : i18n.t("msgs.cataloguePage.couldNotSaveThisProduct")}
             </p>
           ) : null}
           {updateProduct.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {updateProduct.error instanceof ApiError ? updateProduct.error.message : "Could not save these changes."}
+              {updateProduct.error instanceof ApiError ? updateProduct.error.message : i18n.t("msgs.cataloguePage.couldNotSaveTheseChanges")}
             </p>
           ) : null}
         </div>
@@ -825,7 +826,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   <>
                     <span>Delete {selectedIds.size} product(s)?</span>
                     <button type="button" className={ui.btnDanger} disabled={deleteProducts.isPending} onClick={() => deleteProducts.mutate([...selectedIds])}>
-                      {deleteProducts.isPending ? "Deleting…" : "Confirm delete"}
+                      {deleteProducts.isPending ? "Deleting…" : i18n.t("msgs.cataloguePage.confirmDelete")}
                     </button>
                     <button type="button" className={ui.btnGhost} onClick={() => setConfirmingBulkDelete(false)}>
                       {t("catalogue.cancel")}
@@ -835,7 +836,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   <>
                     <span>Restore {selectedIds.size} product(s)?</span>
                     <button type="button" className={ui.btnPrimary} disabled={restoreProducts.isPending} onClick={() => restoreProducts.mutate([...selectedIds])}>
-                      {restoreProducts.isPending ? "Restoring…" : "Confirm restore"}
+                      {restoreProducts.isPending ? "Restoring…" : i18n.t("msgs.cataloguePage.confirmRestore")}
                     </button>
                     <button type="button" className={ui.btnGhost} onClick={() => setConfirmingBulkRestore(false)}>
                       {t("catalogue.cancel")}
@@ -858,12 +859,12 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
             ) : null}
             {deleteProducts.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)", marginBottom: 8 }}>
-                {deleteProducts.error instanceof ApiError ? deleteProducts.error.message : "Could not delete these products."}
+                {deleteProducts.error instanceof ApiError ? deleteProducts.error.message : i18n.t("msgs.cataloguePage.couldNotDeleteTheseProducts")}
               </p>
             ) : null}
             {restoreProducts.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)", marginBottom: 8 }}>
-                {restoreProducts.error instanceof ApiError ? restoreProducts.error.message : "Could not restore these products."}
+                {restoreProducts.error instanceof ApiError ? restoreProducts.error.message : i18n.t("msgs.cataloguePage.couldNotRestoreTheseProducts")}
               </p>
             ) : null}
             <div className={ui.tableScroll} tabIndex={0}>

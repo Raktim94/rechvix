@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -77,7 +78,7 @@ export function RepeatInvoiceForm({ documentId }: { documentId: string }) {
           <button type="submit" className={ui.btnPrimary} disabled={create.isPending}>{create.isPending ? "Saving…" : "Start repeating"}</button>
           {create.isSuccess ? <span role="status">{t("recurring.scheduled")}</span> : null}
         </div>
-        {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : "Could not schedule this invoice."}</p> : null}
+        {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : i18n.t("msgs.recurringPanel.couldNotScheduleThisInvoice")}</p> : null}
       </form>
     </section>
   );

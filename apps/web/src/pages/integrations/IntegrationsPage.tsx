@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -116,13 +117,12 @@ function ApiKeysPanel() {
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
-            + New API key
+            {t("tail.newApiKey")}
           </button>
         ) : null}
       </div>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        Lets an external app or script call the NodeDR Business API (<code>/api/v1/...</code>) on this business's behalf, scoped to
-        only what you allow below.
+        <Trans i18nKey="tail.apiKeysIntro" components={{ c: <code /> }} />
       </p>
 
       {justCreatedKey ? <CopyableSecret label={t("integrations.apiKey")} value={justCreatedKey} /> : null}
@@ -157,12 +157,12 @@ function ApiKeysPanel() {
               {t("integrations.cancel")}
             </button>
             <button type="button" className={ui.btnPrimary} disabled={!name || scopes.length === 0 || create.isPending} onClick={() => create.mutate()}>
-              {create.isPending ? "Creating…" : "Create key"}
+              {create.isPending ? "Creating…" : i18n.t("msgs.integrationsPage.createKey")}
             </button>
           </div>
           {create.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {create.error instanceof ApiError ? create.error.message : "Could not create this key."}
+              {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.integrationsPage.couldNotCreateThisKey")}
             </p>
           ) : null}
         </div>
@@ -254,12 +254,12 @@ function WebhooksPanel() {
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
-            + New webhook
+            {t("tail.newWebhook")}
           </button>
         ) : null}
       </div>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        Notifies your own server (HMAC-signed, so you can verify it really came from here) when something happens in this business.
+        {t("tail.webhooksIntro")}
       </p>
 
       {justCreatedSecret ? <CopyableSecret label={t("integrations.signingSecret")} value={justCreatedSecret} /> : null}
@@ -288,12 +288,12 @@ function WebhooksPanel() {
               {t("integrations.cancel")}
             </button>
             <button type="button" className={ui.btnPrimary} disabled={!url || events.length === 0 || register.isPending} onClick={() => register.mutate()}>
-              {register.isPending ? "Registering…" : "Register webhook"}
+              {register.isPending ? "Registering…" : i18n.t("msgs.integrationsPage.registerWebhook")}
             </button>
           </div>
           {register.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {register.error instanceof ApiError ? register.error.message : "Could not register this webhook."}
+              {register.error instanceof ApiError ? register.error.message : i18n.t("msgs.integrationsPage.couldNotRegisterThisWebhook")}
             </p>
           ) : null}
         </div>

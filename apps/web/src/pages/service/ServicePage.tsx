@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -25,10 +26,10 @@ function useMyLocation(set: (lat: string, lng: string) => void) {
     err,
     locate: () => {
       setErr("");
-      if (!navigator.geolocation) { setErr("This browser cannot share a location."); return; }
+      if (!navigator.geolocation) { setErr(i18n.t("msgs.servicePage.thisBrowserCannotShareA")); return; }
       navigator.geolocation.getCurrentPosition(
         (p) => set(p.coords.latitude.toFixed(6), p.coords.longitude.toFixed(6)),
-        () => setErr("Location was not shared."),
+        () => setErr(i18n.t("msgs.servicePage.locationWasNotShared")),
         { enableHighAccuracy: true, timeout: 10000 },
       );
     },
@@ -81,7 +82,7 @@ function IncidentDetail({ id, onClose }: { id: string; onClose: () => void }) {
         </div>
         <div className={ui.formActions} style={{ marginTop: 12, justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!note.trim() || comment.isPending}>{t("service.addToTheLog")}</button></div>
       </form>
-      {err ? <p role="alert">{err instanceof ApiError ? err.message : "Something went wrong."}</p> : null}
+      {err ? <p role="alert">{err instanceof ApiError ? err.message : i18n.t("msgs.servicePage.somethingWentWrong")}</p> : null}
       <ul style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
         {[...updates].reverse().map((u) => (
           <li key={u.id}><span className={ui.muted}>{new Date(u.created_at).toLocaleString()} · {titleCase(u.kind)}</span> {u.kind === "STATUS" ? (STATUS_LABEL[u.body] ?? u.body) : u.body}{u.minutes_spent ? ` (${u.minutes_spent} min)` : ""}</li>
@@ -168,7 +169,7 @@ function Incidents({ customers, assets }: { customers: Party[]; assets: Asset[] 
             {form.latitude ? <span className={ui.muted}>{form.latitude}, {form.longitude}</span> : null}
           </div>
           {loc.err ? <p role="alert">{loc.err}</p> : null}
-          {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : "Could not create the incident."}</p> : null}
+          {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : i18n.t("msgs.servicePage.couldNotCreateTheIncident")}</p> : null}
         </form>
       </section>
     </>
@@ -211,7 +212,7 @@ function Assets({ customers, assets }: { customers: Party[]; assets: Asset[] }) 
             {f.latitude ? <span className={ui.muted}>{f.latitude}, {f.longitude}</span> : null}
           </div>
           {loc.err ? <p role="alert">{loc.err}</p> : null}
-          {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : "Could not add this equipment."}</p> : null}
+          {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : i18n.t("msgs.servicePage.couldNotAddThisEquipment")}</p> : null}
         </form>
       </section>
       <section className={layout.panel} aria-labelledby="asset-list">
@@ -270,7 +271,7 @@ function Plans({ assets }: { assets: Asset[] }) {
             <div className={ui.field}><label htmlFor="p-first">{t("service.firstDue")}</label><input id="p-first" type="date" className={ui.input} value={f.first_due} onChange={(e) => setF({ ...f, first_due: e.target.value })} /></div>
           </div>
           <div className={ui.formActions} style={{ marginTop: 12, justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!f.asset_id || !f.title.trim() || create.isPending}>{t("service.addPlan")}</button></div>
-          {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : "Could not add the plan."}</p> : null}
+          {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : i18n.t("msgs.servicePage.couldNotAddThePlan")}</p> : null}
         </form>
         {plans.data && plans.data.length > 0 ? (
           <div className={ui.tableScroll} tabIndex={0}>

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -99,12 +100,12 @@ export function NewLeadDialog({ open, onClose, onCreated }: { open: boolean; onC
         </p>
         {create.isError ? (
           <p role="alert" style={{ color: "var(--color-negative)", margin: 0 }}>
-            {create.error instanceof ApiError ? create.error.message : "Could not add the lead."}
+            {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.newLeadDialog.couldNotAddTheLead")}
           </p>
         ) : null}
         <div className={ui.formActions} style={{ justifyContent: "flex-end" }}>
           <button type="submit" className={ui.btnPrimary} disabled={!valid || create.isPending}>
-            {create.isPending ? "Adding…" : "Add lead"}
+            {create.isPending ? "Adding…" : i18n.t("msgs.newLeadDialog.addLead")}
           </button>
         </div>
       </form>

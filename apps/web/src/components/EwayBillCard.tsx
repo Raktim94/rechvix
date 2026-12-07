@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -312,7 +313,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
           </div>
           {updateTransportInfo.isError ? (
             <p className={styles.errorText} role="alert">
-              {updateTransportInfo.error instanceof ApiError ? updateTransportInfo.error.message : "Could not save these details."}
+              {updateTransportInfo.error instanceof ApiError ? updateTransportInfo.error.message : i18n.t("msgs.ewayBillCard.couldNotSaveTheseDetails")}
             </p>
           ) : null}
         </div>
@@ -332,14 +333,11 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
       {record?.Status === "AWAITING_PORTAL_COMPLETION" ? (
         <>
           <p className={styles.explainer}>
-            We prepared your file{record.PreparedFileName ? ` (${record.PreparedFileName})` : ""} and opened the
-            official government e-Way Bill portal in a new tab. On that site, go to{" "}
-            <strong>e-Waybill → Generate Bulk</strong>, choose the file we prepared, then come back here and enter
-            the e-Way Bill number you were given.
+            <Trans i18nKey="tail.ewayPrepared" values={{ name: record.PreparedFileName ? ` (${record.PreparedFileName})` : "" }} components={{ b: <strong /> }} />
           </p>
           {portalUrl.data?.url ? (
             <p className={styles.detail}>
-              Portal didn't open?{" "}
+              {t("tail.portalDidntOpen")}{" "}
               <a href={portalUrl.data.url} target="_blank" rel="noopener noreferrer">
                 {t("ewayBillCard.openItHere")}
               </a>
@@ -362,7 +360,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
       </div>
       {prepare.isError ? (
         <p className={styles.errorText} role="alert">
-          {prepare.error instanceof Error ? prepare.error.message : "Could not prepare the e-Way Bill."}
+          {prepare.error instanceof Error ? prepare.error.message : i18n.t("msgs.ewayBillCard.couldNotPrepareTheE")}
         </p>
       ) : null}
       {showManualForm ? (
@@ -405,7 +403,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
           </div>
           {manualResult.isError ? (
             <p className={styles.errorText} role="alert">
-              {manualResult.error instanceof ApiError ? manualResult.error.message : "Could not save this e-Way Bill number."}
+              {manualResult.error instanceof ApiError ? manualResult.error.message : i18n.t("msgs.ewayBillCard.couldNotSaveThisE")}
             </p>
           ) : null}
         </div>

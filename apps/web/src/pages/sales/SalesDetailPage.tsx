@@ -1,7 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { EInvoiceCard } from "../../components/EInvoiceCard";
 import { EwayBillCard } from "../../components/EwayBillCard";
 import { WhatsAppIcon } from "../../components/icons";
@@ -119,7 +120,7 @@ export function SalesDetailPage({ id }: { id: string }) {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>{document.DocumentNumber || "Draft sale"}</h1>
+          <h1>{document.DocumentNumber || i18n.t("msgs.salesDetailPage.draftSale")}</h1>
           <p className={layout.subtitle}>{DOCUMENT_TYPE_LABELS[document.DocumentType]}</p>
           {(() => {
             // Paid / unpaid and what is still owed, up where the invoice number is, so nobody has to scroll to learn it.
@@ -189,7 +190,7 @@ export function SalesDetailPage({ id }: { id: string }) {
                   type="button"
                   className={ui.btnSecondary}
                   disabled={!canShare || shareViaWhatsApp.isPending}
-                  title={canShare ? undefined : "Add a phone number for this customer to share via WhatsApp"}
+                  title={canShare ? undefined : i18n.t("msgs.salesDetailPage.addAPhoneNumberFor")}
                   onClick={() =>
                     customer.data?.Phone &&
                     shareViaWhatsApp.mutate({
@@ -216,14 +217,14 @@ export function SalesDetailPage({ id }: { id: string }) {
               title={t("salesDetail.shareTheActualPdfFile")}
               onClick={() => sharePdf.mutate({ documentId: document.ID, documentNumber: document.DocumentNumber })}
             >
-              {sharePdf.isPending ? "Preparing…" : "Share PDF"}
+              {sharePdf.isPending ? "Preparing…" : i18n.t("msgs.salesDetailPage.sharePdf")}
             </button>
           </div>
         )}
       </div>
       {shareViaWhatsApp.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)" }}>
-          {shareViaWhatsApp.error instanceof ApiError ? shareViaWhatsApp.error.message : "Could not create a share link."}
+          {shareViaWhatsApp.error instanceof ApiError ? shareViaWhatsApp.error.message : i18n.t("msgs.salesDetailPage.couldNotCreateAShare")}
         </p>
       ) : null}
       {sharePdf.isError ? (
@@ -233,7 +234,7 @@ export function SalesDetailPage({ id }: { id: string }) {
       ) : null}
       {convert.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)" }}>
-          {convert.error instanceof ApiError ? convert.error.message : "Could not convert this document."}
+          {convert.error instanceof ApiError ? convert.error.message : i18n.t("msgs.salesDetailPage.couldNotConvertThisDocument")}
         </p>
       ) : null}
       <div className={hasSideCard ? styles.grid : undefined} style={hasSideCard ? undefined : { maxWidth: 960 }}>
@@ -241,10 +242,10 @@ export function SalesDetailPage({ id }: { id: string }) {
           <div className={layout.panel}>
             <div className={styles.metaRow}>
               <span>
-                Customer: <strong>{customer.data?.LegalName ?? "—"}</strong>
+                <Trans i18nKey="tail.customerLabel" values={{ name: customer.data?.LegalName ?? "—" }} components={{ b: <strong /> }} />
               </span>
               <span>
-                Issue date: <strong>{new Date(document.IssueDate).toLocaleDateString()}</strong>
+                <Trans i18nKey="tail.issueDateLabel" values={{ date: new Date(document.IssueDate).toLocaleDateString() }} components={{ b: <strong /> }} />
               </span>
             </div>
             {lines.length === 0 ? (

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -44,7 +45,7 @@ export function EmailDocumentPanel({ documentType, documentId, subject, defaultT
         <button type="submit" className={ui.btnSecondary} disabled={!to || send.isPending}>{send.isPending ? "Queuing…" : "Send by email"}</button>
         {send.isSuccess ? <span role="status">{t("emailDocument.queuedItIsSentIn")}</span> : null}
       </div>
-      {send.isError ? <p role="alert">{send.error instanceof ApiError ? send.error.message : "Could not queue the email."}</p> : null}
+      {send.isError ? <p role="alert">{send.error instanceof ApiError ? send.error.message : i18n.t("msgs.emailDocumentPanel.couldNotQueueTheEmail")}</p> : null}
     </form>
   );
 }

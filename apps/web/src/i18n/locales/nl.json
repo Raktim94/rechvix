@@ -219,7 +219,9 @@
     "passwordsMismatch": "De wachtwoorden komen niet overeen",
     "countryRequired": "Selecteer een land",
     "currencyRequired": "Selecteer een valuta",
-    "failed": "De installatie kon niet worden voltooid. Probeer het opnieuw."
+    "failed": "De installatie kon niet worden voltooid. Probeer het opnieuw.",
+    "defaultBranch": "Hoofdvestiging",
+    "defaultWarehouse": "Hoofdmagazijn"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -254,7 +256,43 @@
     "amount": "Bedrag",
     "outstandingReceivableVsPayable": "Openstaande vorderingen vs. schulden",
     "receivable": "Te ontvangen",
-    "payable": "Te betalen"
+    "payable": "Te betalen",
+    "insightFirst": "De verkoop is gestart: nog niets om te vergelijken met de voorgaande {{days}} dagen.",
+    "insightFlat": "De verkoop is gelijk aan de voorgaande {{days}} dagen.",
+    "insightUp": "De verkoop is {{pct}} hoger dan de voorgaande {{days}} dagen.",
+    "insightDown": "De verkoop is {{pct}} lager dan de voorgaande {{days}} dagen.",
+    "salesPeriod": "Verkoop, laatste {{days}} dagen",
+    "vsPrevious": "t.o.v. voorgaande {{days}} dagen",
+    "thisPeriod": "Deze periode",
+    "previousPeriod": "Vorige periode",
+    "attOverdue": "Klanten zijn te laat",
+    "attOverdueHint": "Achtervolg deze eerst",
+    "attFollowUps": "CRM-opvolgingen zijn te laat",
+    "attFollowUpsHint": "Leads wachten op antwoord",
+    "attLowStock": "Artikelen met lage voorraad",
+    "attLowStockHint": "Bestel bij voordat het op is",
+    "attAbsent": "Medewerkers afwezig vandaag",
+    "attTasks": "Taken die vandaag klaar moeten",
+    "attention": "Heeft uw aandacht nodig",
+    "allClear": "Niets is te laat, laag of wachtend. Boeken en voorraad zijn rustig.",
+    "balances": "Vandaag en saldi",
+    "noYesterday": "Geen verkoop gisteren om te vergelijken",
+    "vsYesterday": "t.o.v. gisteren",
+    "ofSales": "{{pct}}% van de verkoop van vandaag",
+    "noSalesToday": "Vandaag nog geen verkopen",
+    "toCollect": "Te ontvangen",
+    "overdue": "te laat",
+    "nothingOverdue": "Niets te laat",
+    "nothingOwed": "Niemand is u iets schuldig",
+    "toPay": "Te betalen",
+    "purchasesToday": "Vandaag ingekocht: {{amount}}",
+    "lowStockCount": "{{count}} met lage voorraad",
+    "stockHealthy": "Niets met lage voorraad",
+    "period": "Periode",
+    "daysShort": "{{count}} dagen",
+    "refreshing": "Verversen…",
+    "refresh": "Verversen",
+    "asOf": "Saldi per {{time}}. Verkopen op factuurdatum, in {{currency}}."
   },
   "quick": {
     "label": "Snelle toegang",
@@ -947,7 +985,9 @@
     "defaultTerms": "Standaardvoorwaarden",
     "twoFa": "2FA",
     "branchesWarehouses": "Filialen & magazijnen",
-    "gstEwayBill": "GST & e-Way Bill"
+    "gstEwayBill": "GST & e-Way Bill",
+    "retailModeBrowser": "Winkelmodus (deze browser)",
+    "bookCurrency": "{{code}} — boekhoudvaluta"
   },
   "catalogue": {
     "type": "Type",
@@ -1911,7 +1951,20 @@
     "getStarted": "Aan de slag",
     "hide": "Verbergen",
     "setupProgress": "Voortgang van de installatie",
-    "done": "(klaar)"
+    "done": "(klaar)",
+    "stateTitle": "Stel de deelstaat van uw bedrijf in",
+    "stateHint": "Nodig om CGST + SGST of IGST correct te berekenen. Voeg hier ook uw GSTIN toe als u geregistreerd bent.",
+    "stateCta": "Instellingen openen",
+    "itemsTitle": "Voeg uw artikelen toe",
+    "itemsHint": "Typ ze in of importeer een spreadsheet uit Vyapar, Tally of Excel.",
+    "itemsCta": "Artikelen toevoegen",
+    "partiesTitle": "Voeg een klant toe",
+    "partiesHint": "Optioneel bij contante verkoop: Passant / Contante verkoop werkt zonder.",
+    "partiesCta": "Contact toevoegen",
+    "saleTitle": "Maak uw eerste factuur",
+    "saleHint": "Kies een klant, scan of zoek artikelen en rond af. Druk op Ctrl+Enter om snel af te ronden.",
+    "saleCta": "Nieuwe verkoop",
+    "progress": "{{done}} van {{total}} stappen gedaan. Volgende: {{next}}"
   },
   "shopAdmin": {
     "onlineShopAndClientArea": "Webwinkel en klantomgeving",
@@ -2050,5 +2103,347 @@
   "cancelDoc": {
     "purchaseBody": "Dit annuleert de inkoop: de voorraad wordt weer afgeboekt en de factuur wordt uit de boeken teruggedraaid. Het document blijft bewaard als <b>GEANNULEERD</b> — dit kan niet ongedaan worden gemaakt.",
     "invoiceBody": "Dit annuleert de factuur: de voorraad wordt teruggeboekt en de verkoop wordt uit de boeken teruggedraaid. Het document blijft bewaard als <b>GEANNULEERD</b> — dit kan niet ongedaan worden gemaakt."
+  },
+  "invoice": {
+    "previewFailed": "Het voorbeeld van de factuur kon niet worden geladen.",
+    "issued": "Uitgegeven",
+    "due": "Vervaldatum",
+    "placeOfSupply": "Plaats van levering",
+    "reference": "Uw referentie",
+    "total": "Totaal",
+    "from": "Van",
+    "billedTo": "Gefactureerd aan",
+    "item": "Artikel",
+    "qty": "Aantal",
+    "rate": "Tarief",
+    "amount": "Bedrag",
+    "payTo": "Betalen aan",
+    "subtotal": "Subtotaal",
+    "paid": "Totaal betaald",
+    "balanceDue": "Openstaand saldo",
+    "paymentStatus": "Status",
+    "signatory": "Gemachtigd ondertekenaar"
+  },
+  "msgs": {
+    "bankReconciliationPanel": {
+      "thatFileIsOver4": "Dat bestand is groter dan 4 MB. Exporteer een kortere periode."
+    },
+    "companySwitcher": {
+      "couldNotCreateThisCompany": "Dit bedrijf kon niet worden aangemaakt.",
+      "createCompany": "Bedrijf aanmaken"
+    },
+    "documentStatuses": {
+      "couldNotChangeTheStatus": "De status kon niet worden gewijzigd.",
+      "somethingWentWrong": "Er is iets misgegaan."
+    },
+    "eInvoiceCard": {
+      "fixedItRetryNow": "Opgelost — nu opnieuw proberen",
+      "retryNow": "Nu opnieuw proberen",
+      "retryFailed": "Opnieuw proberen is mislukt."
+    },
+    "emailDocumentPanel": {
+      "couldNotQueueTheEmail": "De e-mail kon niet in de wachtrij worden gezet."
+    },
+    "ewayBillCard": {
+      "couldNotSaveTheseDetails": "Deze gegevens konden niet worden opgeslagen.",
+      "couldNotPrepareTheE": "De e-Way Bill kon niet worden voorbereid.",
+      "couldNotSaveThisE": "Dit e-Way Bill-nummer kon niet worden opgeslagen."
+    },
+    "fixedAssetsPanel": {
+      "assetAdded": "Actief toegevoegd.",
+      "assetDisposedOfAndThe": "Actief afgestoten en winst of verlies geboekt."
+    },
+    "importPanel": {
+      "pleaseChooseACsvXlsx": "Kies een .csv-, .xlsx- of Tally .xml-bestand.",
+      "couldNotReadThisFile": "Dit bestand kon niet worden gelezen.",
+      "couldNotProcessThisFile": "Dit bestand kon niet worden verwerkt.",
+      "importFromCsvExcel": "Importeren uit CSV/Excel",
+      "chooseAColumn": "Kies een kolom…"
+    },
+    "onlinePayPanels": {
+      "cardPaymentsStripe": "Kaartbetalingen (Stripe)",
+      "secretKey": "Geheime sleutel",
+      "clientSecret": "Clientgeheim",
+      "couldNotSave": "Opslaan mislukt.",
+      "couldNotCreateTheLink": "De link kon niet worden aangemaakt."
+    },
+    "passwordInput": {
+      "hidePassword": "Wachtwoord verbergen",
+      "showPassword": "Wachtwoord tonen"
+    },
+    "paymentPanel": {
+      "paymentReceived": "Betaling ontvangen",
+      "paymentMade": "Betaling gedaan",
+      "depositedTo": "Gestort op",
+      "paidFrom": "Betaald van",
+      "couldNotRecordThisPayment": "Deze betaling kon niet worden geregistreerd.",
+      "couldNotReverseThisPayment": "Deze betaling kon niet worden teruggedraaid."
+    },
+    "priceRulePanel": {
+      "couldNotSave": "Opslaan mislukt."
+    },
+    "quickAddItemModal": {
+      "couldNotSaveThisItem": "Dit artikel kon niet worden opgeslagen.",
+      "saveItem": "Artikel opslaan"
+    },
+    "recurringPanel": {
+      "couldNotScheduleThisInvoice": "Deze factuur kon niet worden gepland."
+    },
+    "remindersPanel": {
+      "couldNotSave": "Opslaan mislukt."
+    },
+    "shopAdmin": {
+      "couldNotSave": "Opslaan mislukt.",
+      "couldNotUpdateTheOrder": "De bestelling kon niet worden bijgewerkt."
+    },
+    "signatureRequestPanel": {
+      "couldNotCreateTheRequest": "Het verzoek kon niet worden aangemaakt."
+    },
+    "syncPanel": {
+      "couldNotSync": "Synchroniseren mislukt.",
+      "couldNotConnect": "Verbinden mislukt."
+    },
+    "forgotPasswordPage": {
+      "somethingWentWrongPleaseTry": "Er is iets misgegaan. Probeer het opnieuw.",
+      "sendResetLink": "Resetlink versturen"
+    },
+    "loginPage": {
+      "somethingWentWrongPleaseTry": "Er is iets misgegaan. Probeer het opnieuw."
+    },
+    "resetPasswordPage": {
+      "useAtLeast12Characters": "Gebruik minstens 12 tekens",
+      "confirmYourPassword": "Bevestig uw wachtwoord",
+      "passwordsDoNotMatch": "Wachtwoorden komen niet overeen",
+      "couldNotResetYourPassword": "Uw wachtwoord kon niet worden gereset. Probeer het opnieuw.",
+      "resetPassword": "Wachtwoord resetten"
+    },
+    "backupPage": {
+      "couldNotCreateABackup": "De back-up kon niet worden gemaakt.",
+      "preparingBackup": "Back-up voorbereiden…",
+      "downloadBackup": "Back-up downloaden",
+      "couldNotReadThisFile": "Dit bestand kon niet worden gelezen.",
+      "restoreFailed": "Herstellen mislukt.",
+      "restoreNowThisCannotBe": "Nu herstellen — kan niet ongedaan worden gemaakt"
+    },
+    "cataloguePage": {
+      "recordAdjustment": "Correctie registreren",
+      "couldNotRecordThisAdjustment": "Deze correctie kon niet worden geregistreerd.",
+      "editProduct": "Product bewerken",
+      "newProduct": "Nieuw product",
+      "addCommonUnitsPcsKg": "Veelgebruikte eenheden toevoegen (PCS, KG, LTR, BOX en meer)",
+      "couldNotAddDefaultUnits": "De standaardeenheden konden niet worden toegevoegd.",
+      "saveChanges": "Wijzigingen opslaan",
+      "couldNotSaveThisProduct": "Dit product kon niet worden opgeslagen.",
+      "couldNotSaveTheseChanges": "Deze wijzigingen konden niet worden opgeslagen.",
+      "confirmDelete": "Verwijderen bevestigen",
+      "confirmRestore": "Herstel bevestigen",
+      "couldNotDeleteTheseProducts": "Deze producten konden niet worden verwijderd.",
+      "couldNotRestoreTheseProducts": "Deze producten konden niet worden hersteld."
+    },
+    "contactDetailPage": {
+      "taxRegistration": "Belastingregistratie",
+      "taxId": "Btw-/belasting-ID",
+      "noGstinOnFileAdd": "Geen GSTIN bekend — voeg hieronder een toe om de deelstaat van dit contact voor GST te bepalen.",
+      "noTaxIdOnFile": "Geen belasting-ID bekend — voeg hieronder een toe om dit contact als bedrijf te factureren (nodig voor grensoverschrijdende EU-verkoop zonder btw).",
+      "addGstin": "GSTIN toevoegen",
+      "addTaxId": "Belasting-ID toevoegen",
+      "couldNotAddThisRegistration": "Deze registratie kon niet worden toegevoegd.",
+      "thisBrowserCannotShareA": "Deze browser kan geen locatie delen.",
+      "locationWasNotShared": "De locatie is niet gedeeld.",
+      "stateRegion": "Staat / regio",
+      "postalCode": "Postcode",
+      "addAddress": "Adres toevoegen",
+      "couldNotAddThisAddress": "Dit adres kon niet worden toegevoegd.",
+      "couldNotRecordThis": "Dit kon niet worden geregistreerd."
+    },
+    "crmInsights": {
+      "formerUser": "Voormalige gebruiker"
+    },
+    "crmPage": {
+      "thePipeline": "De pipeline"
+    },
+    "myDay": {
+      "pastItsExpectedCloseDate": "Verwachte sluitingsdatum verstreken",
+      "noWayToReachThem": "Nog geen manier om contact op te nemen; voeg telefoon of e-mail toe"
+    },
+    "newLeadDialog": {
+      "couldNotAddTheLead": "De lead kon niet worden toegevoegd.",
+      "addLead": "Lead toevoegen"
+    },
+    "opportunityDrawer": {
+      "makeThisACustomer": "Maak er een klant van",
+      "somethingWentWrong": "Er is iets misgegaan."
+    },
+    "expenseAttachments": {
+      "couldNotReadThisFile": "Dit bestand kon niet worden gelezen.",
+      "couldNotUploadThisFile": "Dit bestand kon niet worden geüpload.",
+      "fileIsTooLargePlease": "Bestand te groot — gebruik er een onder 8 MB.",
+      "pleaseAttachAPngJpeg": "Voeg een PNG-, JPEG-, WEBP- of pdf-bestand toe."
+    },
+    "gstPage": {
+      "overridingTheNationalDefault": "Overschrijft de nationale standaard.",
+      "couldNotSaveThisThreshold": "Deze drempel kon niet worden opgeslagen.",
+      "removeGoBackToMock": "Verwijderen — terug naar test",
+      "saveCredentials": "Gegevens opslaan",
+      "couldNotSaveTheseCredentials": "Deze gegevens konden niet worden opgeslagen.",
+      "couldNotRemoveTheseCredentials": "Deze gegevens konden niet worden verwijderd.",
+      "couldNotSaveThisTax": "Dit belastingtarief kon niet worden opgeslagen.",
+      "couldNotPrepareThisBatch": "Dit pakket kon niet worden voorbereid."
+    },
+    "importPage": {
+      "over90Days": "Meer dan 90 dagen"
+    },
+    "integrationsPage": {
+      "createKey": "Sleutel aanmaken",
+      "couldNotCreateThisKey": "Deze sleutel kon niet worden aangemaakt.",
+      "registerWebhook": "Webhook registreren",
+      "couldNotRegisterThisWebhook": "Deze webhook kon niet worden geregistreerd."
+    },
+    "cancelPurchaseModal": {
+      "couldNotCancelThisDocument": "Dit document kon niet worden geannuleerd.",
+      "cancelPurchase": "Inkoop annuleren"
+    },
+    "importAiMarkdownButton": {
+      "couldNotReadThisFile": "Dit bestand kon niet worden gelezen.",
+      "copyPrompt": "Prompt kopiëren",
+      "createdFromAnAiParsed": "Aangemaakt op basis van een door AI verwerkte distributeursfactuur."
+    },
+    "purchaseEntry": {
+      "couldNotSaveThisPurchase": "Deze inkoop kon niet worden opgeslagen.",
+      "savePurchase": "Inkoop opslaan"
+    },
+    "purchaseScanReviewModal": {
+      "couldNotCreateThisProduct": "Dit product kon niet worden aangemaakt.",
+      "taxId": "Btw-/belasting-ID",
+      "couldNotCreateThisSupplier": "Deze leverancier kon niet worden aangemaakt.",
+      "createPurchaseFromThisBill": "Inkoop aanmaken uit deze factuur"
+    },
+    "scanBillButton": {
+      "couldNotReadThisImage": "Deze afbeelding kon niet worden gelezen.",
+      "scanDistributorBill": "Distributeursfactuur scannen",
+      "createdFromAScannedDistributor": "Aangemaakt op basis van een gescande distributeursfactuur."
+    },
+    "cancelDocumentModal": {
+      "couldNotCancelThisDocument": "Dit document kon niet worden geannuleerd.",
+      "cancelInvoice": "Factuur annuleren"
+    },
+    "createReturnModal": {
+      "couldNotCreateThisReturn": "Dit retour kon niet worden aangemaakt."
+    },
+    "salesDetailPage": {
+      "draftSale": "Conceptverkoop",
+      "addAPhoneNumberFor": "Voeg een telefoonnummer voor deze klant toe om via WhatsApp te delen",
+      "sharePdf": "Pdf delen",
+      "couldNotCreateAShare": "Er kon geen deellink worden gemaakt.",
+      "couldNotConvertThisDocument": "Dit document kon niet worden omgezet."
+    },
+    "sepaPage": {
+      "couldNotSave": "Opslaan mislukt.",
+      "couldNotAddTheMandate": "Het mandaat kon niet worden toegevoegd.",
+      "somethingWentWrong": "Er is iets misgegaan.",
+      "couldNotCreateTheFile": "Het bestand kon niet worden aangemaakt."
+    },
+    "servicePage": {
+      "thisBrowserCannotShareA": "Deze browser kan geen locatie delen.",
+      "locationWasNotShared": "De locatie is niet gedeeld.",
+      "somethingWentWrong": "Er is iets misgegaan.",
+      "couldNotCreateTheIncident": "Het incident kon niet worden aangemaakt.",
+      "couldNotAddThisEquipment": "Deze apparatuur kon niet worden toegevoegd.",
+      "couldNotAddThePlan": "Het plan kon niet worden toegevoegd."
+    },
+    "settingsPage": {
+      "nameIsRequired": "Naam is verplicht",
+      "emailIsRequired": "E-mail is verplicht",
+      "enterAValidEmailAddress": "Voer een geldig e-mailadres in",
+      "useAtLeast12Characters": "Gebruik minstens 12 tekens",
+      "confirmThePassword": "Bevestig het wachtwoord",
+      "passwordsDoNotMatch": "Wachtwoorden komen niet overeen",
+      "everyCompanyCheckedThisMember": "Alle bedrijven aangevinkt — dit lid ziet ze allemaal, ook bedrijven die later worden toegevoegd.",
+      "restrictedToTheCheckedCompanies": "Beperkt tot alleen de aangevinkte bedrijven.",
+      "couldNotSaveCompanyAccess": "Toegang tot bedrijven kon niet worden opgeslagen.",
+      "couldNotAddThisTeam": "Dit teamlid kon niet worden toegevoegd. Probeer het opnieuw.",
+      "addTeamMember": "Teamlid toevoegen",
+      "allCompanies": "Alle bedrijven",
+      "saveGstDetails": "GST-gegevens opslaan",
+      "couldNotSaveGstDetails": "De GST-gegevens konden niet worden opgeslagen.",
+      "logoImageIsTooLarge": "De logoafbeelding is te groot — gebruik een bestand onder 2 MB.",
+      "couldNotReadThisFile": "Dit bestand kon niet worden gelezen.",
+      "changeLogo": "Logo wijzigen",
+      "uploadLogo": "Logo uploaden",
+      "accountNumber": "Rekeningnummer",
+      "saveInvoiceBranding": "Factuurbranding opslaan",
+      "couldNotSaveInvoiceBranding": "De factuurbranding kon niet worden opgeslagen.",
+      "changePassword": "Wachtwoord wijzigen",
+      "couldNotChangeYourPassword": "Uw wachtwoord kon niet worden gewijzigd.",
+      "couldNotAddThisBank": "Deze bankrekening kon niet worden toegevoegd.",
+      "couldNotAddThisWarehouse": "Dit magazijn kon niet worden toegevoegd.",
+      "couldNotAddThisBranch": "Deze vestiging kon niet worden toegevoegd.",
+      "currencyPreferenceSaved": "Valutavoorkeur opgeslagen.",
+      "browserStorageIsUnavailableThis": "Browseropslag is niet beschikbaar; deze voorkeur kon niet worden opgeslagen.",
+      "couldNotSaveInvoiceLanguage": "De factuurtaal kon niet worden opgeslagen."
+    },
+    "portalPage": {
+      "couldNotSendTheLink": "De link kon niet worden verstuurd.",
+      "couldNotDoThat": "Dat lukte niet."
+    },
+    "shopPage": {
+      "couldNotSendTheOrder": "De bestelling kon niet worden verzonden."
+    },
+    "signPage": {
+      "couldNotRecordYourAnswer": "Uw antwoord kon niet worden geregistreerd."
+    },
+    "calendarPage": {
+      "couldNotAddThisTask": "Deze taak kon niet worden toegevoegd.",
+      "addTask": "Taak toevoegen"
+    },
+    "staffPage": {
+      "addStaffMember": "Medewerker toevoegen",
+      "couldNotAddThisStaff": "Deze medewerker kon niet worden toegevoegd."
+    }
+  },
+  "tail": {
+    "newApiKey": "+ Nieuwe API-sleutel",
+    "newWebhook": "+ Nieuwe webhook",
+    "newTask": "+ Nieuwe taak",
+    "newProduct": "+ Nieuw product",
+    "newBankAccount": "+ Nieuwe bankrekening",
+    "newWarehouse": "+ Nieuw magazijn",
+    "newBranch": "+ Nieuwe vestiging",
+    "addTeamMember": "+ Teamlid toevoegen",
+    "addParty": "+ Relatie toevoegen",
+    "addNewItem": "+ Nieuw artikel toevoegen",
+    "addRow": "+ Rij toevoegen",
+    "createAsNewProduct": "+ „{{query}}” als nieuw product aanmaken",
+    "recordPaymentReceived": "+ Ontvangen betaling registreren",
+    "recordPaymentMade": "+ Gedane betaling registreren",
+    "saveAndAddAnother": "Opslaan & nog een toevoegen",
+    "copied": "Gekopieerd!",
+    "copyPromptStep": "Kopieer de prompt hieronder en plak hem in dezelfde chat.",
+    "currentStock": "Huidige voorraad:",
+    "activityLoadFailed": "Activiteit kon niet worden geladen.",
+    "officialPortal": "Officieel portaal:",
+    "portalDidntOpen": "Portaal niet geopend?",
+    "ewayPrepared": "We hebben uw bestand{{name}} voorbereid en het officiële e-Way Bill-portaal in een nieuw tabblad geopend. Ga daar naar <b>e-Waybill → Generate Bulk</b>, kies het bestand en kom terug om het ontvangen e-Way Bill-nummer in te voeren.",
+    "expectedColumns": "Verwachte kolommen (eerste rij is de kop): <c>{{columns}}</c>",
+    "typeToConfirm": "Typ <b>{{phrase}}</b> om te bevestigen",
+    "resetTokenMissing": "Deze link mist het resettoken. Vraag een nieuwe aan via de pagina <link>Wachtwoord resetten</link>.",
+    "eWayThreshold": "Een factuur heeft een e-Way Bill nodig zodra de zendingswaarde dit bedrag overschrijdt.",
+    "eWayDefault": "Momenteel geldt de nationale standaard (₹50.000, tenzij een staatsregel van toepassing is).",
+    "gstSubtitle": "Belastingtarieven, e-Way Bill-instellingen en aangifteoverzichten",
+    "gstSubtitleFor": "Belastingtarieven, e-Way Bill-instellingen en aangifteoverzichten voor {{name}}.",
+    "gstr3bNote": "Geen indiening — en niet elk vak van het officiële formulier: alleen belastbare uitgaande leveringen (3.1) en voorbelasting op inkopen (4(A)(5)) worden getoond, omdat alleen die uit uw afgeronde verkopen en inkopen te berekenen zijn. Verlegging, import en ITC-terugboekingen worden niet bijgehouden en weggelaten in plaats van een gegokte nul — bespreek die apart met uw boekhouder.",
+    "openingBalancesIntro": "Wat elke klant u nog schuldig is en wat u elke leverancier schuldt op de startdag. Dit worden echte boekingen in uw administratie (tegen openingsbalanskapitaal), zodat grootboeken, ouderdomsanalyse en dashboard vanaf dag één kloppen. Een contact kan maar één openingssaldo krijgen, dus een bestand opnieuw uitvoeren is veilig. Importeer eerst uw contacten.",
+    "apiKeysIntro": "Laat een externe app of script de NodeDR Business API (<c>/api/v1/...</c>) aanroepen namens dit bedrijf, beperkt tot wat u hieronder toestaat.",
+    "webhooksIntro": "Meldt uw eigen server (HMAC-ondertekend, zodat u kunt controleren dat het van hier komt) wanneer er iets gebeurt in dit bedrijf.",
+    "existingSupplier": "Bestaande leverancier",
+    "matchesExactly": "{{label}} komt exact overeen",
+    "usingExistingSupplier": "Bestaande leverancier <b>{{name}}</b> wordt gebruikt.",
+    "customerLabel": "Klant: <b>{{name}}</b>",
+    "issueDateLabel": "Uitgiftedatum: <b>{{date}}</b>",
+    "logoHelp": "PNG, JPEG of GIF, elke vorm of grootte (max. 2 MB) — automatisch verkleind en gecentreerd.",
+    "settingsGstPointer": "Belastingtarieven, e-Way Bill-modus, voertuigen en vervoerders vindt u op de pagina <link>GST / Belasting</link>.",
+    "legendReceived": "Laatste 6 maanden. Groen is ontvangen van klanten.",
+    "legendBoth": "Laatste 6 maanden. Groen is ontvangen van klanten, oranje is betaald aan leveranciers.",
+    "legendLimited": "Betalingen aan leveranciers worden niet getoond wanneer uw toegang tot enkele bedrijven beperkt is."
   }
 }

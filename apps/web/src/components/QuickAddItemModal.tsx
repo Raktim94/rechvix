@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import modal from "./Modal.module.css";
@@ -241,7 +242,7 @@ export function QuickAddItemModal({
             </div>
             {create.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)", margin: 0 }}>
-                {create.error instanceof ApiError ? create.error.message : "Could not save this item."}
+                {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.quickAddItemModal.couldNotSaveThisItem")}
               </p>
             ) : null}
           </div>
@@ -258,10 +259,10 @@ export function QuickAddItemModal({
                 create.mutate();
               }}
             >
-              Save &amp; add another
+              {t("tail.saveAndAddAnother")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={!canSave}>
-              {create.isPending ? "Saving…" : "Save item"}
+              {create.isPending ? "Saving…" : i18n.t("msgs.quickAddItemModal.saveItem")}
             </button>
           </div>
         </form>

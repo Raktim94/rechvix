@@ -1,4 +1,5 @@
 import { forwardRef, useState, type InputHTMLAttributes } from "react";
+import i18n from "../i18n";
 import styles from "./PasswordInput.module.css";
 import { EyeIcon, EyeOffIcon } from "./icons";
 
@@ -16,7 +17,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HT
         type="button"
         className={styles.toggle}
         onClick={() => setVisible((v) => !v)}
-        aria-label={visible ? "Hide password" : "Show password"}
+        aria-label={visible ? i18n.t("msgs.passwordInput.hidePassword") : i18n.t("msgs.passwordInput.showPassword")}
       >
         {visible ? <EyeOffIcon /> : <EyeIcon />}
       </button>

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -25,7 +26,7 @@ function SignIn({ slug }: { slug: string }) {
         <div className={ui.field}><label htmlFor="p-email">{t("portal.email")}</label><input id="p-email" type="email" className={ui.input} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!email.includes("@") || ask.isPending}>{t("portal.emailMeALink")}</button></div>
         {ask.isSuccess ? <p role="status">{ask.data.status}</p> : null}
-        {ask.isError ? <p role="alert">{ask.error instanceof ApiError ? ask.error.message : "Could not send the link."}</p> : null}
+        {ask.isError ? <p role="alert">{ask.error instanceof ApiError ? ask.error.message : i18n.t("msgs.portalPage.couldNotSendTheLink")}</p> : null}
       </form>
       <p><a href={`/shop/${slug}`}>{t("portal.backToTheShop")}</a></p>
     </main>
@@ -70,7 +71,7 @@ export function PortalPage({ slug }: { slug: string }) {
           </table>
         </div>
       )}
-      {go.isError ? <p role="alert">{go.error instanceof ApiError ? go.error.message : "Could not do that."}</p> : null}
+      {go.isError ? <p role="alert">{go.error instanceof ApiError ? go.error.message : i18n.t("msgs.portalPage.couldNotDoThat")}</p> : null}
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { Trans, useTranslation } from "react-i18next";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
@@ -72,7 +73,7 @@ export function CancelPurchaseModal({
           ) : null}
           {cancel.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)" }}>
-              {cancel.error instanceof ApiError ? cancel.error.message : "Could not cancel this document."}
+              {cancel.error instanceof ApiError ? cancel.error.message : i18n.t("msgs.cancelPurchaseModal.couldNotCancelThisDocument")}
             </p>
           ) : null}
         </div>
@@ -81,7 +82,7 @@ export function CancelPurchaseModal({
             {t("cancelPurchaseModal.keepPurchase")}
           </button>
           <button type="button" className={ui.btnDanger} disabled={cancel.isPending} onClick={() => cancel.mutate()}>
-            {cancel.isPending ? "Cancelling…" : "Cancel purchase"}
+            {cancel.isPending ? "Cancelling…" : i18n.t("msgs.cancelPurchaseModal.cancelPurchase")}
           </button>
         </div>
       </div>

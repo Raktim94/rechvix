@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import ui from "../../components/ui.module.css";
 import layout from "../DashboardPage.module.css";
@@ -27,9 +28,9 @@ export function buildQueue(opps: Opp[], tasks: Activity[], stages: Stage[]): Ite
     const due = t ? whenLabel(t.due_at) : null;
     if (t && due?.late) items.push({ opp: o, rank: 0, reason: `${t.subject} · ${due.label}`, tone: "late" });
     else if (t && due?.label === "Today") items.push({ opp: o, rank: 1, reason: `${t.subject} · Today`, tone: "today" });
-    else if (whenLabel(o.expected_close).late) items.push({ opp: o, rank: 2, reason: "Past its expected close date", tone: "late" });
+    else if (whenLabel(o.expected_close).late) items.push({ opp: o, rank: 2, reason: i18n.t("msgs.myDay.pastItsExpectedCloseDate"), tone: "late" });
     else if (!t && leadScore(o, stages)?.band === "HOT") items.push({ opp: o, rank: 3, reason: "Hot lead with no follow-up booked", tone: "idea" });
-    else if (!t && !o.contact_phone && !o.contact_email) items.push({ opp: o, rank: 4, reason: "No way to reach them yet; add a phone or email", tone: "idea" });
+    else if (!t && !o.contact_phone && !o.contact_email) items.push({ opp: o, rank: 4, reason: i18n.t("msgs.myDay.noWayToReachThem"), tone: "idea" });
   }
   return items.sort((a, b) => a.rank - b.rank || (leadScore(b.opp, stages)?.score ?? 0) - (leadScore(a.opp, stages)?.score ?? 0));
 }

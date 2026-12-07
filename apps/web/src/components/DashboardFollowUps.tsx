@@ -234,8 +234,7 @@ export function CashFlowPanel({ legalEntityId, currency }: { legalEntityId: stri
             ))}
           </ul>
           <p className={ui.muted} style={{ margin: "10px 0 0", fontSize: "var(--text-xs)" }}>
-            Last 6 months. Green is received from customers{showPaid ? ", amber is paid to suppliers" : ""}.
-            {!showPaid ? " Supplier payments are not shown when your access is limited to some companies." : ""}
+            {showPaid ? t("tail.legendBoth") : `${t("tail.legendReceived")} ${t("tail.legendLimited")}`}
           </p>
         </>
       )}

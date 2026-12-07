@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -44,7 +45,7 @@ export function PriceRulePanel() {
           <button type="submit" className={ui.btnPrimary} disabled={save.isPending}>{save.isPending ? "Saving…" : "Save"}</button>
           {save.isSuccess ? <span role="status">{t("priceRule.saved")}</span> : null}
         </div>
-        {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : "Could not save."}</p> : null}
+        {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : i18n.t("msgs.priceRulePanel.couldNotSave")}</p> : null}
       </form>
     </section>
   );

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -185,7 +186,7 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
           </>
         ) : (
           <button type="button" className={ui.btnPrimary} disabled={makeCustomer.isPending} onClick={() => makeCustomer.mutate()}>
-            {makeCustomer.isPending ? "Adding…" : "Make this a customer"}
+            {makeCustomer.isPending ? "Adding…" : i18n.t("msgs.opportunityDrawer.makeThisACustomer")}
           </button>
         )}
       </div>
@@ -219,7 +220,7 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
         {acts.isPending ? <p className={styles.sub}>{t("opportunityDrawer.loadingActivity")}</p> : null}
         {acts.isError ? (
           <p role="alert" className={styles.errorBanner}>
-            Activity could not be loaded.{" "}
+            {t("tail.activityLoadFailed")}{" "}
             <button type="button" className={ui.btnGhost} onClick={() => void acts.refetch()}>
               {t("opportunityDrawer.retry")}
             </button>
@@ -249,7 +250,7 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
 
       {failed ? (
         <p role="alert" className={styles.errorBanner}>
-          {failed instanceof ApiError ? failed.message : "Something went wrong."}
+          {failed instanceof ApiError ? failed.message : i18n.t("msgs.opportunityDrawer.somethingWentWrong")}
         </p>
       ) : null}
 

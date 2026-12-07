@@ -1,4 +1,5 @@
 import { setRetailMode, useRetailMode } from "../../lib/retailMode";
+import i18n from "../../i18n";
 import { ShopAdmin } from "../../components/ShopAdmin";
 import { LabelsFieldsSettings } from "../../components/LabelsFieldsSettings";
 import { OnlinePaymentsSettings } from "../../components/OnlinePayPanels";
@@ -11,7 +12,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { LanguageSelect } from "../../components/LanguageSelect";
@@ -48,13 +49,13 @@ interface TeamMember {
 
 const addMemberSchema = z
   .object({
-    fullName: z.string().min(1, "Name is required"),
-    email: z.string().min(1, "Email is required").email("Enter a valid email address"),
-    password: z.string().min(12, "Use at least 12 characters"),
-    confirmPassword: z.string().min(1, "Confirm the password"),
+    fullName: z.string().min(1, i18n.t("msgs.settingsPage.nameIsRequired")),
+    email: z.string().min(1, i18n.t("msgs.settingsPage.emailIsRequired")).email(i18n.t("msgs.settingsPage.enterAValidEmailAddress")),
+    password: z.string().min(12, i18n.t("msgs.settingsPage.useAtLeast12Characters")),
+    confirmPassword: z.string().min(1, i18n.t("msgs.settingsPage.confirmThePassword")),
   })
   .refine((v) => v.password === v.confirmPassword, {
-    message: "Passwords do not match",
+    message: i18n.t("msgs.settingsPage.passwordsDoNotMatch"),
     path: ["confirmPassword"],
   });
 type AddMemberValues = z.infer<typeof addMemberSchema>;
@@ -97,8 +98,8 @@ function CompanyAccessCheckboxes({
       </div>
       <p className={ui.muted} style={{ marginTop: 4 }}>
         {uncheckedIds.size === 0
-          ? "Every company checked — this member sees all of them, including any company added later."
-          : "Restricted to the checked companies only."}
+          ? i18n.t("msgs.settingsPage.everyCompanyCheckedThisMember")
+          : i18n.t("msgs.settingsPage.restrictedToTheCheckedCompanies")}
       </p>
     </div>
   );
@@ -164,7 +165,7 @@ function EditCompanyAccessModal({
           <CompanyAccessCheckboxes legalEntities={legalEntities} uncheckedIds={uncheckedIds} onToggle={toggle} />
           {save.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", margin: 0 }}>
-              {save.error instanceof ApiError ? save.error.message : "Could not save company access."}
+              {save.error instanceof ApiError ? save.error.message : i18n.t("msgs.settingsPage.couldNotSaveCompanyAccess")}
             </p>
           ) : null}
         </div>
@@ -228,7 +229,7 @@ function TeamPanel() {
       setUncheckedIds(new Set());
       setShowAddForm(false);
     } catch (err) {
-      setServerError(err instanceof ApiError ? err.message : "Could not add this team member. Please try again.");
+      setServerError(err instanceof ApiError ? err.message : i18n.t("msgs.settingsPage.couldNotAddThisTeam"));
     }
   };
 
@@ -239,7 +240,7 @@ function TeamPanel() {
         <div className={ui.toolbarSpacer} />
         {!showAddForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowAddForm(true)}>
-            + Add team member
+            {t("tail.addTeamMember")}
           </button>
         ) : null}
       </div>
@@ -294,7 +295,7 @@ function TeamPanel() {
               {t("settings.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={isSubmitting}>
-              {isSubmitting ? "Adding…" : "Add team member"}
+              {isSubmitting ? "Adding…" : i18n.t("msgs.settingsPage.addTeamMember")}
             </button>
           </div>
         </form>
@@ -338,7 +339,7 @@ function TeamPanel() {
                   {legalEntities.length > 1 ? (
                     <td>
                       {m.unrestricted
-                        ? "All companies"
+                        ? i18n.t("msgs.settingsPage.allCompanies")
                         : (m.legal_entity_ids ?? []).map((id) => legalEntityNameById.get(id) ?? "—").join(", ") || "None"}
                     </td>
                   ) : null}
@@ -405,11 +406,11 @@ function GSTDetailsForm({ legalEntityId, currentGSTIN, currentStateCode }: { leg
         <input id="settings-gstin" className={ui.input} placeholder={t("settings.leaveBlankIfNotGst")} value={gstin} onChange={(e) => setGstin(e.target.value)} />
       </div>
       <button type="button" className={ui.btnPrimary} style={{ gridColumn: "1 / -1", justifySelf: "start" }} disabled={!dirty || !stateCode || save.isPending} onClick={() => save.mutate()}>
-        {save.isPending ? "Saving…" : "Save GST details"}
+        {save.isPending ? "Saving…" : i18n.t("msgs.settingsPage.saveGstDetails")}
       </button>
       {save.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)" }}>
-          {save.error instanceof ApiError ? save.error.message : "Could not save GST details."}
+          {save.error instanceof ApiError ? save.error.message : i18n.t("msgs.settingsPage.couldNotSaveGstDetails")}
         </p>
       ) : null}
       {save.isSuccess ? <p style={{ color: "var(--color-positive)" }}>{t("settings.saved")}</p> : null}
@@ -569,7 +570,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
     e.target.value = ""; // clear so re-selecting the same file still fires onChange
     if (!file) return;
     if (file.size > MAX_LOGO_BYTES) {
-      setLogoError("Logo image is too large — please use a file under 2MB.");
+      setLogoError(i18n.t("msgs.settingsPage.logoImageIsTooLarge"));
       return;
     }
     const reader = new FileReader();
@@ -578,7 +579,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
       setLogoFile({ base64: dataUrl.slice(dataUrl.indexOf(",") + 1), previewUrl: dataUrl });
       setRemoveLogo(false);
     };
-    reader.onerror = () => setLogoError("Could not read this file.");
+    reader.onerror = () => setLogoError(i18n.t("msgs.settingsPage.couldNotReadThisFile"));
     reader.readAsDataURL(file);
   };
 
@@ -616,7 +617,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
         </div>
         <div>
           <label className={ui.btnSecondary} style={{ cursor: "pointer" }}>
-            {previewUrl ? "Change logo" : "Upload logo"}
+            {previewUrl ? i18n.t("msgs.settingsPage.changeLogo") : i18n.t("msgs.settingsPage.uploadLogo")}
             <input type="file" accept="image/png,image/jpeg,image/gif" onChange={onLogoChange} style={{ display: "none" }} />
           </label>
           {previewUrl ? (
@@ -633,7 +634,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
             </button>
           ) : null}
           <p className={ui.muted} style={{ marginTop: 6 }}>
-            PNG, JPEG, or GIF, any shape or size (max 2MB) — resized and centered automatically.
+            {t("tail.logoHelp")}
           </p>
           {logoError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 4 }}>
@@ -689,7 +690,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
           <input id="ib-bank-name" className={ui.input} value={fields.bankName} onChange={setField("bankName")} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="ib-bank-account">{brandingIsIndia ? "Account number" : "IBAN"}</label>
+          <label htmlFor="ib-bank-account">{brandingIsIndia ? i18n.t("msgs.settingsPage.accountNumber") : "IBAN"}</label>
           <input id="ib-bank-account" className={ui.input} value={fields.bankAccountNumber} onChange={setField("bankAccountNumber")} />
         </div>
         <div className={ui.field}>
@@ -721,12 +722,12 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
 
       <div className={ui.formActions} style={{ marginTop: 16 }}>
         <button type="button" className={ui.btnPrimary} disabled={!dirty || save.isPending} onClick={() => save.mutate()}>
-          {save.isPending ? "Saving…" : "Save invoice branding"}
+          {save.isPending ? "Saving…" : i18n.t("msgs.settingsPage.saveInvoiceBranding")}
         </button>
       </div>
       {save.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {save.error instanceof ApiError ? save.error.message : "Could not save invoice branding."}
+          {save.error instanceof ApiError ? save.error.message : i18n.t("msgs.settingsPage.couldNotSaveInvoiceBranding")}
         </p>
       ) : null}
       {save.isSuccess && !dirty ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>{t("settings.saved")}</p> : null}
@@ -787,12 +788,12 @@ function ChangePasswordPanel() {
         </div>
         <div className={ui.formActions} style={{ marginTop: 16 }}>
           <button type="submit" className={ui.btnPrimary} disabled={!currentPassword || !newPassword || mismatch || change.isPending}>
-            {change.isPending ? "Changing…" : "Change password"}
+            {change.isPending ? "Changing…" : i18n.t("msgs.settingsPage.changePassword")}
           </button>
         </div>
         {change.isError ? (
           <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-            {change.error instanceof ApiError ? change.error.message : "Could not change your password."}
+            {change.error instanceof ApiError ? change.error.message : i18n.t("msgs.settingsPage.couldNotChangeYourPassword")}
           </p>
         ) : null}
       </form>
@@ -861,7 +862,7 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
-            + New bank account
+            {t("tail.newBankAccount")}
           </button>
         ) : null}
       </div>
@@ -916,7 +917,7 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
           </div>
           {create.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {create.error instanceof ApiError ? create.error.message : "Could not add this bank account."}
+              {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.settingsPage.couldNotAddThisBank")}
             </p>
           ) : null}
         </form>
@@ -1026,13 +1027,13 @@ function WarehousesForBranch({ branchId }: { branchId: string }) {
           </button>
           {create.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", width: "100%", margin: 0 }}>
-              {create.error instanceof ApiError ? create.error.message : "Could not add this warehouse."}
+              {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.settingsPage.couldNotAddThisWarehouse")}
             </p>
           ) : null}
         </form>
       ) : (
         <button type="button" className={ui.btnGhost} style={{ marginTop: 4 }} onClick={() => setShowForm(true)}>
-          + New warehouse
+          {t("tail.newWarehouse")}
         </button>
       )}
     </div>
@@ -1078,7 +1079,7 @@ function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
-            + New branch
+            {t("tail.newBranch")}
           </button>
         ) : null}
       </div>
@@ -1118,7 +1119,7 @@ function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
           </div>
           {create.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {create.error instanceof ApiError ? create.error.message : "Could not add this branch."}
+              {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.settingsPage.couldNotAddThisBranch")}
             </p>
           ) : null}
         </form>
@@ -1163,9 +1164,9 @@ function InvoiceLanguageForm({ legalEntity }: { legalEntity: LegalEntity }) {
       <label htmlFor="preferred-invoice-currency">{t("settings.newInvoiceCurrencyThisBrowser")}</label>
       <select id="preferred-invoice-currency" className={ui.select} value={currency} disabled={currencies.isPending || currencies.isError} onChange={e => {
         setCurrency(e.target.value);
-        setCurrencyStatus(saveInvoiceCurrency(preferenceKey, e.target.value) ? "Currency preference saved." : "Browser storage is unavailable; this preference could not be saved.");
+        setCurrencyStatus(saveInvoiceCurrency(preferenceKey, e.target.value) ? i18n.t("msgs.settingsPage.currencyPreferenceSaved") : i18n.t("msgs.settingsPage.browserStorageIsUnavailableThis"));
       }}>
-        <option value={legalEntity.BaseCurrencyCode}>{legalEntity.BaseCurrencyCode} — book currency</option>
+        <option value={legalEntity.BaseCurrencyCode}>{t("settings.bookCurrency", { code: legalEntity.BaseCurrencyCode })}</option>
         {(currencies.data ?? []).filter(c => c.code !== legalEntity.BaseCurrencyCode).map(c => <option key={c.code} value={c.code}>{c.code} — {c.name}</option>)}
       </select>
       {currencies.isError ? <p role="alert">{t("settings.couldNotLoadCurrencies")} <button type="button" onClick={() => void currencies.refetch()}>{t("settings.retry")}</button></p> : null}
@@ -1182,7 +1183,7 @@ function InvoiceLanguageForm({ legalEntity }: { legalEntity: LegalEntity }) {
       <p className={ui.muted}>Book currency: {legalEntity.BaseCurrencyCode}. Choose another invoice currency and its exchange rate when starting a sale. Changing print language does not change tax treatment.</p>
       <button className={ui.btnPrimary} type="submit" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save invoice language"}</button>
       {save.isSuccess ? <p role="status">{t("settings.saved")}</p> : null}
-      {save.isError ? <p role="alert">{save.error instanceof Error ? save.error.message : "Could not save invoice language."}</p> : null}
+      {save.isError ? <p role="alert">{save.error instanceof Error ? save.error.message : i18n.t("msgs.settingsPage.couldNotSaveInvoiceLanguage")}</p> : null}
     </form>
   </section>;
 }
@@ -1257,8 +1258,7 @@ export function SettingsPage() {
         <div className={layout.panel}>
           <h2>{t("settings.gstEwayBill")}</h2>
           <p className={layout.emptyState} style={{ textAlign: "left", padding: 0 }}>
-            Tax rates, e-Way Bill mode, vehicles, and transporters live on the{" "}
-            <Link to="/gst">{t("settings.gstTax")}</Link> page.
+            <Trans i18nKey="tail.settingsGstPointer" components={{ link: <Link to="/gst" /> }} />
           </p>
         </div>
       ) : null}
@@ -1299,7 +1299,7 @@ function RetailModeToggle() {
     <div className={ui.field} style={{ marginTop: 16 }}>
       <label htmlFor="retail-mode" style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <input id="retail-mode" type="checkbox" checked={retail} onChange={(e) => setRetailMode(e.target.checked)} />
-        Retail mode (this browser)
+        {t("settings.retailModeBrowser")}
       </label>
       <p className={ui.muted}>{t("settings.hidesCrmServiceAccountingSepa")}</p>
     </div>

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -24,11 +25,11 @@ function ProviderForm({ p, webhookUrl }: { p: Provider; webhookUrl: string }) {
   const id = p.provider.toLowerCase();
   return (
     <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }} style={{ marginBottom: 16 }}>
-      <h3>{stripe ? "Card payments (Stripe)" : "PayPal"}</h3>
+      <h3>{stripe ? i18n.t("msgs.onlinePayPanels.cardPaymentsStripe") : "PayPal"}</h3>
       <div className={ui.formGrid}>
         {!stripe ? <div className={ui.field}><label htmlFor={`${id}-client`}>{t("onlinePayPanels.clientId")}</label><input id={`${id}-client`} className={ui.input} value={clientId} autoComplete="off" onChange={(e) => setClientId(e.target.value)} /></div> : null}
         <div className={ui.field}>
-          <label htmlFor={`${id}-secret`}>{stripe ? "Secret key" : "Client secret"}</label>
+          <label htmlFor={`${id}-secret`}>{stripe ? i18n.t("msgs.onlinePayPanels.secretKey") : i18n.t("msgs.onlinePayPanels.clientSecret")}</label>
           <input id={`${id}-secret`} type="password" className={ui.input} value={secret} autoComplete="new-password" placeholder={p.has_secret ? "Saved. Type a new one to replace it." : ""} onChange={(e) => setSecret(e.target.value)} />
         </div>
         {stripe ? (
@@ -45,7 +46,7 @@ function ProviderForm({ p, webhookUrl }: { p: Provider; webhookUrl: string }) {
         <button type="submit" className={ui.btnPrimary} disabled={save.isPending}>{save.isPending ? "Saving…" : "Save"}</button>
         {save.isSuccess ? <span role="status">{t("onlinePayPanels.saved")}</span> : null}
       </div>
-      {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : "Could not save."}</p> : null}
+      {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : i18n.t("msgs.onlinePayPanels.couldNotSave")}</p> : null}
     </form>
   );
 }
@@ -83,7 +84,7 @@ export function PaymentLinksPanel({ documentId, outstanding }: { documentId: str
           {enabled.map((p) => <button key={p.provider} type="button" className={ui.btnSecondary} disabled={create.isPending} onClick={() => create.mutate(p.provider)}>{p.provider === "STRIPE" ? "Create card payment link" : "Create PayPal link"}</button>)}
         </div>
       ) : null}
-      {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : "Could not create the link."}</p> : null}
+      {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : i18n.t("msgs.onlinePayPanels.couldNotCreateTheLink")}</p> : null}
       {links.data && links.data.length > 0 ? (
         <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
           {links.data.map((l) => (

@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { ImportPanel } from "../../components/ImportPanel";
@@ -83,7 +84,7 @@ export function ImportPage() {
       <h2 style={{ margin: "8px 0 0" }}>{t("import.3OpeningBalances")}</h2>
       <section className={layout.panel}>
         <p className={ui.muted} style={{ marginTop: 0 }}>
-          What each customer still owes you and what you still owe each supplier on the day you start. These become real entries in your accounts (against Opening Balance Equity), so ledgers, ageing and the dashboard are right from day one. A contact can only be given one opening balance, so re-running a file is safe. Import your contacts first.
+          {t("tail.openingBalancesIntro")}
         </p>
         <div className={ui.field} style={{ maxWidth: 260 }}>
           <label htmlFor="as-of">{t("import.balancesAsOf")}</label>
@@ -164,7 +165,7 @@ function HistoryRegister() {
     { label: "0–30 days", min: 0, max: 30 },
     { label: "31–60 days", min: 31, max: 60 },
     { label: "61–90 days", min: 61, max: 90 },
-    { label: "Over 90 days", min: 91, max: Infinity },
+    { label: i18n.t("msgs.importPage.over90Days"), min: 91, max: Infinity },
   ].map((b) => ({
     ...b,
     sale: all.filter((r) => r.kind === "SALE" && ageDays(r.document_date) >= b.min && ageDays(r.document_date) <= b.max).reduce((t, r) => t + Number(r.due), 0),

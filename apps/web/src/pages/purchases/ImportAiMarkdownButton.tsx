@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
@@ -93,7 +94,7 @@ export function ImportAiMarkdownButton() {
         setPromptOpen(false);
         setReviewOpen(true);
       })
-      .catch(() => setFileError("Could not read this file."));
+      .catch(() => setFileError(i18n.t("msgs.importAiMarkdownButton.couldNotReadThisFile")));
   }
 
   return (
@@ -115,9 +116,9 @@ export function ImportAiMarkdownButton() {
               <ol style={{ margin: "0 0 16px", paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6 }}>
                 <li>{t("importAiMarkdownButton.openChatgptGeminiOrA")}</li>
                 <li>
-                  Copy the prompt below and paste it into that same chat.{" "}
+                  {t("tail.copyPromptStep")}{" "}
                   <button type="button" className={ui.btnSecondary} onClick={() => void copy(AI_PROMPT)}>
-                    {copied ? "Copied!" : "Copy prompt"}
+                    {copied ? t("tail.copied") : i18n.t("msgs.importAiMarkdownButton.copyPrompt")}
                   </button>
                 </li>
                 <li>{t("importAiMarkdownButton.saveTheAiSReply")}</li>
@@ -170,7 +171,7 @@ export function ImportAiMarkdownButton() {
         parsedBill={parsedBill}
         currencyCode={org.organisation?.DefaultCurrencyCode || "INR"}
         committing={commitScan.isPending}
-        onCommitted={(result) => commitScan.mutate({ ...result, notes: "Created from an AI-parsed distributor bill." })}
+        onCommitted={(result) => commitScan.mutate({ ...result, notes: i18n.t("msgs.importAiMarkdownButton.createdFromAnAiParsed") })}
       />
     </>
   );

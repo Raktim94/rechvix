@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -53,7 +54,7 @@ export function SyncPanel() {
             <button type="button" className={ui.btnPrimary} disabled={now.isPending} onClick={() => now.mutate()}>{now.isPending ? "Syncing…" : "Sync now"}</button>
             <button type="button" className={ui.btnSecondary} disabled={unlink.isPending} onClick={() => unlink.mutate()}>{t("sync.disconnect")}</button>
           </div>
-          {now.isError ? <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>{errorText(now.error, "Could not sync.")}</p> : null}
+          {now.isError ? <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>{errorText(now.error, i18n.t("msgs.syncPanel.couldNotSync"))}</p> : null}
         </>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); link.mutate(); }}>
@@ -69,7 +70,7 @@ export function SyncPanel() {
             </div>
           </div>
           <button type="submit" className={ui.btnPrimary} disabled={link.isPending}>{link.isPending ? "Connecting…" : "Connect"}</button>
-          {link.isError ? <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>{errorText(link.error, "Could not connect.")}</p> : null}
+          {link.isError ? <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>{errorText(link.error, i18n.t("msgs.syncPanel.couldNotConnect"))}</p> : null}
         </form>
       )}
     </section>

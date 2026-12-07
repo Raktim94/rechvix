@@ -1,5 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import i18n from "../../i18n";
+import { Trans, useTranslation } from "react-i18next";
 import { useEffect, useMemo, useState } from "react";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
@@ -112,7 +113,7 @@ function CreateProductInline({
       </div>
       {create.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", margin: 0 }}>
-          {create.error instanceof ApiError ? create.error.message : "Could not create this product."}
+          {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.purchaseScanReviewModal.couldNotCreateThisProduct")}
         </p>
       ) : null}
     </div>
@@ -199,7 +200,7 @@ function ProductMatchCell({ line, onMatch }: { line: ReviewLine; onMatch: (produ
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setCreating(true)}
               >
-                + Create "{query}" as a new product
+                {t("tail.createAsNewProduct", { query })}
               </button>
             </li>
           ) : null}
@@ -391,8 +392,8 @@ export function PurchaseScanReviewModal({
                     <div className={styles.matchCardBody}>
                       <div className={styles.matchCardTitle}>{p.LegalName}</div>
                       <div className={styles.matchCardMeta}>
-                        Existing supplier{p.Phone ? ` · ${p.Phone}` : ""}
-                        {gstinMatchedParty?.ID === p.ID ? ` · ${isIndia ? "GSTIN" : "Tax ID"} matches exactly` : ""}
+                        {t("tail.existingSupplier")}{p.Phone ? ` · ${p.Phone}` : ""}
+                        {gstinMatchedParty?.ID === p.ID ? ` · ${t("tail.matchesExactly", { label: isIndia ? "GSTIN" : i18n.t("msgs.purchaseScanReviewModal.taxId") })}` : ""}
                       </div>
                     </div>
                   </button>
@@ -434,13 +435,13 @@ export function PurchaseScanReviewModal({
                 <input id="scan-phone" className={ui.input} value={phone} onChange={(e) => setPhone(e.target.value)} disabled={supplierMode === "existing"} />
               </div>
               <div className={ui.field}>
-                <label htmlFor="scan-gstin">{isIndia ? "GSTIN" : "Tax ID"}</label>
+                <label htmlFor="scan-gstin">{isIndia ? "GSTIN" : i18n.t("msgs.purchaseScanReviewModal.taxId")}</label>
                 <input id="scan-gstin" className={ui.input} value={gstin} onChange={(e) => setGstin(e.target.value)} maxLength={15} disabled={supplierMode === "existing"} />
               </div>
             </div>
             {supplierMode === "existing" && selectedSupplier ? (
               <p className={ui.muted}>
-                Using existing supplier <strong>{selectedSupplier.LegalName}</strong>.{" "}
+                <Trans i18nKey="tail.usingExistingSupplier" values={{ name: selectedSupplier.LegalName }} components={{ b: <strong /> }} />{" "}
                 <button type="button" className={modal.disclosure} onClick={() => setSupplierMode("new")}>
                   {t("purchaseScanReviewModal.useANewOneInstead")}
                 </button>
@@ -511,7 +512,7 @@ export function PurchaseScanReviewModal({
 
           {commit.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)" }}>
-              {commit.error instanceof ApiError ? commit.error.message : "Could not create this supplier."}
+              {commit.error instanceof ApiError ? commit.error.message : i18n.t("msgs.purchaseScanReviewModal.couldNotCreateThisSupplier")}
             </p>
           ) : null}
         </div>
@@ -525,7 +526,7 @@ export function PurchaseScanReviewModal({
             disabled={(supplierMode === "new" && !name.trim()) || (supplierMode === "existing" && !selectedSupplier) || commit.isPending || committing}
             onClick={() => commit.mutate()}
           >
-            {commit.isPending || committing ? "Creating…" : "Create purchase from this bill"}
+            {commit.isPending || committing ? "Creating…" : i18n.t("msgs.purchaseScanReviewModal.createPurchaseFromThisBill")}
           </button>
         </div>
       </div>

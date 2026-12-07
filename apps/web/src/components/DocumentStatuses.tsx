@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -48,7 +49,7 @@ export function DocumentStatusPicker({ documentId }: { documentId: string }) {
         <option value="">{t("documentStatuses.none")}</option>
         {(statuses.data ?? []).filter((s) => s.active || s.id === value).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
       </select>
-      {set.isError ? <p role="alert">{set.error instanceof ApiError ? set.error.message : "Could not change the status."}</p> : null}
+      {set.isError ? <p role="alert">{set.error instanceof ApiError ? set.error.message : i18n.t("msgs.documentStatuses.couldNotChangeTheStatus")}</p> : null}
     </div>
   );
 }
@@ -81,7 +82,7 @@ export function DocumentStatusSettings() {
         </div>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!name.trim() || create.isPending}>{t("documentStatuses.addStatus")}</button></div>
       </form>
-      {err ? <p role="alert">{err instanceof ApiError ? err.message : "Something went wrong."}</p> : null}
+      {err ? <p role="alert">{err instanceof ApiError ? err.message : i18n.t("msgs.documentStatuses.somethingWentWrong")}</p> : null}
       {statuses.data && statuses.data.length > 0 ? (
         <ul style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
           {statuses.data.map((s) => (

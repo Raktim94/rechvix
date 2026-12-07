@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import styles from "./AppShell.module.css";
@@ -162,7 +163,7 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
             </p>
             {create.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)", margin: 0 }}>
-                {create.error instanceof ApiError ? create.error.message : "Could not create this company."}
+                {create.error instanceof ApiError ? create.error.message : i18n.t("msgs.companySwitcher.couldNotCreateThisCompany")}
               </p>
             ) : null}
           </div>
@@ -171,7 +172,7 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
               {t("companySwitcher.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={!legalName.trim() || (isIndia && !stateCode) || create.isPending}>
-              {create.isPending ? "Creating…" : "Create company"}
+              {create.isPending ? "Creating…" : i18n.t("msgs.companySwitcher.createCompany")}
             </button>
           </div>
         </form>

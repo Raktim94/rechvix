@@ -1,4 +1,5 @@
 import { AccountantExportPanel } from "../../components/AccountantExportPanel";
+import i18n from "../../i18n";
 import { Trans, useTranslation } from "react-i18next";
 import { FilingCalendarPanel } from "../../components/FilingCalendarPanel";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -92,7 +93,7 @@ function EWayBillModeSection() {
       </div>
       {portalUrl.data ? (
         <p className={layout.subtitle} style={{ marginTop: 12 }}>
-          Official portal:{" "}
+          {t("tail.officialPortal")}{" "}
           <a href={portalUrl.data.url} target="_blank" rel="noopener noreferrer">
             {portalUrl.data.url}
           </a>
@@ -102,8 +103,8 @@ function EWayBillModeSection() {
       <hr style={{ margin: "16px 0", border: "none", borderTop: "1px solid var(--color-border)" }} />
       <h3 style={{ marginTop: 0 }}>{t("gst.eWayBillThreshold")}</h3>
       <p className={layout.subtitle} style={{ marginBottom: 12 }}>
-        An invoice needs an e-Way Bill once its consignment value crosses this amount.{" "}
-        {org.data?.EWayBillThresholdOverride ? "Overriding the national default." : "Currently using the national default (₹50,000, unless a state-specific rule applies)."}
+        {t("tail.eWayThreshold")}{" "}
+        {org.data?.EWayBillThresholdOverride ? i18n.t("msgs.gstPage.overridingTheNationalDefault") : t("tail.eWayDefault")}
       </p>
       <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
         <input
@@ -125,7 +126,7 @@ function EWayBillModeSection() {
       </div>
       {setThreshold.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {setThreshold.error instanceof ApiError ? setThreshold.error.message : "Could not save this threshold."}
+          {setThreshold.error instanceof ApiError ? setThreshold.error.message : i18n.t("msgs.gstPage.couldNotSaveThisThreshold")}
         </p>
       ) : null}
     </div>
@@ -224,7 +225,7 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
               {t("gst.replaceCredentials")}
             </button>
             <button type="button" className={ui.btnSecondary} disabled={remove.isPending} onClick={() => remove.mutate()}>
-              {remove.isPending ? "Removing…" : "Remove — go back to mock"}
+              {remove.isPending ? "Removing…" : i18n.t("msgs.gstPage.removeGoBackToMock")}
             </button>
           </div>
         </div>
@@ -289,19 +290,19 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
               </button>
             ) : null}
             <button type="button" className={ui.btnPrimary} disabled={!canSave || save.isPending} onClick={() => save.mutate()}>
-              {save.isPending ? "Saving…" : "Save credentials"}
+              {save.isPending ? "Saving…" : i18n.t("msgs.gstPage.saveCredentials")}
             </button>
           </div>
         </div>
       )}
       {save.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {save.error instanceof ApiError ? save.error.message : "Could not save these credentials."}
+          {save.error instanceof ApiError ? save.error.message : i18n.t("msgs.gstPage.couldNotSaveTheseCredentials")}
         </p>
       ) : null}
       {remove.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {remove.error instanceof ApiError ? remove.error.message : "Could not remove these credentials."}
+          {remove.error instanceof ApiError ? remove.error.message : i18n.t("msgs.gstPage.couldNotRemoveTheseCredentials")}
         </p>
       ) : null}
     </div>
@@ -499,7 +500,7 @@ function TaxRatesSection() {
       </div>
       {createRate.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {createRate.error instanceof ApiError ? createRate.error.message : "Could not save this tax rate."}
+          {createRate.error instanceof ApiError ? createRate.error.message : i18n.t("msgs.gstPage.couldNotSaveThisTax")}
         </p>
       ) : null}
 
@@ -587,7 +588,7 @@ function BulkEwayBillPanel({ legalEntityId }: { legalEntityId: string | undefine
       setDone(true);
       setSelected(new Set());
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not prepare this batch.");
+      setError(err instanceof ApiError ? err.message : i18n.t("msgs.gstPage.couldNotPrepareThisBatch"));
     } finally {
       setBusy(false);
     }
@@ -664,7 +665,7 @@ function IndiaGstPage() {
         <div>
           <h1>{t("gst.gstTax")}</h1>
           <p className={layout.subtitle}>
-            Tax rates, e-Way Bill settings, and filing summaries{org.legalEntity ? <> for {org.legalEntity.LegalName}</> : null}.
+            {org.legalEntity ? t("tail.gstSubtitleFor", { name: org.legalEntity.LegalName }) : t("tail.gstSubtitle") + "."}
           </p>
         </div>
       </div>
@@ -702,10 +703,7 @@ function IndiaGstPage() {
       <div className={layout.panel}>
         <h2>{t("gst.gstr3bSummary")}</h2>
         <p className={layout.subtitle} style={{ marginBottom: 12 }}>
-          Not a filing submission — and not every box on the government form: only outward taxable supplies (3.1) and
-          input tax credit on purchases (4(A)(5)) are shown, since those are the only figures this app can compute
-          from your finalized sales and purchases. Reverse charge, imports, and ITC reversals aren't tracked and are
-          left off rather than shown as a guessed zero — bring those to your CA separately.
+          {t("tail.gstr3bNote")}
         </p>
         <ReportTable path={withLegalEntity("/reports/tax/gstr3b?format=json", legalEntityId)} />
       </div>

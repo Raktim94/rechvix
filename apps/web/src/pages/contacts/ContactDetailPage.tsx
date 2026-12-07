@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -94,13 +95,13 @@ function TaxRegistrationsPanel({ partyId }: { partyId: string }) {
 
   return (
     <div className={layout.panel}>
-      <h2>{isIndia ? "GST / tax registration" : "Tax registration"}</h2>
+      <h2>{isIndia ? "GST / tax registration" : i18n.t("msgs.contactDetailPage.taxRegistration")}</h2>
       {regs.data?.length ? (
         <div className={ui.tableScroll} tabIndex={0} style={{ marginTop: 8, marginBottom: 16 }}>
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">{isIndia ? "GSTIN" : "Tax ID"}</th>
+                <th scope="col">{isIndia ? "GSTIN" : i18n.t("msgs.contactDetailPage.taxId")}</th>
                 <th scope="col">{isIndia ? "State" : "Country"}</th>
                 <th scope="col"><span className="srOnly">{t("contactDetail.actions")}</span></th>
               </tr>
@@ -119,8 +120,8 @@ function TaxRegistrationsPanel({ partyId }: { partyId: string }) {
       ) : (
         <p className={layout.emptyState} style={{ marginBottom: 16 }}>
           {isIndia
-            ? "No GSTIN on file — add one below to place this contact's state for GST purposes."
-            : "No tax ID on file — add one below to invoice this contact as a business (needed for EU cross-border sales without VAT)."}
+            ? i18n.t("msgs.contactDetailPage.noGstinOnFileAdd")
+            : i18n.t("msgs.contactDetailPage.noTaxIdOnFile")}
         </p>
       )}
       <div className={ui.formGrid}>
@@ -151,16 +152,16 @@ function TaxRegistrationsPanel({ partyId }: { partyId: string }) {
           </div>
         )}
         <div className={ui.field}>
-          <label htmlFor="party-tax-number">{isIndia ? "GSTIN" : "Tax ID"}</label>
+          <label htmlFor="party-tax-number">{isIndia ? "GSTIN" : i18n.t("msgs.contactDetailPage.taxId")}</label>
           <input id="party-tax-number" className={ui.input} value={number} onChange={(e) => setNumber(e.target.value)} />
         </div>
         <button type="button" className={ui.btnPrimary} disabled={(isIndia && !stateCode) || !number || add.isPending} onClick={() => add.mutate()}>
-          {add.isPending ? "Adding…" : isIndia ? "Add GSTIN" : "Add tax ID"}
+          {add.isPending ? "Adding…" : isIndia ? i18n.t("msgs.contactDetailPage.addGstin") : i18n.t("msgs.contactDetailPage.addTaxId")}
         </button>
       </div>
       {add.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {add.error instanceof ApiError ? add.error.message : "Could not add this registration."}
+          {add.error instanceof ApiError ? add.error.message : i18n.t("msgs.contactDetailPage.couldNotAddThisRegistration")}
         </p>
       ) : null}
     </div>
@@ -182,10 +183,10 @@ function AddressLocationControl({ partyId, addressId }: { partyId: string; addre
   const loc = locs.data?.find((l) => l.address_id === addressId);
   const here = () => {
     setMsg("");
-    if (!navigator.geolocation) { setMsg("This browser cannot share a location."); return; }
+    if (!navigator.geolocation) { setMsg(i18n.t("msgs.contactDetailPage.thisBrowserCannotShareA")); return; }
     navigator.geolocation.getCurrentPosition(
       (p) => save.mutate({ latitude: p.coords.latitude.toFixed(6), longitude: p.coords.longitude.toFixed(6) }),
-      () => setMsg("Location was not shared."),
+      () => setMsg(i18n.t("msgs.contactDetailPage.locationWasNotShared")),
       { enableHighAccuracy: true, timeout: 10000 },
     );
   };
@@ -293,22 +294,22 @@ function AddressesPanel({ partyId }: { partyId: string }) {
           <input id="addr-city" className={ui.input} value={city} onChange={(e) => setCity(e.target.value)} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="addr-state">{isIndia ? "State" : "State / region"}</label>
+          <label htmlFor="addr-state">{isIndia ? "State" : i18n.t("msgs.contactDetailPage.stateRegion")}</label>
           <input id="addr-state" className={ui.input} value={state} onChange={(e) => setState(e.target.value)} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="addr-postal">{isIndia ? "PIN code" : "Postal code"}</label>
+          <label htmlFor="addr-postal">{isIndia ? "PIN code" : i18n.t("msgs.contactDetailPage.postalCode")}</label>
           <input id="addr-postal" className={ui.input} value={postalCode} onChange={(e) => setPostalCode(e.target.value)} />
         </div>
       </div>
       <div className={ui.formActions} style={{ marginTop: 12 }}>
         <button type="button" className={ui.btnPrimary} disabled={!line1 || !city || add.isPending} onClick={() => add.mutate()}>
-          {add.isPending ? "Adding…" : "Add address"}
+          {add.isPending ? "Adding…" : i18n.t("msgs.contactDetailPage.addAddress")}
         </button>
       </div>
       {add.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {add.error instanceof ApiError ? add.error.message : "Could not add this address."}
+          {add.error instanceof ApiError ? add.error.message : i18n.t("msgs.contactDetailPage.couldNotAddThisAddress")}
         </p>
       ) : null}
     </div>
@@ -419,7 +420,7 @@ function RecordPaymentPanel({ party }: { party: Party }) {
       </div>
       {record.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {record.error instanceof ApiError ? record.error.message : "Could not record this."}
+          {record.error instanceof ApiError ? record.error.message : i18n.t("msgs.contactDetailPage.couldNotRecordThis")}
         </p>
       ) : null}
       {record.isSuccess ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>{t("contactDetail.recorded")}</p> : null}

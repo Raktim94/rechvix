@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import i18n from "../i18n";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -67,7 +68,7 @@ export function LoginPage() {
         setMfaRequired(true);
         return;
       }
-      setServerError(err instanceof ApiError ? err.message : "Something went wrong. Please try again.");
+      setServerError(err instanceof ApiError ? err.message : i18n.t("msgs.loginPage.somethingWentWrongPleaseTry"));
     }
   };
 

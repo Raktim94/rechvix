@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState, type CSSProperties } from "react";
 import layout from "../pages/DashboardPage.module.css";
@@ -150,7 +151,7 @@ export function PaymentPanel({
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
-        <h2 style={{ margin: 0 }}>{isReceive ? "Payment received" : "Payment made"}</h2>
+        <h2 style={{ margin: 0 }}>{isReceive ? i18n.t("msgs.paymentPanel.paymentReceived") : i18n.t("msgs.paymentPanel.paymentMade")}</h2>
         <div className={ui.toolbarSpacer} />
         {!showForm && outstanding <= 0 && grandTotalNumber > 0 ? (
           <span className={ui.badge} data-tone="positive">
@@ -165,7 +166,7 @@ export function PaymentPanel({
               setShowForm(true);
             }}
           >
-            + Record {isReceive ? "payment received" : "payment made"}
+            {isReceive ? t("tail.recordPaymentReceived") : t("tail.recordPaymentMade")}
           </button>
         ) : null}
       </div>
@@ -261,7 +262,7 @@ export function PaymentPanel({
             </div>
             {activeBankAccounts.length > 0 ? (
               <div className={ui.field}>
-                <label htmlFor="payment-bank-account">{isReceive ? "Deposited to" : "Paid from"}</label>
+                <label htmlFor="payment-bank-account">{isReceive ? i18n.t("msgs.paymentPanel.depositedTo") : i18n.t("msgs.paymentPanel.paidFrom")}</label>
                 <select id="payment-bank-account" className={ui.select} value={bankAccountId} onChange={(e) => setBankAccountId(e.target.value)}>
                   <option value="">{t("payment.cash")}</option>
                   {activeBankAccounts.map((a) => (
@@ -291,7 +292,7 @@ export function PaymentPanel({
           </div>
           {record.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {record.error instanceof ApiError ? record.error.message : "Could not record this payment."}
+              {record.error instanceof ApiError ? record.error.message : i18n.t("msgs.paymentPanel.couldNotRecordThisPayment")}
             </p>
           ) : null}
         </div>
@@ -342,7 +343,7 @@ export function PaymentPanel({
                           </button>
                           {reverse.isError ? (
                             <span role="alert" style={{ color: "var(--color-negative)" }}>
-                              {reverse.error instanceof ApiError ? reverse.error.message : "Could not reverse this payment."}
+                              {reverse.error instanceof ApiError ? reverse.error.message : i18n.t("msgs.paymentPanel.couldNotReverseThisPayment")}
                             </span>
                           ) : null}
                         </div>

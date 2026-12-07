@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -43,7 +44,7 @@ function SettingsPanel({ leId }: { leId: string }) {
           <div className={ui.field}><label htmlFor="sp-bic">{t("sepa.yourBicOptional")}</label><input id="sp-bic" className={ui.input} value={v.bic ?? ""} onChange={(e) => setF({ ...v, bic: e.target.value })} /></div>
         </div>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={save.isPending}>{t("sepa.save")}</button>{save.isSuccess ? <span role="status">{t("sepa.saved")}</span> : null}</div>
-        {save.isError ? <p role="alert">{err(save.error, "Could not save.")}</p> : null}
+        {save.isError ? <p role="alert">{err(save.error, i18n.t("msgs.sepaPage.couldNotSave"))}</p> : null}
       </form>
     </section>
   );
@@ -75,7 +76,7 @@ function Mandates({ customers }: { customers: Party[] }) {
           <div className={ui.field}><label htmlFor="m-ref">{t("sepa.mandateReferenceOptional")}</label><input id="m-ref" className={ui.input} maxLength={35} value={f.mandate_ref} onChange={(e) => setF({ ...f, mandate_ref: e.target.value })} /></div>
         </div>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!f.party_id || !f.iban || !f.account_holder || create.isPending}>{t("sepa.addMandate")}</button></div>
-        {create.isError ? <p role="alert">{err(create.error, "Could not add the mandate.")}</p> : null}
+        {create.isError ? <p role="alert">{err(create.error, i18n.t("msgs.sepaPage.couldNotAddTheMandate"))}</p> : null}
       </form>
       {list.data && list.data.length > 0 ? (
         <div className={ui.tableScroll} tabIndex={0}>
@@ -106,7 +107,7 @@ function BatchDetail({ batch }: { batch: Batch }) {
         {batch.status === "DRAFT" ? <button type="button" className={ui.btnSecondary} disabled={sent.isPending} onClick={() => sent.mutate()}>{t("sepa.iSentItToThe")}</button> : null}
         {batch.status === "DRAFT" ? <button type="button" className={ui.btnGhost} onClick={() => discard.mutate()}>{t("sepa.discard")}</button> : null}
       </div>
-      {e ? <p role="alert">{err(e, "Something went wrong.")}</p> : null}
+      {e ? <p role="alert">{err(e, i18n.t("msgs.sepaPage.somethingWentWrong"))}</p> : null}
       <div className={ui.tableScroll} tabIndex={0}>
         <table className={ui.table}>
           <caption className="srOnly">{t("sepa.collectionsInThisBatch")}</caption>
@@ -153,7 +154,7 @@ function Batches({ leId }: { leId: string }) {
         <div className={ui.field}><label htmlFor="sp-date">{t("sepa.collectionDate")}</label><input id="sp-date" type="date" className={ui.input} min={nextBusinessDay(2)} value={date} onChange={(e) => setDate(e.target.value)} /></div>
       </div>
       <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="button" className={ui.btnPrimary} disabled={picked.size === 0 || create.isPending} onClick={() => create.mutate()}>Create the collection file ({picked.size})</button></div>
-      {create.isError ? <p role="alert">{err(create.error, "Could not create the file.")}</p> : null}
+      {create.isError ? <p role="alert">{err(create.error, i18n.t("msgs.sepaPage.couldNotCreateTheFile"))}</p> : null}
       {(batches.data ?? []).map((b) => (
         <div key={b.id} style={{ marginTop: 16, borderTop: "1px solid var(--color-border, #ddd)", paddingTop: 12 }}>
           <button type="button" className={ui.btnGhost} aria-expanded={open === b.id} onClick={() => setOpen(open === b.id ? null : b.id)}><strong>{b.msg_id}</strong></button>

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import i18n from "../i18n";
+import { Trans, useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -10,11 +11,11 @@ import { api, ApiError } from "../lib/api-client";
 
 const schema = z
   .object({
-    password: z.string().min(12, "Use at least 12 characters"),
-    confirmPassword: z.string().min(1, "Confirm your password"),
+    password: z.string().min(12, i18n.t("msgs.resetPasswordPage.useAtLeast12Characters")),
+    confirmPassword: z.string().min(1, i18n.t("msgs.resetPasswordPage.confirmYourPassword")),
   })
   .refine((v) => v.password === v.confirmPassword, {
-    message: "Passwords do not match",
+    message: i18n.t("msgs.resetPasswordPage.passwordsDoNotMatch"),
     path: ["confirmPassword"],
   });
 type FormValues = z.infer<typeof schema>;
@@ -41,7 +42,7 @@ export function ResetPasswordPage({ token }: { token: string | undefined }) {
       });
       await navigate({ to: "/login" });
     } catch (err) {
-      setServerError(err instanceof ApiError ? err.message : "Could not reset your password. Please try again.");
+      setServerError(err instanceof ApiError ? err.message : i18n.t("msgs.resetPasswordPage.couldNotResetYourPassword"));
     }
   };
 
@@ -57,8 +58,7 @@ export function ResetPasswordPage({ token }: { token: string | undefined }) {
 
         {!token ? (
           <div className={styles.formError} role="alert">
-            This link is missing its reset token. Request a new one from the{" "}
-            <Link to="/forgot-password">{t("resetPassword.passwordReset")}</Link> page.
+            <Trans i18nKey="tail.resetTokenMissing" components={{ link: <Link to="/forgot-password" /> }} />
           </div>
         ) : (
           <>
@@ -80,7 +80,7 @@ export function ResetPasswordPage({ token }: { token: string | undefined }) {
                 {errors.confirmPassword ? <p className={styles.error}>{errors.confirmPassword.message}</p> : null}
               </div>
               <button type="submit" className={styles.submit} disabled={isSubmitting}>
-                {isSubmitting ? "Saving…" : "Reset password"}
+                {isSubmitting ? "Saving…" : i18n.t("msgs.resetPasswordPage.resetPassword")}
               </button>
             </form>
           </>

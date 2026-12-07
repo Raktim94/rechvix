@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -82,7 +83,7 @@ export function BankReconciliationPanel() {
                 const f = e.target.files?.[0];
                 setNote(null);
                 if (!f) { setFile(null); return; }
-                if (f.size > 4_000_000) { setFile(null); setNote({ ok: false, text: "That file is over 4 MB. Export a shorter date range." }); return; }
+                if (f.size > 4_000_000) { setFile(null); setNote({ ok: false, text: i18n.t("msgs.bankReconciliationPanel.thatFileIsOver4") }); return; }
                 setFile({ name: f.name, text: await f.text() });
               }} />
             </label>

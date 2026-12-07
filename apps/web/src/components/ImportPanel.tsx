@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import i18n from "../i18n";
+import { Trans, useTranslation } from "react-i18next";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
 import ui from "./ui.module.css";
@@ -139,7 +140,7 @@ export function ImportPanel({
     if (!f || !mapColumns) return;
     const format = formatFor(f);
     if (!format) {
-      setError("Please choose a .csv, .xlsx or Tally .xml file.");
+      setError(i18n.t("msgs.importPanel.pleaseChooseACsvXlsx"));
       return;
     }
     try {
@@ -147,7 +148,7 @@ export function ImportPanel({
       setInspection(ins);
       setMapping(ins.suggested ?? {});
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not read this file.");
+      setError(err instanceof ApiError ? err.message : i18n.t("msgs.importPanel.couldNotReadThisFile"));
     }
   }
 
@@ -157,7 +158,7 @@ export function ImportPanel({
     if (!file) return;
     const format = formatFor(file);
     if (!format) {
-      setError("Please choose a .csv, .xlsx or Tally .xml file.");
+      setError(i18n.t("msgs.importPanel.pleaseChooseACsvXlsx"));
       return;
     }
     setError(null);
@@ -172,7 +173,7 @@ export function ImportPanel({
         onImported();
       }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not process this file.");
+      setError(err instanceof ApiError ? err.message : i18n.t("msgs.importPanel.couldNotProcessThisFile"));
     } finally {
       setBusy(null);
     }
@@ -184,14 +185,14 @@ export function ImportPanel({
         <h2 style={{ margin: 0, fontSize: "1rem" }}>{title}</h2>
         <div className={ui.toolbarSpacer} />
         <button type="button" className={ui.btnSecondary} onClick={() => setOpen((v) => !v)}>
-          {open ? "Hide" : "Import from CSV/Excel"}
+          {open ? "Hide" : i18n.t("msgs.importPanel.importFromCsvExcel")}
         </button>
       </div>
 
       {open ? (
         <div style={{ marginTop: 12 }}>
           <p className={ui.muted} style={{ marginBottom: 8 }}>
-            Expected columns (first row is the header): <code>{columns.join(", ")}</code>
+            <Trans i18nKey="tail.expectedColumns" values={{ columns: columns.join(", ") }} components={{ c: <code /> }} />
             {sampleRows && sampleRows.length > 0
               ? (() => {
                   const rows = sampleRows;
@@ -263,7 +264,7 @@ export function ImportPanel({
                                 setReport(null);
                               }}
                             >
-                              <option value={NONE}>{f.required ? "Choose a column…" : "— skip —"}</option>
+                              <option value={NONE}>{f.required ? i18n.t("msgs.importPanel.chooseAColumn") : "— skip —"}</option>
                               {inspection.headers.map((h) => (
                                 <option key={h} value={h}>
                                   {h}

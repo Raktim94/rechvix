@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
@@ -42,7 +43,7 @@ export function FixedAssetsPanel() {
       life_months: Math.round(Number(f.life_years) * 12), method: f.method, rate_percent: f.method === "DECLINING_BALANCE" ? f.rate_percent : "",
       book_acquisition_from: f.book_acquisition_from,
     }),
-    onSuccess: () => { setNote({ ok: true, text: "Asset added." }); setAdding(false); setF(EMPTY); refresh(); },
+    onSuccess: () => { setNote({ ok: true, text: i18n.t("msgs.fixedAssetsPanel.assetAdded") }); setAdding(false); setF(EMPTY); refresh(); },
     onError: (e) => setNote({ ok: false, text: msg(e) }),
   });
   const run = useMutation({
@@ -52,7 +53,7 @@ export function FixedAssetsPanel() {
   });
   const dispose = useMutation({
     mutationFn: (id: string) => api.post(`/accounting/fixed-assets/${id}/dispose`, { date: d.date, proceeds: d.proceeds, proceeds_account: Number(d.proceeds) > 0 ? d.proceeds_account : "" }),
-    onSuccess: () => { setNote({ ok: true, text: "Asset disposed of and the gain or loss booked." }); setDisposing(null); refresh(); },
+    onSuccess: () => { setNote({ ok: true, text: i18n.t("msgs.fixedAssetsPanel.assetDisposedOfAndThe") }); setDisposing(null); refresh(); },
     onError: (e) => setNote({ ok: false, text: msg(e) }),
   });
   const sched = useQuery({ queryKey: ["fixed-asset-schedule", open], enabled: !!open, queryFn: () => api.get<Entry[]>(`/accounting/fixed-assets/${open}/schedule`) });

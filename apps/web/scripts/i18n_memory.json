@@ -256,7 +256,7 @@
 "Numéro de compte",
 "Kontonummer",
 "Numero di conto",
-"Número da conta",
+"Número de conta",
 "Rekeningnummer",
 "खाता संख्या"
 ],
@@ -305,6 +305,15 @@
 "Toevoegen",
 "जोड़ें"
 ],
+"Add GSTIN": [
+"Añadir GSTIN",
+"Ajouter un GSTIN",
+"GSTIN hinzufügen",
+"Aggiungi GSTIN",
+"Adicionar GSTIN",
+"GSTIN toevoegen",
+"GSTIN जोड़ें"
+],
 "Add a bank account in Settings first, and record receipts and payments against it.": [
 "Primero añade una cuenta bancaria en Ajustes y registra cobros y pagos en ella.",
 "Ajoutez d'abord un compte bancaire dans Paramètres, puis enregistrez-y les encaissements et les paiements.",
@@ -323,6 +332,15 @@
 "Een lead toevoegen",
 "लीड जोड़ें"
 ],
+"Add a phone number for this customer to share via WhatsApp": [
+"Añade un teléfono de este cliente para compartir por WhatsApp",
+"Ajoutez un numéro de téléphone pour ce client afin de partager via WhatsApp",
+"Hinterlegen Sie eine Telefonnummer für diesen Kunden, um über WhatsApp zu teilen",
+"Aggiungi un numero di telefono per questo cliente per condividere su WhatsApp",
+"Adicione um telefone deste cliente para partilhar por WhatsApp",
+"Voeg een telefoonnummer voor deze klant toe om via WhatsApp te delen",
+"WhatsApp से भेजने के लिए इस ग्राहक का फ़ोन नंबर जोड़ें"
+],
 "Add a staff member": [
 "Añadir un miembro del personal",
 "Ajouter un membre du personnel",
@@ -331,6 +349,24 @@
 "Adicionar um membro da equipa",
 "Medewerker toevoegen",
 "स्टाफ सदस्य जोड़ें"
+],
+"Add address": [
+"Añadir dirección",
+"Ajouter une adresse",
+"Adresse hinzufügen",
+"Aggiungi indirizzo",
+"Adicionar morada",
+"Adres toevoegen",
+"पता जोड़ें"
+],
+"Add common units (PCS, KG, LTR, BOX, and more)": [
+"Añadir unidades comunes (PCS, KG, LTR, BOX y más)",
+"Ajouter les unités courantes (PCS, KG, LTR, BOX, etc.)",
+"Gängige Einheiten hinzufügen (PCS, KG, LTR, BOX und mehr)",
+"Aggiungi unità comuni (PCS, KG, LTR, BOX e altre)",
+"Adicionar unidades comuns (PCS, KG, LTR, BOX e mais)",
+"Veelgebruikte eenheden toevoegen (PCS, KG, LTR, BOX en meer)",
+"सामान्य इकाइयाँ जोड़ें (PCS, KG, LTR, BOX आदि)"
 ],
 "Add equipment": [
 "Añadir equipo",
@@ -359,6 +395,15 @@
 "Label toevoegen",
 "लेबल जोड़ें"
 ],
+"Add lead": [
+"Añadir cliente potencial",
+"Ajouter un prospect",
+"Lead hinzufügen",
+"Aggiungi lead",
+"Adicionar lead",
+"Lead toevoegen",
+"लीड जोड़ें"
+],
 "Add mandate": [
 "Añadir mandato",
 "Ajouter un mandat",
@@ -386,6 +431,15 @@
 "Plan toevoegen",
 "योजना जोड़ें"
 ],
+"Add staff member": [
+"Añadir miembro del personal",
+"Ajouter un membre du personnel",
+"Mitarbeiter hinzufügen",
+"Aggiungi membro del personale",
+"Adicionar membro da equipa",
+"Medewerker toevoegen",
+"स्टाफ सदस्य जोड़ें"
+],
 "Add status": [
 "Añadir estado",
 "Ajouter un statut",
@@ -403,6 +457,33 @@
 "Adicionar estoque (encontrado / recontagem)",
 "Voorraad toevoegen (gevonden / hertelling)",
 "स्टॉक जोड़ें (मिला / पुनर्गणना)"
+],
+"Add task": [
+"Añadir tarea",
+"Ajouter une tâche",
+"Aufgabe hinzufügen",
+"Aggiungi attività",
+"Adicionar tarefa",
+"Taak toevoegen",
+"कार्य जोड़ें"
+],
+"Add tax ID": [
+"Añadir ID fiscal",
+"Ajouter un numéro fiscal",
+"Steuer-ID hinzufügen",
+"Aggiungi ID fiscale",
+"Adicionar ID fiscal",
+"Belasting-ID toevoegen",
+"कर आईडी जोड़ें"
+],
+"Add team member": [
+"Añadir miembro del equipo",
+"Ajouter un membre de l'équipe",
+"Teammitglied hinzufügen",
+"Aggiungi membro del team",
+"Adicionar membro da equipa",
+"Teamlid toevoegen",
+"टीम सदस्य जोड़ें"
 ],
 "Add to the log": [
 "Añadir al registro",
@@ -493,6 +574,15 @@
 "Idade da fatura",
 "Leeftijd van de factuur",
 "चालान की आयु"
+],
+"All companies": [
+"Todas las empresas",
+"Toutes les sociétés",
+"Alle Unternehmen",
+"Tutte le aziende",
+"Todas as empresas",
+"Alle bedrijven",
+"सभी कंपनियाँ"
 ],
 "All customers and balances →": [
 "Todos los clientes y saldos →",
@@ -601,6 +691,24 @@
 "Ativo",
 "Activum",
 "संपत्ति"
+],
+"Asset added.": [
+"Activo añadido.",
+"Actif ajouté.",
+"Anlage hinzugefügt.",
+"Cespite aggiunto.",
+"Ativo adicionado.",
+"Actief toegevoegd.",
+"संपत्ति जोड़ी गई।"
+],
+"Asset disposed of and the gain or loss booked.": [
+"Activo dado de baja y ganancia o pérdida contabilizada.",
+"Actif cédé et plus- ou moins-value comptabilisée.",
+"Anlage ausgemustert und Gewinn bzw. Verlust gebucht.",
+"Cespite dismesso e utile o perdita contabilizzati.",
+"Ativo abatido e ganho ou perda contabilizado.",
+"Actief afgestoten en winst of verlies geboekt.",
+"संपत्ति का निपटान हुआ और लाभ या हानि दर्ज की गई।"
 ],
 "Assign selected to": [
 "Asignar seleccionados a",
@@ -917,6 +1025,15 @@
 "Merk (optioneel)",
 "ब्रांड (वैकल्पिक)"
 ],
+"Browser storage is unavailable; this preference could not be saved.": [
+"El almacenamiento del navegador no está disponible; no se pudo guardar esta preferencia.",
+"Le stockage du navigateur est indisponible ; cette préférence n'a pas pu être enregistrée.",
+"Der Browserspeicher ist nicht verfügbar; die Einstellung konnte nicht gespeichert werden.",
+"L'archiviazione del browser non è disponibile: impossibile salvare la preferenza.",
+"O armazenamento do navegador não está disponível; não foi possível guardar esta preferência.",
+"Browseropslag is niet beschikbaar; deze voorkeur kon niet worden opgeslagen.",
+"ब्राउज़र स्टोरेज उपलब्ध नहीं है; यह वरीयता सहेजी नहीं जा सकी।"
+],
 "Bulk actions": [
 "Acciones en bloque",
 "Actions groupées",
@@ -1044,13 +1161,13 @@
 "रद्द करें"
 ],
 "Cancel invoice": [
-"Anular factura",
+"Cancelar factura",
 "Annuler la facture",
 "Rechnung stornieren",
 "Annulla fattura",
 "Cancelar fatura",
 "Factuur annuleren",
-"चालान रद्द करें"
+"इनवॉइस रद्द करें"
 ],
 "Cancel purchase": [
 "Cancelar compra",
@@ -1069,6 +1186,15 @@
 "Cartão",
 "Kaart",
 "कार्ड"
+],
+"Card payments (Stripe)": [
+"Pagos con tarjeta (Stripe)",
+"Paiements par carte (Stripe)",
+"Kartenzahlungen (Stripe)",
+"Pagamenti con carta (Stripe)",
+"Pagamentos com cartão (Stripe)",
+"Kaartbetalingen (Stripe)",
+"कार्ड भुगतान (Stripe)"
 ],
 "Cash": [
 "Efectivo",
@@ -1133,6 +1259,15 @@
 "Wijzigen",
 "बदलें"
 ],
+"Change logo": [
+"Cambiar logotipo",
+"Changer le logo",
+"Logo ändern",
+"Cambia logo",
+"Alterar logótipo",
+"Logo wijzigen",
+"लोगो बदलें"
+],
 "Change password": [
 "Cambiar contraseña",
 "Changer le mot de passe",
@@ -1186,6 +1321,15 @@
 "Opções, separadas por vírgulas",
 "Keuzes, gescheiden door komma's",
 "विकल्प, अल्पविराम से अलग"
+],
+"Choose a column…": [
+"Elige una columna…",
+"Choisissez une colonne…",
+"Spalte wählen…",
+"Scegli una colonna…",
+"Escolha uma coluna…",
+"Kies een kolom…",
+"कॉलम चुनें…"
 ],
 "Choose a new password for your account.": [
 "Elige una nueva contraseña para tu cuenta.",
@@ -1310,7 +1454,7 @@
 "Client-Secret",
 "Segreto client",
 "Segredo do cliente",
-"Client-secret",
+"Clientgeheim",
 "क्लाइंट सीक्रेट"
 ],
 "Close": [
@@ -1466,6 +1610,15 @@
 "Bevestigen",
 "पुष्टि करें"
 ],
+"Confirm delete": [
+"Confirmar eliminación",
+"Confirmer la suppression",
+"Löschen bestätigen",
+"Conferma eliminazione",
+"Confirmar eliminação",
+"Verwijderen bevestigen",
+"हटाने की पुष्टि करें"
+],
 "Confirm new password": [
 "Confirmar nueva contraseña",
 "Confirmer le nouveau mot de passe",
@@ -1483,6 +1636,33 @@
 "Confirmar senha",
 "Wachtwoord bevestigen",
 "पासवर्ड की पुष्टि करें"
+],
+"Confirm restore": [
+"Confirmar restauración",
+"Confirmer la restauration",
+"Wiederherstellung bestätigen",
+"Conferma ripristino",
+"Confirmar restauro",
+"Herstel bevestigen",
+"रीस्टोर की पुष्टि करें"
+],
+"Confirm the password": [
+"Confirma la contraseña",
+"Confirmez le mot de passe",
+"Passwort bestätigen",
+"Conferma la password",
+"Confirme a palavra-passe",
+"Bevestig het wachtwoord",
+"पासवर्ड की पुष्टि करें"
+],
+"Confirm your password": [
+"Confirma tu contraseña",
+"Confirmez votre mot de passe",
+"Passwort bestätigen",
+"Conferma la password",
+"Confirme a sua palavra-passe",
+"Bevestig uw wachtwoord",
+"अपने पासवर्ड की पुष्टि करें"
 ],
 "Connect a phone": [
 "Conectar un teléfono",
@@ -1538,6 +1718,15 @@
 "Conversie",
 "रूपांतरण"
 ],
+"Copy prompt": [
+"Copiar prompt",
+"Copier le prompt",
+"Prompt kopieren",
+"Copia prompt",
+"Copiar prompt",
+"Prompt kopiëren",
+"प्रॉम्प्ट कॉपी करें"
+],
 "Cost": [
 "Coste",
 "Coût",
@@ -1556,6 +1745,285 @@
 "Kosten per eenheid (optioneel)",
 "प्रति इकाई लागत (वैकल्पिक)"
 ],
+"Could not add default units.": [
+"No se pudieron añadir las unidades predeterminadas.",
+"Impossible d'ajouter les unités par défaut.",
+"Die Standardeinheiten konnten nicht hinzugefügt werden.",
+"Impossibile aggiungere le unità predefinite.",
+"Não foi possível adicionar as unidades predefinidas.",
+"De standaardeenheden konden niet worden toegevoegd.",
+"डिफ़ॉल्ट इकाइयाँ जोड़ी नहीं जा सकीं।"
+],
+"Could not add the lead.": [
+"No se pudo añadir el cliente potencial.",
+"Impossible d'ajouter le prospect.",
+"Der Lead konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere il lead.",
+"Não foi possível adicionar o lead.",
+"De lead kon niet worden toegevoegd.",
+"लीड जोड़ी नहीं जा सकी।"
+],
+"Could not add the mandate.": [
+"No se pudo añadir el mandato.",
+"Impossible d'ajouter le mandat.",
+"Das Mandat konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere il mandato.",
+"Não foi possível adicionar o mandato.",
+"Het mandaat kon niet worden toegevoegd.",
+"जनादेश (मैंडेट) जोड़ा नहीं जा सका।"
+],
+"Could not add the plan.": [
+"No se pudo añadir el plan.",
+"Impossible d'ajouter le plan.",
+"Der Plan konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere il piano.",
+"Não foi possível adicionar o plano.",
+"Het plan kon niet worden toegevoegd.",
+"प्लान जोड़ा नहीं जा सका।"
+],
+"Could not add this address.": [
+"No se pudo añadir esta dirección.",
+"Impossible d'ajouter cette adresse.",
+"Diese Adresse konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questo indirizzo.",
+"Não foi possível adicionar esta morada.",
+"Dit adres kon niet worden toegevoegd.",
+"यह पता जोड़ा नहीं जा सका।"
+],
+"Could not add this bank account.": [
+"No se pudo añadir esta cuenta bancaria.",
+"Impossible d'ajouter ce compte bancaire.",
+"Dieses Bankkonto konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questo conto bancario.",
+"Não foi possível adicionar esta conta bancária.",
+"Deze bankrekening kon niet worden toegevoegd.",
+"यह बैंक खाता जोड़ा नहीं जा सका।"
+],
+"Could not add this branch.": [
+"No se pudo añadir esta sucursal.",
+"Impossible d'ajouter cette succursale.",
+"Diese Filiale konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questa filiale.",
+"Não foi possível adicionar esta filial.",
+"Deze vestiging kon niet worden toegevoegd.",
+"यह शाखा जोड़ी नहीं जा सकी।"
+],
+"Could not add this equipment.": [
+"No se pudo añadir este equipo.",
+"Impossible d'ajouter cet équipement.",
+"Dieses Gerät konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questa attrezzatura.",
+"Não foi possível adicionar este equipamento.",
+"Deze apparatuur kon niet worden toegevoegd.",
+"यह उपकरण जोड़ा नहीं जा सका।"
+],
+"Could not add this registration.": [
+"No se pudo añadir este registro.",
+"Impossible d'ajouter cet enregistrement.",
+"Diese Registrierung konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questa registrazione.",
+"Não foi possível adicionar este registo.",
+"Deze registratie kon niet worden toegevoegd.",
+"यह पंजीकरण जोड़ा नहीं जा सका।"
+],
+"Could not add this staff member.": [
+"No se pudo añadir a este miembro del personal.",
+"Impossible d'ajouter ce membre du personnel.",
+"Dieser Mitarbeiter konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questo membro del personale.",
+"Não foi possível adicionar este membro da equipa.",
+"Deze medewerker kon niet worden toegevoegd.",
+"यह स्टाफ सदस्य जोड़ा नहीं जा सका।"
+],
+"Could not add this task.": [
+"No se pudo añadir esta tarea.",
+"Impossible d'ajouter cette tâche.",
+"Diese Aufgabe konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questa attività.",
+"Não foi possível adicionar esta tarefa.",
+"Deze taak kon niet worden toegevoegd.",
+"यह कार्य जोड़ा नहीं जा सका।"
+],
+"Could not add this team member. Please try again.": [
+"No se pudo añadir a este miembro del equipo. Inténtalo de nuevo.",
+"Impossible d'ajouter ce membre de l'équipe. Veuillez réessayer.",
+"Dieses Teammitglied konnte nicht hinzugefügt werden. Bitte erneut versuchen.",
+"Impossibile aggiungere questo membro del team. Riprova.",
+"Não foi possível adicionar este membro da equipa. Tente novamente.",
+"Dit teamlid kon niet worden toegevoegd. Probeer het opnieuw.",
+"यह टीम सदस्य जोड़ा नहीं जा सका। कृपया दोबारा कोशिश करें।"
+],
+"Could not add this warehouse.": [
+"No se pudo añadir este almacén.",
+"Impossible d'ajouter cet entrepôt.",
+"Dieses Lager konnte nicht hinzugefügt werden.",
+"Impossibile aggiungere questo magazzino.",
+"Não foi possível adicionar este armazém.",
+"Dit magazijn kon niet worden toegevoegd.",
+"यह गोदाम जोड़ा नहीं जा सका।"
+],
+"Could not cancel this document.": [
+"No se pudo cancelar este documento.",
+"Impossible d'annuler ce document.",
+"Dieses Dokument konnte nicht storniert werden.",
+"Impossibile annullare questo documento.",
+"Não foi possível cancelar este documento.",
+"Dit document kon niet worden geannuleerd.",
+"यह दस्तावेज़ रद्द नहीं हो सका।"
+],
+"Could not change the status.": [
+"No se pudo cambiar el estado.",
+"Impossible de modifier le statut.",
+"Der Status konnte nicht geändert werden.",
+"Impossibile cambiare lo stato.",
+"Não foi possível alterar o estado.",
+"De status kon niet worden gewijzigd.",
+"स्थिति बदली नहीं जा सकी।"
+],
+"Could not change your password.": [
+"No se pudo cambiar tu contraseña.",
+"Impossible de changer votre mot de passe.",
+"Ihr Passwort konnte nicht geändert werden.",
+"Impossibile cambiare la password.",
+"Não foi possível alterar a sua palavra-passe.",
+"Uw wachtwoord kon niet worden gewijzigd.",
+"आपका पासवर्ड बदला नहीं जा सका।"
+],
+"Could not connect.": [
+"No se pudo conectar.",
+"Connexion impossible.",
+"Verbindung nicht möglich.",
+"Impossibile connettersi.",
+"Não foi possível ligar.",
+"Verbinden mislukt.",
+"कनेक्ट नहीं हो सका।"
+],
+"Could not convert this document.": [
+"No se pudo convertir este documento.",
+"Impossible de convertir ce document.",
+"Dieses Dokument konnte nicht umgewandelt werden.",
+"Impossibile convertire questo documento.",
+"Não foi possível converter este documento.",
+"Dit document kon niet worden omgezet.",
+"यह दस्तावेज़ बदला नहीं जा सका।"
+],
+"Could not create a backup.": [
+"No se pudo crear la copia de seguridad.",
+"Impossible de créer une sauvegarde.",
+"Die Sicherung konnte nicht erstellt werden.",
+"Impossibile creare il backup.",
+"Não foi possível criar a cópia de segurança.",
+"De back-up kon niet worden gemaakt.",
+"बैकअप नहीं बनाया जा सका।"
+],
+"Could not create a share link.": [
+"No se pudo crear un enlace para compartir.",
+"Impossible de créer un lien de partage.",
+"Es konnte kein Freigabelink erstellt werden.",
+"Impossibile creare un link di condivisione.",
+"Não foi possível criar uma ligação de partilha.",
+"Er kon geen deellink worden gemaakt.",
+"साझा लिंक नहीं बनाया जा सका।"
+],
+"Could not create the file.": [
+"No se pudo crear el archivo.",
+"Impossible de créer le fichier.",
+"Die Datei konnte nicht erstellt werden.",
+"Impossibile creare il file.",
+"Não foi possível criar o ficheiro.",
+"Het bestand kon niet worden aangemaakt.",
+"फ़ाइल नहीं बनाई जा सकी।"
+],
+"Could not create the incident.": [
+"No se pudo crear la incidencia.",
+"Impossible de créer l'incident.",
+"Der Vorfall konnte nicht erstellt werden.",
+"Impossibile creare l'intervento.",
+"Não foi possível criar a ocorrência.",
+"Het incident kon niet worden aangemaakt.",
+"घटना नहीं बनाई जा सकी।"
+],
+"Could not create the link.": [
+"No se pudo crear el enlace.",
+"Impossible de créer le lien.",
+"Der Link konnte nicht erstellt werden.",
+"Impossibile creare il link.",
+"Não foi possível criar a ligação.",
+"De link kon niet worden aangemaakt.",
+"लिंक नहीं बनाया जा सका।"
+],
+"Could not create the request.": [
+"No se pudo crear la solicitud.",
+"Impossible de créer la demande.",
+"Die Anfrage konnte nicht erstellt werden.",
+"Impossibile creare la richiesta.",
+"Não foi possível criar o pedido.",
+"Het verzoek kon niet worden aangemaakt.",
+"अनुरोध नहीं बनाया जा सका।"
+],
+"Could not create this company.": [
+"No se pudo crear esta empresa.",
+"Impossible de créer cette société.",
+"Dieses Unternehmen konnte nicht erstellt werden.",
+"Impossibile creare questa azienda.",
+"Não foi possível criar esta empresa.",
+"Dit bedrijf kon niet worden aangemaakt.",
+"यह कंपनी नहीं बनाई जा सकी।"
+],
+"Could not create this key.": [
+"No se pudo crear esta clave.",
+"Impossible de créer cette clé.",
+"Dieser Schlüssel konnte nicht erstellt werden.",
+"Impossibile creare questa chiave.",
+"Não foi possível criar esta chave.",
+"Deze sleutel kon niet worden aangemaakt.",
+"यह की नहीं बनाई जा सकी।"
+],
+"Could not create this product.": [
+"No se pudo crear este producto.",
+"Impossible de créer ce produit.",
+"Dieses Produkt konnte nicht erstellt werden.",
+"Impossibile creare questo prodotto.",
+"Não foi possível criar este produto.",
+"Dit product kon niet worden aangemaakt.",
+"यह उत्पाद नहीं बनाया जा सका।"
+],
+"Could not create this return.": [
+"No se pudo crear esta devolución.",
+"Impossible de créer ce retour.",
+"Diese Retoure konnte nicht erstellt werden.",
+"Impossibile creare questo reso.",
+"Não foi possível criar esta devolução.",
+"Dit retour kon niet worden aangemaakt.",
+"यह वापसी नहीं बनाई जा सकी।"
+],
+"Could not create this supplier.": [
+"No se pudo crear este proveedor.",
+"Impossible de créer ce fournisseur.",
+"Dieser Lieferant konnte nicht erstellt werden.",
+"Impossibile creare questo fornitore.",
+"Não foi possível criar este fornecedor.",
+"Deze leverancier kon niet worden aangemaakt.",
+"यह आपूर्तिकर्ता नहीं बनाया जा सका।"
+],
+"Could not delete these products.": [
+"No se pudieron eliminar estos productos.",
+"Impossible de supprimer ces produits.",
+"Diese Produkte konnten nicht gelöscht werden.",
+"Impossibile eliminare questi prodotti.",
+"Não foi possível eliminar estes produtos.",
+"Deze producten konden niet worden verwijderd.",
+"ये उत्पाद हटाए नहीं जा सके।"
+],
+"Could not do that.": [
+"No se pudo hacer eso.",
+"Impossible de faire cela.",
+"Das war nicht möglich.",
+"Impossibile farlo.",
+"Não foi possível fazer isso.",
+"Dat lukte niet.",
+"यह नहीं हो सका।"
+],
 "Could not load currencies.": [
 "No se pudieron cargar las monedas.",
 "Impossible de charger les devises.",
@@ -1565,6 +2033,294 @@
 "Valuta's konden niet worden geladen.",
 "मुद्राएँ लोड नहीं हो सकीं।"
 ],
+"Could not prepare the e-Way Bill.": [
+"No se pudo preparar el e-Way Bill.",
+"Impossible de préparer l'e-Way Bill.",
+"Die e-Way Bill konnte nicht vorbereitet werden.",
+"Impossibile preparare l'e-Way Bill.",
+"Não foi possível preparar o e-Way Bill.",
+"De e-Way Bill kon niet worden voorbereid.",
+"e-Way Bill तैयार नहीं किया जा सका।"
+],
+"Could not prepare this batch.": [
+"No se pudo preparar este lote.",
+"Impossible de préparer ce lot.",
+"Dieser Stapel konnte nicht vorbereitet werden.",
+"Impossibile preparare questo lotto.",
+"Não foi possível preparar este lote.",
+"Dit pakket kon niet worden voorbereid.",
+"यह बैच तैयार नहीं हो सका।"
+],
+"Could not process this file.": [
+"No se pudo procesar este archivo.",
+"Impossible de traiter ce fichier.",
+"Diese Datei konnte nicht verarbeitet werden.",
+"Impossibile elaborare questo file.",
+"Não foi possível processar este ficheiro.",
+"Dit bestand kon niet worden verwerkt.",
+"यह फ़ाइल प्रोसेस नहीं हो सकी।"
+],
+"Could not queue the email.": [
+"No se pudo poner el correo en cola.",
+"Impossible de mettre l'e-mail en file d'attente.",
+"Die E-Mail konnte nicht in die Warteschlange gestellt werden.",
+"Impossibile mettere in coda l'e-mail.",
+"Não foi possível colocar o e-mail em fila.",
+"De e-mail kon niet in de wachtrij worden gezet.",
+"ईमेल कतार में नहीं जोड़ा जा सका।"
+],
+"Could not read this file.": [
+"No se pudo leer este archivo.",
+"Impossible de lire ce fichier.",
+"Diese Datei konnte nicht gelesen werden.",
+"Impossibile leggere questo file.",
+"Não foi possível ler este ficheiro.",
+"Dit bestand kon niet worden gelezen.",
+"यह फ़ाइल पढ़ी नहीं जा सकी।"
+],
+"Could not read this image.": [
+"No se pudo leer esta imagen.",
+"Impossible de lire cette image.",
+"Dieses Bild konnte nicht gelesen werden.",
+"Impossibile leggere questa immagine.",
+"Não foi possível ler esta imagem.",
+"Deze afbeelding kon niet worden gelezen.",
+"यह छवि पढ़ी नहीं जा सकी।"
+],
+"Could not record this adjustment.": [
+"No se pudo registrar este ajuste.",
+"Impossible d'enregistrer cet ajustement.",
+"Diese Anpassung konnte nicht erfasst werden.",
+"Impossibile registrare questa rettifica.",
+"Não foi possível registar este ajuste.",
+"Deze correctie kon niet worden geregistreerd.",
+"यह समायोजन दर्ज नहीं हो सका।"
+],
+"Could not record this payment.": [
+"No se pudo registrar este pago.",
+"Impossible d'enregistrer ce paiement.",
+"Diese Zahlung konnte nicht erfasst werden.",
+"Impossibile registrare questo pagamento.",
+"Não foi possível registar este pagamento.",
+"Deze betaling kon niet worden geregistreerd.",
+"यह भुगतान दर्ज नहीं हो सका।"
+],
+"Could not record this.": [
+"No se pudo registrar esto.",
+"Impossible d'enregistrer ceci.",
+"Das konnte nicht erfasst werden.",
+"Impossibile registrare questo.",
+"Não foi possível registar isto.",
+"Dit kon niet worden geregistreerd.",
+"यह दर्ज नहीं हो सका।"
+],
+"Could not record your answer.": [
+"No se pudo registrar tu respuesta.",
+"Impossible d'enregistrer votre réponse.",
+"Ihre Antwort konnte nicht erfasst werden.",
+"Impossibile registrare la tua risposta.",
+"Não foi possível registar a sua resposta.",
+"Uw antwoord kon niet worden geregistreerd.",
+"आपका उत्तर दर्ज नहीं हो सका।"
+],
+"Could not register this webhook.": [
+"No se pudo registrar este webhook.",
+"Impossible d'enregistrer ce webhook.",
+"Dieser Webhook konnte nicht registriert werden.",
+"Impossibile registrare questo webhook.",
+"Não foi possível registar este webhook.",
+"Deze webhook kon niet worden geregistreerd.",
+"यह वेबहुक पंजीकृत नहीं हो सका।"
+],
+"Could not remove these credentials.": [
+"No se pudieron quitar estas credenciales.",
+"Impossible de supprimer ces identifiants.",
+"Diese Zugangsdaten konnten nicht entfernt werden.",
+"Impossibile rimuovere queste credenziali.",
+"Não foi possível remover estas credenciais.",
+"Deze gegevens konden niet worden verwijderd.",
+"ये क्रेडेंशियल हटाए नहीं जा सके।"
+],
+"Could not reset your password. Please try again.": [
+"No se pudo restablecer tu contraseña. Inténtalo de nuevo.",
+"Impossible de réinitialiser votre mot de passe. Veuillez réessayer.",
+"Ihr Passwort konnte nicht zurückgesetzt werden. Bitte versuchen Sie es erneut.",
+"Impossibile reimpostare la password. Riprova.",
+"Não foi possível redefinir a sua palavra-passe. Tente novamente.",
+"Uw wachtwoord kon niet worden gereset. Probeer het opnieuw.",
+"आपका पासवर्ड रीसेट नहीं हो सका। कृपया दोबारा कोशिश करें।"
+],
+"Could not restore these products.": [
+"No se pudieron restaurar estos productos.",
+"Impossible de restaurer ces produits.",
+"Diese Produkte konnten nicht wiederhergestellt werden.",
+"Impossibile ripristinare questi prodotti.",
+"Não foi possível restaurar estes produtos.",
+"Deze producten konden niet worden hersteld.",
+"ये उत्पाद रीस्टोर नहीं हो सके।"
+],
+"Could not reverse this payment.": [
+"No se pudo revertir este pago.",
+"Impossible d'annuler ce paiement.",
+"Diese Zahlung konnte nicht storniert werden.",
+"Impossibile stornare questo pagamento.",
+"Não foi possível reverter este pagamento.",
+"Deze betaling kon niet worden teruggedraaid.",
+"यह भुगतान उलटा नहीं जा सका।"
+],
+"Could not save GST details.": [
+"No se pudieron guardar los datos de GST.",
+"Impossible d'enregistrer les informations GST.",
+"Die GST-Angaben konnten nicht gespeichert werden.",
+"Impossibile salvare i dati GST.",
+"Não foi possível guardar os dados de GST.",
+"De GST-gegevens konden niet worden opgeslagen.",
+"GST विवरण सहेजे नहीं जा सके।"
+],
+"Could not save company access.": [
+"No se pudo guardar el acceso a empresas.",
+"Impossible d'enregistrer l'accès aux sociétés.",
+"Der Zugriff auf Unternehmen konnte nicht gespeichert werden.",
+"Impossibile salvare l'accesso alle aziende.",
+"Não foi possível guardar o acesso às empresas.",
+"Toegang tot bedrijven kon niet worden opgeslagen.",
+"कंपनी एक्सेस सहेजा नहीं जा सका।"
+],
+"Could not save invoice branding.": [
+"No se pudo guardar la marca de facturas.",
+"Impossible d'enregistrer l'image de marque des factures.",
+"Das Rechnungsbranding konnte nicht gespeichert werden.",
+"Impossibile salvare la personalizzazione delle fatture.",
+"Não foi possível guardar a marca das faturas.",
+"De factuurbranding kon niet worden opgeslagen.",
+"इनवॉइस ब्रांडिंग सहेजी नहीं जा सकी।"
+],
+"Could not save invoice language.": [
+"No se pudo guardar el idioma de la factura.",
+"Impossible d'enregistrer la langue de la facture.",
+"Die Rechnungssprache konnte nicht gespeichert werden.",
+"Impossibile salvare la lingua della fattura.",
+"Não foi possível guardar o idioma da fatura.",
+"De factuurtaal kon niet worden opgeslagen.",
+"इनवॉइस भाषा सहेजी नहीं जा सकी।"
+],
+"Could not save these changes.": [
+"No se pudieron guardar estos cambios.",
+"Impossible d'enregistrer ces modifications.",
+"Diese Änderungen konnten nicht gespeichert werden.",
+"Impossibile salvare queste modifiche.",
+"Não foi possível guardar estas alterações.",
+"Deze wijzigingen konden niet worden opgeslagen.",
+"ये बदलाव सहेजे नहीं जा सके।"
+],
+"Could not save these credentials.": [
+"No se pudieron guardar estas credenciales.",
+"Impossible d'enregistrer ces identifiants.",
+"Diese Zugangsdaten konnten nicht gespeichert werden.",
+"Impossibile salvare queste credenziali.",
+"Não foi possível guardar estas credenciais.",
+"Deze gegevens konden niet worden opgeslagen.",
+"ये क्रेडेंशियल सहेजे नहीं जा सके।"
+],
+"Could not save these details.": [
+"No se pudieron guardar estos datos.",
+"Impossible d'enregistrer ces informations.",
+"Diese Angaben konnten nicht gespeichert werden.",
+"Impossibile salvare questi dati.",
+"Não foi possível guardar estes dados.",
+"Deze gegevens konden niet worden opgeslagen.",
+"ये विवरण सहेजे नहीं जा सके।"
+],
+"Could not save this e-Way Bill number.": [
+"No se pudo guardar este número de e-Way Bill.",
+"Impossible d'enregistrer ce numéro d'e-Way Bill.",
+"Diese e-Way-Bill-Nummer konnte nicht gespeichert werden.",
+"Impossibile salvare questo numero e-Way Bill.",
+"Não foi possível guardar este número de e-Way Bill.",
+"Dit e-Way Bill-nummer kon niet worden opgeslagen.",
+"यह e-Way Bill नंबर सहेजा नहीं जा सका।"
+],
+"Could not save this item.": [
+"No se pudo guardar este artículo.",
+"Impossible d'enregistrer cet article.",
+"Dieser Artikel konnte nicht gespeichert werden.",
+"Impossibile salvare questo articolo.",
+"Não foi possível guardar este artigo.",
+"Dit artikel kon niet worden opgeslagen.",
+"यह आइटम सहेजा नहीं जा सका।"
+],
+"Could not save this product.": [
+"No se pudo guardar este producto.",
+"Impossible d'enregistrer ce produit.",
+"Dieses Produkt konnte nicht gespeichert werden.",
+"Impossibile salvare questo prodotto.",
+"Não foi possível guardar este produto.",
+"Dit product kon niet worden opgeslagen.",
+"यह उत्पाद सहेजा नहीं जा सका।"
+],
+"Could not save this purchase.": [
+"No se pudo guardar esta compra.",
+"Impossible d'enregistrer cet achat.",
+"Dieser Einkauf konnte nicht gespeichert werden.",
+"Impossibile salvare questo acquisto.",
+"Não foi possível guardar esta compra.",
+"Deze inkoop kon niet worden opgeslagen.",
+"यह खरीद सहेजी नहीं जा सकी।"
+],
+"Could not save this tax rate.": [
+"No se pudo guardar este tipo impositivo.",
+"Impossible d'enregistrer ce taux de taxe.",
+"Dieser Steuersatz konnte nicht gespeichert werden.",
+"Impossibile salvare questa aliquota.",
+"Não foi possível guardar esta taxa de imposto.",
+"Dit belastingtarief kon niet worden opgeslagen.",
+"यह कर दर सहेजी नहीं जा सकी।"
+],
+"Could not save this threshold.": [
+"No se pudo guardar este umbral.",
+"Impossible d'enregistrer ce seuil.",
+"Dieser Schwellenwert konnte nicht gespeichert werden.",
+"Impossibile salvare questa soglia.",
+"Não foi possível guardar este limite.",
+"Deze drempel kon niet worden opgeslagen.",
+"यह सीमा सहेजी नहीं जा सकी।"
+],
+"Could not save.": [
+"No se pudo guardar.",
+"Impossible d'enregistrer.",
+"Speichern nicht möglich.",
+"Impossibile salvare.",
+"Não foi possível guardar.",
+"Opslaan mislukt.",
+"सहेजा नहीं जा सका।"
+],
+"Could not schedule this invoice.": [
+"No se pudo programar esta factura.",
+"Impossible de planifier cette facture.",
+"Diese Rechnung konnte nicht geplant werden.",
+"Impossibile pianificare questa fattura.",
+"Não foi possível agendar esta fatura.",
+"Deze factuur kon niet worden gepland.",
+"यह इनवॉइस शेड्यूल नहीं हो सका।"
+],
+"Could not send the link.": [
+"No se pudo enviar el enlace.",
+"Impossible d'envoyer le lien.",
+"Der Link konnte nicht gesendet werden.",
+"Impossibile inviare il link.",
+"Não foi possível enviar a ligação.",
+"De link kon niet worden verstuurd.",
+"लिंक भेजा नहीं जा सका।"
+],
+"Could not send the order.": [
+"No se pudo enviar el pedido.",
+"Impossible d'envoyer la commande.",
+"Die Bestellung konnte nicht gesendet werden.",
+"Impossibile inviare l'ordine.",
+"Não foi possível enviar a encomenda.",
+"De bestelling kon niet worden verzonden.",
+"ऑर्डर भेजा नहीं जा सका।"
+],
 "Could not share the PDF.": [
 "No se pudo compartir el PDF.",
 "Impossible de partager le PDF.",
@@ -1573,6 +2329,33 @@
 "Não foi possível compartilhar o PDF.",
 "De pdf kon niet worden gedeeld.",
 "PDF साझा नहीं हो सका।"
+],
+"Could not sync.": [
+"No se pudo sincronizar.",
+"Synchronisation impossible.",
+"Synchronisierung nicht möglich.",
+"Impossibile sincronizzare.",
+"Não foi possível sincronizar.",
+"Synchroniseren mislukt.",
+"सिंक नहीं हो सका।"
+],
+"Could not update the order.": [
+"No se pudo actualizar el pedido.",
+"Impossible de mettre à jour la commande.",
+"Die Bestellung konnte nicht aktualisiert werden.",
+"Impossibile aggiornare l'ordine.",
+"Não foi possível atualizar a encomenda.",
+"De bestelling kon niet worden bijgewerkt.",
+"ऑर्डर अपडेट नहीं हो सका।"
+],
+"Could not upload this file.": [
+"No se pudo subir este archivo.",
+"Impossible d'envoyer ce fichier.",
+"Diese Datei konnte nicht hochgeladen werden.",
+"Impossibile caricare questo file.",
+"Não foi possível enviar este ficheiro.",
+"Dit bestand kon niet worden geüpload.",
+"यह फ़ाइल अपलोड नहीं हो सकी।"
 ],
 "Couldn't check the e-Invoice status for this sale.": [
 "No se pudo comprobar el estado del e-Invoice de esta venta.",
@@ -1754,6 +2537,15 @@
 "Een offerte maken",
 "कोटेशन बनाएं"
 ],
+"Create company": [
+"Crear empresa",
+"Créer la société",
+"Unternehmen erstellen",
+"Crea azienda",
+"Criar empresa",
+"Bedrijf aanmaken",
+"कंपनी बनाएँ"
+],
 "Create incident": [
 "Crear incidencia",
 "Créer un incident",
@@ -1772,6 +2564,24 @@
 "Factuur maken",
 "चालान बनाएं"
 ],
+"Create key": [
+"Crear clave",
+"Créer la clé",
+"Schlüssel erstellen",
+"Crea chiave",
+"Criar chave",
+"Sleutel aanmaken",
+"की बनाएँ"
+],
+"Create purchase from this bill": [
+"Crear compra a partir de esta factura",
+"Créer l'achat à partir de cette facture",
+"Einkauf aus dieser Rechnung erstellen",
+"Crea acquisto da questa fattura",
+"Criar compra a partir desta fatura",
+"Inkoop aanmaken uit deze factuur",
+"इस बिल से खरीद बनाएँ"
+],
 "Create return or credit note": [
 "Crear devolución o nota de crédito",
 "Créer un retour ou un avoir",
@@ -1780,6 +2590,24 @@
 "Criar devolução ou nota de crédito",
 "Retour of creditnota aanmaken",
 "वापसी या क्रेडिट नोट बनाएं"
+],
+"Created from a scanned distributor bill.": [
+"Creado a partir de una factura de distribuidor escaneada.",
+"Créé à partir d'une facture de distributeur scannée.",
+"Aus einer gescannten Händlerrechnung erstellt.",
+"Creato da una fattura del distributore scansionata.",
+"Criado a partir de uma fatura de distribuidor digitalizada.",
+"Aangemaakt op basis van een gescande distributeursfactuur.",
+"स्कैन किए गए वितरक बिल से बनाया गया।"
+],
+"Created from an AI-parsed distributor bill.": [
+"Creado a partir de una factura de distribuidor analizada con IA.",
+"Créé à partir d'une facture de distributeur analysée par IA.",
+"Aus einer per KI ausgewerteten Händlerrechnung erstellt.",
+"Creato da una fattura del distributore analizzata con IA.",
+"Criado a partir de uma fatura de distribuidor analisada por IA.",
+"Aangemaakt op basis van een door AI verwerkte distributeursfactuur.",
+"AI से पार्स किए गए वितरक बिल से बनाया गया।"
 ],
 "Creates a copy on a schedule. Leave \"finalize automatically\" off to review each copy as a draft first.": [
 "Crea una copia según un calendario. Deja desactivado «finalizar automáticamente» para revisar primero cada copia como borrador.",
@@ -1825,6 +2653,15 @@
 "Moeda",
 "Valuta",
 "मुद्रा"
+],
+"Currency preference saved.": [
+"Preferencia de moneda guardada.",
+"Préférence de devise enregistrée.",
+"Währungseinstellung gespeichert.",
+"Preferenza valuta salvata.",
+"Preferência de moeda guardada.",
+"Valutavoorkeur opgeslagen.",
+"मुद्रा वरीयता सहेजी गई।"
 ],
 "Current": [
 "Corriente",
@@ -2042,6 +2879,15 @@
 "Afleveradres",
 "डिलीवरी का पता"
 ],
+"Deposited to": [
+"Ingresado en",
+"Déposé sur",
+"Eingezahlt auf",
+"Accreditato su",
+"Depositado em",
+"Gestort op",
+"जमा किया गया"
+],
 "Depreciated": [
 "Amortizado",
 "Amorti",
@@ -2213,6 +3059,15 @@
 "Pakket voor de accountant downloaden",
 "CA पैकेज डाउनलोड करें"
 ],
+"Download backup": [
+"Descargar copia de seguridad",
+"Télécharger la sauvegarde",
+"Sicherung herunterladen",
+"Scarica il backup",
+"Transferir cópia de segurança",
+"Back-up downloaden",
+"बैकअप डाउनलोड करें"
+],
 "Download the file for your bank": [
 "Descarga el archivo para tu banco",
 "Téléchargez le fichier pour votre banque",
@@ -2221,6 +3076,15 @@
 "Baixe o arquivo para o seu banco",
 "Download het bestand voor uw bank",
 "अपने बैंक के लिए फ़ाइल डाउनलोड करें"
+],
+"Draft sale": [
+"Venta en borrador",
+"Vente brouillon",
+"Verkaufsentwurf",
+"Vendita in bozza",
+"Venda em rascunho",
+"Conceptverkoop",
+"ड्राफ़्ट बिक्री"
 ],
 "Draw your signature (optional)": [
 "Dibuja tu firma (opcional)",
@@ -2294,6 +3158,15 @@
 "Pas aan als dit afwijkt van wat u echt met de distributeur heeft afgesproken",
 "यदि यह वितरक से वास्तव में तय की गई बात से अलग हो तो संपादित करें"
 ],
+"Edit product": [
+"Editar producto",
+"Modifier le produit",
+"Produkt bearbeiten",
+"Modifica prodotto",
+"Editar produto",
+"Product bewerken",
+"उत्पाद संपादित करें"
+],
 "Effective from": [
 "En vigor desde",
 "En vigueur à partir du",
@@ -2348,6 +3221,15 @@
 "E-mail is niet ingesteld op deze server. Een beheerder moet eerst SMTP_HOST (en SMTP_FROM) instellen.",
 "इस सर्वर पर ईमेल सेट नहीं है। एडमिन को पहले SMTP_HOST (और SMTP_FROM) सेट करना होगा।"
 ],
+"Email is required": [
+"El correo es obligatorio",
+"L'e-mail est obligatoire",
+"E-Mail ist erforderlich",
+"L'e-mail è obbligatoria",
+"O e-mail é obrigatório",
+"E-mail is verplicht",
+"ईमेल आवश्यक है"
+],
 "Email me a link": [
 "Enviarme un enlace por correo",
 "M'envoyer un lien par e-mail",
@@ -2392,6 +3274,15 @@
 "URL do endpoint",
 "Eindpunt-URL",
 "एंडपॉइंट URL"
+],
+"Enter a valid email address": [
+"Introduce un correo válido",
+"Saisissez une adresse e-mail valide",
+"Geben Sie eine gültige E-Mail-Adresse ein",
+"Inserisci un indirizzo e-mail valido",
+"Introduza um e-mail válido",
+"Voer een geldig e-mailadres in",
+"मान्य ईमेल पता दर्ज करें"
 ],
 "Enter the email address we have for you and we will send a one-time sign-in link. There is no password to remember.": [
 "Introduce el correo electrónico que tenemos de ti y te enviaremos un enlace de acceso de un solo uso. No hay contraseña que recordar.",
@@ -2482,6 +3373,15 @@
 "A cada (dias)",
 "Elke (dagen)",
 "हर (दिन)"
+],
+"Every company checked — this member sees all of them, including any company added later.": [
+"Todas las empresas marcadas: este miembro las ve todas, incluida cualquier empresa añadida más tarde.",
+"Toutes les sociétés cochées — ce membre les voit toutes, y compris celles ajoutées plus tard.",
+"Alle Unternehmen angehakt – dieses Mitglied sieht alle, auch später hinzugefügte.",
+"Tutte le aziende selezionate: questo membro le vede tutte, comprese quelle aggiunte in seguito.",
+"Todas as empresas selecionadas — este membro vê todas, incluindo as adicionadas mais tarde.",
+"Alle bedrijven aangevinkt — dit lid ziet ze allemaal, ook bedrijven die later worden toegevoegd.",
+"सभी कंपनियाँ चुनी गई हैं — यह सदस्य सभी देखता है, बाद में जोड़ी गई कंपनी भी।"
 ],
 "Every line is matched or ignored.": [
 "Cada línea está conciliada o ignorada.",
@@ -2618,6 +3518,15 @@
 "Buitendienst",
 "फ़ील्ड सेवा"
 ],
+"File is too large — please use one under 8MB.": [
+"El archivo es demasiado grande: usa uno de menos de 8 MB.",
+"Fichier trop volumineux — utilisez-en un de moins de 8 Mo.",
+"Datei zu groß – bitte eine Datei unter 8 MB verwenden.",
+"File troppo grande: usane uno sotto gli 8 MB.",
+"Ficheiro demasiado grande — use um com menos de 8 MB.",
+"Bestand te groot — gebruik er een onder 8 MB.",
+"फ़ाइल बहुत बड़ी है — कृपया 8 MB से छोटी फ़ाइल उपयोग करें।"
+],
 "Files for your accountant": [
 "Archivos para tu gestoría",
 "Fichiers pour votre comptable",
@@ -2699,6 +3608,15 @@
 "Vaste activa",
 "अचल संपत्तियाँ"
 ],
+"Fixed it — retry now": [
+"Ya está corregido: reintentar ahora",
+"Corrigé — réessayer maintenant",
+"Behoben – jetzt erneut versuchen",
+"Corretto — riprova ora",
+"Corrigido — tentar agora",
+"Opgelost — nu opnieuw proberen",
+"ठीक कर दिया — अभी दोबारा कोशिश करें"
+],
 "Follow-ups": [
 "Seguimientos",
 "Relances",
@@ -2716,6 +3634,15 @@
 "Acompanhamentos a fazer",
 "Opvolgingen te doen",
 "करने योग्य फ़ॉलो-अप"
+],
+"Former user": [
+"Antiguo usuario",
+"Ancien utilisateur",
+"Ehemaliger Benutzer",
+"Ex utente",
+"Antigo utilizador",
+"Voormalige gebruiker",
+"पूर्व उपयोगकर्ता"
 ],
 "Full name": [
 "Nombre completo",
@@ -2924,6 +3851,15 @@
 "Verbergen",
 "छिपाएं"
 ],
+"Hide password": [
+"Ocultar contraseña",
+"Masquer le mot de passe",
+"Passwort verbergen",
+"Nascondi password",
+"Ocultar palavra-passe",
+"Wachtwoord verbergen",
+"पासवर्ड छिपाएँ"
+],
 "Hides CRM, Service, Accounting, SEPA and Integrations from the menu so billing, items, parties and reports stay in front. Turn it off to see everything again.": [
 "Oculta CRM, Servicio técnico, Contabilidad, SEPA e Integraciones del menú para que facturación, artículos, contactos e informes queden al frente. Desactívalo para verlo todo de nuevo.",
 "Masque CRM, Service, Comptabilité, SEPA et Intégrations du menu pour garder la facturation, les articles, les contacts et les rapports au premier plan. Désactivez pour tout revoir.",
@@ -3049,6 +3985,15 @@
 "Importar da IA",
 "Importeren uit AI",
 "AI से आयात करें"
+],
+"Import from CSV/Excel": [
+"Importar desde CSV/Excel",
+"Importer depuis CSV/Excel",
+"Aus CSV/Excel importieren",
+"Importa da CSV/Excel",
+"Importar de CSV/Excel",
+"Importeren uit CSV/Excel",
+"CSV/Excel से आयात करें"
 ],
 "Import from an AI chat tool": [
 "Importar desde una herramienta de chat con IA",
@@ -3581,6 +4526,24 @@
 "Laden…",
 "लोड हो रहा है…"
 ],
+"Location was not shared.": [
+"No se compartió la ubicación.",
+"La position n'a pas été partagée.",
+"Der Standort wurde nicht geteilt.",
+"La posizione non è stata condivisa.",
+"A localização não foi partilhada.",
+"De locatie is niet gedeeld.",
+"स्थान साझा नहीं किया गया।"
+],
+"Logo image is too large — please use a file under 2MB.": [
+"La imagen del logotipo es demasiado grande: usa un archivo de menos de 2 MB.",
+"L'image du logo est trop volumineuse — utilisez un fichier de moins de 2 Mo.",
+"Das Logobild ist zu groß – bitte eine Datei unter 2 MB verwenden.",
+"L'immagine del logo è troppo grande: usa un file sotto i 2 MB.",
+"A imagem do logótipo é demasiado grande — use um ficheiro com menos de 2 MB.",
+"De logoafbeelding is te groot — gebruik een bestand onder 2 MB.",
+"लोगो छवि बहुत बड़ी है — कृपया 2 MB से छोटी फ़ाइल उपयोग करें।"
+],
 "Look up a rate by HSN/SAC code": [
 "Buscar un tipo por código HSN/SAC",
 "Rechercher un taux par code HSN/SAC",
@@ -3625,6 +4588,15 @@
 "Planos de manutenção",
 "Onderhoudsplannen",
 "रखरखाव योजनाएँ"
+],
+"Make this a customer": [
+"Convertir en cliente",
+"En faire un client",
+"Zum Kunden machen",
+"Rendi cliente",
+"Tornar cliente",
+"Maak er een klant van",
+"इसे ग्राहक बनाएँ"
 ],
 "Mandate reference (optional)": [
 "Referencia del mandato (opcional)",
@@ -3815,6 +4787,15 @@
 "Naam",
 "नाम"
 ],
+"Name is required": [
+"El nombre es obligatorio",
+"Le nom est obligatoire",
+"Name ist erforderlich",
+"Il nome è obbligatorio",
+"O nome é obrigatório",
+"Naam is verplicht",
+"नाम आवश्यक है"
+],
 "Name on the collection": [
 "Nombre en el cobro",
 "Nom sur l'encaissement",
@@ -3923,6 +4904,15 @@
 "Nieuw wachtwoord",
 "नया पासवर्ड"
 ],
+"New product": [
+"Nuevo producto",
+"Nouveau produit",
+"Neues Produkt",
+"Nuovo prodotto",
+"Novo produto",
+"Nieuw product",
+"नया उत्पाद"
+],
 "New purchase": [
 "Nueva compra",
 "Nouvel achat",
@@ -4021,6 +5011,15 @@
 "Ainda não há chaves de API.",
 "Nog geen API-sleutels.",
 "अभी कोई API कुंजी नहीं।"
+],
+"No GSTIN on file — add one below to place this contact's state for GST purposes.": [
+"No hay GSTIN registrado: añade uno abajo para fijar el estado de este contacto a efectos de GST.",
+"Aucun GSTIN enregistré — ajoutez-en un ci-dessous pour situer l'État de ce contact aux fins de la GST.",
+"Keine GSTIN hinterlegt – fügen Sie unten eine hinzu, um den Bundesstaat dieses Kontakts für die GST zu bestimmen.",
+"Nessun GSTIN registrato: aggiungine uno sotto per stabilire lo stato di questo contatto ai fini GST.",
+"Sem GSTIN registado — adicione um abaixo para definir o estado deste contacto para efeitos de GST.",
+"Geen GSTIN bekend — voeg hieronder een toe om de deelstaat van dit contact voor GST te bepalen.",
+"कोई GSTIN दर्ज नहीं है — GST के लिए इस संपर्क का राज्य तय करने हेतु नीचे एक जोड़ें।"
 ],
 "No addresses saved yet.": [
 "Aún no hay direcciones guardadas.",
@@ -4292,6 +5291,15 @@
 "Nog geen taken voor deze dag.",
 "इस दिन के लिए अभी कोई कार्य नहीं।"
 ],
+"No tax ID on file — add one below to invoice this contact as a business (needed for EU cross-border sales without VAT).": [
+"No hay ID fiscal registrado: añade uno abajo para facturar a este contacto como empresa (necesario para ventas transfronterizas en la UE sin IVA).",
+"Aucun numéro fiscal enregistré — ajoutez-en un ci-dessous pour facturer ce contact comme entreprise (nécessaire pour les ventes intracommunautaires sans TVA).",
+"Keine Steuer-ID hinterlegt – fügen Sie unten eine hinzu, um diesen Kontakt als Unternehmen zu fakturieren (nötig für grenzüberschreitende EU-Verkäufe ohne MwSt.).",
+"Nessun ID fiscale registrato: aggiungine uno sotto per fatturare questo contatto come azienda (necessario per vendite intra-UE senza IVA).",
+"Sem ID fiscal registado — adicione um abaixo para faturar este contacto como empresa (necessário para vendas intracomunitárias sem IVA).",
+"Geen belasting-ID bekend — voeg hieronder een toe om dit contact als bedrijf te factureren (nodig voor grensoverschrijdende EU-verkoop zonder btw).",
+"कोई कर आईडी दर्ज नहीं है — इस संपर्क को व्यवसाय के रूप में इनवॉइस करने हेतु नीचे एक जोड़ें (VAT के बिना EU सीमा-पार बिक्री के लिए ज़रूरी)।"
+],
 "No transactions yet.": [
 "Aún no hay transacciones.",
 "Aucune transaction pour le moment.",
@@ -4327,6 +5335,15 @@
 "Ainda não há armazéns nesta filial.",
 "Nog geen magazijnen in dit filiaal.",
 "इस शाखा में अभी कोई गोदाम नहीं।"
+],
+"No way to reach them yet; add a phone or email": [
+"Aún no hay forma de contactarles; añade un teléfono o correo",
+"Aucun moyen de les joindre pour l'instant ; ajoutez un téléphone ou un e-mail",
+"Noch keine Kontaktmöglichkeit; Telefon oder E-Mail hinzufügen",
+"Ancora nessun modo di contattarli; aggiungi telefono o e-mail",
+"Ainda sem forma de os contactar; adicione telefone ou e-mail",
+"Nog geen manier om contact op te nemen; voeg telefoon of e-mail toe",
+"अभी संपर्क का कोई तरीका नहीं; फ़ोन या ईमेल जोड़ें"
 ],
 "No webhooks registered yet.": [
 "Aún no hay webhooks registrados.",
@@ -4697,6 +5714,15 @@
 "Openstaande vorderingen vs. schulden",
 "बकाया प्राप्य बनाम देय"
 ],
+"Over 90 days": [
+"Más de 90 días",
+"Plus de 90 jours",
+"Über 90 Tage",
+"Oltre 90 giorni",
+"Mais de 90 dias",
+"Meer dan 90 dagen",
+"90 दिनों से अधिक"
+],
 "Overdue reminders": [
 "Recordatorios de vencidos",
 "Rappels d'échéances dépassées",
@@ -4705,6 +5731,15 @@
 "Lembretes de vencidos",
 "Herinneringen voor achterstallige betalingen",
 "अतिदेय अनुस्मारक"
+],
+"Overriding the national default.": [
+"Sustituye el valor nacional predeterminado.",
+"Remplace la valeur nationale par défaut.",
+"Überschreibt den nationalen Standardwert.",
+"Sostituisce il valore nazionale predefinito.",
+"Substitui o valor nacional predefinido.",
+"Overschrijft de nationale standaard.",
+"राष्ट्रीय डिफ़ॉल्ट को बदल रहा है।"
 ],
 "Owner": [
 "Responsable",
@@ -4733,6 +5768,15 @@
 "Betaald",
 "भुगतान किया"
 ],
+"Paid from": [
+"Pagado desde",
+"Payé depuis",
+"Bezahlt von",
+"Pagato da",
+"Pago de",
+"Betaald van",
+"से भुगतान"
+],
 "Paid in full": [
 "Pagado por completo",
 "Payé intégralement",
@@ -4760,6 +5804,15 @@
 "Wachtwoord",
 "पासवर्ड"
 ],
+"Passwords do not match": [
+"Las contraseñas no coinciden",
+"Les mots de passe ne correspondent pas",
+"Passwörter stimmen nicht überein",
+"Le password non coincidono",
+"As palavras-passe não coincidem",
+"Wachtwoorden komen niet overeen",
+"पासवर्ड मेल नहीं खाते"
+],
 "Passwords don't match.": [
 "Las contraseñas no coinciden.",
 "Les mots de passe ne correspondent pas.",
@@ -4777,6 +5830,15 @@
 "Passou do fechamento previsto",
 "Verwachte afsluiting verstreken",
 "अपेक्षित समापन से आगे"
+],
+"Past its expected close date": [
+"Pasada su fecha de cierre prevista",
+"Date de clôture prévue dépassée",
+"Erwartetes Abschlussdatum überschritten",
+"Oltre la data di chiusura prevista",
+"Passou a data de fecho prevista",
+"Verwachte sluitingsdatum verstreken",
+"अपेक्षित समापन तिथि निकल चुकी"
 ],
 "Past purchase bills": [
 "Facturas de compra anteriores",
@@ -4840,6 +5902,24 @@
 "A pagar",
 "Te betalen",
 "देय"
+],
+"Payment made": [
+"Pago realizado",
+"Paiement effectué",
+"Zahlung geleistet",
+"Pagamento effettuato",
+"Pagamento efetuado",
+"Betaling gedaan",
+"भुगतान किया गया"
+],
+"Payment received": [
+"Pago recibido",
+"Paiement reçu",
+"Zahlung erhalten",
+"Pagamento ricevuto",
+"Pagamento recebido",
+"Betaling ontvangen",
+"भुगतान प्राप्त"
 ],
 "Period end": [
 "Fin del periodo",
@@ -4931,6 +6011,33 @@
 "Een bezoek plannen",
 "दौरे की योजना बनाएं"
 ],
+"Please attach a PNG, JPEG, WEBP, or PDF file.": [
+"Adjunta un archivo PNG, JPEG, WEBP o PDF.",
+"Joignez un fichier PNG, JPEG, WEBP ou PDF.",
+"Bitte hängen Sie eine PNG-, JPEG-, WEBP- oder PDF-Datei an.",
+"Allega un file PNG, JPEG, WEBP o PDF.",
+"Anexe um ficheiro PNG, JPEG, WEBP ou PDF.",
+"Voeg een PNG-, JPEG-, WEBP- of pdf-bestand toe.",
+"कृपया PNG, JPEG, WEBP या PDF फ़ाइल संलग्न करें।"
+],
+"Please choose a .csv, .xlsx or Tally .xml file.": [
+"Elige un archivo .csv, .xlsx o .xml de Tally.",
+"Choisissez un fichier .csv, .xlsx ou .xml Tally.",
+"Bitte wählen Sie eine .csv-, .xlsx- oder Tally-.xml-Datei.",
+"Scegli un file .csv, .xlsx o .xml di Tally.",
+"Escolha um ficheiro .csv, .xlsx ou .xml do Tally.",
+"Kies een .csv-, .xlsx- of Tally .xml-bestand.",
+"कृपया .csv, .xlsx या Tally .xml फ़ाइल चुनें।"
+],
+"Postal code": [
+"Código postal",
+"Code postal",
+"Postleitzahl",
+"CAP",
+"Código postal",
+"Postcode",
+"पिन कोड"
+],
 "PostgreSQL version": [
 "Versión de PostgreSQL",
 "Version de PostgreSQL",
@@ -4939,6 +6046,15 @@
 "Versão do PostgreSQL",
 "PostgreSQL-versie",
 "PostgreSQL संस्करण"
+],
+"Preparing backup…": [
+"Preparando la copia…",
+"Préparation de la sauvegarde…",
+"Sicherung wird vorbereitet…",
+"Preparazione del backup…",
+"A preparar a cópia…",
+"Back-up voorbereiden…",
+"बैकअप तैयार हो रहा है…"
 ],
 "Present": [
 "Presente",
@@ -5264,6 +6380,15 @@
 "Betaling registreren",
 "भुगतान दर्ज करें"
 ],
+"Record adjustment": [
+"Registrar ajuste",
+"Enregistrer l'ajustement",
+"Anpassung erfassen",
+"Registra rettifica",
+"Registar ajuste",
+"Correctie registreren",
+"समायोजन दर्ज करें"
+],
 "Record payment": [
 "Registrar pago",
 "Enregistrer le paiement",
@@ -5326,6 +6451,15 @@
 "Referência (opcional)",
 "Referentie (optioneel)",
 "संदर्भ (वैकल्पिक)"
+],
+"Register webhook": [
+"Registrar webhook",
+"Enregistrer le webhook",
+"Webhook registrieren",
+"Registra webhook",
+"Registar webhook",
+"Webhook registreren",
+"वेबहुक पंजीकृत करें"
 ],
 "Registration": [
 "Matrícula",
@@ -5399,6 +6533,15 @@
 "Voorraad verwijderen (hertelling)",
 "स्टॉक घटाएं (पुनर्गणना)"
 ],
+"Remove — go back to mock": [
+"Quitar: volver al simulado",
+"Supprimer — revenir au mode factice",
+"Entfernen – zurück zum Testmodus",
+"Rimuovi: torna al simulato",
+"Remover — voltar ao simulado",
+"Verwijderen — terug naar test",
+"हटाएँ — नकली मोड पर लौटें"
+],
 "Repeat": [
 "Repetir",
 "Répéter",
@@ -5453,6 +6596,15 @@
 "Rapporten verschijnen hier zodra u leads heeft.",
 "लीड आने पर रिपोर्ट यहाँ दिखेंगी।"
 ],
+"Reset password": [
+"Restablecer contraseña",
+"Réinitialiser le mot de passe",
+"Passwort zurücksetzen",
+"Reimposta password",
+"Redefinir palavra-passe",
+"Wachtwoord resetten",
+"पासवर्ड रीसेट करें"
+],
 "Reset your password": [
 "Restablece tu contraseña",
 "Réinitialisez votre mot de passe",
@@ -5480,6 +6632,15 @@
 "Herstel voltooid. Log opnieuw in om te controleren of alles klopt.",
 "पुनर्स्थापना पूर्ण। सब ठीक है, यह देखने के लिए फिर से साइन इन करें।"
 ],
+"Restore failed.": [
+"Falló la restauración.",
+"La restauration a échoué.",
+"Wiederherstellung fehlgeschlagen.",
+"Ripristino non riuscito.",
+"O restauro falhou.",
+"Herstellen mislukt.",
+"रीस्टोर विफल रहा।"
+],
 "Restore from a backup": [
 "Restaurar desde una copia de seguridad",
 "Restaurer depuis une sauvegarde",
@@ -5488,6 +6649,24 @@
 "Restaurar a partir de uma cópia de segurança",
 "Herstellen vanuit een back-up",
 "बैकअप से रीस्टोर करें"
+],
+"Restore now — this cannot be undone": [
+"Restaurar ahora: no se puede deshacer",
+"Restaurer maintenant — irréversible",
+"Jetzt wiederherstellen – nicht rückgängig zu machen",
+"Ripristina ora: non si può annullare",
+"Restaurar agora — não pode ser desfeito",
+"Nu herstellen — kan niet ongedaan worden gemaakt",
+"अभी रीस्टोर करें — इसे वापस नहीं किया जा सकता"
+],
+"Restricted to the checked companies only.": [
+"Limitado solo a las empresas marcadas.",
+"Limité aux seules sociétés cochées.",
+"Nur auf die angehakten Unternehmen beschränkt.",
+"Limitato alle sole aziende selezionate.",
+"Limitado apenas às empresas selecionadas.",
+"Beperkt tot alleen de aangevinkte bedrijven.",
+"केवल चुनी गई कंपनियों तक सीमित।"
 ],
 "Result": [
 "Resultado",
@@ -5506,6 +6685,24 @@
 "Tentar novamente",
 "Opnieuw proberen",
 "फिर कोशिश करें"
+],
+"Retry failed.": [
+"El reintento falló.",
+"La nouvelle tentative a échoué.",
+"Der erneute Versuch ist fehlgeschlagen.",
+"Il nuovo tentativo non è riuscito.",
+"A nova tentativa falhou.",
+"Opnieuw proberen is mislukt.",
+"दोबारा कोशिश विफल रही।"
+],
+"Retry now": [
+"Reintentar ahora",
+"Réessayer maintenant",
+"Jetzt erneut versuchen",
+"Riprova ora",
+"Tentar novamente agora",
+"Nu opnieuw proberen",
+"अभी दोबारा कोशिश करें"
 ],
 "Return / credit note": [
 "Devolución / nota de crédito",
@@ -5696,6 +6893,15 @@
 "Opslaan",
 "सहेजें"
 ],
+"Save GST details": [
+"Guardar datos de GST",
+"Enregistrer les informations GST",
+"GST-Angaben speichern",
+"Salva dati GST",
+"Guardar dados de GST",
+"GST-gegevens opslaan",
+"GST विवरण सहेजें"
+],
 "Save as draft": [
 "Guardar como borrador",
 "Enregistrer en brouillon",
@@ -5704,6 +6910,24 @@
 "Salvar como rascunho",
 "Opslaan als concept",
 "ड्राफ़्ट के रूप में सहेजें"
+],
+"Save changes": [
+"Guardar cambios",
+"Enregistrer les modifications",
+"Änderungen speichern",
+"Salva modifiche",
+"Guardar alterações",
+"Wijzigingen opslaan",
+"बदलाव सहेजें"
+],
+"Save credentials": [
+"Guardar credenciales",
+"Enregistrer les identifiants",
+"Zugangsdaten speichern",
+"Salva credenziali",
+"Guardar credenciais",
+"Gegevens opslaan",
+"क्रेडेंशियल सहेजें"
 ],
 "Save details": [
 "Guardar detalles",
@@ -5723,6 +6947,24 @@
 "e-Way Bill-nummer opslaan",
 "e-Way Bill संख्या सहेजें"
 ],
+"Save invoice branding": [
+"Guardar marca de facturas",
+"Enregistrer l'image de marque des factures",
+"Rechnungsbranding speichern",
+"Salva personalizzazione fatture",
+"Guardar marca das faturas",
+"Factuurbranding opslaan",
+"इनवॉइस ब्रांडिंग सहेजें"
+],
+"Save item": [
+"Guardar artículo",
+"Enregistrer l'article",
+"Artikel speichern",
+"Salva articolo",
+"Guardar artigo",
+"Artikel opslaan",
+"आइटम सहेजें"
+],
 "Save product": [
 "Guardar producto",
 "Enregistrer le produit",
@@ -5731,6 +6973,15 @@
 "Salvar produto",
 "Product opslaan",
 "उत्पाद सहेजें"
+],
+"Save purchase": [
+"Guardar compra",
+"Enregistrer l'achat",
+"Einkauf speichern",
+"Salva acquisto",
+"Guardar compra",
+"Inkoop opslaan",
+"खरीद सहेजें"
 ],
 "Save rate": [
 "Guardar tipo",
@@ -5758,6 +7009,15 @@
 "Salvo.",
 "Opgeslagen.",
 "सहेजा गया।"
+],
+"Scan distributor bill": [
+"Escanear factura del distribuidor",
+"Scanner la facture du distributeur",
+"Händlerrechnung scannen",
+"Scansiona fattura del distributore",
+"Digitalizar fatura do distribuidor",
+"Distributeursfactuur scannen",
+"वितरक बिल स्कैन करें"
 ],
 "Scan or type it here": [
 "Escanéalo o escríbelo aquí",
@@ -5867,6 +7127,15 @@
 "Producten zoeken…",
 "उत्पाद खोजें…"
 ],
+"Secret key": [
+"Clave secreta",
+"Clé secrète",
+"Geheimer Schlüssel",
+"Chiave segreta",
+"Chave secreta",
+"Geheime sleutel",
+"सीक्रेट की"
+],
 "Select": [
 "Seleccionar",
 "Sélectionner",
@@ -5929,6 +7198,15 @@
 "Enviar após o vencimento em (dias)",
 "Versturen na de vervaldatum met (dagen)",
 "देय तिथि के बाद भेजें (दिन)"
+],
+"Send reset link": [
+"Enviar enlace de restablecimiento",
+"Envoyer le lien de réinitialisation",
+"Link zum Zurücksetzen senden",
+"Invia link di reimpostazione",
+"Enviar ligação de redefinição",
+"Resetlink versturen",
+"रीसेट लिंक भेजें"
 ],
 "Sent to": [
 "Enviado a",
@@ -6010,6 +7288,15 @@
 "Progresso da configuração",
 "Voortgang van de installatie",
 "सेटअप प्रगति"
+],
+"Share PDF": [
+"Compartir PDF",
+"Partager le PDF",
+"PDF teilen",
+"Condividi PDF",
+"Partilhar PDF",
+"Pdf delen",
+"PDF साझा करें"
 ],
 "Share links": [
 "Enlaces para compartir",
@@ -6100,6 +7387,15 @@
 "Mostrar no mapa",
 "Op kaart tonen",
 "मानचित्र पर दिखाएं"
+],
+"Show password": [
+"Mostrar contraseña",
+"Afficher le mot de passe",
+"Passwort anzeigen",
+"Mostra password",
+"Mostrar palavra-passe",
+"Wachtwoord tonen",
+"पासवर्ड दिखाएँ"
 ],
 "Shown on every printed invoice, quotation, and receipt.": [
 "Se muestra en todas las facturas, presupuestos y recibos impresos.",
@@ -6281,6 +7577,33 @@
 "Er is iets misgegaan",
 "कुछ गड़बड़ हो गई"
 ],
+"Something went wrong.": [
+"Algo salió mal.",
+"Une erreur s'est produite.",
+"Etwas ist schiefgelaufen.",
+"Qualcosa è andato storto.",
+"Algo correu mal.",
+"Er is iets misgegaan.",
+"कुछ गड़बड़ हो गई।"
+],
+"Something went wrong. Please try again.": [
+"Algo salió mal. Inténtalo de nuevo.",
+"Une erreur s'est produite. Veuillez réessayer.",
+"Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+"Qualcosa è andato storto. Riprova.",
+"Algo correu mal. Tente novamente.",
+"Er is iets misgegaan. Probeer het opnieuw.",
+"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।"
+],
+"Something went wrong. Try again.": [
+"Algo salió mal. Inténtalo de nuevo.",
+"Une erreur s'est produite. Réessayez.",
+"Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+"Qualcosa è andato storto. Riprova.",
+"Algo correu mal. Tente novamente.",
+"Er is iets misgegaan. Probeer het opnieuw.",
+"कुछ गड़बड़ हो गई। दोबारा कोशिश करें।"
+],
 "Source": [
 "Origen",
 "Source",
@@ -6334,6 +7657,15 @@
 "Estado",
 "Staat",
 "राज्य"
+],
+"State / region": [
+"Estado / región",
+"État / région",
+"Bundesland / Region",
+"Stato / regione",
+"Estado / região",
+"Staat / regio",
+"राज्य / क्षेत्र"
 ],
 "Statement file (CSV)": [
 "Archivo del extracto (CSV)",
@@ -6452,6 +7784,15 @@
 "Taken",
 "कार्य"
 ],
+"Tax ID": [
+"NIF / ID fiscal",
+"Numéro fiscal",
+"Steuer-ID",
+"Partita IVA / ID fiscale",
+"NIF / ID fiscal",
+"Btw-/belasting-ID",
+"कर आईडी"
+],
 "Tax rate (GST %)": [
 "Tipo de IVA (%)",
 "Taux de TVA (%)",
@@ -6469,6 +7810,15 @@
 "Taxas de imposto",
 "Belastingtarieven",
 "कर दरें"
+],
+"Tax registration": [
+"Registro fiscal",
+"Immatriculation fiscale",
+"Steuerregistrierung",
+"Registrazione fiscale",
+"Registo fiscal",
+"Belastingregistratie",
+"कर पंजीकरण"
 ],
 "Tax-rate summary": [
 "Resumen por tipo impositivo",
@@ -6506,6 +7856,15 @@
 "Die deal kon niet worden verplaatst en bleef waar hij was.",
 "वह सौदा हिलाया नहीं जा सका, इसलिए वहीं रहा।"
 ],
+"That file is over 4 MB. Export a shorter date range.": [
+"Ese archivo supera los 4 MB. Exporta un intervalo de fechas más corto.",
+"Ce fichier dépasse 4 Mo. Exportez une période plus courte.",
+"Die Datei ist größer als 4 MB. Exportieren Sie einen kürzeren Zeitraum.",
+"Il file supera i 4 MB. Esporta un intervallo di date più breve.",
+"Esse ficheiro excede 4 MB. Exporte um intervalo de datas mais curto.",
+"Dat bestand is groter dan 4 MB. Exporteer een kortere periode.",
+"वह फ़ाइल 4 MB से बड़ी है। छोटी तारीख़ सीमा निर्यात करें।"
+],
 "That link has expired or was already used. Ask for a new one.": [
 "Ese enlace ha caducado o ya se usó. Pide uno nuevo.",
 "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
@@ -6533,6 +7892,24 @@
 "Het artikel komt fysiek terug — de voorraad stijgt weer.",
 "आइटम भौतिक रूप से वापस आ रहा है — स्टॉक बढ़ जाता है।"
 ],
+"The pipeline": [
+"El embudo",
+"Le pipeline",
+"Die Pipeline",
+"La pipeline",
+"O funil",
+"De pipeline",
+"पाइपलाइन"
+],
+"This browser cannot share a location.": [
+"Este navegador no puede compartir la ubicación.",
+"Ce navigateur ne peut pas partager la position.",
+"Dieser Browser kann keinen Standort teilen.",
+"Questo browser non può condividere la posizione.",
+"Este navegador não pode partilhar a localização.",
+"Deze browser kan geen locatie delen.",
+"यह ब्राउज़र स्थान साझा नहीं कर सकता।"
+],
 "This link cannot be used": [
 "No se puede usar este enlace",
 "Ce lien ne peut pas être utilisé",
@@ -6550,6 +7927,15 @@
 "Esta página teve um erro inesperado. Recarregar costuma resolver — os seus dados estão seguros, só a apresentação foi afetada.",
 "Deze pagina kreeg een onverwachte fout. Opnieuw laden lost dit meestal op — uw gegevens zijn veilig, alleen de weergave was getroffen.",
 "इस पेज पर अनपेक्षित त्रुटि आई। रीलोड करने से आमतौर पर ठीक हो जाता है — आपका डेटा सुरक्षित है, केवल डिस्प्ले प्रभावित हुआ।"
+],
+"This period": [
+"Este periodo",
+"Cette période",
+"Dieser Zeitraum",
+"Questo periodo",
+"Este período",
+"Deze periode",
+"यह अवधि"
 ],
 "This shop does not exist or is closed.": [
 "Esta tienda no existe o está cerrada.",
@@ -6821,6 +8207,15 @@
 "Alleen onbetaald",
 "केवल अवैतनिक"
 ],
+"Upload logo": [
+"Subir logotipo",
+"Téléverser le logo",
+"Logo hochladen",
+"Carica logo",
+"Carregar logótipo",
+"Logo uploaden",
+"लोगो अपलोड करें"
+],
 "Upload that file below.": [
 "Sube ese archivo abajo.",
 "Envoyez ce fichier ci-dessous.",
@@ -6838,6 +8233,15 @@
 "Usar um novo em vez disso",
 "Gebruik in plaats daarvan een nieuwe",
 "इसकी जगह नया उपयोग करें"
+],
+"Use at least 12 characters": [
+"Usa al menos 12 caracteres",
+"Utilisez au moins 12 caractères",
+"Mindestens 12 Zeichen verwenden",
+"Usa almeno 12 caratteri",
+"Use pelo menos 12 caracteres",
+"Gebruik minstens 12 tekens",
+"कम से कम 12 अक्षर रखें"
 ],
 "Use my location for the site": [
 "Usar mi ubicación para el sitio",

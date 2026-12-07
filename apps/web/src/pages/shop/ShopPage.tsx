@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -83,7 +84,7 @@ export function ShopPage({ slug }: { slug: string }) {
             </div>
             <div className={ui.field}><label htmlFor="o-notes">{t("shop.notesOptional")}</label><input id="o-notes" className={ui.input} maxLength={1000} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></div>
             <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={order.isPending || f.name.trim().length < 2 || !f.email.includes("@")}>{order.isPending ? "Sending…" : "Send the order"}</button></div>
-            {order.isError ? <p role="alert">{order.error instanceof ApiError ? order.error.message : "Could not send the order."}</p> : null}
+            {order.isError ? <p role="alert">{order.error instanceof ApiError ? order.error.message : i18n.t("msgs.shopPage.couldNotSendTheOrder")}</p> : null}
           </form>
         </section>
       ) : null}

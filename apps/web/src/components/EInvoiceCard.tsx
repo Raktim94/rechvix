@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import ui from "./ui.module.css";
 import { api, ApiError } from "../lib/api-client";
@@ -151,12 +152,12 @@ export function EInvoiceCard({ documentId }: { documentId: string }) {
         {record.ErrorMessage ? <p className={styles.detail}>{record.ErrorMessage}</p> : null}
         <div className={ui.formActions}>
           <button type="button" className={ui.btnSecondary} disabled={retry.isPending} onClick={() => retry.mutate()}>
-            {retry.isPending ? "Retrying…" : isFinal ? "Fixed it — retry now" : "Retry now"}
+            {retry.isPending ? "Retrying…" : isFinal ? i18n.t("msgs.eInvoiceCard.fixedItRetryNow") : i18n.t("msgs.eInvoiceCard.retryNow")}
           </button>
         </div>
         {retry.isError ? (
           <p className={styles.errorText} role="alert">
-            {retry.error instanceof ApiError ? retry.error.message : "Retry failed."}
+            {retry.error instanceof ApiError ? retry.error.message : i18n.t("msgs.eInvoiceCard.retryFailed")}
           </p>
         ) : null}
       </div>

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import modal from "../../components/Modal.module.css";
@@ -136,7 +137,7 @@ export function CalendarPage() {
           <p className={layout.subtitle}>{t("calendar.staffAttendanceAndTasksDay")}</p>
         </div>
         <button type="button" className={ui.btnPrimary} onClick={() => setComposerOpen(true)}>
-          + New task
+          {t("tail.newTask")}
         </button>
       </div>
 
@@ -286,7 +287,7 @@ export function CalendarPage() {
             </form>
             {addTask.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-                {addTask.error instanceof ApiError ? addTask.error.message : "Could not add this task."}
+                {addTask.error instanceof ApiError ? addTask.error.message : i18n.t("msgs.calendarPage.couldNotAddThisTask")}
               </p>
             ) : null}
           </div>
@@ -346,7 +347,7 @@ export function CalendarPage() {
                   {t("calendar.cancel")}
                 </button>
                 <button type="submit" className={ui.btnPrimary} disabled={!newTaskTitle.trim() || addTask.isPending}>
-                  {addTask.isPending ? "Saving…" : "Add task"}
+                  {addTask.isPending ? "Saving…" : i18n.t("msgs.calendarPage.addTask")}
                 </button>
               </div>
             </form>
