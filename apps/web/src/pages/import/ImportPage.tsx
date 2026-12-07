@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { ImportPanel } from "../../components/ImportPanel";
 import ui from "../../components/ui.module.css";
@@ -23,6 +24,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 /** One guided place to bring a business over from Vyapar, Tally, Marg or a spreadsheet. The order matters: contacts and
  * items first, then opening balances (which put the books right), then past invoices (reference only). */
 export function ImportPage() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const org = useOrgContext();
   const [asOf, setAsOf] = useState(today());
@@ -33,31 +35,31 @@ export function ImportPage() {
       <div className={layout.heading}>
         <div>
           <h1>Import your data</h1>
-          <p className={layout.subtitle}>Move from Vyapar, Tally, Marg or a spreadsheet in four steps. Every step shows a preview first and never writes until you confirm.</p>
+          <p className={layout.subtitle}>{t("import.moveFromVyaparTallyMarg")}</p>
         </div>
       </div>
 
       <section className={layout.panel} aria-labelledby="how-heading">
-        <h2 id="how-heading">How to export from your old app</h2>
+        <h2 id="how-heading">{t("import.howToExportFromYour")}</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
           <div>
-            <h3 style={{ fontSize: "1rem" }}>Vyapar</h3>
-            <p className={ui.muted}>Export your party list, item list, party balances and sales and purchase reports to Excel from its reports section, then upload each file below. The column names are matched for you and you can change any match.</p>
+            <h3 style={{ fontSize: "1rem" }}>{t("import.vyapar")}</h3>
+            <p className={ui.muted}>{t("import.exportYourPartyListItem")}</p>
           </div>
           <div>
-            <h3 style={{ fontSize: "1rem" }}>Tally Prime / ERP 9</h3>
-            <p className={ui.muted}>Export your masters as XML for contacts and stock items (steps 1 and 2) and your Sales and Purchase day book as XML for past invoices (step 4). For party balances, export a report to Excel or CSV. Receipts and payments are separate vouchers in Tally, so invoices arrive fully due.</p>
+            <h3 style={{ fontSize: "1rem" }}>{t("import.tallyPrimeErp9")}</h3>
+            <p className={ui.muted}>{t("import.exportYourMastersAsXml")}</p>
           </div>
           <div>
-            <h3 style={{ fontSize: "1rem" }}>Marg, Busy or a sheet</h3>
-            <p className={ui.muted}>Any CSV or Excel file works. Match each of your columns to a Rechvix field; fix one value for every row where a column is missing.</p>
+            <h3 style={{ fontSize: "1rem" }}>{t("import.margBusyOrASheet")}</h3>
+            <p className={ui.muted}>{t("import.anyCsvOrExcelFile")}</p>
           </div>
         </div>
       </section>
 
-      <h2 style={{ margin: "8px 0 0" }}>1. Customers and suppliers</h2>
+      <h2 style={{ margin: "8px 0 0" }}>{t("import.1CustomersAndSuppliers")}</h2>
       <ImportPanel
-        title="Customers and suppliers"
+        title={t("import.customersAndSuppliers")}
         path="/contacts/parties/import"
         mapColumns
         defaultOpen
@@ -66,9 +68,9 @@ export function ImportPage() {
         onImported={refresh("parties")}
       />
 
-      <h2 style={{ margin: "8px 0 0" }}>2. Items and opening stock</h2>
+      <h2 style={{ margin: "8px 0 0" }}>{t("import.2ItemsAndOpeningStock")}</h2>
       <ImportPanel
-        title="Items"
+        title={t("import.items")}
         path="/catalogue/products/import"
         mapColumns
         defaultOpen
@@ -78,18 +80,18 @@ export function ImportPage() {
         onImported={refresh("products", "catalogue")}
       />
 
-      <h2 style={{ margin: "8px 0 0" }}>3. Opening balances</h2>
+      <h2 style={{ margin: "8px 0 0" }}>{t("import.3OpeningBalances")}</h2>
       <section className={layout.panel}>
         <p className={ui.muted} style={{ marginTop: 0 }}>
           What each customer still owes you and what you still owe each supplier on the day you start. These become real entries in your accounts (against Opening Balance Equity), so ledgers, ageing and the dashboard are right from day one. A contact can only be given one opening balance, so re-running a file is safe. Import your contacts first.
         </p>
         <div className={ui.field} style={{ maxWidth: 260 }}>
-          <label htmlFor="as-of">Balances as of</label>
+          <label htmlFor="as-of">{t("import.balancesAsOf")}</label>
           <input id="as-of" type="date" className={ui.input} value={asOf} max={today()} onChange={(e) => setAsOf(e.target.value)} />
         </div>
       </section>
       <ImportPanel
-        title="Opening balances"
+        title={t("import.openingBalances")}
         path="/migration/opening-balances/import"
         mapColumns
         defaultOpen
@@ -99,14 +101,14 @@ export function ImportPage() {
         onImported={refresh("receivables-detailed", "dashboard", "parties")}
       />
 
-      <h2 style={{ margin: "8px 0 0" }}>4. Past invoices (history)</h2>
+      <h2 style={{ margin: "8px 0 0" }}>{t("import.4PastInvoicesHistory")}</h2>
       <section className={layout.panel}>
         <p className={ui.muted} style={{ margin: 0 }}>
-          Keep your old invoice numbers, dates and amounts searchable. These are reference records only: they never change stock, tax returns or your accounts, so nothing is counted twice. Your balances come from step 3.
+          {t("import.keepYourOldInvoiceNumbers")}
         </p>
       </section>
       <ImportPanel
-        title="Past sales invoices"
+        title={t("import.pastSalesInvoices")}
         path="/migration/invoices/import"
         mapColumns
         defaultOpen
@@ -116,7 +118,7 @@ export function ImportPage() {
         onImported={refresh("historical-invoices")}
       />
       <ImportPanel
-        title="Past purchase bills"
+        title={t("import.pastPurchaseBills")}
         path="/migration/invoices/import"
         mapColumns
         defaultOpen
@@ -126,9 +128,9 @@ export function ImportPage() {
         onImported={refresh("historical-invoices")}
       />
 
-      <h2 style={{ margin: "8px 0 0" }}>5. CRM leads (optional)</h2>
+      <h2 style={{ margin: "8px 0 0" }}>{t("import.5CrmLeadsOptional")}</h2>
       <ImportPanel
-        title="Leads and deals"
+        title={t("import.leadsAndDeals")}
         path="/crm/opportunities/import"
         mapColumns
         defaultOpen
@@ -143,6 +145,7 @@ export function ImportPage() {
 }
 
 function HistoryRegister() {
+  const { t } = useTranslation();
   const [kind, setKind] = useState<"" | "SALE" | "PURCHASE">("");
   const [q, setQ] = useState("");
   const list = useQuery({
@@ -171,28 +174,28 @@ function HistoryRegister() {
 
   return (
     <section className={layout.panel} aria-labelledby="register-heading">
-      <h2 id="register-heading">Imported invoice history</h2>
+      <h2 id="register-heading">{t("import.importedInvoiceHistory")}</h2>
       <div className={ui.toolbar} style={{ marginBottom: 12, flexWrap: "wrap" }}>
-        <input className={ui.input} placeholder="Search by number or name…" aria-label="Search imported invoices" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className={ui.select} aria-label="Kind" value={kind} onChange={(e) => setKind(e.target.value as "" | "SALE" | "PURCHASE")}>
-          <option value="">Sales and purchases</option>
-          <option value="SALE">Sales only</option>
-          <option value="PURCHASE">Purchases only</option>
+        <input className={ui.input} placeholder={t("import.searchByNumberOrName")} aria-label={t("import.searchImportedInvoices")} value={q} onChange={(e) => setQ(e.target.value)} />
+        <select className={ui.select} aria-label={t("import.kind")} value={kind} onChange={(e) => setKind(e.target.value as "" | "SALE" | "PURCHASE")}>
+          <option value="">{t("import.salesAndPurchases")}</option>
+          <option value="SALE">{t("import.salesOnly")}</option>
+          <option value="PURCHASE">{t("import.purchasesOnly")}</option>
         </select>
         <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
           <input type="checkbox" checked={unpaidOnly} onChange={(e) => setUnpaidOnly(e.target.checked)} />
-          Unpaid only
+          {t("import.unpaidOnly")}
         </label>
       </div>
       {all.some((r) => Number(r.due) > 0) ? (
         <div className={ui.tableScroll} tabIndex={0} style={{ marginBottom: 12 }}>
           <table className={ui.table}>
-            <caption className="srOnly">Unpaid imported invoices by age</caption>
+            <caption className="srOnly">{t("import.unpaidImportedInvoicesByAge")}</caption>
             <thead>
               <tr>
-                <th scope="col">Age of invoice</th>
-                <th scope="col" className="num">Customers owe you</th>
-                <th scope="col" className="num">You owe suppliers</th>
+                <th scope="col">{t("import.ageOfInvoice")}</th>
+                <th scope="col" className="num">{t("import.customersOweYou")}</th>
+                <th scope="col" className="num">{t("import.youOweSuppliers")}</th>
               </tr>
             </thead>
             <tbody>
@@ -211,23 +214,23 @@ function HistoryRegister() {
         <div className={layout.skeleton} style={{ height: 96 }} aria-hidden="true" />
       ) : list.isError ? (
         <p className={layout.errorState} role="alert">
-          Couldn't load the history.
+          {t("import.couldnTLoadTheHistory")}
         </p>
       ) : rows.length === 0 ? (
-        <p className={layout.emptyState}>Nothing imported yet.</p>
+        <p className={layout.emptyState}>{t("import.nothingImportedYet")}</p>
       ) : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
-            <caption className="srOnly">Invoices imported from your previous app</caption>
+            <caption className="srOnly">{t("import.invoicesImportedFromYourPrevious")}</caption>
             <thead>
               <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Number</th>
-                <th scope="col">Type</th>
-                <th scope="col">Name</th>
-                <th scope="col" className="num">Total</th>
-                <th scope="col" className="num">Due</th>
-                <th scope="col" className="num">Age (days)</th>
+                <th scope="col">{t("import.date")}</th>
+                <th scope="col">{t("import.number")}</th>
+                <th scope="col">{t("import.type")}</th>
+                <th scope="col">{t("import.name")}</th>
+                <th scope="col" className="num">{t("import.total")}</th>
+                <th scope="col" className="num">{t("import.due")}</th>
+                <th scope="col" className="num">{t("import.ageDays")}</th>
               </tr>
             </thead>
             <tbody>

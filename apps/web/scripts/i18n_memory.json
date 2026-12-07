@@ -1,0 +1,3566 @@
+{
+"(opens in a new tab)": [
+"(se abre en una pestaña nueva)",
+"(s'ouvre dans un nouvel onglet)",
+"(öffnet in neuem Tab)",
+"(si apre in una nuova scheda)",
+"(abre em nova aba)",
+"(opent in een nieuw tabblad)",
+"(नए टैब में खुलता है)"
+],
+"1. Customers and suppliers": [
+"1. Clientes y proveedores",
+"1. Clients et fournisseurs",
+"1. Kunden und Lieferanten",
+"1. Clienti e fornitori",
+"1. Clientes e fornecedores",
+"1. Klanten en leveranciers",
+"1. ग्राहक और आपूर्तिकर्ता"
+],
+"1–30 days": [
+"1–30 días",
+"1–30 jours",
+"1–30 Tage",
+"1–30 giorni",
+"1–30 dias",
+"1–30 dagen",
+"1–30 दिन"
+],
+"2. Items and opening stock": [
+"2. Artículos y stock inicial",
+"2. Articles et stock d'ouverture",
+"2. Artikel und Anfangsbestand",
+"2. Articoli e scorte iniziali",
+"2. Itens e estoque inicial",
+"2. Artikelen en beginvoorraad",
+"2. आइटम और प्रारंभिक स्टॉक"
+],
+"3. Opening balances": [
+"3. Saldos iniciales",
+"3. Soldes d'ouverture",
+"3. Eröffnungssalden",
+"3. Saldi iniziali",
+"3. Saldos iniciais",
+"3. Openingssaldi",
+"3. प्रारंभिक शेष"
+],
+"31–60 days": [
+"31–60 días",
+"31–60 jours",
+"31–60 Tage",
+"31–60 giorni",
+"31–60 dias",
+"31–60 dagen",
+"31–60 दिन"
+],
+"4. Past invoices (history)": [
+"4. Facturas anteriores (historial)",
+"4. Factures passées (historique)",
+"4. Frühere Rechnungen (Verlauf)",
+"4. Fatture passate (storico)",
+"4. Faturas anteriores (histórico)",
+"4. Eerdere facturen (historie)",
+"4. पिछले चालान (इतिहास)"
+],
+"5. CRM leads (optional)": [
+"5. Oportunidades de CRM (opcional)",
+"5. Prospects CRM (facultatif)",
+"5. CRM-Leads (optional)",
+"5. Lead CRM (facoltativo)",
+"5. Leads de CRM (opcional)",
+"5. CRM-leads (optioneel)",
+"5. CRM लीड (वैकल्पिक)"
+],
+"6-digit PIN code": [
+"Código postal de 6 dígitos",
+"Code postal à 6 chiffres",
+"6-stellige Postleitzahl",
+"CAP a 6 cifre",
+"CEP de 6 dígitos",
+"6-cijferige postcode",
+"6 अंकों का पिन कोड"
+],
+"61–90 days": [
+"61–90 días",
+"61–90 jours",
+"61–90 Tage",
+"61–90 giorni",
+"61–90 dias",
+"61–90 dagen",
+"61–90 दिन"
+],
+"90+ days": [
+"Más de 90 días",
+"Plus de 90 jours",
+"Über 90 Tage",
+"Oltre 90 giorni",
+"Mais de 90 dias",
+"Meer dan 90 dagen",
+"90+ दिन"
+],
+"A plan raises an incident on its due date, then moves to the next one.": [
+"Un plan genera una incidencia en su fecha de vencimiento y pasa a la siguiente.",
+"Un plan crée un incident à son échéance, puis passe au suivant.",
+"Ein Plan löst am Fälligkeitstag einen Vorfall aus und rückt dann zum nächsten vor.",
+"Un piano genera un intervento alla scadenza, poi passa al successivo.",
+"Um plano gera um incidente na data de vencimento e passa para o próximo.",
+"Een plan maakt op de vervaldatum een incident aan en gaat dan naar het volgende.",
+"योजना अपनी देय तिथि पर एक घटना बनाती है, फिर अगली पर चली जाती है।"
+],
+"API endpoint (optional)": [
+"Endpoint de la API (opcional)",
+"Point d'accès API (facultatif)",
+"API-Endpunkt (optional)",
+"Endpoint API (facoltativo)",
+"Endpoint da API (opcional)",
+"API-eindpunt (optioneel)",
+"API एंडपॉइंट (वैकल्पिक)"
+],
+"API key": [
+"Clave de API",
+"Clé API",
+"API-Schlüssel",
+"Chiave API",
+"Chave de API",
+"API-sleutel",
+"API कुंजी"
+],
+"API keys": [
+"Claves de API",
+"Clés API",
+"API-Schlüssel",
+"Chiavi API",
+"Chaves de API",
+"API-sleutels",
+"API कुंजियाँ"
+],
+"Account holder": [
+"Titular de la cuenta",
+"Titulaire du compte",
+"Kontoinhaber",
+"Titolare del conto",
+"Titular da conta",
+"Rekeninghouder",
+"खाताधारक"
+],
+"Account no.": [
+"N.º de cuenta",
+"N° de compte",
+"Kontonr.",
+"N. conto",
+"N.º da conta",
+"Rekeningnr.",
+"खाता सं."
+],
+"Account number": [
+"Número de cuenta",
+"Numéro de compte",
+"Kontonummer",
+"Numero di conto",
+"Número da conta",
+"Rekeningnummer",
+"खाता संख्या"
+],
+"Actions": [
+"Acciones",
+"Actions",
+"Aktionen",
+"Azioni",
+"Ações",
+"Acties",
+"क्रियाएँ"
+],
+"Active — no setup needed": [
+"Activo: no requiere configuración",
+"Actif — aucune configuration nécessaire",
+"Aktiv – keine Einrichtung nötig",
+"Attivo: nessuna configurazione necessaria",
+"Ativo — não requer configuração",
+"Actief — geen configuratie nodig",
+"सक्रिय — किसी सेटअप की आवश्यकता नहीं"
+],
+"Add": [
+"Añadir",
+"Ajouter",
+"Hinzufügen",
+"Aggiungi",
+"Adicionar",
+"Toevoegen",
+"जोड़ें"
+],
+"Add a lead": [
+"Añadir un contacto potencial",
+"Ajouter un prospect",
+"Lead hinzufügen",
+"Aggiungi un lead",
+"Adicionar um lead",
+"Een lead toevoegen",
+"लीड जोड़ें"
+],
+"Add equipment": [
+"Añadir equipo",
+"Ajouter un équipement",
+"Gerät hinzufügen",
+"Aggiungi attrezzatura",
+"Adicionar equipamento",
+"Apparatuur toevoegen",
+"उपकरण जोड़ें"
+],
+"Add mandate": [
+"Añadir mandato",
+"Ajouter un mandat",
+"Mandat hinzufügen",
+"Aggiungi mandato",
+"Adicionar mandato",
+"Mandaat toevoegen",
+"जनादेश जोड़ें"
+],
+"Add plan": [
+"Añadir plan",
+"Ajouter un plan",
+"Plan hinzufügen",
+"Aggiungi piano",
+"Adicionar plano",
+"Plan toevoegen",
+"योजना जोड़ें"
+],
+"Add stock (found / recount)": [
+"Añadir stock (encontrado / recuento)",
+"Ajouter du stock (trouvé / recomptage)",
+"Bestand hinzufügen (gefunden / Nachzählung)",
+"Aggiungi scorte (trovate / riconteggio)",
+"Adicionar estoque (encontrado / recontagem)",
+"Voorraad toevoegen (gevonden / hertelling)",
+"स्टॉक जोड़ें (मिला / पुनर्गणना)"
+],
+"Add to the log": [
+"Añadir al registro",
+"Ajouter au journal",
+"Zum Protokoll hinzufügen",
+"Aggiungi al registro",
+"Adicionar ao registro",
+"Aan het logboek toevoegen",
+"लॉग में जोड़ें"
+],
+"Add transporter": [
+"Añadir transportista",
+"Ajouter un transporteur",
+"Spediteur hinzufügen",
+"Aggiungi trasportatore",
+"Adicionar transportadora",
+"Vervoerder toevoegen",
+"ट्रांसपोर्टर जोड़ें"
+],
+"Add unit": [
+"Añadir unidad",
+"Ajouter une unité",
+"Einheit hinzufügen",
+"Aggiungi unità",
+"Adicionar unidade",
+"Eenheid toevoegen",
+"इकाई जोड़ें"
+],
+"Add vehicle": [
+"Añadir vehículo",
+"Ajouter un véhicule",
+"Fahrzeug hinzufügen",
+"Aggiungi veicolo",
+"Adicionar veículo",
+"Voertuig toevoegen",
+"वाहन जोड़ें"
+],
+"Address": [
+"Dirección",
+"Adresse",
+"Adresse",
+"Indirizzo",
+"Endereço",
+"Adres",
+"पता"
+],
+"Address line 1": [
+"Dirección, línea 1",
+"Adresse, ligne 1",
+"Adresszeile 1",
+"Indirizzo, riga 1",
+"Endereço, linha 1",
+"Adresregel 1",
+"पता पंक्ति 1"
+],
+"Address line 2": [
+"Dirección, línea 2",
+"Adresse, ligne 2",
+"Adresszeile 2",
+"Indirizzo, riga 2",
+"Endereço, linha 2",
+"Adresregel 2",
+"पता पंक्ति 2"
+],
+"Age (days)": [
+"Antigüedad (días)",
+"Ancienneté (jours)",
+"Alter (Tage)",
+"Anzianità (giorni)",
+"Idade (dias)",
+"Leeftijd (dagen)",
+"आयु (दिन)"
+],
+"Age of invoice": [
+"Antigüedad de la factura",
+"Ancienneté de la facture",
+"Alter der Rechnung",
+"Anzianità della fattura",
+"Idade da fatura",
+"Leeftijd van de factuur",
+"चालान की आयु"
+],
+"All owners": [
+"Todos los responsables",
+"Tous les responsables",
+"Alle Verantwortlichen",
+"Tutti i responsabili",
+"Todos os responsáveis",
+"Alle eigenaren",
+"सभी स्वामी"
+],
+"All sources": [
+"Todos los orígenes",
+"Toutes les sources",
+"Alle Quellen",
+"Tutte le fonti",
+"Todas as origens",
+"Alle bronnen",
+"सभी स्रोत"
+],
+"Amount": [
+"Importe",
+"Montant",
+"Betrag",
+"Importo",
+"Valor",
+"Bedrag",
+"राशि"
+],
+"Any CSV or Excel file works. Match each of your columns to a Rechvix field; fix one value for every row where a column is missing.": [
+"Sirve cualquier archivo CSV o Excel. Asocia cada columna a un campo de Rechvix; fija un valor para las filas en las que falte una columna.",
+"Tout fichier CSV ou Excel convient. Associez chaque colonne à un champ Rechvix ; fixez une valeur pour chaque ligne où une colonne manque.",
+"Jede CSV- oder Excel-Datei funktioniert. Ordnen Sie jede Spalte einem Rechvix-Feld zu; legen Sie für Zeilen mit fehlender Spalte einen festen Wert fest.",
+"Va bene qualsiasi file CSV o Excel. Abbina ogni colonna a un campo Rechvix; imposta un valore fisso per le righe in cui manca una colonna.",
+"Qualquer arquivo CSV ou Excel serve. Associe cada coluna a um campo do Rechvix; defina um valor fixo para as linhas em que faltar uma coluna.",
+"Elk CSV- of Excel-bestand werkt. Koppel elke kolom aan een Rechvix-veld; stel een vaste waarde in voor rijen waar een kolom ontbreekt.",
+"कोई भी CSV या Excel फ़ाइल चलेगी। अपने हर कॉलम को Rechvix फ़ील्ड से मिलाएं; जहाँ कॉलम न हो वहाँ हर पंक्ति के लिए एक मान तय करें।"
+],
+"Any score": [
+"Cualquier puntuación",
+"Tout score",
+"Beliebige Bewertung",
+"Qualsiasi punteggio",
+"Qualquer pontuação",
+"Elke score",
+"कोई भी स्कोर"
+],
+"Assign selected to": [
+"Asignar seleccionados a",
+"Attribuer la sélection à",
+"Auswahl zuweisen an",
+"Assegna selezionati a",
+"Atribuir selecionados a",
+"Selectie toewijzen aan",
+"चयनित को सौंपें"
+],
+"Assign to…": [
+"Asignar a…",
+"Attribuer à…",
+"Zuweisen an…",
+"Assegna a…",
+"Atribuir a…",
+"Toewijzen aan…",
+"को सौंपें…"
+],
+"Authorized signatory name": [
+"Nombre del firmante autorizado",
+"Nom du signataire autorisé",
+"Name des Zeichnungsberechtigten",
+"Nome del firmatario autorizzato",
+"Nome do signatário autorizado",
+"Naam van de gemachtigde ondertekenaar",
+"अधिकृत हस्ताक्षरकर्ता का नाम"
+],
+"BIC (optional)": [
+"BIC (opcional)",
+"BIC (facultatif)",
+"BIC (optional)",
+"BIC (facoltativo)",
+"BIC (opcional)",
+"BIC (optioneel)",
+"BIC (वैकल्पिक)"
+],
+"Back to contacts": [
+"Volver a contactos",
+"Retour aux contacts",
+"Zurück zu den Kontakten",
+"Torna ai contatti",
+"Voltar aos contatos",
+"Terug naar contacten",
+"संपर्कों पर वापस"
+],
+"Balance": [
+"Saldo",
+"Solde",
+"Saldo",
+"Saldo",
+"Saldo",
+"Saldo",
+"शेष"
+],
+"Balances as of": [
+"Saldos a fecha de",
+"Soldes au",
+"Salden zum",
+"Saldi al",
+"Saldos em",
+"Saldo's per",
+"इस तिथि तक शेष"
+],
+"Bank": [
+"Banco",
+"Banque",
+"Bank",
+"Banca",
+"Banco",
+"Bank",
+"बैंक"
+],
+"Bank accounts": [
+"Cuentas bancarias",
+"Comptes bancaires",
+"Bankkonten",
+"Conti bancari",
+"Contas bancárias",
+"Bankrekeningen",
+"बैंक खाते"
+],
+"Bank name": [
+"Nombre del banco",
+"Nom de la banque",
+"Bankname",
+"Nome della banca",
+"Nome do banco",
+"Banknaam",
+"बैंक का नाम"
+],
+"Bank transfer": [
+"Transferencia bancaria",
+"Virement bancaire",
+"Banküberweisung",
+"Bonifico bancario",
+"Transferência bancária",
+"Bankoverschrijving",
+"बैंक ट्रांसफ़र"
+],
+"Barcode (optional)": [
+"Código de barras (opcional)",
+"Code-barres (facultatif)",
+"Barcode (optional)",
+"Codice a barre (facoltativo)",
+"Código de barras (opcional)",
+"Streepjescode (optioneel)",
+"बारकोड (वैकल्पिक)"
+],
+"Batch downloaded — check MANIFEST.txt inside for anything skipped.": [
+"Lote descargado: revisa MANIFEST.txt en su interior por si se omitió algo.",
+"Lot téléchargé — consultez MANIFEST.txt à l'intérieur pour voir ce qui a été ignoré.",
+"Stapel heruntergeladen – prüfen Sie MANIFEST.txt darin auf übersprungene Einträge.",
+"Lotto scaricato: controlla MANIFEST.txt al suo interno per eventuali elementi saltati.",
+"Lote baixado — confira o MANIFEST.txt dentro dele para ver o que foi ignorado.",
+"Batch gedownload — controleer MANIFEST.txt erin op overgeslagen items.",
+"बैच डाउनलोड हो गया — छूटी चीज़ों के लिए अंदर MANIFEST.txt देखें।"
+],
+"Board": [
+"Tablero",
+"Tableau",
+"Board",
+"Bacheca",
+"Quadro",
+"Bord",
+"बोर्ड"
+],
+"Branch": [
+"Sucursal",
+"Succursale",
+"Filiale",
+"Filiale",
+"Filial",
+"Filiaal",
+"शाखा"
+],
+"Brand": [
+"Marca",
+"Marque",
+"Marke",
+"Marchio",
+"Marca",
+"Merk",
+"ब्रांड"
+],
+"Brand (optional)": [
+"Marca (opcional)",
+"Marque (facultatif)",
+"Marke (optional)",
+"Marchio (facoltativo)",
+"Marca (opcional)",
+"Merk (optioneel)",
+"ब्रांड (वैकल्पिक)"
+],
+"Bulk actions": [
+"Acciones en bloque",
+"Actions groupées",
+"Sammelaktionen",
+"Azioni di gruppo",
+"Ações em massa",
+"Bulkacties",
+"थोक क्रियाएँ"
+],
+"Bulk import products": [
+"Importación masiva de productos",
+"Importer des produits en masse",
+"Produkte massenweise importieren",
+"Importa prodotti in blocco",
+"Importar produtos em massa",
+"Producten in bulk importeren",
+"उत्पाद थोक आयात करें"
+],
+"Bulk import tax rates": [
+"Importación masiva de tipos impositivos",
+"Importer des taux de taxe en masse",
+"Steuersätze massenweise importieren",
+"Importa aliquote in blocco",
+"Importar alíquotas em massa",
+"Belastingtarieven in bulk importeren",
+"कर दरें थोक आयात करें"
+],
+"Business": [
+"Negocio",
+"Entreprise",
+"Unternehmen",
+"Attività",
+"Negócio",
+"Bedrijf",
+"व्यवसाय"
+],
+"Business address": [
+"Dirección del negocio",
+"Adresse de l'entreprise",
+"Geschäftsadresse",
+"Indirizzo dell'attività",
+"Endereço do negócio",
+"Bedrijfsadres",
+"व्यवसाय का पता"
+],
+"Business logo": [
+"Logotipo del negocio",
+"Logo de l'entreprise",
+"Firmenlogo",
+"Logo dell'attività",
+"Logotipo do negócio",
+"Bedrijfslogo",
+"व्यवसाय का लोगो"
+],
+"Business state": [
+"Estado/provincia del negocio",
+"État/province de l'entreprise",
+"Bundesland des Unternehmens",
+"Stato/provincia dell'attività",
+"Estado do negócio",
+"Deelstaat van het bedrijf",
+"व्यवसाय का राज्य"
+],
+"CRM sections": [
+"Secciones de CRM",
+"Sections CRM",
+"CRM-Bereiche",
+"Sezioni CRM",
+"Seções do CRM",
+"CRM-secties",
+"CRM अनुभाग"
+],
+"Cancel": [
+"Cancelar",
+"Annuler",
+"Abbrechen",
+"Annulla",
+"Cancelar",
+"Annuleren",
+"रद्द करें"
+],
+"Card": [
+"Tarjeta",
+"Carte",
+"Karte",
+"Carta",
+"Cartão",
+"Kaart",
+"कार्ड"
+],
+"Cash": [
+"Efectivo",
+"Espèces",
+"Bargeld",
+"Contanti",
+"Dinheiro",
+"Contant",
+"नकद"
+],
+"Cash drawer": [
+"Caja registradora",
+"Caisse",
+"Kassenschublade",
+"Cassetto contanti",
+"Gaveta de dinheiro",
+"Kassalade",
+"कैश दराज"
+],
+"Category": [
+"Categoría",
+"Catégorie",
+"Kategorie",
+"Categoria",
+"Categoria",
+"Categorie",
+"श्रेणी"
+],
+"Category (optional)": [
+"Categoría (opcional)",
+"Catégorie (facultatif)",
+"Kategorie (optional)",
+"Categoria (facoltativo)",
+"Categoria (opcional)",
+"Categorie (optioneel)",
+"श्रेणी (वैकल्पिक)"
+],
+"Cess": [
+"Cess",
+"Cess",
+"Cess",
+"Cess",
+"Cess",
+"Cess",
+"उपकर"
+],
+"Checking…": [
+"Comprobando…",
+"Vérification…",
+"Wird geprüft…",
+"Verifica in corso…",
+"Verificando…",
+"Controleren…",
+"जाँच हो रही है…"
+],
+"Cheque": [
+"Cheque",
+"Chèque",
+"Scheck",
+"Assegno",
+"Cheque",
+"Cheque",
+"चेक"
+],
+"Choose euro invoices whose customers have a mandate. The file is for your bank; invoices are marked paid when you record the bank's result.": [
+"Elige facturas en euros cuyos clientes tengan un mandato. El archivo es para tu banco; las facturas se marcan como pagadas cuando registras el resultado del banco.",
+"Choisissez des factures en euros dont les clients ont un mandat. Le fichier est destiné à votre banque ; les factures sont marquées payées quand vous enregistrez le résultat de la banque.",
+"Wählen Sie Euro-Rechnungen, deren Kunden ein Mandat haben. Die Datei ist für Ihre Bank; Rechnungen gelten als bezahlt, sobald Sie das Bankergebnis erfassen.",
+"Scegli fatture in euro i cui clienti hanno un mandato. Il file è per la tua banca; le fatture vengono segnate come pagate quando registri l'esito della banca.",
+"Escolha faturas em euros cujos clientes tenham um mandato. O arquivo é para o seu banco; as faturas são marcadas como pagas quando você registra o resultado do banco.",
+"Kies eurofacturen van klanten met een mandaat. Het bestand is voor uw bank; facturen worden als betaald gemarkeerd zodra u het resultaat van de bank registreert.",
+"यूरो चालान चुनें जिनके ग्राहकों के पास जनादेश है। फ़ाइल आपके बैंक के लिए है; बैंक का परिणाम दर्ज करने पर चालान भुगतान किए हुए चिह्नित हो जाते हैं।"
+],
+"Choose how e-Way Bills are generated for this business.": [
+"Elige cómo se generan los e-Way Bill para este negocio.",
+"Choisissez comment les e-Way Bills sont générés pour cette entreprise.",
+"Wählen Sie, wie e-Way Bills für dieses Unternehmen erstellt werden.",
+"Scegli come vengono generati gli e-Way Bill per questa attività.",
+"Escolha como os e-Way Bills são gerados para este negócio.",
+"Kies hoe e-Way Bills voor dit bedrijf worden gegenereerd.",
+"चुनें कि इस व्यवसाय के लिए e-Way Bill कैसे बनें।"
+],
+"Choose…": [
+"Elegir…",
+"Choisir…",
+"Auswählen…",
+"Scegli…",
+"Escolher…",
+"Kiezen…",
+"चुनें…"
+],
+"City": [
+"Ciudad",
+"Ville",
+"Stadt",
+"Città",
+"Cidade",
+"Plaats",
+"शहर"
+],
+"Clear": [
+"Borrar",
+"Effacer",
+"Leeren",
+"Cancella",
+"Limpar",
+"Wissen",
+"साफ़ करें"
+],
+"Clear filters": [
+"Borrar filtros",
+"Effacer les filtres",
+"Filter zurücksetzen",
+"Cancella filtri",
+"Limpar filtros",
+"Filters wissen",
+"फ़िल्टर साफ़ करें"
+],
+"Clear selection": [
+"Borrar selección",
+"Effacer la sélection",
+"Auswahl aufheben",
+"Cancella selezione",
+"Limpar seleção",
+"Selectie wissen",
+"चयन साफ़ करें"
+],
+"Client ID": [
+"ID de cliente",
+"ID client",
+"Client-ID",
+"ID client",
+"ID do cliente",
+"Client-ID",
+"क्लाइंट आईडी"
+],
+"Client secret": [
+"Secreto de cliente",
+"Secret client",
+"Client-Secret",
+"Segreto client",
+"Segredo do cliente",
+"Client-secret",
+"क्लाइंट सीक्रेट"
+],
+"Close": [
+"Cerrar",
+"Fermer",
+"Schließen",
+"Chiudi",
+"Fechar",
+"Sluiten",
+"बंद करें"
+],
+"Code": [
+"Código",
+"Code",
+"Code",
+"Codice",
+"Código",
+"Code",
+"कोड"
+],
+"Cold": [
+"Frío",
+"Froid",
+"Kalt",
+"Freddo",
+"Frio",
+"Koud",
+"ठंडा"
+],
+"Collect by direct debit": [
+"Cobrar por domiciliación",
+"Encaisser par prélèvement",
+"Per Lastschrift einziehen",
+"Incassa con addebito diretto",
+"Cobrar por débito direto",
+"Incasseren via automatische incasso",
+"डायरेक्ट डेबिट से वसूली करें"
+],
+"Collect euro invoices from customers who signed a SEPA Core mandate.": [
+"Cobra facturas en euros de clientes que firmaron un mandato SEPA Core.",
+"Encaissez des factures en euros auprès de clients ayant signé un mandat SEPA Core.",
+"Ziehen Sie Euro-Rechnungen von Kunden ein, die ein SEPA-Basislastschriftmandat unterschrieben haben.",
+"Incassa fatture in euro dai clienti che hanno firmato un mandato SEPA Core.",
+"Cobre faturas em euros de clientes que assinaram um mandato SEPA Core.",
+"Incasseer eurofacturen van klanten die een SEPA Core-mandaat hebben getekend.",
+"SEPA Core जनादेश पर हस्ताक्षर करने वाले ग्राहकों से यूरो चालान वसूल करें।"
+],
+"Collected": [
+"Cobrado",
+"Encaissé",
+"Eingezogen",
+"Incassato",
+"Cobrado",
+"Geïncasseerd",
+"वसूल किया"
+],
+"Collection date": [
+"Fecha de cobro",
+"Date d'encaissement",
+"Einzugsdatum",
+"Data di incasso",
+"Data de cobrança",
+"Incassodatum",
+"वसूली की तारीख"
+],
+"Collections in this batch": [
+"Cobros de este lote",
+"Encaissements de ce lot",
+"Einzüge in diesem Stapel",
+"Incassi di questo lotto",
+"Cobranças deste lote",
+"Incasso's in deze batch",
+"इस बैच की वसूलियाँ"
+],
+"Company access": [
+"Acceso a empresas",
+"Accès aux sociétés",
+"Zugriff auf Firmen",
+"Accesso alle aziende",
+"Acesso às empresas",
+"Toegang tot bedrijven",
+"कंपनी पहुँच"
+],
+"Company country default": [
+"Predeterminado del país de la empresa",
+"Valeur par défaut du pays de la société",
+"Standard des Firmenlands",
+"Predefinito del paese dell'azienda",
+"Padrão do país da empresa",
+"Standaard van het bedrijfsland",
+"कंपनी के देश का डिफ़ॉल्ट"
+],
+"Confirm": [
+"Confirmar",
+"Confirmer",
+"Bestätigen",
+"Conferma",
+"Confirmar",
+"Bevestigen",
+"पुष्टि करें"
+],
+"Confirm new password": [
+"Confirmar nueva contraseña",
+"Confirmer le nouveau mot de passe",
+"Neues Passwort bestätigen",
+"Conferma nuova password",
+"Confirmar nova senha",
+"Nieuw wachtwoord bevestigen",
+"नए पासवर्ड की पुष्टि करें"
+],
+"Confirm password": [
+"Confirmar contraseña",
+"Confirmer le mot de passe",
+"Passwort bestätigen",
+"Conferma password",
+"Confirmar senha",
+"Wachtwoord bevestigen",
+"पासवर्ड की पुष्टि करें"
+],
+"Contact": [
+"Contacto",
+"Contact",
+"Kontakt",
+"Contatto",
+"Contato",
+"Contact",
+"संपर्क"
+],
+"Contacts": [
+"Contactos",
+"Contacts",
+"Kontakte",
+"Contatti",
+"Contatos",
+"Contacten",
+"संपर्क"
+],
+"Cost per unit (optional)": [
+"Coste por unidad (opcional)",
+"Coût par unité (facultatif)",
+"Kosten pro Einheit (optional)",
+"Costo per unità (facoltativo)",
+"Custo por unidade (opcional)",
+"Kosten per eenheid (optioneel)",
+"प्रति इकाई लागत (वैकल्पिक)"
+],
+"Could not load currencies.": [
+"No se pudieron cargar las monedas.",
+"Impossible de charger les devises.",
+"Währungen konnten nicht geladen werden.",
+"Impossibile caricare le valute.",
+"Não foi possível carregar as moedas.",
+"Valuta's konden niet worden geladen.",
+"मुद्राएँ लोड नहीं हो सकीं।"
+],
+"Couldn't load API keys.": [
+"No se pudieron cargar las claves de API.",
+"Impossible de charger les clés API.",
+"API-Schlüssel konnten nicht geladen werden.",
+"Impossibile caricare le chiavi API.",
+"Não foi possível carregar as chaves de API.",
+"API-sleutels konden niet worden geladen.",
+"API कुंजियाँ लोड नहीं हो सकीं।"
+],
+"Couldn't load products.": [
+"No se pudieron cargar los productos.",
+"Impossible de charger les produits.",
+"Produkte konnten nicht geladen werden.",
+"Impossibile caricare i prodotti.",
+"Não foi possível carregar os produtos.",
+"Producten konden niet worden geladen.",
+"उत्पाद लोड नहीं हो सके।"
+],
+"Couldn't load the history.": [
+"No se pudo cargar el historial.",
+"Impossible de charger l'historique.",
+"Verlauf konnte nicht geladen werden.",
+"Impossibile caricare lo storico.",
+"Não foi possível carregar o histórico.",
+"Historie kon niet worden geladen.",
+"इतिहास लोड नहीं हो सका।"
+],
+"Couldn't load this contact.": [
+"No se pudo cargar este contacto.",
+"Impossible de charger ce contact.",
+"Dieser Kontakt konnte nicht geladen werden.",
+"Impossibile caricare questo contatto.",
+"Não foi possível carregar este contato.",
+"Dit contact kon niet worden geladen.",
+"यह संपर्क लोड नहीं हो सका।"
+],
+"Couldn't load this ledger.": [
+"No se pudo cargar este libro mayor.",
+"Impossible de charger ce grand livre.",
+"Dieses Hauptbuch konnte nicht geladen werden.",
+"Impossibile caricare questo mastrino.",
+"Não foi possível carregar este razão.",
+"Dit grootboek kon niet worden geladen.",
+"यह खाता-बही लोड नहीं हो सकी।"
+],
+"Couldn't load webhooks.": [
+"No se pudieron cargar los webhooks.",
+"Impossible de charger les webhooks.",
+"Webhooks konnten nicht geladen werden.",
+"Impossibile caricare i webhook.",
+"Não foi possível carregar os webhooks.",
+"Webhooks konden niet worden geladen.",
+"वेबहुक लोड नहीं हो सके।"
+],
+"Couldn't load your business details.": [
+"No se pudieron cargar los datos de tu negocio.",
+"Impossible de charger les informations de votre entreprise.",
+"Ihre Unternehmensdaten konnten nicht geladen werden.",
+"Impossibile caricare i dati della tua attività.",
+"Não foi possível carregar os dados do seu negócio.",
+"Uw bedrijfsgegevens konden niet worden geladen.",
+"आपके व्यवसाय का विवरण लोड नहीं हो सका।"
+],
+"Couldn't load your company. Check your connection and reload.": [
+"No se pudo cargar tu empresa. Comprueba la conexión y recarga.",
+"Impossible de charger votre société. Vérifiez votre connexion et rechargez.",
+"Ihre Firma konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.",
+"Impossibile caricare la tua azienda. Controlla la connessione e ricarica.",
+"Não foi possível carregar sua empresa. Verifique a conexão e recarregue.",
+"Uw bedrijf kon niet worden geladen. Controleer uw verbinding en laad opnieuw.",
+"आपकी कंपनी लोड नहीं हो सकी। कनेक्शन जाँचें और पुनः लोड करें।"
+],
+"Country": [
+"País",
+"Pays",
+"Land",
+"Paese",
+"País",
+"Land",
+"देश"
+],
+"Create incident": [
+"Crear incidencia",
+"Créer un incident",
+"Vorfall anlegen",
+"Crea intervento",
+"Criar incidente",
+"Incident aanmaken",
+"घटना बनाएं"
+],
+"Credit": [
+"Haber",
+"Crédit",
+"Haben",
+"Avere",
+"Crédito",
+"Credit",
+"जमा"
+],
+"Creditor identifier": [
+"Identificador del acreedor",
+"Identifiant créancier",
+"Gläubiger-Identifikationsnummer",
+"Identificativo del creditore",
+"Identificador do credor",
+"Incassant-ID",
+"लेनदार पहचानकर्ता"
+],
+"Currency": [
+"Moneda",
+"Devise",
+"Währung",
+"Valuta",
+"Moeda",
+"Valuta",
+"मुद्रा"
+],
+"Current": [
+"Corriente",
+"Courant",
+"Aktuell",
+"Corrente",
+"Atual",
+"Huidig",
+"वर्तमान"
+],
+"Current password": [
+"Contraseña actual",
+"Mot de passe actuel",
+"Aktuelles Passwort",
+"Password attuale",
+"Senha atual",
+"Huidig wachtwoord",
+"वर्तमान पासवर्ड"
+],
+"Customer": [
+"Cliente",
+"Client",
+"Kunde",
+"Cliente",
+"Cliente",
+"Klant",
+"ग्राहक"
+],
+"Customer IBAN": [
+"IBAN del cliente",
+"IBAN du client",
+"IBAN des Kunden",
+"IBAN del cliente",
+"IBAN do cliente",
+"IBAN van de klant",
+"ग्राहक का IBAN"
+],
+"Customer equipment": [
+"Equipos del cliente",
+"Équipements du client",
+"Kundengeräte",
+"Attrezzature del cliente",
+"Equipamentos do cliente",
+"Apparatuur van klant",
+"ग्राहक के उपकरण"
+],
+"Customer mandates": [
+"Mandatos de clientes",
+"Mandats des clients",
+"Kundenmandate",
+"Mandati dei clienti",
+"Mandatos dos clientes",
+"Klantmandaten",
+"ग्राहक जनादेश"
+],
+"Customers and suppliers": [
+"Clientes y proveedores",
+"Clients et fournisseurs",
+"Kunden und Lieferanten",
+"Clienti e fornitori",
+"Clientes e fornecedores",
+"Klanten en leveranciers",
+"ग्राहक और आपूर्तिकर्ता"
+],
+"Customers owe you": [
+"Los clientes te deben",
+"Les clients vous doivent",
+"Kunden schulden Ihnen",
+"I clienti ti devono",
+"Clientes devem a você",
+"Klanten zijn u verschuldigd",
+"ग्राहकों पर आपका बकाया"
+],
+"Damaged": [
+"Dañado",
+"Endommagé",
+"Beschädigt",
+"Danneggiato",
+"Danificado",
+"Beschadigd",
+"क्षतिग्रस्त"
+],
+"Date": [
+"Fecha",
+"Date",
+"Datum",
+"Data",
+"Data",
+"Datum",
+"तारीख"
+],
+"Deactivate": [
+"Desactivar",
+"Désactiver",
+"Deaktivieren",
+"Disattiva",
+"Desativar",
+"Deactiveren",
+"निष्क्रिय करें"
+],
+"Deal": [
+"Oportunidad",
+"Affaire",
+"Deal",
+"Trattativa",
+"Negócio",
+"Deal",
+"सौदा"
+],
+"Debit": [
+"Debe",
+"Débit",
+"Soll",
+"Dare",
+"Débito",
+"Debet",
+"नामे"
+],
+"Default invoice language": [
+"Idioma predeterminado de las facturas",
+"Langue par défaut des factures",
+"Standardsprache der Rechnungen",
+"Lingua predefinita delle fatture",
+"Idioma padrão das faturas",
+"Standaardtaal van facturen",
+"चालान की डिफ़ॉल्ट भाषा"
+],
+"Defaults to NIC's sandbox — https://einv-apisandbox.nic.in": [
+"Por defecto, el entorno de pruebas de NIC — https://einv-apisandbox.nic.in",
+"Par défaut, le bac à sable du NIC — https://einv-apisandbox.nic.in",
+"Standardmäßig die NIC-Sandbox — https://einv-apisandbox.nic.in",
+"Per impostazione predefinita, la sandbox NIC — https://einv-apisandbox.nic.in",
+"Por padrão, o sandbox do NIC — https://einv-apisandbox.nic.in",
+"Standaard de NIC-sandbox — https://einv-apisandbox.nic.in",
+"डिफ़ॉल्ट रूप से NIC का सैंडबॉक्स — https://einv-apisandbox.nic.in"
+],
+"Delete": [
+"Eliminar",
+"Supprimer",
+"Löschen",
+"Elimina",
+"Excluir",
+"Verwijderen",
+"हटाएं"
+],
+"Description": [
+"Descripción",
+"Description",
+"Beschreibung",
+"Descrizione",
+"Descrição",
+"Omschrijving",
+"विवरण"
+],
+"Details": [
+"Detalles",
+"Détails",
+"Details",
+"Dettagli",
+"Detalhes",
+"Details",
+"विवरण"
+],
+"Direct-debit mandates": [
+"Mandatos de domiciliación",
+"Mandats de prélèvement",
+"Lastschriftmandate",
+"Mandati di addebito diretto",
+"Mandatos de débito direto",
+"Machtigingen voor automatische incasso",
+"डायरेक्ट डेबिट जनादेश"
+],
+"Direction": [
+"Dirección",
+"Sens",
+"Richtung",
+"Direzione",
+"Direção",
+"Richting",
+"दिशा"
+],
+"Discard": [
+"Descartar",
+"Abandonner",
+"Verwerfen",
+"Scarta",
+"Descartar",
+"Verwerpen",
+"छोड़ें"
+],
+"Dismiss": [
+"Descartar",
+"Ignorer",
+"Schließen",
+"Ignora",
+"Dispensar",
+"Negeren",
+"खारिज करें"
+],
+"Download the file for your bank": [
+"Descarga el archivo para tu banco",
+"Téléchargez le fichier pour votre banque",
+"Datei für Ihre Bank herunterladen",
+"Scarica il file per la tua banca",
+"Baixe o arquivo para o seu banco",
+"Download het bestand voor uw bank",
+"अपने बैंक के लिए फ़ाइल डाउनलोड करें"
+],
+"Drop a deal here": [
+"Suelta una oportunidad aquí",
+"Déposez une affaire ici",
+"Deal hier ablegen",
+"Rilascia qui una trattativa",
+"Solte um negócio aqui",
+"Zet hier een deal neer",
+"यहाँ सौदा छोड़ें"
+],
+"Due": [
+"Vencimiento",
+"Échéance",
+"Fällig",
+"Scadenza",
+"Vencimento",
+"Vervaldatum",
+"देय"
+],
+"ES12ZZZ12345678": [
+"ES12ZZZ12345678",
+"ES12ZZZ12345678",
+"ES12ZZZ12345678",
+"ES12ZZZ12345678",
+"ES12ZZZ12345678",
+"ES12ZZZ12345678",
+"ES12ZZZ12345678"
+],
+"Edit": [
+"Editar",
+"Modifier",
+"Bearbeiten",
+"Modifica",
+"Editar",
+"Bewerken",
+"संपादित करें"
+],
+"Edit companies": [
+"Editar empresas",
+"Modifier les sociétés",
+"Firmen bearbeiten",
+"Modifica aziende",
+"Editar empresas",
+"Bedrijven bewerken",
+"कंपनियाँ संपादित करें"
+],
+"Effective from": [
+"En vigor desde",
+"En vigueur à partir du",
+"Gültig ab",
+"In vigore dal",
+"Em vigor desde",
+"Geldig vanaf",
+"से प्रभावी"
+],
+"Email": [
+"Correo electrónico",
+"E-mail",
+"E-Mail",
+"Email",
+"E-mail",
+"E-mail",
+"ईमेल"
+],
+"Endpoint URL": [
+"URL del endpoint",
+"URL du point d'accès",
+"Endpunkt-URL",
+"URL dell'endpoint",
+"URL do endpoint",
+"Eindpunt-URL",
+"एंडपॉइंट URL"
+],
+"Equipment": [
+"Equipo",
+"Équipement",
+"Gerät",
+"Attrezzatura",
+"Equipamento",
+"Apparatuur",
+"उपकरण"
+],
+"Equipment (optional)": [
+"Equipo (opcional)",
+"Équipement (facultatif)",
+"Gerät (optional)",
+"Attrezzatura (facoltativo)",
+"Equipamento (opcional)",
+"Apparatuur (optioneel)",
+"उपकरण (वैकल्पिक)"
+],
+"Equipment list": [
+"Lista de equipos",
+"Liste des équipements",
+"Geräteliste",
+"Elenco attrezzature",
+"Lista de equipamentos",
+"Apparatuurlijst",
+"उपकरण सूची"
+],
+"Equipment your customers own, the incidents raised on it, and the maintenance that keeps it running.": [
+"Equipos que poseen tus clientes, las incidencias abiertas sobre ellos y el mantenimiento que los mantiene en marcha.",
+"Les équipements de vos clients, les incidents ouverts dessus et la maintenance qui les maintient en service.",
+"Geräte Ihrer Kunden, die dazu gemeldeten Vorfälle und die Wartung, die sie in Betrieb hält.",
+"Le attrezzature dei tuoi clienti, gli interventi aperti su di esse e la manutenzione che le mantiene in funzione.",
+"Equipamentos dos seus clientes, os incidentes abertos neles e a manutenção que os mantém funcionando.",
+"Apparatuur van uw klanten, de incidenten daarop en het onderhoud dat alles draaiend houdt.",
+"आपके ग्राहकों के उपकरण, उन पर दर्ज घटनाएँ और उन्हें चालू रखने वाला रखरखाव।"
+],
+"Events": [
+"Eventos",
+"Événements",
+"Ereignisse",
+"Eventi",
+"Eventos",
+"Gebeurtenissen",
+"घटनाएँ"
+],
+"Every": [
+"Cada",
+"Tous les",
+"Alle",
+"Ogni",
+"A cada",
+"Elke",
+"हर"
+],
+"Every (days)": [
+"Cada (días)",
+"Tous les (jours)",
+"Alle (Tage)",
+"Ogni (giorni)",
+"A cada (dias)",
+"Elke (dagen)",
+"हर (दिन)"
+],
+"Everything not closed": [
+"Todo lo no cerrado",
+"Tout ce qui n'est pas clôturé",
+"Alles, was nicht geschlossen ist",
+"Tutto ciò che non è chiuso",
+"Tudo o que não está fechado",
+"Alles wat niet gesloten is",
+"जो बंद नहीं हुआ वह सब"
+],
+"Expected close": [
+"Cierre previsto",
+"Clôture prévue",
+"Erwarteter Abschluss",
+"Chiusura prevista",
+"Fechamento previsto",
+"Verwachte afsluiting",
+"अपेक्षित समापन"
+],
+"Expired": [
+"Caducado",
+"Périmé",
+"Abgelaufen",
+"Scaduto",
+"Vencido",
+"Verlopen",
+"समय सीमा समाप्त"
+],
+"Expires": [
+"Caduca",
+"Expire",
+"Läuft ab",
+"Scade",
+"Expira",
+"Verloopt",
+"समाप्ति"
+],
+"Expires (optional)": [
+"Caduca (opcional)",
+"Expire (facultatif)",
+"Läuft ab (optional)",
+"Scade (facoltativo)",
+"Expira (opcional)",
+"Verloopt (optioneel)",
+"समाप्ति (वैकल्पिक)"
+],
+"Export CSV": [
+"Exportar CSV",
+"Exporter en CSV",
+"CSV exportieren",
+"Esporta CSV",
+"Exportar CSV",
+"CSV exporteren",
+"CSV निर्यात करें"
+],
+"Export selected": [
+"Exportar seleccionados",
+"Exporter la sélection",
+"Auswahl exportieren",
+"Esporta selezionati",
+"Exportar selecionados",
+"Selectie exporteren",
+"चयनित निर्यात करें"
+],
+"Export your masters as XML for contacts and stock items (steps 1 and 2) and your Sales and Purchase day book as XML for past invoices (step 4). For party balances, export a report to Excel or CSV. Receipts and payments are separate vouchers in Tally, so invoices arrive fully due.": [
+"Exporta tus maestros como XML para contactos y artículos (pasos 1 y 2) y tu libro diario de ventas y compras como XML para facturas anteriores (paso 4). Para los saldos de contactos, exporta un informe a Excel o CSV. En Tally los cobros y pagos son comprobantes aparte, así que las facturas llegan pendientes por completo.",
+"Exportez vos fichiers maîtres en XML pour les contacts et articles (étapes 1 et 2) et votre journal des ventes et achats en XML pour les anciennes factures (étape 4). Pour les soldes des tiers, exportez un rapport en Excel ou CSV. Dans Tally, les encaissements et paiements sont des pièces distinctes : les factures arrivent donc entièrement dues.",
+"Exportieren Sie Ihre Stammdaten als XML für Kontakte und Artikel (Schritte 1 und 2) und Ihr Verkaufs- und Einkaufsjournal als XML für frühere Rechnungen (Schritt 4). Für Kontosalden exportieren Sie einen Bericht nach Excel oder CSV. Zahlungseingänge und -ausgänge sind in Tally separate Belege, daher kommen Rechnungen voll offen an.",
+"Esporta le anagrafiche in XML per contatti e articoli (passi 1 e 2) e il giornale vendite e acquisti in XML per le fatture passate (passo 4). Per i saldi dei contatti esporta un report in Excel o CSV. In Tally incassi e pagamenti sono voucher separati, quindi le fatture arrivano interamente da incassare.",
+"Exporte seus cadastros em XML para contatos e itens (passos 1 e 2) e o diário de vendas e compras em XML para faturas anteriores (passo 4). Para saldos de contatos, exporte um relatório para Excel ou CSV. No Tally, recebimentos e pagamentos são vouchers separados, então as faturas chegam totalmente em aberto.",
+"Exporteer uw stamgegevens als XML voor contacten en artikelen (stap 1 en 2) en uw verkoop- en inkoopdagboek als XML voor oude facturen (stap 4). Exporteer voor saldo's van relaties een rapport naar Excel of CSV. Ontvangsten en betalingen zijn in Tally aparte bonnen, dus facturen komen volledig openstaand binnen.",
+"संपर्कों और आइटम (चरण 1 और 2) के लिए अपने मास्टर XML में निर्यात करें, और पुराने चालानों (चरण 4) के लिए बिक्री व खरीद डे बुक XML में। पार्टी शेष के लिए रिपोर्ट Excel या CSV में निर्यात करें। Tally में प्राप्तियाँ और भुगतान अलग वाउचर हैं, इसलिए चालान पूरे देय के रूप में आते हैं।"
+],
+"Export your party list, item list, party balances and sales and purchase reports to Excel from its reports section, then upload each file below. The column names are matched for you and you can change any match.": [
+"Exporta a Excel desde su sección de informes tu lista de contactos, de artículos, los saldos y los informes de ventas y compras, y sube cada archivo abajo. Los nombres de columna se asocian por ti y puedes cambiar cualquier asociación.",
+"Exportez vers Excel, depuis sa section de rapports, votre liste de tiers, d'articles, les soldes et les rapports de ventes et d'achats, puis importez chaque fichier ci-dessous. Les noms de colonnes sont associés pour vous et vous pouvez modifier chaque association.",
+"Exportieren Sie aus dem Berichtsbereich Ihre Kontaktliste, Artikelliste, Salden sowie Verkaufs- und Einkaufsberichte nach Excel und laden Sie jede Datei unten hoch. Die Spaltennamen werden automatisch zugeordnet; Sie können jede Zuordnung ändern.",
+"Esporta in Excel dalla sua sezione report l'elenco contatti, l'elenco articoli, i saldi e i report di vendite e acquisti, poi carica ogni file qui sotto. I nomi delle colonne vengono abbinati per te e puoi modificare ogni abbinamento.",
+"Exporte para Excel, na seção de relatórios, sua lista de contatos, de itens, os saldos e os relatórios de vendas e compras, e envie cada arquivo abaixo. Os nomes das colunas são associados para você e você pode alterar qualquer associação.",
+"Exporteer vanuit het rapportagegedeelte uw relatielijst, artikellijst, saldo's en verkoop- en inkooprapporten naar Excel en upload elk bestand hieronder. De kolomnamen worden voor u gekoppeld en u kunt elke koppeling wijzigen.",
+"उसके रिपोर्ट अनुभाग से अपनी पार्टी सूची, आइटम सूची, पार्टी शेष और बिक्री व खरीद रिपोर्ट Excel में निर्यात करें, फिर नीचे हर फ़ाइल अपलोड करें। कॉलम के नाम आपके लिए मिला दिए जाते हैं और आप कोई भी मिलान बदल सकते हैं।"
+],
+"Field service": [
+"Servicio técnico",
+"Service terrain",
+"Außendienst",
+"Assistenza sul campo",
+"Serviço técnico",
+"Buitendienst",
+"फ़ील्ड सेवा"
+],
+"Filing and accountant files": [
+"Archivos para presentación y gestoría",
+"Fichiers de déclaration et pour le comptable",
+"Dateien für Meldungen und Steuerberater",
+"File per dichiarazioni e commercialista",
+"Arquivos para declaração e contador",
+"Bestanden voor aangifte en boekhouder",
+"फाइलिंग और लेखाकार के लिए फ़ाइलें"
+],
+"First due": [
+"Primer vencimiento",
+"Première échéance",
+"Erste Fälligkeit",
+"Prima scadenza",
+"Primeiro vencimento",
+"Eerste vervaldatum",
+"पहली देय तिथि"
+],
+"Follow-ups": [
+"Seguimientos",
+"Relances",
+"Nachfassaktionen",
+"Follow-up",
+"Acompanhamentos",
+"Opvolgingen",
+"फ़ॉलो-अप"
+],
+"Follow-ups to do": [
+"Seguimientos pendientes",
+"Relances à faire",
+"Offene Nachfassaktionen",
+"Follow-up da fare",
+"Acompanhamentos a fazer",
+"Opvolgingen te doen",
+"करने योग्य फ़ॉलो-अप"
+],
+"Full name": [
+"Nombre completo",
+"Nom complet",
+"Vollständiger Name",
+"Nome completo",
+"Nome completo",
+"Volledige naam",
+"पूरा नाम"
+],
+"GST / Tax": [
+"IVA / Impuestos",
+"TVA / Taxes",
+"USt. / Steuern",
+"IVA / Imposte",
+"IVA / Impostos",
+"Btw / Belasting",
+"जीएसटी / कर"
+],
+"GST rate": [
+"Tipo de IVA",
+"Taux de TVA",
+"Steuersatz",
+"Aliquota IVA",
+"Alíquota de IVA",
+"Btw-tarief",
+"जीएसटी दर"
+],
+"GST rate (%)": [
+"Tipo de IVA (%)",
+"Taux de TVA (%)",
+"Steuersatz (%)",
+"Aliquota IVA (%)",
+"Alíquota de IVA (%)",
+"Btw-tarief (%)",
+"जीएसटी दर (%)"
+],
+"GST rate for this HSN (%, optional)": [
+"Tipo de IVA para este código (%, opcional)",
+"Taux de TVA pour ce code (%, facultatif)",
+"Steuersatz für diesen Code (%, optional)",
+"Aliquota IVA per questo codice (%, facoltativo)",
+"Alíquota de IVA para este código (%, opcional)",
+"Btw-tarief voor deze code (%, optioneel)",
+"इस HSN की जीएसटी दर (%, वैकल्पिक)"
+],
+"GSTIN": [
+"NIF/IVA",
+"N° de TVA",
+"USt-IdNr.",
+"Partita IVA",
+"NIF/IVA",
+"Btw-nummer",
+"GSTIN"
+],
+"GSTIN (optional)": [
+"NIF/IVA (opcional)",
+"N° de TVA (facultatif)",
+"USt-IdNr. (optional)",
+"Partita IVA (facoltativo)",
+"NIF/IVA (opcional)",
+"Btw-nummer (optioneel)",
+"GSTIN (वैकल्पिक)"
+],
+"HSN/SAC": [
+"HSN/SAC",
+"HSN/SAC",
+"HSN/SAC",
+"HSN/SAC",
+"HSN/SAC",
+"HSN/SAC",
+"HSN/SAC"
+],
+"HSN/SAC code": [
+"Código HSN/SAC",
+"Code HSN/SAC",
+"HSN/SAC-Code",
+"Codice HSN/SAC",
+"Código HSN/SAC",
+"HSN/SAC-code",
+"HSN/SAC कोड"
+],
+"Hides CRM, Service, Accounting, SEPA and Integrations from the menu so billing, items, parties and reports stay in front. Turn it off to see everything again.": [
+"Oculta CRM, Servicio técnico, Contabilidad, SEPA e Integraciones del menú para que facturación, artículos, contactos e informes queden al frente. Desactívalo para verlo todo de nuevo.",
+"Masque CRM, Service, Comptabilité, SEPA et Intégrations du menu pour garder la facturation, les articles, les contacts et les rapports au premier plan. Désactivez pour tout revoir.",
+"Blendet CRM, Service, Buchhaltung, SEPA und Integrationen im Menü aus, damit Fakturierung, Artikel, Kontakte und Berichte im Vordergrund bleiben. Ausschalten, um wieder alles zu sehen.",
+"Nasconde CRM, Assistenza, Contabilità, SEPA e Integrazioni dal menu così fatturazione, articoli, contatti e report restano in primo piano. Disattiva per rivedere tutto.",
+"Oculta CRM, Serviço técnico, Contabilidade, SEPA e Integrações do menu para manter faturamento, itens, contatos e relatórios em destaque. Desative para ver tudo novamente.",
+"Verbergt CRM, Service, Boekhouding, SEPA en Integraties in het menu zodat facturatie, artikelen, contacten en rapporten vooraan blijven. Zet uit om weer alles te zien.",
+"CRM, सेवा, लेखा, SEPA और इंटीग्रेशन को मेनू से छिपाता है ताकि बिलिंग, आइटम, संपर्क और रिपोर्ट सामने रहें। सब कुछ फिर देखने के लिए इसे बंद करें।"
+],
+"Hot": [
+"Caliente",
+"Chaud",
+"Heiß",
+"Caldo",
+"Quente",
+"Heet",
+"गर्म"
+],
+"How many do you have right now?": [
+"¿Cuántos tienes ahora mismo?",
+"Combien en avez-vous actuellement ?",
+"Wie viele haben Sie derzeit?",
+"Quanti ne hai adesso?",
+"Quantos você tem agora?",
+"Hoeveel heeft u er nu?",
+"अभी आपके पास कितने हैं?"
+],
+"How to export from your old app": [
+"Cómo exportar desde tu aplicación anterior",
+"Comment exporter depuis votre ancienne application",
+"So exportieren Sie aus Ihrer alten App",
+"Come esportare dalla tua vecchia app",
+"Como exportar do seu aplicativo antigo",
+"Exporteren uit uw oude app",
+"अपने पुराने ऐप से निर्यात कैसे करें"
+],
+"I sent it to the bank": [
+"Lo envié al banco",
+"Je l'ai envoyé à la banque",
+"Ich habe es an die Bank gesendet",
+"L'ho inviato alla banca",
+"Enviei ao banco",
+"Ik heb het naar de bank gestuurd",
+"मैंने इसे बैंक को भेज दिया"
+],
+"IBAN": [
+"IBAN",
+"IBAN",
+"IBAN",
+"IBAN",
+"IBAN",
+"IBAN",
+"IBAN"
+],
+"IFSC": [
+"Código IFSC",
+"Code IFSC",
+"IFSC",
+"IFSC",
+"IFSC",
+"IFSC",
+"IFSC"
+],
+"Import leads": [
+"Importar contactos potenciales",
+"Importer des prospects",
+"Leads importieren",
+"Importa lead",
+"Importar leads",
+"Leads importeren",
+"लीड आयात करें"
+],
+"Import leads from a file": [
+"Importar contactos potenciales desde un archivo",
+"Importer des prospects depuis un fichier",
+"Leads aus einer Datei importieren",
+"Importa lead da un file",
+"Importar leads de um arquivo",
+"Leads importeren uit een bestand",
+"फ़ाइल से लीड आयात करें"
+],
+"Imported invoice history": [
+"Historial de facturas importadas",
+"Historique des factures importées",
+"Verlauf importierter Rechnungen",
+"Storico fatture importate",
+"Histórico de faturas importadas",
+"Historie van geïmporteerde facturen",
+"आयातित चालान इतिहास"
+],
+"Incidents": [
+"Incidencias",
+"Incidents",
+"Vorfälle",
+"Interventi",
+"Incidentes",
+"Incidenten",
+"घटनाएँ"
+],
+"Insights": [
+"Análisis",
+"Analyses",
+"Einblicke",
+"Approfondimenti",
+"Insights",
+"Inzichten",
+"अंतर्दृष्टि"
+],
+"Invoice": [
+"Factura",
+"Facture",
+"Rechnung",
+"Fattura",
+"Fatura",
+"Factuur",
+"चालान"
+],
+"Invoices imported from your previous app": [
+"Facturas importadas desde tu aplicación anterior",
+"Factures importées de votre ancienne application",
+"Aus Ihrer vorherigen App importierte Rechnungen",
+"Fatture importate dalla tua app precedente",
+"Faturas importadas do seu aplicativo anterior",
+"Facturen geïmporteerd uit uw vorige app",
+"आपके पिछले ऐप से आयात किए गए चालान"
+],
+"Invoices to collect": [
+"Facturas por cobrar",
+"Factures à encaisser",
+"Einzuziehende Rechnungen",
+"Fatture da incassare",
+"Faturas a receber",
+"Te innen facturen",
+"वसूल किए जाने वाले चालान"
+],
+"Items": [
+"Artículos",
+"Articles",
+"Artikel",
+"Articoli",
+"Itens",
+"Artikelen",
+"आइटम"
+],
+"Keep your old invoice numbers, dates and amounts searchable. These are reference records only: they never change stock, tax returns or your accounts, so nothing is counted twice. Your balances come from step 3.": [
+"Mantén buscables tus números, fechas e importes de facturas antiguas. Son solo registros de consulta: nunca modifican el stock, las declaraciones ni tu contabilidad, así que nada se cuenta dos veces. Tus saldos vienen del paso 3.",
+"Gardez vos anciens numéros, dates et montants de factures consultables. Ce ne sont que des enregistrements de référence : ils ne modifient jamais le stock, les déclarations ni votre comptabilité, rien n'est donc compté deux fois. Vos soldes viennent de l'étape 3.",
+"Behalten Sie alte Rechnungsnummern, Daten und Beträge durchsuchbar. Es sind reine Referenzdaten: Sie ändern nie Bestand, Steuererklärungen oder Ihre Buchhaltung, nichts wird doppelt gezählt. Ihre Salden stammen aus Schritt 3.",
+"Mantieni ricercabili numeri, date e importi delle vecchie fatture. Sono solo record di riferimento: non modificano mai scorte, dichiarazioni o contabilità, quindi nulla viene contato due volte. I tuoi saldi derivano dal passo 3.",
+"Mantenha pesquisáveis os números, datas e valores das faturas antigas. São apenas registros de referência: nunca alteram estoque, declarações ou sua contabilidade, então nada é contado duas vezes. Seus saldos vêm do passo 3.",
+"Houd uw oude factuurnummers, datums en bedragen doorzoekbaar. Het zijn alleen referentiegegevens: ze wijzigen nooit voorraad, aangiftes of uw boekhouding, dus niets wordt dubbel geteld. Uw saldo's komen uit stap 3.",
+"अपने पुराने चालानों के नंबर, तारीखें और राशियाँ खोजने योग्य रखें। ये केवल संदर्भ रिकॉर्ड हैं: ये स्टॉक, कर रिटर्न या आपके खातों को कभी नहीं बदलते, इसलिए कुछ दो बार नहीं गिना जाता। आपके शेष चरण 3 से आते हैं।"
+],
+"Key": [
+"Clave",
+"Clé",
+"Schlüssel",
+"Chiave",
+"Chave",
+"Sleutel",
+"कुंजी"
+],
+"Kind": [
+"Clase",
+"Nature",
+"Art",
+"Tipo",
+"Tipo",
+"Soort",
+"प्रकार"
+],
+"Label": [
+"Etiqueta",
+"Libellé",
+"Bezeichnung",
+"Etichetta",
+"Rótulo",
+"Label",
+"लेबल"
+],
+"Language and currency": [
+"Idioma y moneda",
+"Langue et devise",
+"Sprache und Währung",
+"Lingua e valuta",
+"Idioma e moeda",
+"Taal en valuta",
+"भाषा और मुद्रा"
+],
+"Last used": [
+"Último uso",
+"Dernière utilisation",
+"Zuletzt verwendet",
+"Ultimo utilizzo",
+"Último uso",
+"Laatst gebruikt",
+"अंतिम उपयोग"
+],
+"Lead score": [
+"Puntuación del contacto potencial",
+"Score du prospect",
+"Lead-Bewertung",
+"Punteggio lead",
+"Pontuação do lead",
+"Leadscore",
+"लीड स्कोर"
+],
+"Leads and deals": [
+"Contactos potenciales y oportunidades",
+"Prospects et affaires",
+"Leads und Deals",
+"Lead e trattative",
+"Leads e negócios",
+"Leads en deals",
+"लीड और सौदे"
+],
+"Leads and deals, from first contact to a customer. Values keep their own currency.": [
+"Contactos potenciales y oportunidades, desde el primer contacto hasta el cliente. Los importes conservan su propia moneda.",
+"Prospects et affaires, du premier contact au client. Les montants gardent leur propre devise.",
+"Leads und Deals, vom Erstkontakt bis zum Kunden. Beträge behalten ihre eigene Währung.",
+"Lead e trattative, dal primo contatto al cliente. Gli importi mantengono la propria valuta.",
+"Leads e negócios, do primeiro contato ao cliente. Os valores mantêm a própria moeda.",
+"Leads en deals, van eerste contact tot klant. Bedragen behouden hun eigen valuta.",
+"पहले संपर्क से ग्राहक बनने तक लीड और सौदे। राशियाँ अपनी मुद्रा में रहती हैं।"
+],
+"Leave blank if not GST-registered": [
+"Déjalo en blanco si no estás registrado a efectos de IVA",
+"Laissez vide si vous n'êtes pas assujetti à la TVA",
+"Leer lassen, wenn nicht umsatzsteuerlich registriert",
+"Lascia vuoto se non registrato ai fini IVA",
+"Deixe em branco se não for registrado para fins de IVA",
+"Leeg laten als u niet btw-geregistreerd bent",
+"जीएसटी पंजीकृत न हों तो खाली छोड़ें"
+],
+"Leave blank to set it later — a product with no price can't be sold yet.": [
+"Déjalo en blanco para fijarlo después: un producto sin precio aún no se puede vender.",
+"Laissez vide pour le définir plus tard — un produit sans prix ne peut pas encore être vendu.",
+"Leer lassen, um es später festzulegen – ein Produkt ohne Preis kann noch nicht verkauft werden.",
+"Lascia vuoto per impostarlo dopo: un prodotto senza prezzo non può ancora essere venduto.",
+"Deixe em branco para definir depois — um produto sem preço ainda não pode ser vendido.",
+"Laat leeg om het later in te stellen — een product zonder prijs kan nog niet worden verkocht.",
+"बाद में तय करने के लिए खाली छोड़ें — बिना कीमत का उत्पाद अभी बेचा नहीं जा सकता।"
+],
+"Legal entity": [
+"Entidad legal",
+"Entité juridique",
+"Rechtsträger",
+"Entità legale",
+"Entidade legal",
+"Rechtspersoon",
+"कानूनी इकाई"
+],
+"Lets a receipt or payment be tagged to the actual account the money moved through, instead of always assuming cash.": [
+"Permite asociar un cobro o pago a la cuenta real por la que se movió el dinero, en lugar de suponer siempre efectivo.",
+"Permet d'associer un encaissement ou un paiement au compte réellement utilisé, au lieu de supposer toujours des espèces.",
+"Ermöglicht, Zahlungen dem tatsächlich genutzten Konto zuzuordnen, statt immer Bargeld anzunehmen.",
+"Permette di associare un incasso o un pagamento al conto effettivamente usato, invece di presumere sempre contanti.",
+"Permite associar um recebimento ou pagamento à conta realmente usada, em vez de supor sempre dinheiro.",
+"Laat toe een ontvangst of betaling aan de werkelijk gebruikte rekening te koppelen in plaats van altijd contant aan te nemen.",
+"किसी प्राप्ति या भुगतान को उस वास्तविक खाते से जोड़ने देता है जिससे पैसा गया, हमेशा नकद मानने की जगह।"
+],
+"List": [
+"Lista",
+"Liste",
+"Liste",
+"Elenco",
+"Lista",
+"Lijst",
+"सूची"
+],
+"Look up a rate by HSN/SAC code": [
+"Buscar un tipo por código HSN/SAC",
+"Rechercher un taux par code HSN/SAC",
+"Satz per HSN/SAC-Code nachschlagen",
+"Cerca un'aliquota per codice HSN/SAC",
+"Consultar uma alíquota por código HSN/SAC",
+"Een tarief opzoeken via HSN/SAC-code",
+"HSN/SAC कोड से दर खोजें"
+],
+"Maintenance plans": [
+"Planes de mantenimiento",
+"Plans de maintenance",
+"Wartungspläne",
+"Piani di manutenzione",
+"Planos de manutenção",
+"Onderhoudsplannen",
+"रखरखाव योजनाएँ"
+],
+"Mandate reference (optional)": [
+"Referencia del mandato (opcional)",
+"Référence du mandat (facultatif)",
+"Mandatsreferenz (optional)",
+"Riferimento del mandato (facoltativo)",
+"Referência do mandato (opcional)",
+"Mandaatreferentie (optioneel)",
+"जनादेश संदर्भ (वैकल्पिक)"
+],
+"Map": [
+"Mapa",
+"Carte",
+"Karte",
+"Mappa",
+"Mapa",
+"Kaart",
+"मानचित्र"
+],
+"Marg, Busy or a sheet": [
+"Marg, Busy u hoja de cálculo",
+"Marg, Busy ou un tableur",
+"Marg, Busy oder eine Tabelle",
+"Marg, Busy o un foglio",
+"Marg, Busy ou uma planilha",
+"Marg, Busy of een spreadsheet",
+"Marg, Busy या शीट"
+],
+"Method": [
+"Método",
+"Méthode",
+"Methode",
+"Metodo",
+"Método",
+"Methode",
+"तरीका"
+],
+"Minutes spent (optional)": [
+"Minutos dedicados (opcional)",
+"Minutes passées (facultatif)",
+"Aufgewendete Minuten (optional)",
+"Minuti impiegati (facoltativo)",
+"Minutos gastos (opcional)",
+"Bestede minuten (optioneel)",
+"लगे मिनट (वैकल्पिक)"
+],
+"Model": [
+"Modelo",
+"Modèle",
+"Modell",
+"Modello",
+"Modelo",
+"Model",
+"मॉडल"
+],
+"Most businesses only need one of each — add more here if you run multiple locations or stock points.": [
+"La mayoría de los negocios solo necesita uno de cada: añade más aquí si tienes varias ubicaciones o puntos de stock.",
+"La plupart des entreprises n'ont besoin que d'un de chaque — ajoutez-en ici si vous avez plusieurs sites ou points de stock.",
+"Die meisten Unternehmen brauchen nur je eines – fügen Sie hier weitere hinzu, wenn Sie mehrere Standorte oder Lager haben.",
+"La maggior parte delle attività ne ha bisogno di uno: aggiungine altri se hai più sedi o punti di stoccaggio.",
+"A maioria dos negócios precisa de apenas um de cada — adicione mais aqui se tiver vários locais ou pontos de estoque.",
+"De meeste bedrijven hebben er maar één nodig — voeg hier meer toe als u meerdere locaties of voorraadpunten heeft.",
+"ज़्यादातर व्यवसायों को हर एक की ज़रूरत एक ही होती है — कई स्थान या स्टॉक बिंदु हों तो यहाँ और जोड़ें।"
+],
+"Move from Vyapar, Tally, Marg or a spreadsheet in four steps. Every step shows a preview first and never writes until you confirm.": [
+"Pasa desde Vyapar, Tally, Marg o una hoja de cálculo en cuatro pasos. Cada paso muestra primero una vista previa y nunca escribe hasta que confirmes.",
+"Migrez depuis Vyapar, Tally, Marg ou un tableur en quatre étapes. Chaque étape affiche d'abord un aperçu et n'écrit rien avant votre confirmation.",
+"Wechseln Sie in vier Schritten von Vyapar, Tally, Marg oder einer Tabelle. Jeder Schritt zeigt zuerst eine Vorschau und schreibt erst nach Ihrer Bestätigung.",
+"Passa da Vyapar, Tally, Marg o da un foglio di calcolo in quattro passi. Ogni passo mostra prima un'anteprima e non scrive nulla finché non confermi.",
+"Migre do Vyapar, Tally, Marg ou de uma planilha em quatro passos. Cada passo mostra primeiro uma prévia e nunca grava até você confirmar.",
+"Stap in vier stappen over van Vyapar, Tally, Marg of een spreadsheet. Elke stap toont eerst een voorbeeld en schrijft niets tot u bevestigt.",
+"चार चरणों में Vyapar, Tally, Marg या स्प्रेडशीट से आएं। हर चरण पहले पूर्वावलोकन दिखाता है और आपकी पुष्टि तक कुछ नहीं लिखता।"
+],
+"My day": [
+"Mi día",
+"Ma journée",
+"Mein Tag",
+"La mia giornata",
+"Meu dia",
+"Mijn dag",
+"मेरा दिन"
+],
+"My deals": [
+"Mis oportunidades",
+"Mes affaires",
+"Meine Deals",
+"Le mie trattative",
+"Meus negócios",
+"Mijn deals",
+"मेरे सौदे"
+],
+"Name": [
+"Nombre",
+"Nom",
+"Name",
+"Nome",
+"Nome",
+"Naam",
+"नाम"
+],
+"Name on the collection": [
+"Nombre en el cobro",
+"Nom sur l'encaissement",
+"Name auf dem Einzug",
+"Nome sull'incasso",
+"Nome na cobrança",
+"Naam op de incasso",
+"वसूली पर नाम"
+],
+"New brand name": [
+"Nombre de la nueva marca",
+"Nom de la nouvelle marque",
+"Name der neuen Marke",
+"Nome del nuovo marchio",
+"Nome da nova marca",
+"Naam van het nieuwe merk",
+"नए ब्रांड का नाम"
+],
+"New category name": [
+"Nombre de la nueva categoría",
+"Nom de la nouvelle catégorie",
+"Name der neuen Kategorie",
+"Nome della nuova categoria",
+"Nome da nova categoria",
+"Naam van de nieuwe categorie",
+"नई श्रेणी का नाम"
+],
+"New incident": [
+"Nueva incidencia",
+"Nouvel incident",
+"Neuer Vorfall",
+"Nuovo intervento",
+"Novo incidente",
+"Nieuw incident",
+"नई घटना"
+],
+"New invoice currency (this browser)": [
+"Moneda de las nuevas facturas (este navegador)",
+"Devise des nouvelles factures (ce navigateur)",
+"Währung neuer Rechnungen (dieser Browser)",
+"Valuta delle nuove fatture (questo browser)",
+"Moeda das novas faturas (este navegador)",
+"Valuta van nieuwe facturen (deze browser)",
+"नए चालान की मुद्रा (यह ब्राउज़र)"
+],
+"New password": [
+"Nueva contraseña",
+"Nouveau mot de passe",
+"Neues Passwort",
+"Nuova password",
+"Nova senha",
+"Nieuw wachtwoord",
+"नया पासवर्ड"
+],
+"New unit code (e.g. KG)": [
+"Código de la nueva unidad (p. ej. KG)",
+"Code de la nouvelle unité (p. ex. KG)",
+"Code der neuen Einheit (z. B. KG)",
+"Codice della nuova unità (ad es. KG)",
+"Código da nova unidade (ex.: KG)",
+"Code van de nieuwe eenheid (bijv. KG)",
+"नई इकाई का कोड (जैसे KG)"
+],
+"Next": [
+"Siguiente",
+"Suivant",
+"Weiter",
+"Avanti",
+"Próximo",
+"Volgende",
+"अगला"
+],
+"Next due": [
+"Próximo vencimiento",
+"Prochaine échéance",
+"Nächste Fälligkeit",
+"Prossima scadenza",
+"Próximo vencimento",
+"Volgende vervaldatum",
+"अगली देय तिथि"
+],
+"Nickname": [
+"Apodo",
+"Surnom",
+"Spitzname",
+"Soprannome",
+"Apelido",
+"Bijnaam",
+"उपनाम"
+],
+"Nickname (optional)": [
+"Apodo (opcional)",
+"Surnom (facultatif)",
+"Spitzname (optional)",
+"Soprannome (facoltativo)",
+"Apelido (opcional)",
+"Bijnaam (optioneel)",
+"उपनाम (वैकल्पिक)"
+],
+"No API keys yet.": [
+"Aún no hay claves de API.",
+"Aucune clé API pour le moment.",
+"Noch keine API-Schlüssel.",
+"Nessuna chiave API ancora.",
+"Ainda não há chaves de API.",
+"Nog geen API-sleutels.",
+"अभी कोई API कुंजी नहीं।"
+],
+"No addresses saved yet.": [
+"Aún no hay direcciones guardadas.",
+"Aucune adresse enregistrée.",
+"Noch keine Adressen gespeichert.",
+"Nessun indirizzo salvato.",
+"Nenhum endereço salvo ainda.",
+"Nog geen adressen opgeslagen.",
+"अभी कोई पता सहेजा नहीं गया।"
+],
+"No bank accounts yet — receipts and payments will post to Cash by default.": [
+"Aún no hay cuentas bancarias: los cobros y pagos se registrarán en Caja por defecto.",
+"Aucun compte bancaire — les encaissements et paiements seront imputés à la Caisse par défaut.",
+"Noch keine Bankkonten – Zahlungen werden standardmäßig auf Kasse gebucht.",
+"Nessun conto bancario: incassi e pagamenti verranno registrati su Cassa per impostazione predefinita.",
+"Ainda não há contas bancárias — recebimentos e pagamentos serão lançados em Caixa por padrão.",
+"Nog geen bankrekeningen — ontvangsten en betalingen worden standaard op Kas geboekt.",
+"अभी कोई बैंक खाता नहीं — प्राप्तियाँ और भुगतान डिफ़ॉल्ट रूप से नकद में दर्ज होंगे।"
+],
+"No branches yet.": [
+"Aún no hay sucursales.",
+"Aucune succursale pour le moment.",
+"Noch keine Filialen.",
+"Nessuna filiale ancora.",
+"Ainda não há filiais.",
+"Nog geen filialen.",
+"अभी कोई शाखा नहीं।"
+],
+"No brand": [
+"Sin marca",
+"Aucune marque",
+"Keine Marke",
+"Nessun marchio",
+"Sem marca",
+"Geen merk",
+"कोई ब्रांड नहीं"
+],
+"No category": [
+"Sin categoría",
+"Aucune catégorie",
+"Keine Kategorie",
+"Nessuna categoria",
+"Sem categoria",
+"Geen categorie",
+"कोई श्रेणी नहीं"
+],
+"No deals match this search.": [
+"Ninguna oportunidad coincide con esta búsqueda.",
+"Aucune affaire ne correspond à cette recherche.",
+"Kein Deal entspricht dieser Suche.",
+"Nessuna trattativa corrisponde a questa ricerca.",
+"Nenhum negócio corresponde a esta busca.",
+"Geen deals komen overeen met deze zoekopdracht.",
+"इस खोज से कोई सौदा मेल नहीं खाता।"
+],
+"No equipment yet.": [
+"Aún no hay equipos.",
+"Aucun équipement pour le moment.",
+"Noch keine Geräte.",
+"Nessuna attrezzatura ancora.",
+"Ainda não há equipamentos.",
+"Nog geen apparatuur.",
+"अभी कोई उपकरण नहीं।"
+],
+"No finalized invoices are eligible for an e-Way Bill yet.": [
+"Aún no hay facturas finalizadas aptas para un e-Way Bill.",
+"Aucune facture finalisée n'est encore éligible à un e-Way Bill.",
+"Noch keine abgeschlossenen Rechnungen für einen e-Way Bill geeignet.",
+"Nessuna fattura finalizzata è ancora idonea per un e-Way Bill.",
+"Nenhuma fatura finalizada é elegível para um e-Way Bill ainda.",
+"Nog geen afgeronde facturen komen in aanmerking voor een e-Way Bill.",
+"अभी कोई अंतिम चालान e-Way Bill के योग्य नहीं है।"
+],
+"No incidents here.": [
+"No hay incidencias aquí.",
+"Aucun incident ici.",
+"Hier gibt es keine Vorfälle.",
+"Nessun intervento qui.",
+"Nenhum incidente aqui.",
+"Hier zijn geen incidenten.",
+"यहाँ कोई घटना नहीं।"
+],
+"No leads yet. Add the first one, or import a whole list from a spreadsheet, and move each across the board as the conversation moves on.": [
+"Aún no hay contactos potenciales. Añade el primero o importa una lista entera desde una hoja de cálculo, y muévelos por el tablero según avance la conversación.",
+"Aucun prospect pour le moment. Ajoutez le premier ou importez toute une liste depuis un tableur, et déplacez chacun sur le tableau au fil de la conversation.",
+"Noch keine Leads. Fügen Sie den ersten hinzu oder importieren Sie eine ganze Liste aus einer Tabelle und schieben Sie jeden über das Board, während das Gespräch voranschreitet.",
+"Nessun lead ancora. Aggiungi il primo o importa un intero elenco da un foglio e spostali sulla bacheca man mano che la conversazione avanza.",
+"Ainda não há leads. Adicione o primeiro ou importe uma lista inteira de uma planilha e mova cada um pelo quadro conforme a conversa avança.",
+"Nog geen leads. Voeg de eerste toe of importeer een hele lijst uit een spreadsheet en verplaats elk over het bord naarmate het gesprek vordert.",
+"अभी कोई लीड नहीं। पहली जोड़ें, या स्प्रेडशीट से पूरी सूची आयात करें, और बातचीत आगे बढ़ने पर हर एक को बोर्ड पर आगे ले जाएं।"
+],
+"No logo": [
+"Sin logotipo",
+"Pas de logo",
+"Kein Logo",
+"Nessun logo",
+"Sem logotipo",
+"Geen logo",
+"कोई लोगो नहीं"
+],
+"No products yet — add your first one above.": [
+"Aún no hay productos: añade el primero arriba.",
+"Aucun produit pour le moment — ajoutez le premier ci-dessus.",
+"Noch keine Produkte – fügen Sie oben das erste hinzu.",
+"Nessun prodotto ancora: aggiungi il primo qui sopra.",
+"Ainda não há produtos — adicione o primeiro acima.",
+"Nog geen producten — voeg hierboven het eerste toe.",
+"अभी कोई उत्पाद नहीं — ऊपर पहला जोड़ें।"
+],
+"No rate on file for this code yet.": [
+"Aún no hay un tipo registrado para este código.",
+"Aucun taux enregistré pour ce code.",
+"Für diesen Code ist noch kein Satz hinterlegt.",
+"Nessuna aliquota registrata per questo codice.",
+"Ainda não há alíquota registrada para este código.",
+"Voor deze code is nog geen tarief vastgelegd.",
+"इस कोड के लिए अभी कोई दर दर्ज नहीं।"
+],
+"No state set yet — you cannot finalize any invoice until this is saved.": [
+"Aún no hay estado/provincia: no podrás finalizar facturas hasta guardarlo.",
+"Aucun état/province défini — vous ne pourrez finaliser aucune facture avant l'enregistrement.",
+"Noch kein Bundesland festgelegt – Rechnungen können erst nach dem Speichern abgeschlossen werden.",
+"Nessuno stato impostato: non potrai finalizzare fatture finché non lo salvi.",
+"Nenhum estado definido — você não poderá finalizar faturas até salvar.",
+"Nog geen deelstaat ingesteld — u kunt geen facturen afronden tot dit is opgeslagen.",
+"अभी कोई राज्य सेट नहीं — इसे सहेजे बिना आप कोई चालान अंतिम नहीं कर सकते।"
+],
+"No transactions yet.": [
+"Aún no hay transacciones.",
+"Aucune transaction pour le moment.",
+"Noch keine Transaktionen.",
+"Nessuna transazione ancora.",
+"Ainda não há transações.",
+"Nog geen transacties.",
+"अभी कोई लेन-देन नहीं।"
+],
+"No transporters added yet.": [
+"Aún no se han añadido transportistas.",
+"Aucun transporteur ajouté.",
+"Noch keine Spediteure hinzugefügt.",
+"Nessun trasportatore aggiunto.",
+"Nenhuma transportadora adicionada ainda.",
+"Nog geen vervoerders toegevoegd.",
+"अभी कोई ट्रांसपोर्टर नहीं जोड़ा गया।"
+],
+"No vehicles added yet.": [
+"Aún no se han añadido vehículos.",
+"Aucun véhicule ajouté.",
+"Noch keine Fahrzeuge hinzugefügt.",
+"Nessun veicolo aggiunto.",
+"Nenhum veículo adicionado ainda.",
+"Nog geen voertuigen toegevoegd.",
+"अभी कोई वाहन नहीं जोड़ा गया।"
+],
+"No warehouses in this branch yet.": [
+"Aún no hay almacenes en esta sucursal.",
+"Aucun entrepôt dans cette succursale.",
+"Noch keine Lager in dieser Filiale.",
+"Nessun magazzino in questa filiale.",
+"Ainda não há armazéns nesta filial.",
+"Nog geen magazijnen in dit filiaal.",
+"इस शाखा में अभी कोई गोदाम नहीं।"
+],
+"No webhooks registered yet.": [
+"Aún no hay webhooks registrados.",
+"Aucun webhook enregistré.",
+"Noch keine Webhooks registriert.",
+"Nessun webhook registrato.",
+"Nenhum webhook registrado ainda.",
+"Nog geen webhooks geregistreerd.",
+"अभी कोई वेबहुक पंजीकृत नहीं।"
+],
+"No.": [
+"N.º",
+"N°",
+"Nr.",
+"N.",
+"N.º",
+"Nr.",
+"सं."
+],
+"Nobody (unassign)": [
+"Nadie (desasignar)",
+"Personne (retirer l'attribution)",
+"Niemand (Zuweisung aufheben)",
+"Nessuno (rimuovi assegnazione)",
+"Ninguém (remover atribuição)",
+"Niemand (toewijzing opheffen)",
+"कोई नहीं (असाइन हटाएं)"
+],
+"None": [
+"Ninguno",
+"Aucun",
+"Keine",
+"Nessuno",
+"Nenhum",
+"Geen",
+"कोई नहीं"
+],
+"Note": [
+"Nota",
+"Note",
+"Notiz",
+"Nota",
+"Observação",
+"Notitie",
+"टिप्पणी"
+],
+"Nothing imported yet.": [
+"Aún no se ha importado nada.",
+"Rien d'importé pour le moment.",
+"Noch nichts importiert.",
+"Ancora nulla importato.",
+"Nada importado ainda.",
+"Nog niets geïmporteerd.",
+"अभी कुछ आयात नहीं हुआ।"
+],
+"Nothing waiting. Schedule a task on a deal and it shows up here, oldest first.": [
+"Nada pendiente. Programa una tarea en una oportunidad y aparecerá aquí, la más antigua primero.",
+"Rien en attente. Planifiez une tâche sur une affaire et elle apparaîtra ici, la plus ancienne d'abord.",
+"Nichts offen. Planen Sie eine Aufgabe zu einem Deal, und sie erscheint hier, die älteste zuerst.",
+"Nulla in attesa. Pianifica un'attività su una trattativa e comparirà qui, dalla più vecchia.",
+"Nada pendente. Agende uma tarefa em um negócio e ela aparecerá aqui, a mais antiga primeiro.",
+"Niets in de wacht. Plan een taak bij een deal en die verschijnt hier, oudste eerst.",
+"कुछ लंबित नहीं। किसी सौदे पर कार्य निर्धारित करें और वह यहाँ दिखेगा, सबसे पुराना पहले।"
+],
+"Number": [
+"Número",
+"Numéro",
+"Nummer",
+"Numero",
+"Número",
+"Nummer",
+"संख्या"
+],
+"On this page": [
+"En esta página",
+"Sur cette page",
+"Auf dieser Seite",
+"In questa pagina",
+"Nesta página",
+"Op deze pagina",
+"इस पृष्ठ पर"
+],
+"Only record a mandate the customer has signed. Keep the signed paper or electronic copy: your bank can ask for it.": [
+"Registra solo un mandato que el cliente haya firmado. Conserva la copia firmada en papel o electrónica: tu banco puede pedirla.",
+"N'enregistrez qu'un mandat signé par le client. Conservez la copie signée papier ou électronique : votre banque peut la demander.",
+"Erfassen Sie nur ein vom Kunden unterschriebenes Mandat. Bewahren Sie die unterschriebene Papier- oder elektronische Kopie auf: Ihre Bank kann sie anfordern.",
+"Registra solo un mandato firmato dal cliente. Conserva la copia firmata cartacea o elettronica: la tua banca può richiederla.",
+"Registre apenas um mandato assinado pelo cliente. Guarde a cópia assinada em papel ou eletrônica: seu banco pode solicitá-la.",
+"Registreer alleen een mandaat dat de klant heeft getekend. Bewaar de getekende papieren of elektronische kopie: uw bank kan erom vragen.",
+"केवल वही जनादेश दर्ज करें जिस पर ग्राहक ने हस्ताक्षर किए हों। हस्ताक्षरित कागज़ी या इलेक्ट्रॉनिक प्रति रखें: आपका बैंक उसे माँग सकता है।"
+],
+"Open pipeline": [
+"Embudo abierto",
+"Pipeline ouvert",
+"Offene Pipeline",
+"Pipeline aperta",
+"Funil aberto",
+"Open pipeline",
+"खुली पाइपलाइन"
+],
+"Opening balances": [
+"Saldos iniciales",
+"Soldes d'ouverture",
+"Eröffnungssalden",
+"Saldi iniziali",
+"Saldos iniciais",
+"Openingssaldi",
+"प्रारंभिक शेष"
+],
+"Opening stock (optional)": [
+"Stock inicial (opcional)",
+"Stock d'ouverture (facultatif)",
+"Anfangsbestand (optional)",
+"Scorte iniziali (facoltativo)",
+"Estoque inicial (opcional)",
+"Beginvoorraad (optioneel)",
+"प्रारंभिक स्टॉक (वैकल्पिक)"
+],
+"Or add just one — code (e.g. PCS)": [
+"O añade solo una: código (p. ej. UD)",
+"Ou n'en ajoutez qu'une — code (p. ex. PCE)",
+"Oder nur eine hinzufügen – Code (z. B. STK)",
+"Oppure aggiungine una sola: codice (ad es. PZ)",
+"Ou adicione apenas uma — código (ex.: UN)",
+"Of voeg er maar één toe — code (bijv. STK)",
+"या सिर्फ़ एक जोड़ें — कोड (जैसे PCS)"
+],
+"Other": [
+"Otro",
+"Autre",
+"Sonstiges",
+"Altro",
+"Outro",
+"Overig",
+"अन्य"
+],
+"Owner": [
+"Responsable",
+"Responsable",
+"Verantwortlicher",
+"Responsabile",
+"Responsável",
+"Eigenaar",
+"स्वामी"
+],
+"PIN code": [
+"Código postal",
+"Code postal",
+"Postleitzahl",
+"CAP",
+"CEP",
+"Postcode",
+"पिन कोड"
+],
+"Paid to them": [
+"Pagado a ellos",
+"Payé à eux",
+"An sie gezahlt",
+"Pagato a loro",
+"Pago a eles",
+"Aan hen betaald",
+"उन्हें भुगतान किया"
+],
+"Password": [
+"Contraseña",
+"Mot de passe",
+"Passwort",
+"Password",
+"Senha",
+"Wachtwoord",
+"पासवर्ड"
+],
+"Passwords don't match.": [
+"Las contraseñas no coinciden.",
+"Les mots de passe ne correspondent pas.",
+"Die Passwörter stimmen nicht überein.",
+"Le password non corrispondono.",
+"As senhas não coincidem.",
+"De wachtwoorden komen niet overeen.",
+"पासवर्ड मेल नहीं खाते।"
+],
+"Past expected close": [
+"Superó el cierre previsto",
+"Clôture prévue dépassée",
+"Erwarteter Abschluss überschritten",
+"Oltre la chiusura prevista",
+"Passou do fechamento previsto",
+"Verwachte afsluiting verstreken",
+"अपेक्षित समापन से आगे"
+],
+"Past purchase bills": [
+"Facturas de compra anteriores",
+"Anciennes factures d'achat",
+"Frühere Einkaufsrechnungen",
+"Fatture di acquisto passate",
+"Faturas de compra anteriores",
+"Eerdere inkoopfacturen",
+"पिछले खरीद बिल"
+],
+"Past sales invoices": [
+"Facturas de venta anteriores",
+"Anciennes factures de vente",
+"Frühere Verkaufsrechnungen",
+"Fatture di vendita passate",
+"Faturas de venda anteriores",
+"Eerdere verkoopfacturen",
+"पिछले बिक्री चालान"
+],
+"Phone": [
+"Teléfono",
+"Téléphone",
+"Telefon",
+"Telefono",
+"Telefone",
+"Telefoon",
+"फ़ोन"
+],
+"Pipeline": [
+"Embudo",
+"Pipeline",
+"Pipeline",
+"Pipeline",
+"Funil",
+"Pipeline",
+"पाइपलाइन"
+],
+"Pipeline board": [
+"Tablero del embudo",
+"Tableau du pipeline",
+"Pipeline-Board",
+"Bacheca della pipeline",
+"Quadro do funil",
+"Pipelinebord",
+"पाइपलाइन बोर्ड"
+],
+"Pipeline summary": [
+"Resumen del embudo",
+"Résumé du pipeline",
+"Pipeline-Übersicht",
+"Riepilogo della pipeline",
+"Resumo do funil",
+"Pipelineoverzicht",
+"पाइपलाइन सारांश"
+],
+"Plan a visit": [
+"Planificar una visita",
+"Planifier une visite",
+"Besuch planen",
+"Pianifica una visita",
+"Planejar uma visita",
+"Een bezoek plannen",
+"दौरे की योजना बनाएं"
+],
+"Previous": [
+"Anterior",
+"Précédent",
+"Zurück",
+"Precedente",
+"Anterior",
+"Vorige",
+"पिछला"
+],
+"Price": [
+"Precio",
+"Prix",
+"Preis",
+"Prezzo",
+"Preço",
+"Prijs",
+"कीमत"
+],
+"Price (optional)": [
+"Precio (opcional)",
+"Prix (facultatif)",
+"Preis (optional)",
+"Prezzo (facoltativo)",
+"Preço (opcional)",
+"Prijs (optioneel)",
+"कीमत (वैकल्पिक)"
+],
+"Price not set": [
+"Precio sin fijar",
+"Prix non défini",
+"Preis nicht festgelegt",
+"Prezzo non impostato",
+"Preço não definido",
+"Prijs niet ingesteld",
+"कीमत तय नहीं"
+],
+"Printed on every invoice unless a specific one overrides it": [
+"Se imprime en todas las facturas salvo que una concreta lo sustituya",
+"Imprimé sur chaque facture sauf si une facture le remplace",
+"Wird auf jeder Rechnung gedruckt, sofern keine abweichende gilt",
+"Stampato su ogni fattura salvo diversa indicazione",
+"Impresso em todas as faturas, a menos que uma específica o substitua",
+"Op elke factuur afgedrukt tenzij een specifieke dit overschrijft",
+"हर चालान पर छपता है जब तक कोई विशिष्ट इसे न बदल दे"
+],
+"Priority": [
+"Prioridad",
+"Priorité",
+"Priorität",
+"Priorità",
+"Prioridade",
+"Prioriteit",
+"प्राथमिकता"
+],
+"Problem": [
+"Problema",
+"Problème",
+"Problem",
+"Problema",
+"Problema",
+"Probleem",
+"समस्या"
+],
+"Product name": [
+"Nombre del producto",
+"Nom du produit",
+"Produktname",
+"Nome del prodotto",
+"Nome do produto",
+"Productnaam",
+"उत्पाद का नाम"
+],
+"Products, sold as at least one variant each.": [
+"Productos, cada uno vendido como al menos una variante.",
+"Produits, vendus chacun sous au moins une variante.",
+"Produkte, jeweils als mindestens eine Variante verkauft.",
+"Prodotti, venduti ciascuno come almeno una variante.",
+"Produtos, cada um vendido como pelo menos uma variante.",
+"Producten, elk verkocht als minstens één variant.",
+"उत्पाद, हर एक कम से कम एक वेरिएंट के रूप में बिकता है।"
+],
+"Purchases only": [
+"Solo compras",
+"Achats uniquement",
+"Nur Einkäufe",
+"Solo acquisti",
+"Somente compras",
+"Alleen inkopen",
+"केवल खरीद"
+],
+"Quantity": [
+"Cantidad",
+"Quantité",
+"Menge",
+"Quantità",
+"Quantidade",
+"Hoeveelheid",
+"मात्रा"
+],
+"Reason (optional)": [
+"Motivo (opcional)",
+"Motif (facultatif)",
+"Grund (optional)",
+"Motivo (facoltativo)",
+"Motivo (opcional)",
+"Reden (optioneel)",
+"कारण (वैकल्पिक)"
+],
+"Received from them": [
+"Recibido de ellos",
+"Reçu de leur part",
+"Von ihnen erhalten",
+"Ricevuto da loro",
+"Recebido deles",
+"Van hen ontvangen",
+"उनसे प्राप्त"
+],
+"Recorded.": [
+"Registrado.",
+"Enregistré.",
+"Erfasst.",
+"Registrato.",
+"Registrado.",
+"Geregistreerd.",
+"दर्ज किया गया।"
+],
+"Reference": [
+"Referencia",
+"Référence",
+"Referenz",
+"Riferimento",
+"Referência",
+"Referentie",
+"संदर्भ"
+],
+"Reference (optional)": [
+"Referencia (opcional)",
+"Référence (facultatif)",
+"Referenz (optional)",
+"Riferimento (facoltativo)",
+"Referência (opcional)",
+"Referentie (optioneel)",
+"संदर्भ (वैकल्पिक)"
+],
+"Registration": [
+"Matrícula",
+"Immatriculation",
+"Kennzeichen",
+"Targa",
+"Placa",
+"Kenteken",
+"पंजीकरण"
+],
+"Registration number": [
+"Número de matrícula",
+"Numéro d'immatriculation",
+"Kennzeichen",
+"Numero di targa",
+"Número da placa",
+"Kentekennummer",
+"पंजीकरण संख्या"
+],
+"Rejected": [
+"Rechazado",
+"Rejeté",
+"Abgelehnt",
+"Rifiutato",
+"Rejeitado",
+"Afgewezen",
+"अस्वीकृत"
+],
+"Remove": [
+"Quitar",
+"Retirer",
+"Entfernen",
+"Rimuovi",
+"Remover",
+"Verwijderen",
+"हटाएं"
+],
+"Remove pin": [
+"Quitar fijación",
+"Retirer l'épingle",
+"Pin entfernen",
+"Rimuovi blocco",
+"Remover fixação",
+"Pin verwijderen",
+"पिन हटाएं"
+],
+"Remove stock (recount)": [
+"Quitar stock (recuento)",
+"Retirer du stock (recomptage)",
+"Bestand entfernen (Nachzählung)",
+"Rimuovi scorte (riconteggio)",
+"Remover estoque (recontagem)",
+"Voorraad verwijderen (hertelling)",
+"स्टॉक घटाएं (पुनर्गणना)"
+],
+"Replace credentials": [
+"Reemplazar credenciales",
+"Remplacer les identifiants",
+"Zugangsdaten ersetzen",
+"Sostituisci credenziali",
+"Substituir credenciais",
+"Inloggegevens vervangen",
+"क्रेडेंशियल बदलें"
+],
+"Restore": [
+"Restaurar",
+"Restaurer",
+"Wiederherstellen",
+"Ripristina",
+"Restaurar",
+"Herstellen",
+"पुनर्स्थापित करें"
+],
+"Result": [
+"Resultado",
+"Résultat",
+"Ergebnis",
+"Risultato",
+"Resultado",
+"Resultaat",
+"परिणाम"
+],
+"Retry": [
+"Reintentar",
+"Réessayer",
+"Erneut versuchen",
+"Riprova",
+"Tentar novamente",
+"Opnieuw proberen",
+"फिर कोशिश करें"
+],
+"Revoke": [
+"Revocar",
+"Révoquer",
+"Widerrufen",
+"Revoca",
+"Revogar",
+"Intrekken",
+"रद्द करें"
+],
+"SKU (optional)": [
+"SKU (opcional)",
+"SKU (facultatif)",
+"SKU (optional)",
+"SKU (facoltativo)",
+"SKU (opcional)",
+"SKU (optioneel)",
+"SKU (वैकल्पिक)"
+],
+"Sales": [
+"Ventas",
+"Ventes",
+"Verkäufe",
+"Vendite",
+"Vendas",
+"Verkopen",
+"बिक्री"
+],
+"Sales and purchases": [
+"Ventas y compras",
+"Ventes et achats",
+"Verkäufe und Einkäufe",
+"Vendite e acquisti",
+"Vendas e compras",
+"Verkopen en inkopen",
+"बिक्री और खरीद"
+],
+"Sales only": [
+"Solo ventas",
+"Ventes uniquement",
+"Nur Verkäufe",
+"Solo vendite",
+"Somente vendas",
+"Alleen verkopen",
+"केवल बिक्री"
+],
+"Save": [
+"Guardar",
+"Enregistrer",
+"Speichern",
+"Salva",
+"Salvar",
+"Opslaan",
+"सहेजें"
+],
+"Save product": [
+"Guardar producto",
+"Enregistrer le produit",
+"Produkt speichern",
+"Salva prodotto",
+"Salvar produto",
+"Product opslaan",
+"उत्पाद सहेजें"
+],
+"Save rate": [
+"Guardar tipo",
+"Enregistrer le taux",
+"Satz speichern",
+"Salva aliquota",
+"Salvar alíquota",
+"Tarief opslaan",
+"दर सहेजें"
+],
+"Saved.": [
+"Guardado.",
+"Enregistré.",
+"Gespeichert.",
+"Salvato.",
+"Salvo.",
+"Opgeslagen.",
+"सहेजा गया।"
+],
+"Scan or type it here": [
+"Escanéalo o escríbelo aquí",
+"Scannez-le ou saisissez-le ici",
+"Hier scannen oder eintippen",
+"Scansionalo o scrivilo qui",
+"Escaneie ou digite aqui",
+"Scan of typ het hier",
+"यहाँ स्कैन करें या टाइप करें"
+],
+"Scopes": [
+"Ámbitos",
+"Portées",
+"Bereiche",
+"Ambiti",
+"Escopos",
+"Scopes",
+"स्कोप"
+],
+"Score": [
+"Puntuación",
+"Score",
+"Bewertung",
+"Punteggio",
+"Pontuação",
+"Score",
+"स्कोर"
+],
+"Search by number or name…": [
+"Buscar por número o nombre…",
+"Rechercher par numéro ou nom…",
+"Nach Nummer oder Name suchen…",
+"Cerca per numero o nome…",
+"Buscar por número ou nome…",
+"Zoeken op nummer of naam…",
+"नंबर या नाम से खोजें…"
+],
+"Search deal, company, contact, phone": [
+"Buscar oportunidad, empresa, contacto, teléfono",
+"Rechercher affaire, société, contact, téléphone",
+"Deal, Firma, Kontakt, Telefon suchen",
+"Cerca trattativa, azienda, contatto, telefono",
+"Buscar negócio, empresa, contato, telefone",
+"Zoek deal, bedrijf, contact, telefoon",
+"सौदा, कंपनी, संपर्क, फ़ोन खोजें"
+],
+"Search imported invoices": [
+"Buscar facturas importadas",
+"Rechercher des factures importées",
+"Importierte Rechnungen durchsuchen",
+"Cerca fatture importate",
+"Buscar faturas importadas",
+"Geïmporteerde facturen zoeken",
+"आयातित चालान खोजें"
+],
+"Search leads": [
+"Buscar contactos potenciales",
+"Rechercher des prospects",
+"Leads durchsuchen",
+"Cerca lead",
+"Buscar leads",
+"Leads zoeken",
+"लीड खोजें"
+],
+"Search products": [
+"Buscar productos",
+"Rechercher des produits",
+"Produkte durchsuchen",
+"Cerca prodotti",
+"Buscar produtos",
+"Producten zoeken",
+"उत्पाद खोजें"
+],
+"Search products…": [
+"Buscar productos…",
+"Rechercher des produits…",
+"Produkte suchen…",
+"Cerca prodotti…",
+"Buscar produtos…",
+"Producten zoeken…",
+"उत्पाद खोजें…"
+],
+"Select": [
+"Seleccionar",
+"Sélectionner",
+"Auswählen",
+"Seleziona",
+"Selecionar",
+"Selecteren",
+"चुनें"
+],
+"Select a state…": [
+"Selecciona un estado/provincia…",
+"Sélectionnez un état/province…",
+"Bundesland auswählen…",
+"Seleziona uno stato…",
+"Selecione um estado…",
+"Kies een deelstaat…",
+"राज्य चुनें…"
+],
+"Select a unit…": [
+"Selecciona una unidad…",
+"Sélectionnez une unité…",
+"Einheit auswählen…",
+"Seleziona un'unità…",
+"Selecione uma unidade…",
+"Kies een eenheid…",
+"इकाई चुनें…"
+],
+"Select all products": [
+"Seleccionar todos los productos",
+"Sélectionner tous les produits",
+"Alle Produkte auswählen",
+"Seleziona tutti i prodotti",
+"Selecionar todos os produtos",
+"Alle producten selecteren",
+"सभी उत्पाद चुनें"
+],
+"Select all shown leads": [
+"Seleccionar todos los contactos mostrados",
+"Sélectionner tous les prospects affichés",
+"Alle angezeigten Leads auswählen",
+"Seleziona tutti i lead mostrati",
+"Selecionar todos os leads exibidos",
+"Alle getoonde leads selecteren",
+"दिखाई गई सभी लीड चुनें"
+],
+"Serial": [
+"Serie",
+"Série",
+"Seriennr.",
+"Seriale",
+"Série",
+"Serienr.",
+"क्रमांक"
+],
+"Serial number": [
+"Número de serie",
+"Numéro de série",
+"Seriennummer",
+"Numero di serie",
+"Número de série",
+"Serienummer",
+"क्रम संख्या"
+],
+"Service": [
+"Servicio",
+"Service",
+"Service",
+"Assistenza",
+"Serviço",
+"Service",
+"सेवा"
+],
+"Show": [
+"Mostrar",
+"Afficher",
+"Anzeigen",
+"Mostra",
+"Mostrar",
+"Tonen",
+"दिखाएं"
+],
+"Show on map": [
+"Mostrar en el mapa",
+"Afficher sur la carte",
+"Auf Karte zeigen",
+"Mostra sulla mappa",
+"Mostrar no mapa",
+"Op kaart tonen",
+"मानचित्र पर दिखाएं"
+],
+"Shown on every printed invoice, quotation, and receipt.": [
+"Se muestra en todas las facturas, presupuestos y recibos impresos.",
+"Affiché sur chaque facture, devis et reçu imprimé.",
+"Wird auf jeder gedruckten Rechnung, jedem Angebot und Beleg angezeigt.",
+"Mostrato su ogni fattura, preventivo e ricevuta stampati.",
+"Exibido em todas as faturas, orçamentos e recibos impressos.",
+"Getoond op elke afgedrukte factuur, offerte en bon.",
+"हर छपे चालान, कोटेशन और रसीद पर दिखता है।"
+],
+"Shown under your business name on every printed document": [
+"Se muestra bajo el nombre de tu negocio en todos los documentos impresos",
+"Affiché sous le nom de votre entreprise sur chaque document imprimé",
+"Wird unter Ihrem Firmennamen auf jedem gedruckten Dokument angezeigt",
+"Mostrato sotto il nome dell'attività su ogni documento stampato",
+"Exibido sob o nome do seu negócio em todos os documentos impressos",
+"Getoond onder uw bedrijfsnaam op elk afgedrukt document",
+"हर छपे दस्तावेज़ पर आपके व्यवसाय के नाम के नीचे दिखता है"
+],
+"Signed": [
+"Firmado",
+"Signé",
+"Unterschrieben",
+"Firmato",
+"Assinado",
+"Getekend",
+"हस्ताक्षरित"
+],
+"Signed on": [
+"Firmado el",
+"Signé le",
+"Unterschrieben am",
+"Firmato il",
+"Assinado em",
+"Getekend op",
+"हस्ताक्षर की तारीख"
+],
+"Signing secret": [
+"Secreto de firma",
+"Secret de signature",
+"Signaturschlüssel",
+"Segreto di firma",
+"Segredo de assinatura",
+"Ondertekeningsgeheim",
+"हस्ताक्षर सीक्रेट"
+],
+"Site": [
+"Sitio",
+"Site",
+"Standort",
+"Sito",
+"Local",
+"Locatie",
+"स्थल"
+],
+"Some leads could not be reassigned.": [
+"Algunos contactos potenciales no se pudieron reasignar.",
+"Certains prospects n'ont pas pu être réattribués.",
+"Einige Leads konnten nicht neu zugewiesen werden.",
+"Alcuni lead non hanno potuto essere riassegnati.",
+"Alguns leads não puderam ser reatribuídos.",
+"Sommige leads konden niet opnieuw worden toegewezen.",
+"कुछ लीड फिर से असाइन नहीं हो सकीं।"
+],
+"Source": [
+"Origen",
+"Source",
+"Quelle",
+"Origine",
+"Origem",
+"Bron",
+"स्रोत"
+],
+"Stage": [
+"Etapa",
+"Étape",
+"Phase",
+"Fase",
+"Etapa",
+"Fase",
+"चरण"
+],
+"State": [
+"Estado",
+"État",
+"Bundesland",
+"Stato",
+"Estado",
+"Staat",
+"राज्य"
+],
+"Status": [
+"Estado",
+"Statut",
+"Status",
+"Stato",
+"Status",
+"Status",
+"स्थिति"
+],
+"Tally Prime / ERP 9": [
+"Tally Prime / ERP 9",
+"Tally Prime / ERP 9",
+"Tally Prime / ERP 9",
+"Tally Prime / ERP 9",
+"Tally Prime / ERP 9",
+"Tally Prime / ERP 9",
+"Tally Prime / ERP 9"
+],
+"Team": [
+"Equipo",
+"Équipe",
+"Team",
+"Team",
+"Equipe",
+"Team",
+"टीम"
+],
+"That deal could not be moved, so it stayed where it was.": [
+"Esa oportunidad no se pudo mover, así que se quedó donde estaba.",
+"Cette affaire n'a pas pu être déplacée et est restée à sa place.",
+"Dieser Deal konnte nicht verschoben werden und blieb, wo er war.",
+"Quella trattativa non ha potuto essere spostata ed è rimasta dov'era.",
+"Esse negócio não pôde ser movido e ficou onde estava.",
+"Die deal kon niet worden verplaatst en bleef waar hij was.",
+"वह सौदा हिलाया नहीं जा सका, इसलिए वहीं रहा।"
+],
+"Time": [
+"Hora",
+"Heure",
+"Zeit",
+"Ora",
+"Hora",
+"Tijd",
+"समय"
+],
+"Timezone": [
+"Zona horaria",
+"Fuseau horaire",
+"Zeitzone",
+"Fuso orario",
+"Fuso horário",
+"Tijdzone",
+"समय क्षेत्र"
+],
+"Total": [
+"Total",
+"Total",
+"Gesamt",
+"Totale",
+"Total",
+"Totaal",
+"कुल"
+],
+"Total outstanding": [
+"Total pendiente",
+"Total en attente",
+"Gesamt offen",
+"Totale in sospeso",
+"Total pendente",
+"Totaal openstaand",
+"कुल बकाया"
+],
+"Try again": [
+"Intentar de nuevo",
+"Réessayer",
+"Erneut versuchen",
+"Riprova",
+"Tentar novamente",
+"Opnieuw proberen",
+"फिर कोशिश करें"
+],
+"Type": [
+"Tipo",
+"Type",
+"Typ",
+"Tipo",
+"Tipo",
+"Type",
+"प्रकार"
+],
+"UPI": [
+"UPI",
+"UPI",
+"UPI",
+"UPI",
+"UPI",
+"UPI",
+"UPI"
+],
+"UPI ID": [
+"ID de UPI",
+"ID UPI",
+"UPI-ID",
+"ID UPI",
+"ID UPI",
+"UPI-ID",
+"UPI आईडी"
+],
+"URL": [
+"URL",
+"URL",
+"URL",
+"URL",
+"URL",
+"URL",
+"URL"
+],
+"UTR / cheque no. / note": [
+"UTR / n.º de cheque / nota",
+"UTR / n° de chèque / note",
+"UTR / Schecknr. / Notiz",
+"UTR / n. assegno / nota",
+"UTR / nº do cheque / observação",
+"UTR / chequenr. / notitie",
+"UTR / चेक सं. / टिप्पणी"
+],
+"Unassigned": [
+"Sin asignar",
+"Non attribué",
+"Nicht zugewiesen",
+"Non assegnato",
+"Não atribuído",
+"Niet toegewezen",
+"असाइन नहीं"
+],
+"Unit": [
+"Unidad",
+"Unité",
+"Einheit",
+"Unità",
+"Unidade",
+"Eenheid",
+"इकाई"
+],
+"Unit name (e.g. Kilograms)": [
+"Nombre de la unidad (p. ej. Kilogramos)",
+"Nom de l'unité (p. ex. Kilogrammes)",
+"Name der Einheit (z. B. Kilogramm)",
+"Nome dell'unità (ad es. Chilogrammi)",
+"Nome da unidade (ex.: Quilogramas)",
+"Naam van de eenheid (bijv. Kilogram)",
+"इकाई का नाम (जैसे किलोग्राम)"
+],
+"Unit name (e.g. Pieces)": [
+"Nombre de la unidad (p. ej. Unidades)",
+"Nom de l'unité (p. ex. Pièces)",
+"Name der Einheit (z. B. Stück)",
+"Nome dell'unità (ad es. Pezzi)",
+"Nome da unidade (ex.: Unidades)",
+"Naam van de eenheid (bijv. Stuks)",
+"इकाई का नाम (जैसे नग)"
+],
+"Unpaid imported invoices by age": [
+"Facturas importadas impagadas por antigüedad",
+"Factures importées impayées par ancienneté",
+"Unbezahlte importierte Rechnungen nach Alter",
+"Fatture importate non pagate per anzianità",
+"Faturas importadas não pagas por idade",
+"Onbetaalde geïmporteerde facturen naar leeftijd",
+"आयु के अनुसार अवैतनिक आयातित चालान"
+],
+"Unpaid only": [
+"Solo impagadas",
+"Impayées uniquement",
+"Nur unbezahlte",
+"Solo non pagate",
+"Somente não pagas",
+"Alleen onbetaald",
+"केवल अवैतनिक"
+],
+"Use my location for the site": [
+"Usar mi ubicación para el sitio",
+"Utiliser ma position pour le site",
+"Meinen Standort für den Einsatzort verwenden",
+"Usa la mia posizione per il sito",
+"Usar minha localização para o local",
+"Mijn locatie gebruiken voor de locatie",
+"स्थल के लिए मेरा स्थान उपयोग करें"
+],
+"Use national default instead": [
+"Usar el valor nacional por defecto",
+"Utiliser la valeur nationale par défaut",
+"Stattdessen nationalen Standard verwenden",
+"Usa invece il valore nazionale predefinito",
+"Usar o padrão nacional",
+"Nationale standaard gebruiken",
+"इसकी जगह राष्ट्रीय डिफ़ॉल्ट उपयोग करें"
+],
+"Value": [
+"Valor",
+"Valeur",
+"Wert",
+"Valore",
+"Valor",
+"Waarde",
+"मान"
+],
+"View": [
+"Ver",
+"Voir",
+"Ansehen",
+"Visualizza",
+"Ver",
+"Bekijken",
+"देखें"
+],
+"Vyapar": [
+"Vyapar",
+"Vyapar",
+"Vyapar",
+"Vyapar",
+"Vyapar",
+"Vyapar",
+"Vyapar"
+],
+"Warehouse": [
+"Almacén",
+"Entrepôt",
+"Lager",
+"Magazzino",
+"Armazém",
+"Magazijn",
+"गोदाम"
+],
+"Warm": [
+"Templado",
+"Tiède",
+"Warm",
+"Tiepido",
+"Morno",
+"Lauw",
+"गुनगुना"
+],
+"Warranty": [
+"Garantía",
+"Garantie",
+"Garantie",
+"Garanzia",
+"Garantia",
+"Garantie",
+"वारंटी"
+],
+"Warranty until": [
+"Garantía hasta",
+"Garantie jusqu'au",
+"Garantie bis",
+"Garanzia fino al",
+"Garantia até",
+"Garantie tot",
+"वारंटी तक"
+],
+"Webhooks": [
+"Webhooks",
+"Webhooks",
+"Webhooks",
+"Webhook",
+"Webhooks",
+"Webhooks",
+"वेबहुक"
+],
+"Website": [
+"Sitio web",
+"Site web",
+"Website",
+"Sito web",
+"Site",
+"Website",
+"वेबसाइट"
+],
+"What does this sell for?": [
+"¿A qué precio se vende esto?",
+"À quel prix cela se vend-il ?",
+"Zu welchem Preis wird das verkauft?",
+"A che prezzo si vende?",
+"Por quanto isto é vendido?",
+"Voor welke prijs wordt dit verkocht?",
+"यह किस कीमत पर बिकता है?"
+],
+"What is wrong": [
+"Qué falla",
+"Ce qui ne va pas",
+"Was ist defekt",
+"Cosa non va",
+"O que está errado",
+"Wat is er mis",
+"क्या गड़बड़ है"
+],
+"WhatsApp billing": [
+"Facturación por WhatsApp",
+"Facturation WhatsApp",
+"WhatsApp-Rechnungen",
+"Fatturazione WhatsApp",
+"Faturamento por WhatsApp",
+"WhatsApp-facturatie",
+"WhatsApp बिलिंग"
+],
+"WhatsApp billing, API keys, and webhooks for connecting this business to the outside world.": [
+"Facturación por WhatsApp, claves de API y webhooks para conectar este negocio con el exterior.",
+"Facturation WhatsApp, clés API et webhooks pour connecter cette entreprise au monde extérieur.",
+"WhatsApp-Rechnungen, API-Schlüssel und Webhooks, um dieses Unternehmen mit der Außenwelt zu verbinden.",
+"Fatturazione WhatsApp, chiavi API e webhook per collegare questa attività al mondo esterno.",
+"Faturamento por WhatsApp, chaves de API e webhooks para conectar este negócio ao mundo externo.",
+"WhatsApp-facturatie, API-sleutels en webhooks om dit bedrijf met de buitenwereld te verbinden.",
+"इस व्यवसाय को बाहरी दुनिया से जोड़ने के लिए WhatsApp बिलिंग, API कुंजियाँ और वेबहुक।"
+],
+"Where it is": [
+"Dónde está",
+"Où il se trouve",
+"Wo es steht",
+"Dove si trova",
+"Onde está",
+"Waar het staat",
+"यह कहाँ है"
+],
+"Won": [
+"Ganada",
+"Gagnée",
+"Gewonnen",
+"Vinta",
+"Ganho",
+"Gewonnen",
+"जीता"
+],
+"Work log": [
+"Registro de trabajo",
+"Journal de travail",
+"Arbeitsprotokoll",
+"Registro lavori",
+"Registro de trabalho",
+"Werklogboek",
+"कार्य लॉग"
+],
+"You owe suppliers": [
+"Debes a proveedores",
+"Vous devez aux fournisseurs",
+"Sie schulden Lieferanten",
+"Devi ai fornitori",
+"Você deve a fornecedores",
+"U bent leveranciers verschuldigd",
+"आप पर आपूर्तिकर्ताओं का बकाया"
+],
+"Your BIC (optional)": [
+"Tu BIC (opcional)",
+"Votre BIC (facultatif)",
+"Ihr BIC (optional)",
+"Il tuo BIC (facoltativo)",
+"Seu BIC (opcional)",
+"Uw BIC (optioneel)",
+"आपका BIC (वैकल्पिक)"
+],
+"Your IBAN": [
+"Tu IBAN",
+"Votre IBAN",
+"Ihre IBAN",
+"Il tuo IBAN",
+"Seu IBAN",
+"Uw IBAN",
+"आपका IBAN"
+],
+"Your bank gives you a SEPA creditor identifier when you are set up to collect direct debits.": [
+"Tu banco te da un identificador de acreedor SEPA cuando te habilita para cobrar domiciliaciones.",
+"Votre banque vous attribue un identifiant créancier SEPA lorsque vous êtes habilité à encaisser des prélèvements.",
+"Ihre Bank teilt Ihnen eine SEPA-Gläubiger-ID zu, wenn Sie für Lastschriften eingerichtet sind.",
+"La tua banca ti assegna un identificativo creditore SEPA quando sei abilitato a incassare addebiti diretti.",
+"Seu banco fornece um identificador de credor SEPA quando você está habilitado a cobrar débitos diretos.",
+"Uw bank geeft u een SEPA-incassant-ID wanneer u bent ingesteld om automatische incasso's te innen.",
+"डायरेक्ट डेबिट वसूलने के लिए सेट होने पर आपका बैंक आपको SEPA लेनदार पहचानकर्ता देता है।"
+],
+"Your business, legal entity, branch, and warehouse.": [
+"Tu negocio, entidad legal, sucursal y almacén.",
+"Votre entreprise, entité juridique, succursale et entrepôt.",
+"Ihr Unternehmen, Rechtsträger, Filiale und Lager.",
+"La tua attività, entità legale, filiale e magazzino.",
+"Seu negócio, entidade legal, filial e armazém.",
+"Uw bedrijf, rechtspersoon, filiaal en magazijn.",
+"आपका व्यवसाय, कानूनी इकाई, शाखा और गोदाम।"
+],
+"Your creditor details": [
+"Tus datos de acreedor",
+"Vos coordonnées de créancier",
+"Ihre Gläubigerdaten",
+"I tuoi dati di creditore",
+"Seus dados de credor",
+"Uw incassantgegevens",
+"आपके लेनदार का विवरण"
+],
+"e-Invoice portal password": [
+"Contraseña del portal e-Invoice",
+"Mot de passe du portail e-Invoice",
+"Passwort des e-Invoice-Portals",
+"Password del portale e-Invoice",
+"Senha do portal e-Invoice",
+"Wachtwoord van het e-Invoice-portaal",
+"e-Invoice पोर्टल पासवर्ड"
+],
+"e-Invoice portal username": [
+"Usuario del portal e-Invoice",
+"Nom d'utilisateur du portail e-Invoice",
+"Benutzername des e-Invoice-Portals",
+"Nome utente del portale e-Invoice",
+"Usuário do portal e-Invoice",
+"Gebruikersnaam van het e-Invoice-portaal",
+"e-Invoice पोर्टल उपयोगकर्ता नाम"
+],
+"e-Way Bill threshold": [
+"Umbral del e-Way Bill",
+"Seuil du e-Way Bill",
+"e-Way-Bill-Schwellenwert",
+"Soglia dell'e-Way Bill",
+"Limite do e-Way Bill",
+"Drempel voor e-Way Bill",
+"e-Way Bill सीमा"
+],
+"e-Way Bill, e-Invoice and rates": [
+"e-Way Bill, e-Invoice y tipos",
+"e-Way Bill, e-Invoice et taux",
+"e-Way Bill, e-Invoice und Sätze",
+"e-Way Bill, e-Invoice e aliquote",
+"e-Way Bill, e-Invoice e alíquotas",
+"e-Way Bill, e-Invoice en tarieven",
+"e-Way Bill, e-Invoice और दरें"
+],
+"e.g. 18": [
+"p. ej. 21",
+"p. ex. 20",
+"z. B. 19",
+"ad es. 22",
+"ex.: 18",
+"bijv. 21",
+"जैसे 18"
+],
+"e.g. 50000": [
+"p. ej. 50000",
+"p. ex. 50000",
+"z. B. 50000",
+"ad es. 50000",
+"ex.: 50000",
+"bijv. 50000",
+"जैसे 50000"
+],
+"e.g. Asia/Kolkata": [
+"p. ej. Europe/Madrid",
+"p. ex. Europe/Paris",
+"z. B. Europe/Berlin",
+"ad es. Europe/Rome",
+"ex.: America/Sao_Paulo",
+"bijv. Europe/Amsterdam",
+"जैसे Asia/Kolkata"
+],
+"e.g. BLR": [
+"p. ej. MAD",
+"p. ex. PAR",
+"z. B. BER",
+"ad es. ROM",
+"ex.: SAO",
+"bijv. AMS",
+"जैसे BLR"
+],
+"e.g. Bengaluru store": [
+"p. ej. Tienda de Madrid",
+"p. ex. Magasin de Paris",
+"z. B. Filiale Berlin",
+"ad es. Negozio di Roma",
+"ex.: Loja de São Paulo",
+"bijv. Winkel Amsterdam",
+"जैसे बेंगलुरु स्टोर"
+],
+"e.g. HDFC Current Account": [
+"p. ej. Cuenta corriente principal",
+"p. ex. Compte courant principal",
+"z. B. Hauptgirokonto",
+"ad es. Conto corrente principale",
+"ex.: Conta corrente principal",
+"bijv. Hoofdbetaalrekening",
+"जैसे HDFC चालू खाता"
+],
+"e.g. MH12AB1234": [
+"p. ej. 1234ABC",
+"p. ex. AB-123-CD",
+"z. B. B-AB 1234",
+"ad es. AB123CD",
+"ex.: ABC1D23",
+"bijv. AB-123-C",
+"जैसे MH12AB1234"
+],
+"e.g. Website integration": [
+"p. ej. Integración con el sitio web",
+"p. ex. Intégration au site web",
+"z. B. Website-Integration",
+"ad es. Integrazione con il sito web",
+"ex.: Integração com o site",
+"bijv. Website-integratie",
+"जैसे वेबसाइट इंटीग्रेशन"
+],
+"yourshop@bank": [
+"tutienda@banco",
+"votreboutique@banque",
+"ihrshop@bank",
+"tuonegozio@banca",
+"suaempresa@banco",
+"uwwinkel@bank",
+"yourshop@bank"
+]
+}

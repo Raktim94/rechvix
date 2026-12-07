@@ -62,6 +62,7 @@ const ADDRESS_TYPE_LABELS: Record<Address["AddressType"], string> = {
 };
 
 function TaxRegistrationsPanel({ partyId }: { partyId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   // India: GSTIN + GST state. Elsewhere: a tax ID (VAT number, NIF, EIN) and the country it was issued in.
   const companyCountry = useOrgContext().legalEntity?.CountryCode ?? "IN";
@@ -101,7 +102,7 @@ function TaxRegistrationsPanel({ partyId }: { partyId: string }) {
               <tr>
                 <th scope="col">{isIndia ? "GSTIN" : "Tax ID"}</th>
                 <th scope="col">{isIndia ? "State" : "Country"}</th>
-                <th scope="col"><span className="srOnly">Actions</span></th>
+                <th scope="col"><span className="srOnly">{t("contactDetail.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -125,10 +126,10 @@ function TaxRegistrationsPanel({ partyId }: { partyId: string }) {
       <div className={ui.formGrid}>
         {isIndia ? (
           <div className={ui.field}>
-            <label htmlFor="party-tax-state">State</label>
+            <label htmlFor="party-tax-state">{t("contactDetail.state")}</label>
             <select id="party-tax-state" className={ui.select} value={stateCode} onChange={(e) => setStateCode(e.target.value)}>
               <option value="" disabled>
-                Select a state…
+                {t("contactDetail.selectAState")}
               </option>
               {GST_STATE_CODES.map((s) => (
                 <option key={s.code} value={s.code}>
@@ -139,7 +140,7 @@ function TaxRegistrationsPanel({ partyId }: { partyId: string }) {
           </div>
         ) : (
           <div className={ui.field}>
-            <label htmlFor="party-tax-country">Country</label>
+            <label htmlFor="party-tax-country">{t("contactDetail.country")}</label>
             <select id="party-tax-country" className={ui.select} value={country} onChange={(e) => setCountry(e.target.value)}>
               {sortByName<{ code: string; name: string }>(countries.data ?? [{ code: country, name: country }], (c) => countryName(c.code, c.name)).map((c) => (
                 <option key={c.code} value={c.code}>
@@ -170,6 +171,7 @@ interface Loc { address_id: string; latitude: string; longitude: string }
 
 /** A map point for an address: shows a map link when saved, and can save the current device location or clear it. */
 function AddressLocationControl({ partyId, addressId }: { partyId: string; addressId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const locs = useQuery({ queryKey: ["address-locations", partyId], queryFn: () => api.getListField<Loc>(`/service/address-locations?party_id=${partyId}`, "locations") });
   const [msg, setMsg] = useState("");
@@ -189,15 +191,16 @@ function AddressLocationControl({ partyId, addressId }: { partyId: string; addre
   };
   return (
     <span>
-      {loc ? <a href={`https://www.openstreetmap.org/?mlat=${loc.latitude}&mlon=${loc.longitude}#map=17/${loc.latitude}/${loc.longitude}`} target="_blank" rel="noreferrer">Map<span className="srOnly"> (opens in a new tab)</span></a> : null}{" "}
+      {loc ? <a href={`https://www.openstreetmap.org/?mlat=${loc.latitude}&mlon=${loc.longitude}#map=17/${loc.latitude}/${loc.longitude}`} target="_blank" rel="noreferrer">{t("contactDetail.map")}<span className="srOnly"> {t("contactDetail.opensInANewTab")}</span></a> : null}{" "}
       <button type="button" className={ui.btnGhost} onClick={here} disabled={save.isPending}>{loc ? "Update location" : "Pin my location"}</button>
-      {loc ? <button type="button" className={ui.btnGhost} onClick={() => save.mutate({ latitude: "", longitude: "" })}>Remove pin</button> : null}
+      {loc ? <button type="button" className={ui.btnGhost} onClick={() => save.mutate({ latitude: "", longitude: "" })}>{t("contactDetail.removePin")}</button> : null}
       {msg ? <span role="alert"> {msg}</span> : null}
     </span>
   );
 }
 
 function AddressesPanel({ partyId }: { partyId: string }) {
+  const { t } = useTranslation();
   const isIndia = (useOrgContext().legalEntity?.CountryCode ?? "IN") === "IN";
   const queryClient = useQueryClient();
   const [type, setType] = useState<Address["AddressType"]>("BILLING");
@@ -242,9 +245,9 @@ function AddressesPanel({ partyId }: { partyId: string }) {
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Type</th>
-                <th scope="col">Address</th>
-                <th scope="col"><span className="srOnly">Actions</span></th>
+                <th scope="col">{t("contactDetail.type")}</th>
+                <th scope="col">{t("contactDetail.address")}</th>
+                <th scope="col"><span className="srOnly">{t("contactDetail.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -263,12 +266,12 @@ function AddressesPanel({ partyId }: { partyId: string }) {
         </div>
       ) : (
         <p className={layout.emptyState} style={{ marginBottom: 16 }}>
-          No addresses saved yet.
+          {t("contactDetail.noAddressesSavedYet")}
         </p>
       )}
       <div className={ui.formGrid}>
         <div className={ui.field}>
-          <label htmlFor="addr-type">Type</label>
+          <label htmlFor="addr-type">{t("contactDetail.type")}</label>
           <select id="addr-type" className={ui.select} value={type} onChange={(e) => setType(e.target.value as Address["AddressType"])}>
             {(Object.keys(ADDRESS_TYPE_LABELS) as Address["AddressType"][]).map((t) => (
               <option key={t} value={t}>
@@ -278,15 +281,15 @@ function AddressesPanel({ partyId }: { partyId: string }) {
           </select>
         </div>
         <div className={ui.field}>
-          <label htmlFor="addr-line1">Address line 1</label>
+          <label htmlFor="addr-line1">{t("contactDetail.addressLine1")}</label>
           <input id="addr-line1" className={ui.input} value={line1} onChange={(e) => setLine1(e.target.value)} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="addr-line2">Address line 2</label>
+          <label htmlFor="addr-line2">{t("contactDetail.addressLine2")}</label>
           <input id="addr-line2" className={ui.input} value={line2} onChange={(e) => setLine2(e.target.value)} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="addr-city">City</label>
+          <label htmlFor="addr-city">{t("contactDetail.city")}</label>
           <input id="addr-city" className={ui.input} value={city} onChange={(e) => setCity(e.target.value)} />
         </div>
         <div className={ui.field}>
@@ -319,6 +322,7 @@ function AddressesPanel({ partyId }: { partyId: string }) {
  * now. A BOTH-type party can go either direction; CUSTOMER/SUPPLIER only
  * offer the one direction that makes sense for them. */
 function RecordPaymentPanel({ party }: { party: Party }) {
+  const { t } = useTranslation();
   const currency = useCompanyCurrency();
   const queryClient = useQueryClient();
   const canReceive = party.PartyType === "CUSTOMER" || party.PartyType === "BOTH";
@@ -368,10 +372,10 @@ function RecordPaymentPanel({ party }: { party: Party }) {
       <div className={ui.formGrid}>
         {canReceive && canPay ? (
           <div className={ui.field}>
-            <label htmlFor="pay-direction">Direction</label>
+            <label htmlFor="pay-direction">{t("contactDetail.direction")}</label>
             <select id="pay-direction" className={ui.select} value={direction} onChange={(e) => setDirection(e.target.value as "RECEIVE" | "PAY")}>
-              <option value="RECEIVE">Received from them</option>
-              <option value="PAY">Paid to them</option>
+              <option value="RECEIVE">{t("contactDetail.receivedFromThem")}</option>
+              <option value="PAY">{t("contactDetail.paidToThem")}</option>
             </select>
           </div>
         ) : null}
@@ -380,25 +384,25 @@ function RecordPaymentPanel({ party }: { party: Party }) {
           <input id="pay-amount" className={ui.input} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" />
         </div>
         <div className={ui.field}>
-          <label htmlFor="pay-method">Method</label>
+          <label htmlFor="pay-method">{t("contactDetail.method")}</label>
           <select id="pay-method" className={ui.select} value={method} onChange={(e) => setMethod(e.target.value)}>
-            <option value="CASH">Cash</option>
-            <option value="UPI">UPI</option>
-            <option value="CARD">Card</option>
-            <option value="BANK_TRANSFER">Bank transfer</option>
-            <option value="CHEQUE">Cheque</option>
-            <option value="OTHER">Other</option>
+            <option value="CASH">{t("contactDetail.cash")}</option>
+            <option value="UPI">{t("contactDetail.upi")}</option>
+            <option value="CARD">{t("contactDetail.card")}</option>
+            <option value="BANK_TRANSFER">{t("contactDetail.bankTransfer")}</option>
+            <option value="CHEQUE">{t("contactDetail.cheque")}</option>
+            <option value="OTHER">{t("contactDetail.other")}</option>
           </select>
         </div>
         <div className={ui.field}>
-          <label htmlFor="pay-reference">Reference (optional)</label>
-          <input id="pay-reference" className={ui.input} value={reference} onChange={(e) => setReference(e.target.value)} placeholder="UTR / cheque no. / note" />
+          <label htmlFor="pay-reference">{t("contactDetail.referenceOptional")}</label>
+          <input id="pay-reference" className={ui.input} value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t("contactDetail.utrChequeNoNote")} />
         </div>
         {activeBankAccounts.length > 0 ? (
           <div className={ui.field}>
             <label htmlFor="pay-bank-account">{direction === "RECEIVE" ? "Deposited to" : "Paid from"}</label>
             <select id="pay-bank-account" className={ui.select} value={bankAccountId} onChange={(e) => setBankAccountId(e.target.value)}>
-              <option value="">Cash</option>
+              <option value="">{t("contactDetail.cash")}</option>
               {activeBankAccounts.map((a) => (
                 <option key={a.ID} value={a.ID}>
                   {a.Name}
@@ -418,12 +422,13 @@ function RecordPaymentPanel({ party }: { party: Party }) {
           {record.error instanceof ApiError ? record.error.message : "Could not record this."}
         </p>
       ) : null}
-      {record.isSuccess ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>Recorded.</p> : null}
+      {record.isSuccess ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>{t("contactDetail.recorded")}</p> : null}
     </div>
   );
 }
 
 function LedgerPanel({ partyId }: { partyId: string }) {
+  const { t } = useTranslation();
   const ledger = useQuery({
     queryKey: ["party-ledger", partyId],
     queryFn: () => api.get<LedgerEntry[] | null>(`/accounting/parties/${partyId}/ledger`),
@@ -440,27 +445,27 @@ function LedgerPanel({ partyId }: { partyId: string }) {
       {ageing.data ? (
         <div className={ui.formGrid} style={{ marginBottom: 16 }}>
           <div>
-            <span className={ui.muted}>Current</span>
+            <span className={ui.muted}>{t("contactDetail.current")}</span>
             <div className="num">{formatMoney(ageing.data.Current)}</div>
           </div>
           <div>
-            <span className={ui.muted}>1–30 days</span>
+            <span className={ui.muted}>{t("contactDetail.130Days")}</span>
             <div className="num">{formatMoney(ageing.data.Days1To30)}</div>
           </div>
           <div>
-            <span className={ui.muted}>31–60 days</span>
+            <span className={ui.muted}>{t("contactDetail.3160Days")}</span>
             <div className="num">{formatMoney(ageing.data.Days31To60)}</div>
           </div>
           <div>
-            <span className={ui.muted}>61–90 days</span>
+            <span className={ui.muted}>{t("contactDetail.6190Days")}</span>
             <div className="num">{formatMoney(ageing.data.Days61To90)}</div>
           </div>
           <div>
-            <span className={ui.muted}>90+ days</span>
+            <span className={ui.muted}>{t("contactDetail.90Days")}</span>
             <div className="num">{formatMoney(ageing.data.Days90Plus)}</div>
           </div>
           <div>
-            <strong className={ui.muted}>Total outstanding</strong>
+            <strong className={ui.muted}>{t("contactDetail.totalOutstanding")}</strong>
             <div className="num">
               <strong>{formatMoney(ageing.data.Total)}</strong>
             </div>
@@ -472,20 +477,20 @@ function LedgerPanel({ partyId }: { partyId: string }) {
         <div className={layout.skeleton} style={{ height: 160 }} aria-hidden="true" />
       ) : ledger.isError ? (
         <p className={layout.errorState} role="alert">
-          Couldn't load this ledger.
+          {t("contactDetail.couldnTLoadThisLedger")}
         </p>
       ) : entries.length === 0 ? (
-        <p className={layout.emptyState}>No transactions yet.</p>
+        <p className={layout.emptyState}>{t("contactDetail.noTransactionsYet")}</p>
       ) : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Description</th>
-                <th scope="col">Debit</th>
-                <th scope="col">Credit</th>
-                <th scope="col">Balance</th>
+                <th scope="col">{t("contactDetail.date")}</th>
+                <th scope="col">{t("contactDetail.description")}</th>
+                <th scope="col">{t("contactDetail.debit")}</th>
+                <th scope="col">{t("contactDetail.credit")}</th>
+                <th scope="col">{t("contactDetail.balance")}</th>
               </tr>
             </thead>
             <tbody>
@@ -524,7 +529,7 @@ export function ContactDetailPage({ id }: { id: string }) {
     return (
       <div className={layout.page}>
         <p className={layout.errorState} role="alert">
-          Couldn't load this contact.
+          {t("contactDetail.couldnTLoadThisContact")}
         </p>
       </div>
     );
@@ -551,7 +556,7 @@ export function ContactDetailPage({ id }: { id: string }) {
             </Link>
           ) : null}
           <Link to="/contacts" className={ui.btnSecondary}>
-            Back to contacts
+            {t("contactDetail.backToContacts")}
           </Link>
         </div>
       </div>

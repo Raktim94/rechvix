@@ -1,4 +1,5 @@
 import { AccountantExportPanel } from "../../components/AccountantExportPanel";
+import { useTranslation } from "react-i18next";
 import { FilingCalendarPanel } from "../../components/FilingCalendarPanel";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -33,6 +34,7 @@ interface TaxRate {
 }
 
 function EWayBillModeSection() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const org = useQuery({ queryKey: ["organisation"], queryFn: () => api.get<Organisation>("/organisation") });
   const portalUrl = useQuery({ queryKey: ["ewaybill-portal-url"], queryFn: () => api.get<{ url: string }>("/ewaybill/portal-url") });
@@ -60,7 +62,7 @@ function EWayBillModeSection() {
     <div className={layout.panel}>
       <h2>e-Way Bill</h2>
       <p className={layout.subtitle} style={{ marginBottom: 12 }}>
-        Choose how e-Way Bills are generated for this business.
+        {t("gst.chooseHowEWayBills")}
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <label style={{ display: "flex", gap: 8, alignItems: "start" }}>
@@ -100,7 +102,7 @@ function EWayBillModeSection() {
       ) : null}
 
       <hr style={{ margin: "16px 0", border: "none", borderTop: "1px solid var(--color-border)" }} />
-      <h3 style={{ marginTop: 0 }}>e-Way Bill threshold</h3>
+      <h3 style={{ marginTop: 0 }}>{t("gst.eWayBillThreshold")}</h3>
       <p className={layout.subtitle} style={{ marginBottom: 12 }}>
         An invoice needs an e-Way Bill once its consignment value crosses this amount.{" "}
         {org.data?.EWayBillThresholdOverride ? "Overriding the national default." : "Currently using the national default (₹50,000, unless a state-specific rule applies)."}
@@ -110,7 +112,7 @@ function EWayBillModeSection() {
           className={ui.input}
           style={{ maxWidth: 200 }}
           inputMode="decimal"
-          placeholder="e.g. 50000"
+          placeholder={t("gst.eG50000")}
           value={effectiveThreshold}
           onChange={(e) => setThresholdInput(e.target.value)}
         />
@@ -119,7 +121,7 @@ function EWayBillModeSection() {
         </button>
         {org.data?.EWayBillThresholdOverride ? (
           <button type="button" className={ui.btnSecondary} disabled={setThreshold.isPending} onClick={() => setThreshold.mutate("")}>
-            Use national default instead
+            {t("gst.useNationalDefaultInstead")}
           </button>
         ) : null}
       </div>
@@ -148,6 +150,7 @@ interface EInvoiceCredentialsStatus {
  * check ever returns, so "Replace credentials" always starts from a
  * blank form, never a pre-filled secret. */
 function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [clientId, setClientId] = useState("");
@@ -207,7 +210,7 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
         credentials here to submit for real.
       </p>
       {status.isPending ? (
-        <p className={layout.subtitle}>Checking…</p>
+        <p className={layout.subtitle}>{t("gst.checking")}</p>
       ) : status.data?.Configured && !showForm ? (
         <div>
           <p>
@@ -222,7 +225,7 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
           </p>
           <div className={ui.formActions}>
             <button type="button" className={ui.btnSecondary} onClick={() => setShowForm(true)}>
-              Replace credentials
+              {t("gst.replaceCredentials")}
             </button>
             <button type="button" className={ui.btnSecondary} disabled={remove.isPending} onClick={() => remove.mutate()}>
               {remove.isPending ? "Removing…" : "Remove — go back to mock"}
@@ -232,11 +235,11 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
       ) : (
         <div className={ui.formGrid}>
           <div className={ui.field}>
-            <label htmlFor="einvoice-client-id">Client ID</label>
+            <label htmlFor="einvoice-client-id">{t("gst.clientId")}</label>
             <input id="einvoice-client-id" className={ui.input} value={clientId} onChange={(e) => setClientId(e.target.value)} autoComplete="off" />
           </div>
           <div className={ui.field}>
-            <label htmlFor="einvoice-client-secret">Client secret</label>
+            <label htmlFor="einvoice-client-secret">{t("gst.clientSecret")}</label>
             <input
               id="einvoice-client-secret"
               type="password"
@@ -247,15 +250,15 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
             />
           </div>
           <div className={ui.field}>
-            <label htmlFor="einvoice-gstin">GSTIN</label>
+            <label htmlFor="einvoice-gstin">{t("gst.gstin")}</label>
             <input id="einvoice-gstin" className={ui.input} value={gstin} onChange={(e) => setGstin(e.target.value)} autoComplete="off" />
           </div>
           <div className={ui.field}>
-            <label htmlFor="einvoice-username">e-Invoice portal username</label>
+            <label htmlFor="einvoice-username">{t("gst.eInvoicePortalUsername")}</label>
             <input id="einvoice-username" className={ui.input} value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="off" />
           </div>
           <div className={ui.field}>
-            <label htmlFor="einvoice-password">e-Invoice portal password</label>
+            <label htmlFor="einvoice-password">{t("gst.eInvoicePortalPassword")}</label>
             <input
               id="einvoice-password"
               type="password"
@@ -266,11 +269,11 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
             />
           </div>
           <div className={ui.field}>
-            <label htmlFor="einvoice-base-url">API endpoint (optional)</label>
+            <label htmlFor="einvoice-base-url">{t("gst.apiEndpointOptional")}</label>
             <input
               id="einvoice-base-url"
               className={ui.input}
-              placeholder="Defaults to NIC's sandbox — https://einv-apisandbox.nic.in"
+              placeholder={t("gst.defaultsToNicSSandbox")}
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
               autoComplete="off"
@@ -286,7 +289,7 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
                   setShowForm(false);
                 }}
               >
-                Cancel
+                {t("gst.cancel")}
               </button>
             ) : null}
             <button type="button" className={ui.btnPrimary} disabled={!canSave || save.isPending} onClick={() => save.mutate()}>
@@ -310,6 +313,7 @@ function EInvoiceProviderSection({ legalEntityId }: { legalEntityId: string }) {
 }
 
 function VehiclesSection() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [reg, setReg] = useState("");
   const [nickname, setNickname] = useState("");
@@ -328,15 +332,15 @@ function VehiclesSection() {
       <h2>Vehicles</h2>
       <div className={ui.formGrid}>
         <div className={ui.field}>
-          <label htmlFor="vehicle-reg">Registration number</label>
-          <input id="vehicle-reg" className={ui.input} value={reg} onChange={(e) => setReg(e.target.value)} placeholder="e.g. MH12AB1234" />
+          <label htmlFor="vehicle-reg">{t("gst.registrationNumber")}</label>
+          <input id="vehicle-reg" className={ui.input} value={reg} onChange={(e) => setReg(e.target.value)} placeholder={t("gst.eGMh12ab1234")} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="vehicle-nickname">Nickname (optional)</label>
+          <label htmlFor="vehicle-nickname">{t("gst.nicknameOptional")}</label>
           <input id="vehicle-nickname" className={ui.input} value={nickname} onChange={(e) => setNickname(e.target.value)} />
         </div>
         <button type="button" className={ui.btnPrimary} disabled={!reg || createVehicle.isPending} onClick={() => createVehicle.mutate()}>
-          Add vehicle
+          {t("gst.addVehicle")}
         </button>
       </div>
       {vehicles.data?.length ? (
@@ -344,8 +348,8 @@ function VehiclesSection() {
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Registration</th>
-                <th scope="col">Nickname</th>
+                <th scope="col">{t("gst.registration")}</th>
+                <th scope="col">{t("gst.nickname")}</th>
               </tr>
             </thead>
             <tbody>
@@ -359,13 +363,14 @@ function VehiclesSection() {
           </table>
         </div>
       ) : (
-        <p className={layout.emptyState}>No vehicles added yet.</p>
+        <p className={layout.emptyState}>{t("gst.noVehiclesAddedYet")}</p>
       )}
     </div>
   );
 }
 
 function TransportersSection() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [name, setName] = useState("");
   const [gstin, setGstin] = useState("");
@@ -384,15 +389,15 @@ function TransportersSection() {
       <h2>Transporters</h2>
       <div className={ui.formGrid}>
         <div className={ui.field}>
-          <label htmlFor="transporter-name">Name</label>
+          <label htmlFor="transporter-name">{t("gst.name")}</label>
           <input id="transporter-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="transporter-gstin">GSTIN (optional)</label>
+          <label htmlFor="transporter-gstin">{t("gst.gstinOptional")}</label>
           <input id="transporter-gstin" className={ui.input} value={gstin} onChange={(e) => setGstin(e.target.value)} />
         </div>
         <button type="button" className={ui.btnPrimary} disabled={!name || createTransporter.isPending} onClick={() => createTransporter.mutate()}>
-          Add transporter
+          {t("gst.addTransporter")}
         </button>
       </div>
       {transporters.data?.length ? (
@@ -400,8 +405,8 @@ function TransportersSection() {
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Name</th>
-                <th scope="col">GSTIN</th>
+                <th scope="col">{t("gst.name")}</th>
+                <th scope="col">{t("gst.gstin")}</th>
               </tr>
             </thead>
             <tbody>
@@ -415,13 +420,14 @@ function TransportersSection() {
           </table>
         </div>
       ) : (
-        <p className={layout.emptyState}>No transporters added yet.</p>
+        <p className={layout.emptyState}>{t("gst.noTransportersAddedYet")}</p>
       )}
     </div>
   );
 }
 
 function TaxRatesSection() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const org = useOrgContext();
   const [hsn, setHsn] = useState("");
@@ -448,7 +454,7 @@ function TaxRatesSection() {
     <div className={layout.panel}>
       <h2>Tax rates</h2>
       <div className={ui.field} style={{ maxWidth: 300, marginBottom: 16 }}>
-        <label htmlFor="hsn-lookup">Look up a rate by HSN/SAC code</label>
+        <label htmlFor="hsn-lookup">{t("gst.lookUpARateBy")}</label>
         <input id="hsn-lookup" className={ui.input} value={lookupHsn} onChange={(e) => setLookupHsn(e.target.value)} />
       </div>
       {lookupHsn ? (
@@ -457,9 +463,9 @@ function TaxRatesSection() {
             <table className={ui.table}>
               <thead>
                 <tr>
-                  <th scope="col">GST rate</th>
-                  <th scope="col">Cess</th>
-                  <th scope="col">Effective from</th>
+                  <th scope="col">{t("gst.gstRate")}</th>
+                  <th scope="col">{t("gst.cess")}</th>
+                  <th scope="col">{t("gst.effectiveFrom")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -474,25 +480,25 @@ function TaxRatesSection() {
             </table>
           </div>
         ) : (
-          <p className={layout.emptyState}>No rate on file for this code yet.</p>
+          <p className={layout.emptyState}>{t("gst.noRateOnFileFor")}</p>
         )
       ) : null}
 
       <div className={ui.formGrid}>
         <div className={ui.field}>
-          <label htmlFor="new-rate-hsn">HSN/SAC code</label>
+          <label htmlFor="new-rate-hsn">{t("gst.hsnSacCode")}</label>
           <input id="new-rate-hsn" className={ui.input} value={hsn} onChange={(e) => setHsn(e.target.value)} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="new-rate-gst">GST rate (%)</label>
+          <label htmlFor="new-rate-gst">{t("gst.gstRate2")}</label>
           <input id="new-rate-gst" className={ui.input} value={gstRate} onChange={(e) => setGstRate(e.target.value)} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="new-rate-from">Effective from</label>
+          <label htmlFor="new-rate-from">{t("gst.effectiveFrom")}</label>
           <input id="new-rate-from" type="date" className={ui.input} value={validFrom} onChange={(e) => setValidFrom(e.target.value)} />
         </div>
         <button type="button" className={ui.btnPrimary} disabled={!hsn || !gstRate || createRate.isPending} onClick={() => createRate.mutate()}>
-          Save rate
+          {t("gst.saveRate")}
         </button>
       </div>
       {createRate.isError ? (
@@ -504,7 +510,7 @@ function TaxRatesSection() {
       <div style={{ marginTop: 16 }}>
         <ImportPanel
           embedded
-          title="Bulk import tax rates"
+          title={t("gst.bulkImportTaxRates")}
           path="/gst/tax-rates/import"
           columns={["hsn_sac_code", "gst_rate", "sku_code", "quantity"]}
           sampleRows={[
@@ -531,6 +537,7 @@ function TaxRatesSection() {
  * be included and why (not eligible yet, missing distance, etc.) — a
  * skip is surfaced, never silently dropped from the download. */
 function BulkEwayBillPanel({ legalEntityId }: { legalEntityId: string | undefined }) {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -600,18 +607,18 @@ function BulkEwayBillPanel({ legalEntityId }: { legalEntityId: string | undefine
       {documents.isPending ? (
         <div className={layout.skeleton} style={{ height: 120 }} aria-hidden="true" />
       ) : eligible.length === 0 ? (
-        <p className={layout.emptyState}>No finalized invoices are eligible for an e-Way Bill yet.</p>
+        <p className={layout.emptyState}>{t("gst.noFinalizedInvoicesAreEligible")}</p>
       ) : (
         <>
           <div className={ui.tableScroll} tabIndex={0} style={{ maxHeight: 280, overflowY: "auto" }}>
             <table className={ui.table}>
               <thead>
                 <tr>
-                  <th scope="col"><span className="srOnly">Actions</span></th>
-                  <th scope="col">Number</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Date</th>
-                  <th scope="col">Amount</th>
+                  <th scope="col"><span className="srOnly">{t("gst.actions")}</span></th>
+                  <th scope="col">{t("gst.number")}</th>
+                  <th scope="col">{t("gst.type")}</th>
+                  <th scope="col">{t("gst.date")}</th>
+                  <th scope="col">{t("gst.amount")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -646,12 +653,13 @@ function BulkEwayBillPanel({ legalEntityId }: { legalEntityId: string | undefine
           {error}
         </p>
       ) : null}
-      {done ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>Batch downloaded — check MANIFEST.txt inside for anything skipped.</p> : null}
+      {done ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>{t("gst.batchDownloadedCheckManifestTxt")}</p> : null}
     </div>
   );
 }
 
 function IndiaGstPage() {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const legalEntityId = org.legalEntity?.ID;
 
@@ -666,12 +674,12 @@ function IndiaGstPage() {
         </div>
       </div>
 
-      <nav className={ui.segmented} aria-label="On this page" style={{ marginBottom: 0 }}>
-        <a className={ui.segment} href="#gst-filing">Filing and accountant files</a>
-        <a className={ui.segment} href="#gst-setup">e-Way Bill, e-Invoice and rates</a>
+      <nav className={ui.segmented} aria-label={t("gst.onThisPage")} style={{ marginBottom: 0 }}>
+        <a className={ui.segment} href="#gst-filing">{t("gst.filingAndAccountantFiles")}</a>
+        <a className={ui.segment} href="#gst-setup">{t("gst.eWayBillEInvoice")}</a>
       </nav>
 
-      <h2 id="gst-filing" style={{ margin: "var(--space-3) 0 0", scrollMarginTop: 80 }}>Filing and accountant files</h2>
+      <h2 id="gst-filing" style={{ margin: "var(--space-3) 0 0", scrollMarginTop: 80 }}>{t("gst.filingAndAccountantFiles")}</h2>
       {/* HSN/tax-rate summary stay organisation-wide (no withLegalEntity
           here) — tax_documents has no cheap company join available yet,
           see reporting/pg.Repo.HSNSummary's own doc comment. GSTR-1/3B
@@ -708,7 +716,7 @@ function IndiaGstPage() {
         <ReportTable path={withLegalEntity("/reports/tax/gstr3b?format=json", legalEntityId)} />
       </div>
 
-      <h2 id="gst-setup" style={{ margin: "var(--space-5) 0 0", scrollMarginTop: 80 }}>e-Way Bill, e-Invoice and rates</h2>
+      <h2 id="gst-setup" style={{ margin: "var(--space-5) 0 0", scrollMarginTop: 80 }}>{t("gst.eWayBillEInvoice")}</h2>
       <EWayBillModeSection />
       {legalEntityId ? <EInvoiceProviderSection legalEntityId={legalEntityId} /> : null}
       <BulkEwayBillPanel legalEntityId={legalEntityId} />
@@ -722,6 +730,7 @@ function IndiaGstPage() {
 
 /** India keeps the GST / e-Way Bill page; every other country gets the generic tax page. */
 export function GstPage() {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const le = org.legalEntity;
   // Wait for the company before choosing a regime: mounting the India page first
@@ -731,7 +740,7 @@ export function GstPage() {
       <div className={layout.page}>
         {org.isError ? (
           <p className={layout.errorState} role="alert">
-            Couldn't load your company. Check your connection and reload.
+            {t("gst.couldnTLoadYourCompany")}
           </p>
         ) : (
           <div className={layout.skeleton} style={{ height: 240 }} aria-hidden="true" />

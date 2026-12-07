@@ -87,6 +87,7 @@ const ADJUSTMENT_REASON_BY_TYPE: Record<string, string> = {
  * also shows, since this is a side panel inside product editing, not a
  * dedicated stock screen. */
 function StockChangeSection({ variantId, warehouseId, baseUOMID }: { variantId: string; warehouseId: string; baseUOMID: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [adjQty, setAdjQty] = useState("");
   const [adjType, setAdjType] = useState("ADJUSTMENT_IN");
@@ -123,20 +124,20 @@ function StockChangeSection({ variantId, warehouseId, baseUOMID }: { variantId: 
       </p>
       <div className={ui.formGrid}>
         <div className={ui.field}>
-          <label htmlFor="edit-stock-type">Type</label>
+          <label htmlFor="edit-stock-type">{t("catalogue.type")}</label>
           <select id="edit-stock-type" className={ui.select} value={adjType} onChange={(e) => setAdjType(e.target.value)}>
-            <option value="ADJUSTMENT_IN">Add stock (found / recount)</option>
-            <option value="ADJUSTMENT_OUT">Remove stock (recount)</option>
-            <option value="DAMAGE">Damaged</option>
-            <option value="EXPIRY">Expired</option>
+            <option value="ADJUSTMENT_IN">{t("catalogue.addStockFoundRecount")}</option>
+            <option value="ADJUSTMENT_OUT">{t("catalogue.removeStockRecount")}</option>
+            <option value="DAMAGE">{t("catalogue.damaged")}</option>
+            <option value="EXPIRY">{t("catalogue.expired")}</option>
           </select>
         </div>
         <div className={ui.field}>
-          <label htmlFor="edit-stock-qty">Quantity</label>
+          <label htmlFor="edit-stock-qty">{t("catalogue.quantity")}</label>
           <input id="edit-stock-qty" className={ui.input} value={adjQty} onChange={(e) => setAdjQty(e.target.value)} placeholder="0" />
         </div>
         <div className={ui.field}>
-          <label htmlFor="edit-stock-reason">Reason (optional)</label>
+          <label htmlFor="edit-stock-reason">{t("catalogue.reasonOptional")}</label>
           <input id="edit-stock-reason" className={ui.input} value={adjReason} onChange={(e) => setAdjReason(e.target.value)} />
         </div>
         <button type="button" className={ui.btnSecondary} disabled={!adjQty || adjust.isPending} onClick={() => adjust.mutate()}>
@@ -490,7 +491,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
       <div className={layout.heading}>
         <div>
           <h1>Catalogue</h1>
-          <p className={layout.subtitle}>Products, sold as at least one variant each.</p>
+          <p className={layout.subtitle}>{t("catalogue.productsSoldAsAtLeast")}</p>
         </div>
         <button
           type="button"
@@ -542,11 +543,11 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
               ) : null}
               <div className={ui.formGrid}>
                 <div className={ui.field}>
-                  <label htmlFor="new-unit-code">Or add just one — code (e.g. PCS)</label>
+                  <label htmlFor="new-unit-code">{t("catalogue.orAddJustOneCode")}</label>
                   <input id="new-unit-code" className={ui.input} value={newUnitCode} onChange={(e) => setNewUnitCode(e.target.value)} />
                 </div>
                 <div className={ui.field}>
-                  <label htmlFor="new-unit-name">Unit name (e.g. Pieces)</label>
+                  <label htmlFor="new-unit-name">{t("catalogue.unitNameEGPieces")}</label>
                   <input id="new-unit-name" className={ui.input} value={newUnitName} onChange={(e) => setNewUnitName(e.target.value)} />
                 </div>
                 <button
@@ -555,20 +556,20 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   disabled={!newUnitCode || !newUnitName || createUnit.isPending}
                   onClick={() => createUnit.mutate()}
                 >
-                  Add unit
+                  {t("catalogue.addUnit")}
                 </button>
               </div>
             </div>
           ) : null}
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="product-name">Product name</label>
+              <label htmlFor="product-name">{t("catalogue.productName")}</label>
               <input id="product-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className={ui.field}>
               {isIndia ? (
                 <>
-                  <label htmlFor="product-hsn">HSN/SAC code</label>
+                  <label htmlFor="product-hsn">{t("catalogue.hsnSacCode")}</label>
                   <input id="product-hsn" className={ui.input} value={hsn} onChange={(e) => setHsn(e.target.value)} />
                 </>
               ) : (
@@ -596,8 +597,8 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
               )}
             </div>
             <div className={ui.field} hidden={!isIndia}>
-              <label htmlFor="product-gst">GST rate for this HSN (%, optional)</label>
-              <input id="product-gst" className={ui.input} value={gstRate} onChange={(e) => setGstRate(e.target.value)} placeholder="e.g. 18" />
+              <label htmlFor="product-gst">{t("catalogue.gstRateForThisHsn")}</label>
+              <input id="product-gst" className={ui.input} value={gstRate} onChange={(e) => setGstRate(e.target.value)} placeholder={t("catalogue.eG18")} />
               {/* This is always the ONE combined rate — CGST+SGST always
                   equals IGST under GST law, so there's nothing to
                   independently configure. taxation.CalculateAndSnapshotTx
@@ -612,23 +613,23 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
               ) : null}
             </div>
             <div className={ui.field}>
-              <label htmlFor="product-price">Price (optional)</label>
+              <label htmlFor="product-price">{t("catalogue.priceOptional")}</label>
               <input
                 id="product-price"
                 className={ui.input}
                 inputMode="decimal"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                placeholder="What does this sell for?"
+                placeholder={t("catalogue.whatDoesThisSellFor")}
               />
               <span className={ui.muted} style={{ display: "block", marginTop: 4 }}>
-                Leave blank to set it later — a product with no price can't be sold yet.
+                {t("catalogue.leaveBlankToSetIt")}
               </span>
             </div>
             <div className={ui.field}>
-              <label htmlFor="product-unit">Unit</label>
+              <label htmlFor="product-unit">{t("catalogue.unit")}</label>
               <select id="product-unit" className={ui.select} value={unitId} onChange={(e) => setUnitId(e.target.value)}>
-                <option value="">Select a unit…</option>
+                <option value="">{t("catalogue.selectAUnit")}</option>
                 {units.data?.map((u) => (
                   <option key={u.ID} value={u.ID}>
                     {u.Name} ({u.Code})
@@ -645,14 +646,14 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   <input
                     className={ui.input}
                     style={{ flex: "1 1 auto", minWidth: 0 }}
-                    placeholder="New unit code (e.g. KG)"
+                    placeholder={t("catalogue.newUnitCodeEG")}
                     value={newUnitCode}
                     onChange={(e) => setNewUnitCode(e.target.value)}
                   />
                   <input
                     className={ui.input}
                     style={{ flex: "1 1 auto", minWidth: 0 }}
-                    placeholder="Unit name (e.g. Kilograms)"
+                    placeholder={t("catalogue.unitNameEGKilograms")}
                     value={newUnitName}
                     onChange={(e) => setNewUnitName(e.target.value)}
                   />
@@ -663,7 +664,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                     disabled={!newUnitCode || !newUnitName || createUnit.isPending}
                     onClick={() => createUnit.mutate()}
                   >
-                    Add
+                    {t("catalogue.add")}
                   </button>
                 </div>
               ) : null}
@@ -671,27 +672,27 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
             {!editingId ? (
               <>
                 <div className={ui.field}>
-                  <label htmlFor="product-sku">SKU (optional)</label>
+                  <label htmlFor="product-sku">{t("catalogue.skuOptional")}</label>
                   <input id="product-sku" className={ui.input} value={skuCode} onChange={(e) => setSkuCode(e.target.value)} />
                 </div>
                 <div className={ui.field}>
-                  <label htmlFor="product-barcode">Barcode (optional)</label>
-                  <input id="product-barcode" className={ui.input} value={barcode} onChange={(e) => setBarcode(e.target.value)} placeholder="Scan or type it here" />
+                  <label htmlFor="product-barcode">{t("catalogue.barcodeOptional")}</label>
+                  <input id="product-barcode" className={ui.input} value={barcode} onChange={(e) => setBarcode(e.target.value)} placeholder={t("catalogue.scanOrTypeItHere")} />
                 </div>
                 <div className={ui.field}>
-                  <label htmlFor="product-opening-qty">Opening stock (optional)</label>
+                  <label htmlFor="product-opening-qty">{t("catalogue.openingStockOptional")}</label>
                   <input
                     id="product-opening-qty"
                     className={ui.input}
                     inputMode="decimal"
                     value={openingQty}
                     onChange={(e) => setOpeningQty(e.target.value)}
-                    placeholder="How many do you have right now?"
+                    placeholder={t("catalogue.howManyDoYouHave")}
                   />
                 </div>
                 {Number(openingQty) > 0 ? (
                   <div className={ui.field}>
-                    <label htmlFor="product-opening-cost">Cost per unit (optional)</label>
+                    <label htmlFor="product-opening-cost">{t("catalogue.costPerUnitOptional")}</label>
                     <input id="product-opening-cost" className={ui.input} inputMode="decimal" value={openingCost} onChange={(e) => setOpeningCost(e.target.value)} placeholder="0.00" />
                   </div>
                 ) : null}
@@ -700,9 +701,9 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
               <StockChangeSection variantId={editingVariantId} warehouseId={org.warehouse.ID} baseUOMID={unitId} />
             ) : null}
             <div className={ui.field}>
-              <label htmlFor="product-category">Category (optional)</label>
+              <label htmlFor="product-category">{t("catalogue.categoryOptional")}</label>
               <select id="product-category" className={ui.select} value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-                <option value="">No category</option>
+                <option value="">{t("catalogue.noCategory")}</option>
                 {categories.data?.map((c) => (
                   <option key={c.ID} value={c.ID}>
                     {c.Name}
@@ -713,7 +714,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                 <input
                   className={ui.input}
                   style={{ flex: "1 1 auto", minWidth: 0 }}
-                  placeholder="New category name"
+                  placeholder={t("catalogue.newCategoryName")}
                   value={newCategoryName}
                   onChange={(e) => setNewCategoryName(e.target.value)}
                 />
@@ -724,14 +725,14 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   disabled={!newCategoryName || createCategory.isPending}
                   onClick={() => createCategory.mutate()}
                 >
-                  Add
+                  {t("catalogue.add")}
                 </button>
               </div>
             </div>
             <div className={ui.field}>
-              <label htmlFor="product-brand">Brand (optional)</label>
+              <label htmlFor="product-brand">{t("catalogue.brandOptional")}</label>
               <select id="product-brand" className={ui.select} value={brandId} onChange={(e) => setBrandId(e.target.value)}>
-                <option value="">No brand</option>
+                <option value="">{t("catalogue.noBrand")}</option>
                 {brands.data?.map((b) => (
                   <option key={b.ID} value={b.ID}>
                     {b.Name}
@@ -742,12 +743,12 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                 <input
                   className={ui.input}
                   style={{ flex: "1 1 auto", minWidth: 0 }}
-                  placeholder="New brand name"
+                  placeholder={t("catalogue.newBrandName")}
                   value={newBrandName}
                   onChange={(e) => setNewBrandName(e.target.value)}
                 />
                 <button type="button" className={ui.btnSecondary} style={{ flex: "0 0 auto" }} disabled={!newBrandName || createBrand.isPending} onClick={() => createBrand.mutate()}>
-                  Add
+                  {t("catalogue.add")}
                 </button>
               </div>
             </div>
@@ -759,7 +760,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   {updateProduct.isPending ? "Saving…" : "Save changes"}
                 </button>
                 <button type="button" className={ui.btnSecondary} onClick={closeForm}>
-                  Cancel
+                  {t("catalogue.cancel")}
                 </button>
               </>
             ) : (
@@ -769,7 +770,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                 disabled={!name || !unitId || (!isIndia && !hsn) || createProduct.isPending}
                 onClick={() => createProduct.mutate()}
               >
-                Save product
+                {t("catalogue.saveProduct")}
               </button>
             )}
           </div>
@@ -790,20 +791,20 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
       <div className={layout.panel}>
         <input
           className={ui.input}
-          placeholder="Search products…"
-          aria-label="Search products"
+          placeholder={t("catalogue.searchProducts")}
+          aria-label={t("catalogue.searchProducts2")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           style={{ marginBottom: 12, maxWidth: 360 }}
         />
         {products.isError ? (
           <p className={layout.errorState} role="alert">
-            Couldn't load products.
+            {t("catalogue.couldnTLoadProducts")}
           </p>
         ) : products.isPending ? (
           <div className={layout.skeleton} style={{ height: 200 }} aria-hidden="true" />
         ) : productList.length === 0 ? (
-          <p className={layout.emptyState}>No products yet — add your first one above.</p>
+          <p className={layout.emptyState}>{t("catalogue.noProductsYetAddYour")}</p>
         ) : (
           <>
             {lastDeleteResult ? (
@@ -813,7 +814,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   ? `${lastDeleteResult.deactivated.length} product(s) have sales/purchase history, so they were deactivated instead of deleted.`
                   : ""}
                 <button type="button" className={ui.btnGhost} style={{ marginLeft: 8 }} onClick={() => setLastDeleteResult(null)}>
-                  Dismiss
+                  {t("catalogue.dismiss")}
                 </button>
               </p>
             ) : null}
@@ -827,7 +828,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                       {deleteProducts.isPending ? "Deleting…" : "Confirm delete"}
                     </button>
                     <button type="button" className={ui.btnGhost} onClick={() => setConfirmingBulkDelete(false)}>
-                      Cancel
+                      {t("catalogue.cancel")}
                     </button>
                   </>
                 ) : confirmingBulkRestore ? (
@@ -837,7 +838,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                       {restoreProducts.isPending ? "Restoring…" : "Confirm restore"}
                     </button>
                     <button type="button" className={ui.btnGhost} onClick={() => setConfirmingBulkRestore(false)}>
-                      Cancel
+                      {t("catalogue.cancel")}
                     </button>
                   </>
                 ) : (
@@ -851,7 +852,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   </>
                 )}
                 <button type="button" className={ui.btnGhost} onClick={() => setSelectedIds(new Set())}>
-                  Clear selection
+                  {t("catalogue.clearSelection")}
                 </button>
               </div>
             ) : null}
@@ -872,18 +873,18 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                     <th scope="col">
                       <input
                         type="checkbox"
-                        aria-label="Select all products"
+                        aria-label={t("catalogue.selectAllProducts")}
                         checked={selectedIds.size > 0 && selectedIds.size === productList.length}
                         onChange={(e) => setSelectedIds(e.target.checked ? new Set(productList.map((p) => p.ID)) : new Set())}
                       />
                     </th>
-                    <th scope="col">Name</th>
+                    <th scope="col">{t("catalogue.name")}</th>
                     <th scope="col">{isIndia ? "HSN/SAC" : t("tax.category")}</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">Category</th>
-                    <th scope="col">Brand</th>
-                    <th scope="col">Status</th>
-                    <th scope="col"><span className="srOnly">Actions</span></th>
+                    <th scope="col">{t("catalogue.price")}</th>
+                    <th scope="col">{t("catalogue.category")}</th>
+                    <th scope="col">{t("catalogue.brand")}</th>
+                    <th scope="col">{t("catalogue.status")}</th>
+                    <th scope="col"><span className="srOnly">{t("catalogue.actions")}</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -895,10 +896,10 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                           <input type="checkbox" aria-label={`Select ${p.Name}`} checked={selectedIds.has(p.ID)} onChange={() => toggleSelected(p.ID)} />
                         </td>
                         <td data-primary>{p.Name}</td>
-                        <td data-label="HSN/SAC">{p.HSNSACCode}</td>
-                        <td data-end>{priceItem ? formatMoney(priceItem.Price) : <span className={ui.muted}>Price not set</span>}</td>
-                        <td data-label="Category">{p.CategoryID ? (categoryNameById.get(p.CategoryID) ?? "—") : "—"}</td>
-                        <td data-label="Brand">{p.BrandID ? (brandNameById.get(p.BrandID) ?? "—") : "—"}</td>
+                        <td data-label={t("catalogue.hsnSac")}>{p.HSNSACCode}</td>
+                        <td data-end>{priceItem ? formatMoney(priceItem.Price) : <span className={ui.muted}>{t("catalogue.priceNotSet")}</span>}</td>
+                        <td data-label={t("catalogue.category")}>{p.CategoryID ? (categoryNameById.get(p.CategoryID) ?? "—") : "—"}</td>
+                        <td data-label={t("catalogue.brand")}>{p.BrandID ? (brandNameById.get(p.BrandID) ?? "—") : "—"}</td>
                         {/* "Active" is the normal state and says nothing; only flag the exception. */}
                         <td>
                           {p.Status !== "ACTIVE" ? (
@@ -910,26 +911,26 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                         <td>
                           <div style={{ display: "flex", gap: 6, justifyContent: "flex-end" }}>
                             <button type="button" className={ui.btnGhost} onClick={() => startEdit(p)}>
-                              Edit
+                              {t("catalogue.edit")}
                             </button>
                             {p.Status === "ACTIVE" ? (
                               confirmingDeleteId === p.ID ? (
                                 <>
                                   <button type="button" className={ui.btnGhost} disabled={deleteProducts.isPending} onClick={() => deleteProducts.mutate([p.ID])}>
-                                    Confirm
+                                    {t("catalogue.confirm")}
                                   </button>
                                   <button type="button" className={ui.btnGhost} onClick={() => setConfirmingDeleteId(null)}>
-                                    Cancel
+                                    {t("catalogue.cancel")}
                                   </button>
                                 </>
                               ) : (
                                 <button type="button" className={ui.btnGhost} onClick={() => setConfirmingDeleteId(p.ID)}>
-                                  Delete
+                                  {t("catalogue.delete")}
                                 </button>
                               )
                             ) : (
                               <button type="button" className={ui.btnGhost} disabled={restoreProducts.isPending} onClick={() => restoreProducts.mutate([p.ID])}>
-                                Restore
+                                {t("catalogue.restore")}
                               </button>
                             )}
                           </div>
@@ -946,10 +947,10 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                   Page {page} of {totalPages} ({totalProducts} products)
                 </span>
                 <button type="button" className={ui.btnSecondary} disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-                  Previous
+                  {t("catalogue.previous")}
                 </button>
                 <button type="button" className={ui.btnSecondary} disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>
-                  Next
+                  {t("catalogue.next")}
                 </button>
               </div>
             ) : null}
@@ -957,7 +958,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
         )}
       </div>
       <ImportPanel
-        title="Bulk import products"
+        title={t("catalogue.bulkImportProducts")}
         path="/catalogue/products/import"
         mapColumns
         columns={[

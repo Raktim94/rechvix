@@ -83,9 +83,10 @@ function CompanyAccessCheckboxes({
   uncheckedIds: Set<string>;
   onToggle: (id: string) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className={ui.field}>
-      <span style={{ display: "block", marginBottom: 6 }}>Company access</span>
+      <span style={{ display: "block", marginBottom: 6 }}>{t("settings.companyAccess")}</span>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {legalEntities.map((le) => (
           <label key={le.ID} style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 400 }}>
@@ -118,6 +119,7 @@ function EditCompanyAccessModal({
   legalEntities: LegalEntity[];
   onOpenChange: (open: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [uncheckedIds, setUncheckedIds] = useState<Set<string>>(new Set());
 
@@ -154,7 +156,7 @@ function EditCompanyAccessModal({
       <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={`Company access for ${member.full_name}`} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
           <h2>Company access — {member.full_name}</h2>
-          <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => onOpenChange(false)}>
+          <button type="button" className={modal.closeButton} aria-label={t("settings.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>
         </div>
@@ -168,7 +170,7 @@ function EditCompanyAccessModal({
         </div>
         <div className={modal.footer}>
           <button type="button" className={ui.btnSecondary} onClick={() => onOpenChange(false)}>
-            Cancel
+            {t("settings.cancel")}
           </button>
           <button type="button" className={ui.btnPrimary} disabled={save.isPending} onClick={() => save.mutate()}>
             {save.isPending ? "Saving…" : "Save"}
@@ -180,6 +182,7 @@ function EditCompanyAccessModal({
 }
 
 function TeamPanel() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const org = useOrgContext();
   const legalEntities = org.legalEntities ?? [];
@@ -232,7 +235,7 @@ function TeamPanel() {
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
-        <h2 style={{ margin: 0 }}>Team</h2>
+        <h2 style={{ margin: 0 }}>{t("settings.team")}</h2>
         <div className={ui.toolbarSpacer} />
         {!showAddForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowAddForm(true)}>
@@ -251,22 +254,22 @@ function TeamPanel() {
           ) : null}
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="member-name">Full name</label>
+              <label htmlFor="member-name">{t("settings.fullName")}</label>
               <input id="member-name" className={ui.input} autoComplete="name" {...register("fullName")} />
               {errors.fullName ? <p className={ui.muted}>{errors.fullName.message}</p> : null}
             </div>
             <div className={ui.field}>
-              <label htmlFor="member-email">Email</label>
+              <label htmlFor="member-email">{t("settings.email")}</label>
               <input id="member-email" type="email" className={ui.input} autoComplete="username" {...register("email")} />
               {errors.email ? <p className={ui.muted}>{errors.email.message}</p> : null}
             </div>
             <div className={ui.field}>
-              <label htmlFor="member-password">Password</label>
+              <label htmlFor="member-password">{t("settings.password")}</label>
               <input id="member-password" type="password" className={ui.input} autoComplete="new-password" {...register("password")} />
               {errors.password ? <p className={ui.muted}>{errors.password.message}</p> : null}
             </div>
             <div className={ui.field}>
-              <label htmlFor="member-confirm">Confirm password</label>
+              <label htmlFor="member-confirm">{t("settings.confirmPassword")}</label>
               <input id="member-confirm" type="password" className={ui.input} autoComplete="new-password" {...register("confirmPassword")} />
               {errors.confirmPassword ? <p className={ui.muted}>{errors.confirmPassword.message}</p> : null}
             </div>
@@ -288,7 +291,7 @@ function TeamPanel() {
                 setUncheckedIds(new Set());
               }}
             >
-              Cancel
+              {t("settings.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={isSubmitting}>
               {isSubmitting ? "Adding…" : "Add team member"}
@@ -343,7 +346,7 @@ function TeamPanel() {
                   {legalEntities.length > 1 ? (
                     <td>
                       <button type="button" className={ui.btnGhost} onClick={() => setEditingMember(m)}>
-                        Edit companies
+                        {t("settings.editCompanies")}
                       </button>
                     </td>
                   ) : null}
@@ -363,6 +366,7 @@ function TeamPanel() {
  * state set (docs/adr/0007) — without one, that entity can never finalize
  * a single invoice. Also lets a business add/correct its GSTIN later. */
 function GSTDetailsForm({ legalEntityId, currentGSTIN, currentStateCode }: { legalEntityId: string; currentGSTIN: string; currentStateCode: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [gstin, setGstin] = useState(currentGSTIN);
   const [stateCode, setStateCode] = useState(currentStateCode);
@@ -379,10 +383,10 @@ function GSTDetailsForm({ legalEntityId, currentGSTIN, currentStateCode }: { leg
   return (
     <div className={ui.formGrid} style={{ marginTop: 12 }}>
       <div className={ui.field}>
-        <label htmlFor="settings-gst-state">Business state</label>
+        <label htmlFor="settings-gst-state">{t("settings.businessState")}</label>
         <select id="settings-gst-state" className={ui.select} value={stateCode} onChange={(e) => setStateCode(e.target.value)}>
           <option value="" disabled>
-            Select a state…
+            {t("settings.selectAState")}
           </option>
           {GST_STATE_CODES.map((s) => (
             <option key={s.code} value={s.code}>
@@ -392,13 +396,13 @@ function GSTDetailsForm({ legalEntityId, currentGSTIN, currentStateCode }: { leg
         </select>
         {!currentStateCode ? (
           <p className={ui.muted} style={{ marginTop: 4 }}>
-            No state set yet — you cannot finalize any invoice until this is saved.
+            {t("settings.noStateSetYetYou")}
           </p>
         ) : null}
       </div>
       <div className={ui.field}>
-        <label htmlFor="settings-gstin">GSTIN (optional)</label>
-        <input id="settings-gstin" className={ui.input} placeholder="Leave blank if not GST-registered" value={gstin} onChange={(e) => setGstin(e.target.value)} />
+        <label htmlFor="settings-gstin">{t("settings.gstinOptional")}</label>
+        <input id="settings-gstin" className={ui.input} placeholder={t("settings.leaveBlankIfNotGst")} value={gstin} onChange={(e) => setGstin(e.target.value)} />
       </div>
       <button type="button" className={ui.btnPrimary} style={{ gridColumn: "1 / -1", justifySelf: "start" }} disabled={!dirty || !stateCode || save.isPending} onClick={() => save.mutate()}>
         {save.isPending ? "Saving…" : "Save GST details"}
@@ -408,7 +412,7 @@ function GSTDetailsForm({ legalEntityId, currentGSTIN, currentStateCode }: { leg
           {save.error instanceof ApiError ? save.error.message : "Could not save GST details."}
         </p>
       ) : null}
-      {save.isSuccess ? <p style={{ color: "var(--color-positive)" }}>Saved.</p> : null}
+      {save.isSuccess ? <p style={{ color: "var(--color-positive)" }}>{t("settings.saved")}</p> : null}
     </div>
   );
 }
@@ -520,6 +524,7 @@ function invoiceBrandingFieldsFrom(le: LegalEntity): InvoiceBrandingFields {
  * since Stage 5b; this is the first screen that lets anyone actually set
  * it (migrations/0034). */
 function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   // India prints GSTIN/IFSC/UPI/PIN; elsewhere the bank block is an IBAN and BIC/SWIFT.
   const brandingIsIndia = !legalEntity.CountryCode || legalEntity.CountryCode === "IN";
@@ -583,7 +588,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
     <div className={layout.panel}>
       <h2>Invoice branding</h2>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        Shown on every printed invoice, quotation, and receipt.
+        {t("settings.shownOnEveryPrintedInvoice")}
       </p>
 
       <div style={{ display: "flex", gap: 16, alignItems: "center", marginBottom: 20 }}>
@@ -602,10 +607,10 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
           }}
         >
           {previewUrl ? (
-            <img src={previewUrl} alt="Business logo" style={{ maxWidth: "100%", maxHeight: "100%" }} />
+            <img src={previewUrl} alt={t("settings.businessLogo")} style={{ maxWidth: "100%", maxHeight: "100%" }} />
           ) : (
             <span className={ui.muted} style={{ fontSize: 11 }}>
-              No logo
+              {t("settings.noLogo")}
             </span>
           )}
         </div>
@@ -624,7 +629,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
                 setRemoveLogo(true);
               }}
             >
-              Remove
+              {t("settings.remove")}
             </button>
           ) : null}
           <p className={ui.muted} style={{ marginTop: 6 }}>
@@ -640,31 +645,31 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
 
       <div className={ui.formGrid}>
         <div className={ui.field}>
-          <label htmlFor="ib-phone">Phone</label>
+          <label htmlFor="ib-phone">{t("settings.phone")}</label>
           <input id="ib-phone" className={ui.input} value={fields.phone} onChange={setField("phone")} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="ib-email">Email</label>
+          <label htmlFor="ib-email">{t("settings.email")}</label>
           <input id="ib-email" type="email" className={ui.input} value={fields.email} onChange={setField("email")} />
         </div>
         <div className={ui.field}>
-          <label htmlFor="ib-website">Website</label>
+          <label htmlFor="ib-website">{t("settings.website")}</label>
           <input id="ib-website" className={ui.input} value={fields.website} onChange={setField("website")} />
         </div>
         <div className={ui.field} style={{ gridColumn: "1 / -1" }}>
-          <label htmlFor="ib-address">Business address</label>
+          <label htmlFor="ib-address">{t("settings.businessAddress")}</label>
           <textarea
             id="ib-address"
             className={ui.input}
             rows={2}
             value={fields.address}
             onChange={setField("address")}
-            placeholder="Shown under your business name on every printed document"
+            placeholder={t("settings.shownUnderYourBusinessName")}
           />
         </div>
         {brandingIsIndia ? (
         <div className={ui.field}>
-          <label htmlFor="ib-pincode">PIN code</label>
+          <label htmlFor="ib-pincode">{t("settings.pinCode")}</label>
           <input
             id="ib-pincode"
             className={ui.input}
@@ -672,7 +677,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
             maxLength={6}
             value={fields.pincode}
             onChange={setField("pincode")}
-            placeholder="6-digit PIN code"
+            placeholder={t("settings.6DigitPinCode")}
           />
           <p className={ui.muted} style={{ marginTop: 4 }}>
             Required by the government e-Way Bill portal — without this, prepared e-Way Bill files will be missing
@@ -681,7 +686,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
         </div>
         ) : null}
         <div className={ui.field}>
-          <label htmlFor="ib-bank-name">Bank name</label>
+          <label htmlFor="ib-bank-name">{t("settings.bankName")}</label>
           <input id="ib-bank-name" className={ui.input} value={fields.bankName} onChange={setField("bankName")} />
         </div>
         <div className={ui.field}>
@@ -694,12 +699,12 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
         </div>
         {brandingIsIndia ? (
           <div className={ui.field}>
-            <label htmlFor="ib-upi">UPI ID</label>
-            <input id="ib-upi" className={ui.input} placeholder="yourshop@bank" value={fields.upiId} onChange={setField("upiId")} />
+            <label htmlFor="ib-upi">{t("settings.upiId")}</label>
+            <input id="ib-upi" className={ui.input} placeholder={t("settings.yourshopBank")} value={fields.upiId} onChange={setField("upiId")} />
           </div>
         ) : null}
         <div className={ui.field}>
-          <label htmlFor="ib-signatory">Authorized signatory name</label>
+          <label htmlFor="ib-signatory">{t("settings.authorizedSignatoryName")}</label>
           <input id="ib-signatory" className={ui.input} value={fields.authorizedSignatoryName} onChange={setField("authorizedSignatoryName")} />
         </div>
         <div className={ui.field} style={{ gridColumn: "1 / -1" }}>
@@ -710,7 +715,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
             rows={2}
             value={fields.defaultTermsAndConditions}
             onChange={setField("defaultTermsAndConditions")}
-            placeholder="Printed on every invoice unless a specific one overrides it"
+            placeholder={t("settings.printedOnEveryInvoiceUnless")}
           />
         </div>
       </div>
@@ -725,7 +730,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
           {save.error instanceof ApiError ? save.error.message : "Could not save invoice branding."}
         </p>
       ) : null}
-      {save.isSuccess && !dirty ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>Saved.</p> : null}
+      {save.isSuccess && !dirty ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>{t("settings.saved")}</p> : null}
     </div>
   );
 }
@@ -740,6 +745,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
  * stale "logged in" UI up against a session the server just revoked.
  */
 function ChangePasswordPanel() {
+  const { t } = useTranslation();
   const { logout } = useAuth();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -765,18 +771,18 @@ function ChangePasswordPanel() {
       >
         <div className={ui.formGrid}>
           <div className={ui.field}>
-            <label htmlFor="current-password">Current password</label>
+            <label htmlFor="current-password">{t("settings.currentPassword")}</label>
             <PasswordInput id="current-password" autoComplete="current-password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="new-password">New password</label>
+            <label htmlFor="new-password">{t("settings.newPassword")}</label>
             <PasswordInput id="new-password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="confirm-new-password">Confirm new password</label>
+            <label htmlFor="confirm-new-password">{t("settings.confirmNewPassword")}</label>
             <PasswordInput id="confirm-new-password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             {mismatch ? (
-              <p style={{ color: "var(--color-negative)", fontSize: "var(--text-xs)", margin: "4px 0 0" }}>Passwords don't match.</p>
+              <p style={{ color: "var(--color-negative)", fontSize: "var(--text-xs)", margin: "4px 0 0" }}>{t("settings.passwordsDonTMatch")}</p>
             ) : null}
           </div>
         </div>
@@ -814,6 +820,7 @@ interface BankAccount {
  * makes a real bank account existablE at all; PaymentPanel now lets one
  * be picked once this exists. */
 function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
@@ -851,7 +858,7 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
-        <h2 style={{ margin: 0 }}>Bank accounts</h2>
+        <h2 style={{ margin: 0 }}>{t("settings.bankAccounts")}</h2>
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
@@ -860,7 +867,7 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
         ) : null}
       </div>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        Lets a receipt or payment be tagged to the actual account the money moved through, instead of always assuming cash.
+        {t("settings.letsAReceiptOrPayment")}
       </p>
 
       {showForm ? (
@@ -873,28 +880,28 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
         >
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="bank-name">Label</label>
-              <input id="bank-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. HDFC Current Account" required />
+              <label htmlFor="bank-name">{t("settings.label")}</label>
+              <input id="bank-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("settings.eGHdfcCurrentAccount")} required />
             </div>
             <div className={ui.field}>
-              <label htmlFor="bank-kind">Type</label>
+              <label htmlFor="bank-kind">{t("settings.type")}</label>
               <select id="bank-kind" className={ui.select} value={kind} onChange={(e) => setKind(e.target.value as "BANK" | "CASH")}>
-                <option value="BANK">Bank</option>
-                <option value="CASH">Cash drawer</option>
+                <option value="BANK">{t("settings.bank")}</option>
+                <option value="CASH">{t("settings.cashDrawer")}</option>
               </select>
             </div>
             {kind === "BANK" ? (
               <>
                 <div className={ui.field}>
-                  <label htmlFor="bank-institution">Bank name</label>
+                  <label htmlFor="bank-institution">{t("settings.bankName")}</label>
                   <input id="bank-institution" className={ui.input} value={bankName} onChange={(e) => setBankName(e.target.value)} />
                 </div>
                 <div className={ui.field}>
-                  <label htmlFor="bank-account-number">Account number</label>
+                  <label htmlFor="bank-account-number">{t("settings.accountNumber")}</label>
                   <input id="bank-account-number" className={ui.input} value={accountNumber} onChange={(e) => setAccountNumber(e.target.value)} />
                 </div>
                 <div className={ui.field}>
-                  <label htmlFor="bank-ifsc">IFSC</label>
+                  <label htmlFor="bank-ifsc">{t("settings.ifsc")}</label>
                   <input id="bank-ifsc" className={ui.input} value={ifsc} onChange={(e) => setIfsc(e.target.value)} />
                 </div>
               </>
@@ -902,7 +909,7 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
           </div>
           <div className={ui.formActions} style={{ marginTop: 12 }}>
             <button type="button" className={ui.btnSecondary} onClick={() => setShowForm(false)}>
-              Cancel
+              {t("settings.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={!name.trim() || create.isPending}>
               {create.isPending ? "Adding…" : "Add"}
@@ -919,16 +926,16 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
       {accounts.isPending ? (
         <div className={layout.skeleton} style={{ height: 80 }} aria-hidden="true" />
       ) : (accounts.data ?? []).length === 0 ? (
-        <p className={layout.emptyState}>No bank accounts yet — receipts and payments will post to Cash by default.</p>
+        <p className={layout.emptyState}>{t("settings.noBankAccountsYetReceipts")}</p>
       ) : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Label</th>
-                <th scope="col">Type</th>
-                <th scope="col">Bank</th>
-                <th scope="col">Account no.</th>
+                <th scope="col">{t("settings.label")}</th>
+                <th scope="col">{t("settings.type")}</th>
+                <th scope="col">{t("settings.bank")}</th>
+                <th scope="col">{t("settings.accountNo")}</th>
               </tr>
             </thead>
             <tbody>
@@ -958,6 +965,7 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
  * for the same endpoint, so adding a warehouse here also refreshes
  * whatever screen is using "the" default warehouse via that hook. */
 function WarehousesForBranch({ branchId }: { branchId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [code, setCode] = useState("");
@@ -984,7 +992,7 @@ function WarehousesForBranch({ branchId }: { branchId: string }) {
         <div className={layout.skeleton} style={{ height: 40 }} aria-hidden="true" />
       ) : (warehouses.data ?? []).length === 0 ? (
         <p className={ui.muted} style={{ margin: "4px 0" }}>
-          No warehouses in this branch yet.
+          {t("settings.noWarehousesInThisBranch")}
         </p>
       ) : (
         <ul style={{ listStyle: "none", margin: "4px 0", padding: 0, display: "flex", flexDirection: "column", gap: 4 }}>
@@ -1004,18 +1012,18 @@ function WarehousesForBranch({ branchId }: { branchId: string }) {
           style={{ display: "flex", gap: 8, alignItems: "flex-end", marginTop: 8, flexWrap: "wrap" }}
         >
           <div className={ui.field}>
-            <label htmlFor={`wh-code-${branchId}`}>Code</label>
+            <label htmlFor={`wh-code-${branchId}`}>{t("settings.code")}</label>
             <input id={`wh-code-${branchId}`} className={ui.input} style={{ width: 100 }} value={code} onChange={(e) => setCode(e.target.value)} required />
           </div>
           <div className={ui.field}>
-            <label htmlFor={`wh-name-${branchId}`}>Name</label>
+            <label htmlFor={`wh-name-${branchId}`}>{t("settings.name")}</label>
             <input id={`wh-name-${branchId}`} className={ui.input} value={name} onChange={(e) => setName(e.target.value)} required />
           </div>
           <button type="submit" className={ui.btnPrimary} disabled={!code.trim() || !name.trim() || create.isPending}>
             {create.isPending ? "Adding…" : "Add"}
           </button>
           <button type="button" className={ui.btnSecondary} onClick={() => setShowForm(false)}>
-            Cancel
+            {t("settings.cancel")}
           </button>
           {create.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", width: "100%", margin: 0 }}>
@@ -1042,6 +1050,7 @@ function WarehousesForBranch({ branchId }: { branchId: string }) {
  * (a separate, larger scope). Scoped to one legal entity (org.legalEntity)
  * — same assumption BankAccountsPanel above already makes. */
 function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [code, setCode] = useState("");
@@ -1075,7 +1084,7 @@ function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
         ) : null}
       </div>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        Most businesses only need one of each — add more here if you run multiple locations or stock points.
+        {t("settings.mostBusinessesOnlyNeedOne")}
       </p>
 
       {showForm ? (
@@ -1088,21 +1097,21 @@ function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
         >
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="branch-code">Code</label>
-              <input id="branch-code" className={ui.input} value={code} onChange={(e) => setCode(e.target.value)} placeholder="e.g. BLR" required />
+              <label htmlFor="branch-code">{t("settings.code")}</label>
+              <input id="branch-code" className={ui.input} value={code} onChange={(e) => setCode(e.target.value)} placeholder={t("settings.eGBlr")} required />
             </div>
             <div className={ui.field}>
-              <label htmlFor="branch-name">Name</label>
-              <input id="branch-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Bengaluru store" required />
+              <label htmlFor="branch-name">{t("settings.name")}</label>
+              <input id="branch-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("settings.eGBengaluruStore")} required />
             </div>
             <div className={ui.field}>
-              <label htmlFor="branch-timezone">Timezone</label>
-              <input id="branch-timezone" className={ui.input} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder="e.g. Asia/Kolkata" />
+              <label htmlFor="branch-timezone">{t("settings.timezone")}</label>
+              <input id="branch-timezone" className={ui.input} value={timezone} onChange={(e) => setTimezone(e.target.value)} placeholder={t("settings.eGAsiaKolkata")} />
             </div>
           </div>
           <div className={ui.formActions} style={{ marginTop: 12 }}>
             <button type="button" className={ui.btnSecondary} onClick={() => setShowForm(false)}>
-              Cancel
+              {t("settings.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={!code.trim() || !name.trim() || create.isPending}>
               {create.isPending ? "Adding…" : "Add"}
@@ -1119,7 +1128,7 @@ function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
       {branches.isPending ? (
         <div className={layout.skeleton} style={{ height: 80 }} aria-hidden="true" />
       ) : (branches.data ?? []).length === 0 ? (
-        <p className={layout.emptyState}>No branches yet.</p>
+        <p className={layout.emptyState}>{t("settings.noBranchesYet")}</p>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           {(branches.data ?? []).map((b) => (
@@ -1135,6 +1144,7 @@ function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
 }
 
 function InvoiceLanguageForm({ legalEntity }: { legalEntity: LegalEntity }) {
+  const { t } = useTranslation();
   const { session } = useAuth();
   const currencies = useCurrencies();
   const preferenceKey = invoiceCurrencyKey(session?.organisationId ?? "", session?.userId ?? "", legalEntity.ID);
@@ -1147,11 +1157,11 @@ function InvoiceLanguageForm({ legalEntity }: { legalEntity: LegalEntity }) {
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["legal-entities"] }),
   });
   return <section className={layout.panel} aria-labelledby="invoice-preferences">
-    <h2 id="invoice-preferences">Language and currency</h2>
+    <h2 id="invoice-preferences">{t("settings.languageAndCurrency")}</h2>
     <LanguageSelect />
     <RetailModeToggle />
     <div className={ui.field} style={{ marginTop: 16 }}>
-      <label htmlFor="preferred-invoice-currency">New invoice currency (this browser)</label>
+      <label htmlFor="preferred-invoice-currency">{t("settings.newInvoiceCurrencyThisBrowser")}</label>
       <select id="preferred-invoice-currency" className={ui.select} value={currency} disabled={currencies.isPending || currencies.isError} onChange={e => {
         setCurrency(e.target.value);
         setCurrencyStatus(saveInvoiceCurrency(preferenceKey, e.target.value) ? "Currency preference saved." : "Browser storage is unavailable; this preference could not be saved.");
@@ -1159,26 +1169,27 @@ function InvoiceLanguageForm({ legalEntity }: { legalEntity: LegalEntity }) {
         <option value={legalEntity.BaseCurrencyCode}>{legalEntity.BaseCurrencyCode} — book currency</option>
         {(currencies.data ?? []).filter(c => c.code !== legalEntity.BaseCurrencyCode).map(c => <option key={c.code} value={c.code}>{c.code} — {c.name}</option>)}
       </select>
-      {currencies.isError ? <p role="alert">Could not load currencies. <button type="button" onClick={() => void currencies.refetch()}>Retry</button></p> : null}
+      {currencies.isError ? <p role="alert">{t("settings.couldNotLoadCurrencies")} <button type="button" onClick={() => void currencies.refetch()}>{t("settings.retry")}</button></p> : null}
       {currencyStatus ? <p role="status">{currencyStatus}</p> : null}
     </div>
     <form onSubmit={(event) => { event.preventDefault(); save.mutate(); }} style={{ marginTop: 16 }}>
       <div className={ui.field}>
-        <label htmlFor="invoice-language-default">Default invoice language</label>
+        <label htmlFor="invoice-language-default">{t("settings.defaultInvoiceLanguage")}</label>
         <select id="invoice-language-default" className={ui.select} value={language} onChange={(e) => { setLanguage(e.target.value); save.reset(); }}>
-          <option value="">Company country default</option>
+          <option value="">{t("settings.companyCountryDefault")}</option>
           {LANGUAGES.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
         </select>
       </div>
       <p className={ui.muted}>Book currency: {legalEntity.BaseCurrencyCode}. Choose another invoice currency and its exchange rate when starting a sale. Changing print language does not change tax treatment.</p>
       <button className={ui.btnPrimary} type="submit" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save invoice language"}</button>
-      {save.isSuccess ? <p role="status">Saved.</p> : null}
+      {save.isSuccess ? <p role="status">{t("settings.saved")}</p> : null}
       {save.isError ? <p role="alert">{save.error instanceof Error ? save.error.message : "Could not save invoice language."}</p> : null}
     </form>
   </section>;
 }
 
 export function SettingsPage() {
+  const { t } = useTranslation();
   const org = useOrgContext();
 
   return (
@@ -1186,7 +1197,7 @@ export function SettingsPage() {
       <div className={layout.heading}>
         <div>
           <h1>Settings</h1>
-          <p className={layout.subtitle}>Your business, legal entity, branch, and warehouse.</p>
+          <p className={layout.subtitle}>{t("settings.yourBusinessLegalEntityBranch")}</p>
         </div>
       </div>
 
@@ -1195,20 +1206,20 @@ export function SettingsPage() {
           <div className={layout.skeleton} style={{ height: 160 }} aria-hidden="true" />
         ) : org.isError ? (
           <p className={layout.errorState} role="alert">
-            Couldn't load your business details.
+            {t("settings.couldnTLoadYourBusiness")}
           </p>
         ) : (
           <>
             <dl style={{ display: "grid", gridTemplateColumns: "180px 1fr", rowGap: 12 }}>
-              <dt className={layout.subtitle}>Business</dt>
+              <dt className={layout.subtitle}>{t("settings.business")}</dt>
               <dd>{org.organisation?.Name}</dd>
-              <dt className={layout.subtitle}>Legal entity</dt>
+              <dt className={layout.subtitle}>{t("settings.legalEntity")}</dt>
               <dd>{org.legalEntity?.LegalName}</dd>
-              <dt className={layout.subtitle}>Branch</dt>
+              <dt className={layout.subtitle}>{t("settings.branch")}</dt>
               <dd>{org.branch?.Name}</dd>
-              <dt className={layout.subtitle}>Warehouse</dt>
+              <dt className={layout.subtitle}>{t("settings.warehouse")}</dt>
               <dd>{org.warehouse?.Name}</dd>
-              <dt className={layout.subtitle}>Currency</dt>
+              <dt className={layout.subtitle}>{t("settings.currency")}</dt>
               <dd>{org.organisation?.DefaultCurrencyCode}</dd>
             </dl>
             {org.legalEntity && org.legalEntity.CountryCode !== "IN" ? (
@@ -1248,7 +1259,7 @@ export function SettingsPage() {
           <h2>GST &amp; e-Way Bill</h2>
           <p className={layout.emptyState} style={{ textAlign: "left", padding: 0 }}>
             Tax rates, e-Way Bill mode, vehicles, and transporters live on the{" "}
-            <Link to="/gst">GST / Tax</Link> page.
+            <Link to="/gst">{t("settings.gstTax")}</Link> page.
           </p>
         </div>
       ) : null}
@@ -1283,6 +1294,7 @@ export function SettingsPage() {
  * deleted or disabled; the pages stay reachable and the switch is
  * reversible. */
 function RetailModeToggle() {
+  const { t } = useTranslation();
   const retail = useRetailMode();
   return (
     <div className={ui.field} style={{ marginTop: 16 }}>
@@ -1290,7 +1302,7 @@ function RetailModeToggle() {
         <input id="retail-mode" type="checkbox" checked={retail} onChange={(e) => setRetailMode(e.target.checked)} />
         Retail mode (this browser)
       </label>
-      <p className={ui.muted}>Hides CRM, Service, Accounting, SEPA and Integrations from the menu so billing, items, parties and reports stay in front. Turn it off to see everything again.</p>
+      <p className={ui.muted}>{t("settings.hidesCrmServiceAccountingSepa")}</p>
     </div>
   );
 }

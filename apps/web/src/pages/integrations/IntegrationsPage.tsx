@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { WhatsAppIcon } from "../../components/icons";
@@ -69,6 +70,7 @@ function CopyableSecret({ label, value }: { label: string; value: string }) {
 }
 
 function ApiKeysPanel() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
@@ -110,7 +112,7 @@ function ApiKeysPanel() {
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
-        <h2 style={{ margin: 0 }}>API keys</h2>
+        <h2 style={{ margin: 0 }}>{t("integrations.apiKeys")}</h2>
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
@@ -123,23 +125,23 @@ function ApiKeysPanel() {
         only what you allow below.
       </p>
 
-      {justCreatedKey ? <CopyableSecret label="API key" value={justCreatedKey} /> : null}
+      {justCreatedKey ? <CopyableSecret label={t("integrations.apiKey")} value={justCreatedKey} /> : null}
 
       {showForm ? (
         <div style={{ marginTop: 12, marginBottom: 20 }}>
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="apikey-name">Name</label>
-              <input id="apikey-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Website integration" />
+              <label htmlFor="apikey-name">{t("integrations.name")}</label>
+              <input id="apikey-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("integrations.eGWebsiteIntegration")} />
             </div>
             <div className={ui.field}>
-              <label htmlFor="apikey-expires">Expires (optional)</label>
+              <label htmlFor="apikey-expires">{t("integrations.expiresOptional")}</label>
               <input id="apikey-expires" type="date" className={ui.input} value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
             </div>
           </div>
           <fieldset style={{ border: "none", padding: 0, margin: "12px 0" }}>
             <legend className={ui.muted} style={{ marginBottom: 6 }}>
-              Scopes
+              {t("integrations.scopes")}
             </legend>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {API_SCOPES.map((s) => (
@@ -152,7 +154,7 @@ function ApiKeysPanel() {
           </fieldset>
           <div className={ui.formActions}>
             <button type="button" className={ui.btnSecondary} onClick={() => setShowForm(false)}>
-              Cancel
+              {t("integrations.cancel")}
             </button>
             <button type="button" className={ui.btnPrimary} disabled={!name || scopes.length === 0 || create.isPending} onClick={() => create.mutate()}>
               {create.isPending ? "Creating…" : "Create key"}
@@ -170,21 +172,21 @@ function ApiKeysPanel() {
         <div className={layout.skeleton} style={{ height: 120 }} aria-hidden="true" />
       ) : keys.isError ? (
         <p className={layout.errorState} role="alert">
-          Couldn't load API keys.
+          {t("integrations.couldnTLoadApiKeys")}
         </p>
       ) : (keys.data ?? []).length === 0 ? (
-        <p className={layout.emptyState}>No API keys yet.</p>
+        <p className={layout.emptyState}>{t("integrations.noApiKeysYet")}</p>
       ) : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Key</th>
-                <th scope="col">Scopes</th>
-                <th scope="col">Last used</th>
-                <th scope="col">Expires</th>
-                <th scope="col"><span className="srOnly">Actions</span></th>
+                <th scope="col">{t("integrations.name")}</th>
+                <th scope="col">{t("integrations.key")}</th>
+                <th scope="col">{t("integrations.scopes")}</th>
+                <th scope="col">{t("integrations.lastUsed")}</th>
+                <th scope="col">{t("integrations.expires")}</th>
+                <th scope="col"><span className="srOnly">{t("integrations.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -199,7 +201,7 @@ function ApiKeysPanel() {
                   <td>{k.expires_at ? new Date(k.expires_at).toLocaleDateString() : "Never"}</td>
                   <td>
                     <button type="button" className={ui.btnDanger} disabled={revoke.isPending} onClick={() => revoke.mutate(k.id)}>
-                      Revoke
+                      {t("integrations.revoke")}
                     </button>
                   </td>
                 </tr>
@@ -213,6 +215,7 @@ function ApiKeysPanel() {
 }
 
 function WebhooksPanel() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [url, setUrl] = useState("");
@@ -247,7 +250,7 @@ function WebhooksPanel() {
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
-        <h2 style={{ margin: 0 }}>Webhooks</h2>
+        <h2 style={{ margin: 0 }}>{t("integrations.webhooks")}</h2>
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
@@ -259,17 +262,17 @@ function WebhooksPanel() {
         Notifies your own server (HMAC-signed, so you can verify it really came from here) when something happens in this business.
       </p>
 
-      {justCreatedSecret ? <CopyableSecret label="Signing secret" value={justCreatedSecret} /> : null}
+      {justCreatedSecret ? <CopyableSecret label={t("integrations.signingSecret")} value={justCreatedSecret} /> : null}
 
       {showForm ? (
         <div style={{ marginTop: 12, marginBottom: 20 }}>
           <div className={ui.field} style={{ marginBottom: 12 }}>
-            <label htmlFor="webhook-url">Endpoint URL</label>
+            <label htmlFor="webhook-url">{t("integrations.endpointUrl")}</label>
             <input id="webhook-url" className={ui.input} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://yourapp.example.com/webhooks/rechvix" />
           </div>
           <fieldset style={{ border: "none", padding: 0, margin: "0 0 12px" }}>
             <legend className={ui.muted} style={{ marginBottom: 6 }}>
-              Events
+              {t("integrations.events")}
             </legend>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {WEBHOOK_EVENTS.map((e) => (
@@ -282,7 +285,7 @@ function WebhooksPanel() {
           </fieldset>
           <div className={ui.formActions}>
             <button type="button" className={ui.btnSecondary} onClick={() => setShowForm(false)}>
-              Cancel
+              {t("integrations.cancel")}
             </button>
             <button type="button" className={ui.btnPrimary} disabled={!url || events.length === 0 || register.isPending} onClick={() => register.mutate()}>
               {register.isPending ? "Registering…" : "Register webhook"}
@@ -300,19 +303,19 @@ function WebhooksPanel() {
         <div className={layout.skeleton} style={{ height: 120 }} aria-hidden="true" />
       ) : endpoints.isError ? (
         <p className={layout.errorState} role="alert">
-          Couldn't load webhooks.
+          {t("integrations.couldnTLoadWebhooks")}
         </p>
       ) : (endpoints.data ?? []).length === 0 ? (
-        <p className={layout.emptyState}>No webhooks registered yet.</p>
+        <p className={layout.emptyState}>{t("integrations.noWebhooksRegisteredYet")}</p>
       ) : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">URL</th>
-                <th scope="col">Events</th>
-                <th scope="col">Status</th>
-                <th scope="col"><span className="srOnly">Actions</span></th>
+                <th scope="col">{t("integrations.url")}</th>
+                <th scope="col">{t("integrations.events")}</th>
+                <th scope="col">{t("integrations.status")}</th>
+                <th scope="col"><span className="srOnly">{t("integrations.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -328,7 +331,7 @@ function WebhooksPanel() {
                   <td>
                     {e.is_active ? (
                       <button type="button" className={ui.btnDanger} disabled={deactivate.isPending} onClick={() => deactivate.mutate(e.id)}>
-                        Deactivate
+                        {t("integrations.deactivate")}
                       </button>
                     ) : null}
                   </td>
@@ -343,6 +346,7 @@ function WebhooksPanel() {
 }
 
 function WhatsAppBillingPanel() {
+  const { t } = useTranslation();
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
@@ -361,28 +365,29 @@ function WhatsAppBillingPanel() {
         >
           <WhatsAppIcon />
         </span>
-        <h2 style={{ margin: 0 }}>WhatsApp billing</h2>
+        <h2 style={{ margin: 0 }}>{t("integrations.whatsappBilling")}</h2>
         <span className={ui.badge} data-tone="positive">
-          Active — no setup needed
+          {t("integrations.activeNoSetupNeeded")}
         </span>
       </div>
       <p className={layout.subtitle} style={{ marginTop: 12, marginBottom: 0 }}>
         Every finalized sale can be sent straight to a customer's WhatsApp as a real, working link to their invoice PDF — no
         WhatsApp Business API account or credentials to configure. Look for <strong>Share via WhatsApp</strong> on a sale's detail
-        page, or the WhatsApp icon on any row in the <Link to="/sales">Sales</Link> list; it only appears once that customer has a
-        phone number saved under <Link to="/contacts">Contacts</Link>.
+        page, or the WhatsApp icon on any row in the <Link to="/sales">{t("integrations.sales")}</Link> list; it only appears once that customer has a
+        phone number saved under <Link to="/contacts">{t("integrations.contacts")}</Link>.
       </p>
     </div>
   );
 }
 
 export function IntegrationsPage() {
+  const { t } = useTranslation();
   return (
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
           <h1>Integrations</h1>
-          <p className={layout.subtitle}>WhatsApp billing, API keys, and webhooks for connecting this business to the outside world.</p>
+          <p className={layout.subtitle}>{t("integrations.whatsappBillingApiKeysAnd")}</p>
         </div>
       </div>
       <WhatsAppBillingPanel />

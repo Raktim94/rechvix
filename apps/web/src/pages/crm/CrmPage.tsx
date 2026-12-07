@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useMemo, useState } from "react";
 import { useAuth } from "../../auth/AuthProvider";
 import { ImportPanel } from "../../components/ImportPanel";
@@ -30,43 +31,45 @@ function readView(): View {
 }
 
 function ErrorBanner({ what, onRetry }: { what: string; onRetry: () => void }) {
+  const { t } = useTranslation();
   return (
     <div className={styles.errorBanner} role="alert">
       <span>{what} could not be loaded.</span>
       <button type="button" className={ui.btnSecondary} onClick={onRetry}>
-        Try again
+        {t("crm.tryAgain")}
       </button>
     </div>
   );
 }
 
 function Summary({ opps, tasks }: { opps: Opp[]; tasks: Activity[] }) {
+  const { t } = useTranslation();
   const open = opps.filter((o) => o.stage_kind === "OPEN");
   const won = opps.filter((o) => o.stage_kind === "WON");
   const decided = won.length + opps.filter((o) => o.stage_kind === "LOST").length;
   const lateTasks = tasks.filter((t) => whenLabel(t.due_at).late).length;
   const lateClose = open.filter((o) => whenLabel(o.expected_close).late).length;
   return (
-    <section className={styles.summary} aria-label="Pipeline summary">
+    <section className={styles.summary} aria-label={t("crm.pipelineSummary")}>
       <div className={styles.summaryItem}>
-        <span className={styles.summaryLabel}>Open pipeline</span>
+        <span className={styles.summaryLabel}>{t("crm.openPipeline")}</span>
         <span className={styles.summaryValue}>{formatTotals(open)}</span>
         <span className={styles.summaryHint}>
           {open.length} open {open.length === 1 ? "deal" : "deals"}
         </span>
       </div>
       <div className={styles.summaryItem}>
-        <span className={styles.summaryLabel}>Won</span>
+        <span className={styles.summaryLabel}>{t("crm.won")}</span>
         <span className={styles.summaryValue}>{formatTotals(won)}</span>
         <span className={styles.summaryHint}>{decided > 0 ? `${Math.round((won.length / decided) * 100)}% of decided deals` : "No deals decided yet"}</span>
       </div>
       <div className={styles.summaryItem}>
-        <span className={styles.summaryLabel}>Follow-ups</span>
+        <span className={styles.summaryLabel}>{t("crm.followUps")}</span>
         <span className={`${styles.summaryValue} ${lateTasks > 0 ? styles.late : ""}`}>{tasks.length}</span>
         <span className={`${styles.summaryHint} ${lateTasks > 0 ? styles.late : ""}`}>{lateTasks > 0 ? `${lateTasks} overdue` : "Nothing overdue"}</span>
       </div>
       <div className={styles.summaryItem}>
-        <span className={styles.summaryLabel}>Past expected close</span>
+        <span className={styles.summaryLabel}>{t("crm.pastExpectedClose")}</span>
         <span className={`${styles.summaryValue} ${lateClose > 0 ? styles.late : ""}`}>{lateClose}</span>
         <span className={styles.summaryHint}>{lateClose > 0 ? "Open deals to review" : "All on schedule"}</span>
       </div>
@@ -110,9 +113,10 @@ function DealCard({ opp, owner, selected, stages, onOpen }: { opp: Opp; owner: s
 }
 
 function Board({ stages, opps, owners, selected, onOpen, onMove }: { stages: Stage[]; opps: Opp[]; owners: Map<string, string>; selected: string | null; onOpen: (id: string) => void; onMove: (id: string, stageId: string) => void }) {
+  const { t } = useTranslation();
   const [over, setOver] = useState<string | null>(null);
   return (
-    <div className={styles.board} style={{ gridTemplateColumns: stages.map((s) => (s.kind === "OPEN" ? "minmax(190px, 1fr)" : "minmax(140px, 0.7fr)")).join(" ") }} tabIndex={0} role="group" aria-label="Pipeline board">
+    <div className={styles.board} style={{ gridTemplateColumns: stages.map((s) => (s.kind === "OPEN" ? "minmax(190px, 1fr)" : "minmax(140px, 0.7fr)")).join(" ") }} tabIndex={0} role="group" aria-label={t("crm.pipelineBoard")}>
       {stages.map((st) => {
         const items = opps.filter((o) => o.stage_id === st.id);
         return (
@@ -145,7 +149,7 @@ function Board({ stages, opps, owners, selected, onOpen, onMove }: { stages: Sta
               <span className={styles.columnTotal}>{items.length > 0 ? formatTotals(items) : "—"}</span>
             </div>
             {items.length === 0 ? (
-              <p className={styles.empty}>Drop a deal here</p>
+              <p className={styles.empty}>{t("crm.dropADealHere")}</p>
             ) : (
               <ul className={styles.cards}>
                 {items.map((o) => (
@@ -161,6 +165,7 @@ function Board({ stages, opps, owners, selected, onOpen, onMove }: { stages: Sta
 }
 
 function ListView({ stages, opps, owners, onOpen, picked, onPick, onPickAll }: { stages: Stage[]; opps: Opp[]; owners: Map<string, string>; onOpen: (id: string) => void; picked: Set<string>; onPick: (id: string) => void; onPickAll: (all: boolean) => void }) {
+  const { t } = useTranslation();
   const stageName = new Map(stages.map((s) => [s.id, s.name]));
   return (
     <div className={ui.tableScroll} tabIndex={0}>
@@ -168,17 +173,17 @@ function ListView({ stages, opps, owners, onOpen, picked, onPick, onPickAll }: {
         <thead>
           <tr>
             <th scope="col" style={{ width: 36 }}>
-              <input type="checkbox" aria-label="Select all shown leads" checked={opps.length > 0 && opps.every((o) => picked.has(o.id))} onChange={(e) => onPickAll(e.target.checked)} />
+              <input type="checkbox" aria-label={t("crm.selectAllShownLeads")} checked={opps.length > 0 && opps.every((o) => picked.has(o.id))} onChange={(e) => onPickAll(e.target.checked)} />
             </th>
-            <th scope="col">Deal</th>
-            <th scope="col">Stage</th>
-            <th scope="col">Score</th>
+            <th scope="col">{t("crm.deal")}</th>
+            <th scope="col">{t("crm.stage")}</th>
+            <th scope="col">{t("crm.score")}</th>
             <th scope="col" style={{ textAlign: "right" }}>
-              Value
+              {t("crm.value")}
             </th>
-            <th scope="col">Expected close</th>
-            <th scope="col">Owner</th>
-            <th scope="col">Contact</th>
+            <th scope="col">{t("crm.expectedClose")}</th>
+            <th scope="col">{t("crm.owner")}</th>
+            <th scope="col">{t("crm.contact")}</th>
           </tr>
         </thead>
         <tbody>
@@ -208,7 +213,7 @@ function ListView({ stages, opps, owners, onOpen, picked, onPick, onPickAll }: {
                   {formatMoney({ amount: o.value, currency: o.currency })}
                 </td>
                 <td className={close.late && o.stage_kind === "OPEN" ? styles.late : undefined}>{close.label || "—"}</td>
-                <td>{(o.owner_user_id && owners.get(o.owner_user_id)) || <span className={ui.muted}>Unassigned</span>}</td>
+                <td>{(o.owner_user_id && owners.get(o.owner_user_id)) || <span className={ui.muted}>{t("crm.unassigned")}</span>}</td>
                 <td>
                   <ContactActions opp={o} />
                 </td>
@@ -222,6 +227,7 @@ function ListView({ stages, opps, owners, onOpen, picked, onPick, onPickAll }: {
 }
 
 export function CrmPage() {
+  const { t } = useTranslation();
   const { session } = useAuth();
   const qc = useQueryClient();
   const { stages, opps, tasks, owners } = useCrmData();
@@ -283,11 +289,11 @@ export function CrmPage() {
       <div className={layout.heading}>
         <div>
           <h1>CRM</h1>
-          <p className={layout.subtitle}>Leads and deals, from first contact to a customer. Values keep their own currency.</p>
+          <p className={layout.subtitle}>{t("crm.leadsAndDealsFromFirst")}</p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button type="button" className={ui.btnSecondary} aria-expanded={importing} onClick={() => setImporting((v) => !v)}>
-            Import leads
+            {t("crm.importLeads")}
           </button>
           <button type="button" className={ui.btnPrimary} onClick={() => setCreating(true)}>
             <PlusIcon /> New lead
@@ -297,7 +303,7 @@ export function CrmPage() {
 
       {importing ? (
         <ImportPanel
-          title="Import leads from a file"
+          title={t("crm.importLeadsFromAFile")}
           path="/crm/opportunities/import"
           mapColumns
           defaultOpen
@@ -317,16 +323,16 @@ export function CrmPage() {
         <Summary opps={all} tasks={tasks.data ?? []} />
       )}
 
-      <div className={extras.tabs} role="tablist" aria-label="CRM sections">
+      <div className={extras.tabs} role="tablist" aria-label={t("crm.crmSections")}>
         <button type="button" role="tab" id="crm-tab-pipeline" aria-selected={tab === "pipeline"} onClick={() => setTab("pipeline")}>
-          Pipeline
+          {t("crm.pipeline")}
         </button>
         <button type="button" role="tab" id="crm-tab-myday" aria-selected={tab === "myday"} onClick={() => setTab("myday")}>
-          My day
+          {t("crm.myDay")}
           {queueCount > 0 ? <span className={extras.tabBadge}>{queueCount}</span> : null}
         </button>
         <button type="button" role="tab" id="crm-tab-insights" aria-selected={tab === "insights"} onClick={() => setTab("insights")}>
-          Insights
+          {t("crm.insights")}
         </button>
       </div>
 
@@ -339,20 +345,20 @@ export function CrmPage() {
       <div className={styles.toolbar} role="search">
         <div className={`${styles.search} ${ui.field}`} style={{ position: "relative" }}>
           <label htmlFor="crm-search" className="srOnly">
-            Search leads
+            {t("crm.searchLeads")}
           </label>
-          <input id="crm-search" type="search" className={ui.input} style={{ paddingLeft: 34 }} placeholder="Search deal, company, contact, phone" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input id="crm-search" type="search" className={ui.input} style={{ paddingLeft: 34 }} placeholder={t("crm.searchDealCompanyContactPhone")} value={query} onChange={(e) => setQuery(e.target.value)} />
           <span aria-hidden="true" style={{ position: "absolute", left: 10, top: 9, color: "var(--color-text-muted)" }}>
             <SearchIcon />
           </span>
         </div>
         <label className="srOnly" htmlFor="crm-owner">
-          Owner
+          {t("crm.owner")}
         </label>
         <select id="crm-owner" className={ui.select} style={{ width: "auto" }} value={ownerFilter} onChange={(e) => setOwnerFilter(e.target.value)}>
-          <option value="all">All owners</option>
-          <option value="me">My deals</option>
-          <option value="none">Unassigned</option>
+          <option value="all">{t("crm.allOwners")}</option>
+          <option value="me">{t("crm.myDeals")}</option>
+          <option value="none">{t("crm.unassigned")}</option>
           {(owners.data ?? []).map((o) => (
             <option key={o.id} value={o.id}>
               {o.name}
@@ -360,29 +366,29 @@ export function CrmPage() {
           ))}
         </select>
         <label className="srOnly" htmlFor="crm-source">
-          Source
+          {t("crm.source")}
         </label>
         <select id="crm-source" className={ui.select} style={{ width: "auto" }} value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
-          <option value="all">All sources</option>
+          <option value="all">{t("crm.allSources")}</option>
           {sources.map((x) => (
             <option key={x}>{x}</option>
           ))}
         </select>
         <label className="srOnly" htmlFor="crm-band">
-          Lead score
+          {t("crm.leadScore")}
         </label>
         <select id="crm-band" className={ui.select} style={{ width: "auto" }} value={bandFilter} onChange={(e) => setBandFilter(e.target.value as "all" | Band)}>
-          <option value="all">Any score</option>
-          <option value="HOT">Hot</option>
-          <option value="WARM">Warm</option>
-          <option value="COLD">Cold</option>
+          <option value="all">{t("crm.anyScore")}</option>
+          <option value="HOT">{t("crm.hot")}</option>
+          <option value="WARM">{t("crm.warm")}</option>
+          <option value="COLD">{t("crm.cold")}</option>
         </select>
-        <div className={styles.segmented} role="group" aria-label="View">
+        <div className={styles.segmented} role="group" aria-label={t("crm.view")}>
           <button type="button" aria-pressed={view === "board"} onClick={() => setView("board")}>
-            Board
+            {t("crm.board")}
           </button>
           <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>
-            List
+            {t("crm.list")}
           </button>
         </div>
         <button
@@ -391,7 +397,7 @@ export function CrmPage() {
           disabled={filtered.length === 0}
           onClick={() => downloadCsv(`crm-leads-${new Date().toISOString().slice(0, 10)}.csv`, leadsToCsv(filtered, stages.data ?? [], ownerNames))}
         >
-          Export CSV
+          {t("crm.exportCsv")}
         </button>
         {opps.data ? (
           <span className={styles.count} aria-live="polite">
@@ -406,14 +412,14 @@ export function CrmPage() {
         <div className={layout.skeleton} style={{ height: 260 }} aria-hidden="true" />
       ) : all.length === 0 ? (
         <div className={layout.emptyState}>
-          <p style={{ marginBottom: 12 }}>No leads yet. Add the first one, or import a whole list from a spreadsheet, and move each across the board as the conversation moves on.</p>
+          <p style={{ marginBottom: 12 }}>{t("crm.noLeadsYetAddThe")}</p>
           <button type="button" className={ui.btnPrimary} onClick={() => setCreating(true)}>
-            Add a lead
+            {t("crm.addALead")}
           </button>
         </div>
       ) : filtered.length === 0 ? (
         <div className={layout.emptyState}>
-          <p style={{ marginBottom: 12 }}>No deals match this search.</p>
+          <p style={{ marginBottom: 12 }}>{t("crm.noDealsMatchThisSearch")}</p>
           <button
             type="button"
             className={ui.btnSecondary}
@@ -424,7 +430,7 @@ export function CrmPage() {
               setBandFilter("all");
             }}
           >
-            Clear filters
+            {t("crm.clearFilters")}
           </button>
         </div>
       ) : view === "board" ? (
@@ -432,16 +438,16 @@ export function CrmPage() {
       ) : (
         <>
           {picked.size > 0 ? (
-            <div className={extras.bulkBar} role="region" aria-label="Bulk actions">
+            <div className={extras.bulkBar} role="region" aria-label={t("crm.bulkActions")}>
               <strong>{picked.size} selected</strong>
               <label className="srOnly" htmlFor="crm-bulk-owner">
-                Assign selected to
+                {t("crm.assignSelectedTo")}
               </label>
               <select id="crm-bulk-owner" className={ui.select} style={{ width: "auto" }} defaultValue="__" disabled={bulkAssign.isPending} onChange={(e) => e.target.value !== "__" && bulkAssign.mutate(e.target.value)}>
                 <option value="__" disabled>
-                  Assign to…
+                  {t("crm.assignTo")}
                 </option>
-                <option value="">Nobody (unassign)</option>
+                <option value="">{t("crm.nobodyUnassign")}</option>
                 {(owners.data ?? []).map((o) => (
                   <option key={o.id} value={o.id}>
                     {o.name}
@@ -449,12 +455,12 @@ export function CrmPage() {
                 ))}
               </select>
               <button type="button" className={ui.btnSecondary} onClick={() => downloadCsv("crm-selected-leads.csv", leadsToCsv(filtered.filter((o) => picked.has(o.id)), stages.data ?? [], ownerNames))}>
-                Export selected
+                {t("crm.exportSelected")}
               </button>
               <button type="button" className={ui.btnGhost} onClick={() => setPicked(new Set())}>
-                Clear
+                {t("crm.clear")}
               </button>
-              {bulkAssign.isError ? <span role="alert" className={styles.late}>Some leads could not be reassigned.</span> : null}
+              {bulkAssign.isError ? <span role="alert" className={styles.late}>{t("crm.someLeadsCouldNotBe")}</span> : null}
             </div>
           ) : null}
           <ListView
@@ -470,18 +476,18 @@ export function CrmPage() {
       )}
       {move.isError ? (
         <p role="alert" className={styles.errorBanner}>
-          That deal could not be moved, so it stayed where it was.
+          {t("crm.thatDealCouldNotBe")}
         </p>
       ) : null}
 
       <section className={layout.panel} aria-labelledby="crm-tasks-heading">
-        <h2 id="crm-tasks-heading">Follow-ups to do</h2>
+        <h2 id="crm-tasks-heading">{t("crm.followUpsToDo")}</h2>
         {tasks.isError ? (
           <ErrorBanner what="Follow-ups" onRetry={() => void tasks.refetch()} />
         ) : tasks.isPending ? (
           <div className={layout.skeleton} style={{ height: 80 }} aria-hidden="true" />
         ) : sortedTasks.length === 0 ? (
-          <p className={styles.sub}>Nothing waiting. Schedule a task on a deal and it shows up here, oldest first.</p>
+          <p className={styles.sub}>{t("crm.nothingWaitingScheduleATask")}</p>
         ) : (
           <ul className={styles.followUps}>
             {sortedTasks.map((t) => {
