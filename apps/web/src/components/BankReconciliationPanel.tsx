@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import { parseStatementCsv, type DateOrder } from "../lib/bankStatement";
@@ -22,6 +23,7 @@ const msg = (e: unknown) => (e instanceof ApiError ? e.message : "Something went
  *  bank agrees with the books. A bank line with nothing behind it is not posted for you; record the missing receipt, payment or expense first,
  *  or ignore the line with a reason. */
 export function BankReconciliationPanel() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const accounts = useQuery({ queryKey: ["bank-accounts"], queryFn: () => api.get<BankAccount[]>("/accounting/bank-accounts") });
   const banks = (accounts.data ?? []).filter((a) => a.Kind === "BANK" && a.IsActive);
@@ -59,8 +61,8 @@ export function BankReconciliationPanel() {
   const s = lines.data?.summary;
   return (
     <div className={layout.panel} aria-labelledby="bank-rec-h">
-      <h2 id="bank-rec-h">Bank reconciliation</h2>
-      <p className={ui.muted}>Load your bank statement and match each line to a receipt or supplier payment you have already recorded. Matching changes no accounts. A line with no match is never posted for you.</p>
+      <h2 id="bank-rec-h">{t("bankReconciliation.bankReconciliation")}</h2>
+      <p className={ui.muted}>{t("bankReconciliation.loadYourBankStatementAnd")}</p>
 
       {accounts.isError ? <p role="alert">{msg(accounts.error)}</p> : null}
       {accounts.isSuccess && banks.length === 0 ? <p>Add a bank account in Settings first, and record receipts and payments against it.</p> : null}
@@ -87,8 +89,8 @@ export function BankReconciliationPanel() {
             <label className={ui.field}>
               <span>Dates are written</span>
               <select className={ui.select} value={order} onChange={(e) => setOrder(e.target.value as DateOrder)}>
-                <option value="dmy">day / month / year</option>
-                <option value="mdy">month / day / year</option>
+                <option value="dmy">{t("bankReconciliation.dayMonthYear")}</option>
+                <option value="mdy">{t("bankReconciliation.monthDayYear")}</option>
               </select>
             </label>
           </div>
@@ -106,9 +108,9 @@ export function BankReconciliationPanel() {
                 <button type="button" className={ui.btnPrimary} disabled={parsed.lines.length === 0 || importLines.isPending} onClick={() => importLines.mutate()}>
                   {importLines.isPending ? "Adding…" : `Add ${parsed.lines.length} line${parsed.lines.length === 1 ? "" : "s"} to ${bank.Name}`}
                 </button>
-                <button type="button" className={ui.btnGhost} onClick={clearFile}>Cancel</button>
+                <button type="button" className={ui.btnGhost} onClick={clearFile}>{t("bankReconciliation.cancel")}</button>
               </div>
-              <p className={ui.muted}>Loading the same statement again is safe: lines already loaded are skipped.</p>
+              <p className={ui.muted}>{t("bankReconciliation.loadingTheSameStatementAgain")}</p>
             </div>
           ) : null}
 
@@ -118,24 +120,24 @@ export function BankReconciliationPanel() {
             <>
               <p style={{ margin: "var(--space-3) 0" }}>
                 <strong>{s.unmatched}</strong> to match · <strong>{s.matched}</strong> matched · <strong>{s.ignored}</strong> ignored
-                {s.unmatched > 0 ? <> · still unmatched: <strong>{show(s.unmatched_in)}</strong> in, <strong>{show(s.unmatched_out)}</strong> out</> : null}
+                {s.unmatched > 0 ? <> {t("bankReconciliation.stillUnmatched")} <strong>{show(s.unmatched_in)}</strong> in, <strong>{show(s.unmatched_out)}</strong> out</> : null}
               </p>
-              {s.ready_to_sign_off ? <p role="status" style={{ color: "var(--color-positive)" }}>Every line is matched or ignored.</p> : null}
+              {s.ready_to_sign_off ? <p role="status" style={{ color: "var(--color-positive)" }}>{t("bankReconciliation.everyLineIsMatchedOr")}</p> : null}
             </>
           ) : null}
 
-          <nav className={ui.segmented} aria-label="Statement lines" style={{ margin: "var(--space-2) 0" }}>
+          <nav className={ui.segmented} aria-label={t("bankReconciliation.statementLines")} style={{ margin: "var(--space-2) 0" }}>
             {FILTERS.map((f) => <button key={f.label} type="button" className={ui.segment} aria-pressed={filter === f.key} onClick={() => setFilter(f.key)}>{f.label}</button>)}
           </nav>
 
-          {lines.isLoading ? <p className={ui.muted}>Loading…</p> : lines.isError ? (
-            <p role="alert">{msg(lines.error)} <button type="button" className={ui.btnGhost} onClick={() => void lines.refetch()}>Try again</button></p>
+          {lines.isLoading ? <p className={ui.muted}>{t("bankReconciliation.loading")}</p> : lines.isError ? (
+            <p role="alert">{msg(lines.error)} <button type="button" className={ui.btnGhost} onClick={() => void lines.refetch()}>{t("bankReconciliation.tryAgain")}</button></p>
           ) : (lines.data?.lines.length ?? 0) === 0 ? (
             <p>{filter === "UNMATCHED" && s && s.lines_total > 0 ? "Nothing left to match." : "No statement lines here yet. Load a CSV above."}</p>
           ) : (
             <div className={ui.tableScroll} tabIndex={0}>
               <table className={ui.table}>
-                <thead><tr><th scope="col">Date</th><th scope="col">Bank says</th><th scope="col" style={{ textAlign: "right" }}>Amount</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+                <thead><tr><th scope="col">{t("bankReconciliation.date")}</th><th scope="col">{t("bankReconciliation.bankSays")}</th><th scope="col" style={{ textAlign: "right" }}>{t("bankReconciliation.amount")}</th><th scope="col">{t("bankReconciliation.status")}</th><th scope="col">{t("bankReconciliation.action")}</th></tr></thead>
                 <tbody>
                   {lines.data!.lines.map((l) => (
                     <tr key={l.id}>
@@ -154,16 +156,16 @@ export function BankReconciliationPanel() {
                             {(l.candidates ?? []).length === 0 ? <span className={ui.muted}>No booked {Number(l.amount) > 0 ? "receipt" : "payment"} of {show(String(Math.abs(Number(l.amount))))} within a week of this date.</span> : null}
                             {ignoring === l.id ? (
                               <form onSubmit={(e) => { e.preventDefault(); act.mutate({ id: l.id, action: "ignore", body: { note: reason } }); }} style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                                <input className={ui.input} aria-label="Why is this line ignored?" placeholder="Why? (required)" value={reason} onChange={(e) => setReason(e.target.value)} autoFocus maxLength={500} />
-                                <button type="submit" className={ui.btnSecondary} disabled={reason.trim().length < 3 || act.isPending}>Ignore</button>
-                                <button type="button" className={ui.btnGhost} onClick={() => { setIgnoring(null); setReason(""); }}>Cancel</button>
+                                <input className={ui.input} aria-label={t("bankReconciliation.whyIsThisLineIgnored")} placeholder={t("bankReconciliation.whyRequired")} value={reason} onChange={(e) => setReason(e.target.value)} autoFocus maxLength={500} />
+                                <button type="submit" className={ui.btnSecondary} disabled={reason.trim().length < 3 || act.isPending}>{t("bankReconciliation.ignore")}</button>
+                                <button type="button" className={ui.btnGhost} onClick={() => { setIgnoring(null); setReason(""); }}>{t("bankReconciliation.cancel")}</button>
                               </form>
-                            ) : <button type="button" className={ui.btnGhost} onClick={() => { setIgnoring(l.id); setReason(""); }}>Ignore…</button>}
+                            ) : <button type="button" className={ui.btnGhost} onClick={() => { setIgnoring(l.id); setReason(""); }}>{t("bankReconciliation.ignore2")}</button>}
                           </div>
                         ) : l.status === "MATCHED" ? (
-                          <button type="button" className={ui.btnGhost} disabled={act.isPending} onClick={() => act.mutate({ id: l.id, action: "unmatch" })}>Undo match</button>
+                          <button type="button" className={ui.btnGhost} disabled={act.isPending} onClick={() => act.mutate({ id: l.id, action: "unmatch" })}>{t("bankReconciliation.undoMatch")}</button>
                         ) : (
-                          <button type="button" className={ui.btnGhost} disabled={act.isPending} onClick={() => act.mutate({ id: l.id, action: "unignore" })}>Undo ignore</button>
+                          <button type="button" className={ui.btnGhost} disabled={act.isPending} onClick={() => act.mutate({ id: l.id, action: "unignore" })}>{t("bankReconciliation.undoIgnore")}</button>
                         )}
                       </td>
                     </tr>
@@ -172,7 +174,7 @@ export function BankReconciliationPanel() {
               </table>
             </div>
           )}
-          <p className={ui.muted}>A match needs the same bank account, exactly the same amount and a booking within a week of the bank date. A reversed receipt is never offered, and one receipt can back only one bank line.</p>
+          <p className={ui.muted}>{t("bankReconciliation.aMatchNeedsTheSame")}</p>
         </>
       ) : null}
     </div>

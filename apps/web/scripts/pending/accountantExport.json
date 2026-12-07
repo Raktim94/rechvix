@@ -1,0 +1,11 @@
+{
+ "accountantExport.filesForYourAccountant": "Files for your accountant",
+ "accountantExport.periodStart": "Period start",
+ "accountantExport.periodEnd": "Period end",
+ "accountantExport.downloadCaPackage": "Download CA package",
+ "accountantExport.workbookOnly": "Workbook only",
+ "accountantExport.gstImportCsvsAreWithheld": "GST import CSVs are withheld while errors remain. The workbook and source registers still include all records for your CA to resolve.",
+ "accountantExport.field": "Field",
+ "accountantExport.description": "Description",
+ "accountantExport.recordedCalculation": "Recorded calculation"
+}

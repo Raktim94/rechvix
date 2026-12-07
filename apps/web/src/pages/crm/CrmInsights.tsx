@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { formatMoneyWhole } from "../../lib/money";
 import ui from "../../components/ui.module.css";
 import layout from "../DashboardPage.module.css";
@@ -19,6 +20,7 @@ function weighted(opps: Opp[], stages: Stage[]): string {
 
 /** The reports a sales manager asks for, drawn from the leads already loaded: funnel, forecast, sources, team and a 14-day trend. */
 export function CrmInsights({ opps, stages, owners }: { opps: Opp[]; stages: Stage[]; owners: Owner[] }) {
+  const { t } = useTranslation();
   const ordered = useMemo(() => [...stages].sort((a, b) => a.sort_order - b.sort_order), [stages]);
   const open = opps.filter((o) => o.stage_kind === "OPEN");
   const won = opps.filter((o) => o.stage_kind === "WON");
@@ -65,29 +67,29 @@ export function CrmInsights({ opps, stages, owners }: { opps: Opp[]; stages: Sta
   const trendMax = Math.max(1, ...trend.map((d) => d.n));
   const added = trend.reduce((t, d) => t + d.n, 0);
 
-  if (opps.length === 0) return <p className={layout.emptyState}>Reports appear here once you have leads.</p>;
+  if (opps.length === 0) return <p className={layout.emptyState}>{t("crmInsights.reportsAppearHereOnceYou")}</p>;
 
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <section className={styles.kpis} aria-label="Key figures">
+      <section className={styles.kpis} aria-label={t("crmInsights.keyFigures")}>
         <div className={styles.kpi}>
-          <span className="srOnly">Open pipeline</span>
-          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>Open pipeline</span>
+          <span className="srOnly">{t("crmInsights.openPipeline")}</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>{t("crmInsights.openPipeline")}</span>
           <strong style={{ fontSize: "var(--text-xl)" }}>{formatTotals(open)}</strong>
           <span className={ui.muted}>{open.length} open</span>
         </div>
         <div className={styles.kpi}>
-          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>Weighted forecast</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>{t("crmInsights.weightedForecast")}</span>
           <strong style={{ fontSize: "var(--text-xl)" }}>{weighted(opps, stages)}</strong>
-          <span className={ui.muted}>Open value × chance of winning by stage</span>
+          <span className={ui.muted}>{t("crmInsights.openValueChanceOfWinning")}</span>
         </div>
         <div className={styles.kpi}>
-          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>Win rate</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>{t("crmInsights.winRate")}</span>
           <strong style={{ fontSize: "var(--text-xl)" }}>{decided > 0 ? `${Math.round((won.length / decided) * 100)}%` : "—"}</strong>
           <span className={ui.muted}>{won.length} won, {lost.length} lost</span>
         </div>
         <div className={styles.kpi}>
-          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>New in 14 days</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--text-xs)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)" }}>{t("crmInsights.newIn14Days")}</span>
           <strong style={{ fontSize: "var(--text-xl)" }}>{added}</strong>
           <span className={ui.muted}>Won value {formatTotals(won)}</span>
         </div>
@@ -95,7 +97,7 @@ export function CrmInsights({ opps, stages, owners }: { opps: Opp[]; stages: Sta
 
       <div className={styles.insightGrid}>
         <section className={layout.panel} aria-labelledby="funnel-h">
-          <h2 id="funnel-h">Funnel</h2>
+          <h2 id="funnel-h">{t("crmInsights.funnel")}</h2>
           <ul className={styles.bars}>
             {ordered.map((s) => {
               const items = opps.filter((o) => o.stage_id === s.id);
@@ -115,7 +117,7 @@ export function CrmInsights({ opps, stages, owners }: { opps: Opp[]; stages: Sta
         </section>
 
         <section className={layout.panel} aria-labelledby="trend-h">
-          <h2 id="trend-h">New leads, last 14 days</h2>
+          <h2 id="trend-h">{t("crmInsights.newLeadsLast14Days")}</h2>
           <div className={styles.trend} role="img" aria-label={`New leads per day, last 14 days: ${trend.map((d) => d.n).join(", ")}`}>
             {trend.map((d) => (
               <div key={d.t} className={styles.trendCol}>
@@ -128,15 +130,15 @@ export function CrmInsights({ opps, stages, owners }: { opps: Opp[]; stages: Sta
         </section>
 
         <section className={layout.panel} aria-labelledby="src-h">
-          <h2 id="src-h">Where leads come from</h2>
+          <h2 id="src-h">{t("crmInsights.whereLeadsComeFrom")}</h2>
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={`${ui.table} ${styles.sources}`}>
               <thead>
                 <tr>
-                  <th scope="col">Source</th>
-                  <th scope="col" className="num">Leads</th>
-                  <th scope="col" className="num">Won</th>
-                  <th scope="col" className="num">Conversion</th>
+                  <th scope="col">{t("crmInsights.source")}</th>
+                  <th scope="col" className="num">{t("crmInsights.leads")}</th>
+                  <th scope="col" className="num">{t("crmInsights.won")}</th>
+                  <th scope="col" className="num">{t("crmInsights.conversion")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -154,15 +156,15 @@ export function CrmInsights({ opps, stages, owners }: { opps: Opp[]; stages: Sta
         </section>
 
         <section className={layout.panel} aria-labelledby="team-h">
-          <h2 id="team-h">By owner</h2>
+          <h2 id="team-h">{t("crmInsights.byOwner")}</h2>
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={`${ui.table} ${styles.sources}`}>
               <thead>
                 <tr>
-                  <th scope="col">Owner</th>
-                  <th scope="col" className="num">Open</th>
-                  <th scope="col" className="num">Won</th>
-                  <th scope="col" className="num">Open value</th>
+                  <th scope="col">{t("crmInsights.owner")}</th>
+                  <th scope="col" className="num">{t("crmInsights.open")}</th>
+                  <th scope="col" className="num">{t("crmInsights.won")}</th>
+                  <th scope="col" className="num">{t("crmInsights.openValue")}</th>
                 </tr>
               </thead>
               <tbody>

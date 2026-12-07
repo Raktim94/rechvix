@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import layout from "../pages/DashboardPage.module.css";
 import ui from "./ui.module.css";
@@ -7,6 +8,7 @@ const isLoopback = (h: string) => h === "localhost" || h === "127.0.0.1" || h ==
 
 /** Shows this server's address as a QR code so the phone app can connect by scanning it. Generated in the browser; nothing is sent anywhere. */
 export function ConnectPhonePanel() {
+  const { t } = useTranslation();
   const origin = window.location.origin;
   const loopback = isLoopback(window.location.hostname);
   const [png, setPng] = useState<string | null>(null);
@@ -19,9 +21,9 @@ export function ConnectPhonePanel() {
 
   return (
     <section className={layout.panel} aria-labelledby="connect-phone-heading">
-      <h2 id="connect-phone-heading">Connect a phone</h2>
+      <h2 id="connect-phone-heading">{t("connectPhone.connectAPhone")}</h2>
       <p className={ui.muted}>
-        In the Rechvix phone app choose Connect a server, then Scan the QR code. Each phone or computer you connect sees the same business data.
+        {t("connectPhone.inTheRechvixPhoneApp")}
       </p>
       {loopback ? (
         <p role="alert">

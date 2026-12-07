@@ -1,0 +1,15 @@
+{
+ "salesDetail.couldnTLoadThisSale": "Couldn't load this sale.",
+ "salesDetail.continueBilling": "Continue billing",
+ "salesDetail.recordPayment": "Record payment",
+ "salesDetail.returnCreditNote": "Return / credit note",
+ "salesDetail.cancelInvoice": "Cancel invoice",
+ "salesDetail.shareTheActualPdfFile": "Share the actual PDF file via WhatsApp, Mail, or any app on this device",
+ "salesDetail.couldNotShareThePdf": "Could not share the PDF.",
+ "salesDetail.noItemsOnThisDocument": "No items on this document.",
+ "salesDetail.item": "Item",
+ "salesDetail.qty": "Qty",
+ "salesDetail.rate": "Rate",
+ "salesDetail.total": "Total",
+ "salesDetail.totalsAndTaxAreWorked": "Totals and tax are worked out when the sale is finalized."
+}

@@ -1,0 +1,9 @@
+{
+ "printTemplateMenu.printLanguage": "Print language",
+ "printTemplateMenu.invoiceDefault": "Invoice default",
+ "printTemplateMenu.printSavePdf": "Print / Save PDF",
+ "printTemplateMenu.chooseInvoiceLayoutAndDesign": "Choose invoice layout and design",
+ "printTemplateMenu.invoiceLayoutAndDesign": "Invoice layout and design",
+ "printTemplateMenu.layout": "Layout",
+ "printTemplateMenu.design": "Design"
+}

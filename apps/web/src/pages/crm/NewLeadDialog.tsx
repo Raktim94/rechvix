@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
@@ -10,6 +11,7 @@ const EMPTY = { title: "", company: "", contact: "", email: "", phone: "", value
 
 /** Adding a lead is a short, occasional task, so it lives in a dialog instead of taking the top of the page. */
 export function NewLeadDialog({ open, onClose, onCreated }: { open: boolean; onClose: () => void; onCreated: (opp: Opp) => void }) {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const defaultCurrency = org.legalEntity?.BaseCurrencyCode || org.organisation?.DefaultCurrencyCode || "INR";
   const qc = useQueryClient();
@@ -57,43 +59,43 @@ export function NewLeadDialog({ open, onClose, onCreated }: { open: boolean; onC
         }}
       >
         <div className={styles.sheetHead}>
-          <h2 id="new-lead-heading">New lead</h2>
+          <h2 id="new-lead-heading">{t("newLeadDialog.newLead")}</h2>
           <button type="button" className={ui.btnGhost} onClick={onClose}>
-            Cancel
+            {t("newLeadDialog.cancel")}
           </button>
         </div>
         <div className={ui.formGrid}>
           <div className={ui.field}>
-            <label htmlFor="o-title">What is it about</label>
+            <label htmlFor="o-title">{t("newLeadDialog.whatIsItAbout")}</label>
             <input id="o-title" className={ui.input} maxLength={160} value={form.title} onChange={set("title")} autoFocus />
           </div>
           <div className={ui.field}>
-            <label htmlFor="o-company">Company</label>
+            <label htmlFor="o-company">{t("newLeadDialog.company")}</label>
             <input id="o-company" className={ui.input} value={form.company} onChange={set("company")} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="o-contact">Contact person</label>
+            <label htmlFor="o-contact">{t("newLeadDialog.contactPerson")}</label>
             <input id="o-contact" className={ui.input} value={form.contact} onChange={set("contact")} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="o-phone">Phone</label>
+            <label htmlFor="o-phone">{t("newLeadDialog.phone")}</label>
             <input id="o-phone" type="tel" className={ui.input} value={form.phone} onChange={set("phone")} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="o-email">Email</label>
+            <label htmlFor="o-email">{t("newLeadDialog.email")}</label>
             <input id="o-email" type="email" className={ui.input} value={form.email} onChange={set("email")} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="o-value">Expected value</label>
+            <label htmlFor="o-value">{t("newLeadDialog.expectedValue")}</label>
             <input id="o-value" inputMode="decimal" className={ui.input} value={form.value} onChange={set("value")} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="o-cur">Currency</label>
+            <label htmlFor="o-cur">{t("newLeadDialog.currency")}</label>
             <input id="o-cur" className={ui.input} maxLength={3} value={form.currency || defaultCurrency} onChange={(e) => setForm({ ...form, currency: e.target.value.toUpperCase() })} />
           </div>
         </div>
         <p className={ui.muted} style={{ margin: 0 }}>
-          A company or a contact person is needed so the lead can be found and called later.
+          {t("newLeadDialog.aCompanyOrAContact")}
         </p>
         {create.isError ? (
           <p role="alert" style={{ color: "var(--color-negative)", margin: 0 }}>

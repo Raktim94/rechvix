@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { QuickAddItemModal, type NewItem } from "../../components/QuickAddItemModal";
 import { QuickAddPartyModal } from "../../components/QuickAddPartyModal";
@@ -64,6 +65,7 @@ function placeMenu(ul: HTMLUListElement | null) {
 }
 
 export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved: (documentId: string) => void }) {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const currency = org.organisation?.DefaultCurrencyCode || "INR";
   const today = new Date().toISOString().slice(0, 10);
@@ -271,7 +273,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
       <div className={layout.heading}>
         <div>
           <h1>New purchase</h1>
-          <p className={layout.subtitle}>Pick the supplier, type the items, press Ctrl+Enter to save.</p>
+          <p className={layout.subtitle}>{t("purchaseEntry.pickTheSupplierTypeThe")}</p>
         </div>
         <button
           type="button"
@@ -280,19 +282,19 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
             if (filled.length === 0 || window.confirm("Discard this purchase? The items you entered will be lost.")) onBack();
           }}
         >
-          Back to list
+          {t("purchaseEntry.backToList")}
         </button>
       </div>
 
       <div className={layout.panel}>
         <div className={styles.head}>
           <div className={`${ui.field} ${styles.supplier}`} ref={supplierBox}>
-            <label htmlFor="pe-supplier">Supplier *</label>
+            <label htmlFor="pe-supplier">{t("purchaseEntry.supplier")}</label>
             {supplier ? (
               <div className={styles.picked}>
                 <strong>{supplier.LegalName}</strong>
                 <button type="button" className={ui.btnSecondary} onClick={() => setSupplier(null)}>
-                  Change
+                  {t("purchaseEntry.change")}
                 </button>
               </div>
             ) : (
@@ -304,7 +306,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
                   aria-expanded={supplierOpen}
                   aria-controls="pe-supplier-list"
                   autoComplete="off"
-                  placeholder="Search by name or phone…"
+                  placeholder={t("purchaseEntry.searchByNameOrPhone")}
                   value={supplierQuery}
                   onFocus={() => setSupplierOpen(true)}
                   onChange={(e) => {
@@ -339,7 +341,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
                         </button>
                       </li>
                     ))}
-                    {suppliers.isPending ? <li className={styles.hint}>Loading…</li> : supplierList.length === 0 ? <li className={styles.hint}>No supplier found.</li> : null}
+                    {suppliers.isPending ? <li className={styles.hint}>{t("purchaseEntry.loading")}</li> : supplierList.length === 0 ? <li className={styles.hint}>{t("purchaseEntry.noSupplierFound")}</li> : null}
                     <li>
                       <button type="button" className={styles.addOption} onClick={() => setAddSupplier(true)}>
                         + Add party{supplierQuery.trim() ? ` “${supplierQuery.trim()}”` : ""}
@@ -351,11 +353,11 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
             )}
           </div>
           <div className={ui.field}>
-            <label htmlFor="pe-billno">Supplier bill number</label>
+            <label htmlFor="pe-billno">{t("purchaseEntry.supplierBillNumber")}</label>
             <input id="pe-billno" className={ui.input} value={billNo} onChange={(e) => setBillNo(e.target.value)} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="pe-billdate">Bill date</label>
+            <label htmlFor="pe-billdate">{t("purchaseEntry.billDate")}</label>
             <input id="pe-billdate" type="date" className={ui.input} value={billDate} max={today} onChange={(e) => setBillDate(e.target.value)} />
           </div>
         </div>
@@ -368,17 +370,17 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
               <tr>
                 <th scope="col">#</th>
                 <th scope="col" className={styles.itemCol}>
-                  Item
+                  {t("purchaseEntry.item")}
                 </th>
-                <th scope="col">Qty</th>
-                <th scope="col">Unit</th>
-                <th scope="col">Rate (before discount)</th>
-                <th scope="col">Discount %</th>
+                <th scope="col">{t("purchaseEntry.qty")}</th>
+                <th scope="col">{t("purchaseEntry.unit")}</th>
+                <th scope="col">{t("purchaseEntry.rateBeforeDiscount")}</th>
+                <th scope="col">{t("purchaseEntry.discount")}</th>
                 <th scope="col" className="num">
-                  Amount
+                  {t("purchaseEntry.amount")}
                 </th>
                 <th scope="col">
-                  <span className="srOnly">Remove</span>
+                  <span className="srOnly">{t("purchaseEntry.remove")}</span>
                 </th>
               </tr>
             </thead>
@@ -396,7 +398,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
                       role="combobox"
                       aria-expanded={activeRow === r.key}
                       autoComplete="off"
-                      placeholder="Type an item name or scan a barcode"
+                      placeholder={t("purchaseEntry.typeAnItemNameOr")}
                       value={r.query}
                       onFocus={() => setActiveRow(r.key)}
                       onChange={(e) => patch(r.key, { query: e.target.value, variantId: "", name: "" })}
@@ -511,7 +513,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
             save.mutate(false);
           }}
         >
-          Save as draft
+          {t("purchaseEntry.saveAsDraft")}
         </button>
         <button
           type="button"

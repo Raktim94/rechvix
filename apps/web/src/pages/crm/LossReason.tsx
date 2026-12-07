@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useEffect, useState, type ReactNode } from "react";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
@@ -49,6 +50,7 @@ export function useMoveWithReason(stages: Stage[] | undefined): {
 }
 
 function LossDialog({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: (reason: string, detail: string) => void }) {
+  const { t } = useTranslation();
   const [reason, setReason] = useState(LOSS_REASONS[0] ?? "Other");
   const [detail, setDetail] = useState("");
   useEffect(() => {
@@ -58,10 +60,10 @@ function LossDialog({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: 
   }, [onCancel]);
   return (
     <div className={modal.overlay} onClick={onCancel}>
-      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label="Why was this lead lost?" onClick={(e) => e.stopPropagation()}>
+      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("lossReason.whyWasThisLeadLost")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
           <h2>Why was this lost?</h2>
-          <button type="button" className={modal.closeButton} aria-label="Close" onClick={onCancel}>
+          <button type="button" className={modal.closeButton} aria-label={t("lossReason.close")} onClick={onCancel}>
             ×
           </button>
         </div>
@@ -73,7 +75,7 @@ function LossDialog({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: 
         >
           <div className={modal.body}>
             <div className={ui.field}>
-              <label htmlFor="loss-reason">Reason</label>
+              <label htmlFor="loss-reason">{t("lossReason.reason")}</label>
               <select id="loss-reason" className={ui.select} autoFocus value={reason} onChange={(e) => setReason(e.target.value)}>
                 {LOSS_REASONS.map((r) => (
                   <option key={r}>{r}</option>
@@ -81,16 +83,16 @@ function LossDialog({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: 
               </select>
             </div>
             <div className={ui.field}>
-              <label htmlFor="loss-detail">Anything to add? (optional)</label>
+              <label htmlFor="loss-detail">{t("lossReason.anythingToAddOptional")}</label>
               <input id="loss-detail" className={ui.input} value={detail} onChange={(e) => setDetail(e.target.value)} maxLength={300} />
             </div>
           </div>
           <div className={modal.footer}>
             <button type="button" className={ui.btnSecondary} onClick={onCancel}>
-              Cancel
+              {t("lossReason.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary}>
-              Mark as lost
+              {t("lossReason.markAsLost")}
             </button>
           </div>
         </form>

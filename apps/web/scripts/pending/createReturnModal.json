@@ -1,0 +1,11 @@
+{
+ "createReturnModal.createReturnOrCreditNote": "Create return or credit note",
+ "createReturnModal.close": "Close",
+ "createReturnModal.theItemIsPhysicallyComing": "The item is physically coming back — stock goes back up.",
+ "createReturnModal.aFinancialAdjustmentOnlyE": "A financial adjustment only (e.g. price correction, damaged write-off) — no stock change.",
+ "createReturnModal.item": "Item",
+ "createReturnModal.soldQty": "Sold qty",
+ "createReturnModal.rate": "Rate",
+ "createReturnModal.returnQty": "Return qty",
+ "createReturnModal.cancel": "Cancel"
+}

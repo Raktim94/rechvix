@@ -1,4 +1,5 @@
 import { CheckIcon, ChevronDownIcon } from "./icons";
+import { useTranslation } from "react-i18next";
 import { LANGUAGES } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import styles from "./PrintTemplateMenu.module.css";
@@ -17,6 +18,7 @@ import { getDefaultPrintTheme, PRINT_THEMES, setDefaultPrintTheme } from "../lib
  * are independent choices, so this is two small radio-groups in one
  * dropdown rather than a combinatorial list. */
 export function PrintTemplateMenu({ documentId }: { documentId: string }) {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const templates = printTemplatesFor((org.legalEntity?.CountryCode || "IN") === "IN");
   const [open, setOpen] = useState(false);
@@ -47,23 +49,23 @@ export function PrintTemplateMenu({ documentId }: { documentId: string }) {
   return (
     <div className={styles.wrap} ref={ref}>
       <label className={styles.language}>Print language
-        <select aria-label="Print language" value={language} onChange={e => setLanguage(e.target.value)}>
-          <option value="">Invoice default</option>
+        <select aria-label={t("printTemplateMenu.printLanguage")} value={language} onChange={e => setLanguage(e.target.value)}>
+          <option value="">{t("printTemplateMenu.invoiceDefault")}</option>
           {LANGUAGES.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
         </select>
       </label>
       <div className={styles.split}>
       <a href={printUrl(selectedTemplate, selectedTheme)} target="_blank" rel="noopener noreferrer" className={`${ui.btnSecondary} ${styles.printLink}`}>
-        Print / Save PDF
+        {t("printTemplateMenu.printSavePdf")}
       </a>
-      <button type="button" className={`${ui.btnSecondary} ${styles.caret}`} aria-haspopup="menu" aria-expanded={open} aria-label="Choose invoice layout and design" onClick={() => setOpen((v) => !v)}>
+      <button type="button" className={`${ui.btnSecondary} ${styles.caret}`} aria-haspopup="menu" aria-expanded={open} aria-label={t("printTemplateMenu.chooseInvoiceLayoutAndDesign")} onClick={() => setOpen((v) => !v)}>
         <ChevronDownIcon width={16} height={16} />
       </button>
       </div>
       {open ? (
-        <ul className={styles.menu} role="menu" aria-label="Invoice layout and design">
+        <ul className={styles.menu} role="menu" aria-label={t("printTemplateMenu.invoiceLayoutAndDesign")}>
           <li className={styles.sectionTitle} role="presentation">
-            Layout
+            {t("printTemplateMenu.layout")}
           </li>
           {templates.map((t) => (
             <li key={t.value}>
@@ -89,7 +91,7 @@ export function PrintTemplateMenu({ documentId }: { documentId: string }) {
           ))}
           <hr className={styles.sectionDivider} role="presentation" />
           <li className={styles.sectionTitle} role="presentation">
-            Design
+            {t("printTemplateMenu.design")}
           </li>
           {PRINT_THEMES.map((t) => (
             <li key={t.value}>

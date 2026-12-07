@@ -1,0 +1,10 @@
+{
+ "documentStatuses.workflowStatus": "Workflow status",
+ "documentStatuses.none": "None",
+ "documentStatuses.workflowStatuses": "Workflow statuses",
+ "documentStatuses.yourOwnLabelsForFollowing": "Your own labels for following a sale through your process, like \"Waiting for client\" or \"Ready to ship\". They do not change the invoice itself.",
+ "documentStatuses.name": "Name",
+ "documentStatuses.colour": "Colour",
+ "documentStatuses.addStatus": "Add status",
+ "documentStatuses.delete": "Delete"
+}

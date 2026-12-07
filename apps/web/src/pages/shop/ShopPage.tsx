@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
@@ -13,6 +14,7 @@ function money(v: number, cur: string) {
 
 /** The public catalogue and order form. No sign-in: a visitor picks products and sends an order the team then confirms. */
 export function ShopPage({ slug }: { slug: string }) {
+  const { t } = useTranslation();
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
   const shop = useQuery({ queryKey: ["shop", slug, search], queryFn: () => api.get<Shop>(`/shop/${slug}?q=${encodeURIComponent(search)}`), retry: false });
@@ -34,8 +36,8 @@ export function ShopPage({ slug }: { slug: string }) {
     return (
       <main className={layout.page} style={{ maxWidth: 720, margin: "0 auto" }}>
         <h1>Thank you</h1>
-        <p role="status">Your order <strong>{order.data.reference}</strong> for {money(Number(order.data.total), order.data.currency)} was received. We will confirm it by email.</p>
-        <p><a href={`/portal/${slug}`}>Go to your client area</a></p>
+        <p role="status">{t("shop.yourOrder")} <strong>{order.data.reference}</strong> for {money(Number(order.data.total), order.data.currency)} was received. We will confirm it by email.</p>
+        <p><a href={`/portal/${slug}`}>{t("shop.goToYourClientArea")}</a></p>
       </main>
     );
   }
@@ -44,14 +46,14 @@ export function ShopPage({ slug }: { slug: string }) {
       <header>
         <h1>{s.title}</h1>
         {s.intro ? <p>{s.intro}</p> : null}
-        <p><a href={`/portal/${slug}`}>Client area: your invoices and quotations</a></p>
+        <p><a href={`/portal/${slug}`}>{t("shop.clientAreaYourInvoicesAnd")}</a></p>
       </header>
       <form role="search" onSubmit={(e) => { e.preventDefault(); setSearch(q); }} style={{ margin: "12px 0" }}>
-        <label htmlFor="shop-q" className="srOnly">Search products</label>
-        <input id="shop-q" className={ui.input} value={q} placeholder="Search products" onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 360 }} />{" "}
-        <button type="submit" className={ui.btnSecondary}>Search</button>
+        <label htmlFor="shop-q" className="srOnly">{t("shop.searchProducts")}</label>
+        <input id="shop-q" className={ui.input} value={q} placeholder={t("shop.searchProducts")} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 360 }} />{" "}
+        <button type="submit" className={ui.btnSecondary}>{t("shop.search")}</button>
       </form>
-      {s.products.length === 0 ? <p className={layout.emptyState}>No products to show.</p> : (
+      {s.products.length === 0 ? <p className={layout.emptyState}>{t("shop.noProductsToShow")}</p> : (
         <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>
           {s.products.map((p) => (
             <li key={p.variant_id} className={layout.panel} style={{ margin: 0 }}>
@@ -69,17 +71,17 @@ export function ShopPage({ slug }: { slug: string }) {
       )}
       {lines.length > 0 ? (
         <section className={layout.panel} aria-labelledby="cart-heading" style={{ marginTop: 16 }}>
-          <h2 id="cart-heading">Your order</h2>
+          <h2 id="cart-heading">{t("shop.yourOrder")}</h2>
           <ul>{lines.map(([id, n]) => <li key={id}>{n} × {byId.get(id)?.title}</li>)}</ul>
-          <p><strong>Estimated total: {money(total, s.currency)}</strong> <span className={ui.muted}>(taxes and delivery are confirmed by the seller)</span></p>
+          <p><strong>Estimated total: {money(total, s.currency)}</strong> <span className={ui.muted}>{t("shop.taxesAndDeliveryAreConfirmed")}</span></p>
           <form onSubmit={(e) => { e.preventDefault(); order.mutate(); }}>
             <div className={ui.formGrid}>
-              <div className={ui.field}><label htmlFor="o-name">Your name</label><input id="o-name" className={ui.input} autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
-              <div className={ui.field}><label htmlFor="o-email">Email</label><input id="o-email" type="email" className={ui.input} autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
-              <div className={ui.field}><label htmlFor="o-phone">Phone (optional)</label><input id="o-phone" className={ui.input} autoComplete="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
-              <div className={ui.field}><label htmlFor="o-addr">Delivery address</label><input id="o-addr" className={ui.input} autoComplete="street-address" value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} /></div>
+              <div className={ui.field}><label htmlFor="o-name">{t("shop.yourName")}</label><input id="o-name" className={ui.input} autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
+              <div className={ui.field}><label htmlFor="o-email">{t("shop.email")}</label><input id="o-email" type="email" className={ui.input} autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
+              <div className={ui.field}><label htmlFor="o-phone">{t("shop.phoneOptional")}</label><input id="o-phone" className={ui.input} autoComplete="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
+              <div className={ui.field}><label htmlFor="o-addr">{t("shop.deliveryAddress")}</label><input id="o-addr" className={ui.input} autoComplete="street-address" value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} /></div>
             </div>
-            <div className={ui.field}><label htmlFor="o-notes">Notes (optional)</label><input id="o-notes" className={ui.input} maxLength={1000} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></div>
+            <div className={ui.field}><label htmlFor="o-notes">{t("shop.notesOptional")}</label><input id="o-notes" className={ui.input} maxLength={1000} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></div>
             <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={order.isPending || f.name.trim().length < 2 || !f.email.includes("@")}>{order.isPending ? "Sending…" : "Send the order"}</button></div>
             {order.isError ? <p role="alert">{order.error instanceof ApiError ? order.error.message : "Could not send the order."}</p> : null}
           </form>

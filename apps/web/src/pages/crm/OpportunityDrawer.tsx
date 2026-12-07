@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -36,6 +37,7 @@ export function OpportunityDrawer({ opp, stages, owners, onClose }: { opp: Opp |
 }
 
 function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[]; owners: Owner[] | undefined; onClose: () => void }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const refresh = () => void qc.invalidateQueries({ queryKey: ["crm"] });
   const acts = useQuery({ queryKey: ["crm", "activities", opp.id], queryFn: () => api.getListField<Activity>(`/crm/opportunities/${opp.id}/activities`, "activities") });
@@ -77,7 +79,7 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
           <p className={styles.sub}>{who(opp)}</p>
         </div>
         <button type="button" className={ui.btnGhost} onClick={onClose}>
-          Close
+          {t("opportunityDrawer.close")}
         </button>
       </div>
 
@@ -88,7 +90,7 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
             <span className={extras.chip} data-band={score.band}>
               {score.band} · {score.score}/100
             </span>{" "}
-            <span className={styles.sub}>Why this score?</span>
+            <span className={styles.sub}>{t("opportunityDrawer.whyThisScore")}</span>
           </summary>
           <ul className={extras.factors}>
             {score.factors.map((f) => (
@@ -103,7 +105,7 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
         </details>
       ) : null}
 
-      <ol className={styles.stageStrip} aria-label="Pipeline stage">
+      <ol className={styles.stageStrip} aria-label={t("opportunityDrawer.pipelineStage")}>
         {stages.map((s, i) => (
           <li key={s.id}>
             <button
@@ -160,9 +162,9 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
       {opp.notes ? <p style={{ margin: 0 }}>{opp.notes}</p> : null}
 
       <div className={ui.field}>
-        <label htmlFor="opp-owner">Owner</label>
+        <label htmlFor="opp-owner">{t("opportunityDrawer.owner")}</label>
         <select id="opp-owner" className={ui.select} value={opp.owner_user_id ?? ""} disabled={!owners || assign.isPending} onChange={(e) => assign.mutate(e.target.value)}>
-          <option value="">Unassigned</option>
+          <option value="">{t("opportunityDrawer.unassigned")}</option>
           {owners?.map((o) => (
             <option key={o.id} value={o.id}>
               {o.name}
@@ -175,10 +177,10 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
         {opp.party_id ? (
           <>
             <Link to="/sales/new" search={{ customer: opp.party_id, kind: "QUOTATION" }} className={ui.btnPrimary}>
-              Create a quotation
+              {t("opportunityDrawer.createAQuotation")}
             </Link>
             <Link to="/contacts/$id" params={{ id: opp.party_id }} className={ui.btnSecondary}>
-              Open customer
+              {t("opportunityDrawer.openCustomer")}
             </Link>
           </>
         ) : (
@@ -190,7 +192,7 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
 
       <section aria-labelledby="activity-heading" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <h3 id="activity-heading" style={{ fontSize: "var(--text-md)" }}>
-          Activity
+          {t("opportunityDrawer.activity")}
         </h3>
         <form
           onSubmit={(e) => {
@@ -200,30 +202,30 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
           style={{ display: "flex", flexDirection: "column", gap: 8 }}
         >
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <select aria-label="Type" className={ui.select} style={{ width: "auto" }} value={kind} onChange={(e) => setKind(e.target.value)}>
+            <select aria-label={t("opportunityDrawer.type")} className={ui.select} style={{ width: "auto" }} value={kind} onChange={(e) => setKind(e.target.value)}>
               {Object.entries(KIND_LABEL).map(([k, v]) => (
                 <option key={k} value={k}>
                   {v}
                 </option>
               ))}
             </select>
-            <input aria-label="What happened, or what is to do" placeholder="What happened, or what is to do" className={ui.input} style={{ flex: "1 1 200px" }} maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} />
-            {kind === "TASK" ? <input aria-label="Due" type="date" className={ui.input} style={{ width: "auto" }} value={due} onChange={(e) => setDue(e.target.value)} /> : null}
+            <input aria-label={t("opportunityDrawer.whatHappenedOrWhatIs")} placeholder={t("opportunityDrawer.whatHappenedOrWhatIs")} className={ui.input} style={{ flex: "1 1 200px" }} maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} />
+            {kind === "TASK" ? <input aria-label={t("opportunityDrawer.due")} type="date" className={ui.input} style={{ width: "auto" }} value={due} onChange={(e) => setDue(e.target.value)} /> : null}
             <button type="submit" className={ui.btnSecondary} disabled={!subject.trim() || add.isPending}>
-              Add
+              {t("opportunityDrawer.add")}
             </button>
           </div>
         </form>
-        {acts.isPending ? <p className={styles.sub}>Loading activity…</p> : null}
+        {acts.isPending ? <p className={styles.sub}>{t("opportunityDrawer.loadingActivity")}</p> : null}
         {acts.isError ? (
           <p role="alert" className={styles.errorBanner}>
             Activity could not be loaded.{" "}
             <button type="button" className={ui.btnGhost} onClick={() => void acts.refetch()}>
-              Retry
+              {t("opportunityDrawer.retry")}
             </button>
           </p>
         ) : null}
-        {acts.data && acts.data.length === 0 ? <p className={styles.sub}>Nothing logged yet. Note a call or schedule a follow-up above.</p> : null}
+        {acts.data && acts.data.length === 0 ? <p className={styles.sub}>{t("opportunityDrawer.nothingLoggedYetNoteA")}</p> : null}
         <ul className={styles.timeline}>
           {(acts.data ?? []).map((a) => {
             const w = whenLabel(a.due_at);
@@ -254,17 +256,17 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
       <div className={styles.dangerRow}>
         {confirmDelete ? (
           <>
-            <span className={styles.sub}>Delete this lead and its activity?</span>
+            <span className={styles.sub}>{t("opportunityDrawer.deleteThisLeadAndIts")}</span>
             <button type="button" className={ui.btnDanger} disabled={remove.isPending} onClick={() => remove.mutate()}>
               {remove.isPending ? "Deleting…" : "Yes, delete"}
             </button>
             <button type="button" className={ui.btnGhost} onClick={() => setConfirmDelete(false)}>
-              Keep
+              {t("opportunityDrawer.keep")}
             </button>
           </>
         ) : (
           <button type="button" className={ui.btnGhost} onClick={() => setConfirmDelete(true)}>
-            Delete lead
+            {t("opportunityDrawer.deleteLead")}
           </button>
         )}
       </div>

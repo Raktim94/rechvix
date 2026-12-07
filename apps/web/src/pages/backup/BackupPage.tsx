@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
 import { api, apiUrl, ApiError } from "../../lib/api-client";
@@ -53,6 +54,7 @@ async function downloadPost(path: string, fallbackFilename: string): Promise<voi
 }
 
 function ExportPanel() {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -89,12 +91,13 @@ function ExportPanel() {
           {error}
         </p>
       ) : null}
-      {done ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>Backup downloaded.</p> : null}
+      {done ? <p style={{ color: "var(--color-positive)", marginTop: 8 }}>{t("backup.backupDownloaded")}</p> : null}
     </div>
   );
 }
 
 function RestorePanel() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [header, setHeader] = useState<BackupHeader | null>(null);
   const [confirmText, setConfirmText] = useState("");
@@ -145,7 +148,7 @@ function RestorePanel() {
       </p>
 
       <div className={ui.field} style={{ marginBottom: 12 }}>
-        <label htmlFor="restore-file">Backup file (.nodedrbackup)</label>
+        <label htmlFor="restore-file">{t("backup.backupFileNodedrbackup")}</label>
         <input
           id="restore-file"
           type="file"
@@ -154,20 +157,20 @@ function RestorePanel() {
         />
       </div>
 
-      {inspect.isPending ? <p className={ui.muted}>Reading file…</p> : null}
+      {inspect.isPending ? <p className={ui.muted}>{t("backup.readingFile")}</p> : null}
 
       {header ? (
         <div className={ui.formGrid} style={{ marginBottom: 16 }}>
           <div>
-            <span className={ui.muted}>Backup created</span>
+            <span className={ui.muted}>{t("backup.backupCreated")}</span>
             <div>{new Date(header.created_at).toLocaleString()}</div>
           </div>
           <div>
-            <span className={ui.muted}>Size</span>
+            <span className={ui.muted}>{t("backup.size")}</span>
             <div>{formatBytes(header.archive_bytes)}</div>
           </div>
           <div>
-            <span className={ui.muted}>PostgreSQL version</span>
+            <span className={ui.muted}>{t("backup.postgresqlVersion")}</span>
             <div>{header.postgres_version || "—"}</div>
           </div>
         </div>
@@ -205,7 +208,7 @@ function RestorePanel() {
       ) : null}
       {restored ? (
         <p style={{ color: "var(--color-positive)", marginTop: 8 }}>
-          Restore complete. Sign in again to confirm everything looks right.
+          {t("backup.restoreCompleteSignInAgain")}
         </p>
       ) : null}
     </div>
@@ -213,6 +216,7 @@ function RestorePanel() {
 }
 
 export function BackupPage() {
+  const { t } = useTranslation();
   const status = useQuery({
     queryKey: ["backup-status"],
     queryFn: () => api.get<{ enabled: boolean }>("/backup/status"),
@@ -223,7 +227,7 @@ export function BackupPage() {
       <div className={layout.heading}>
         <div>
           <h1>Backup &amp; Restore</h1>
-          <p className={layout.subtitle}>A complete, encrypted copy of this instance's data — download it, keep it safe.</p>
+          <p className={layout.subtitle}>{t("backup.aCompleteEncryptedCopyOf")}</p>
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
@@ -28,6 +29,7 @@ function todayISO() {
 
 /** "Repeat this invoice": clones a finalized tax invoice on a rhythm, as a draft or finalized (and optionally emailed). */
 export function RepeatInvoiceForm({ documentId }: { documentId: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const [frequency, setFrequency] = useState("MONTHLY");
   const [every, setEvery] = useState(1);
@@ -41,30 +43,30 @@ export function RepeatInvoiceForm({ documentId }: { documentId: string }) {
   });
   return (
     <section className={layout.panel} aria-labelledby="repeat-heading">
-      <h2 id="repeat-heading">Repeat this invoice</h2>
-      <p className={ui.muted}>Creates a copy on a schedule. Leave "finalize automatically" off to review each copy as a draft first.</p>
+      <h2 id="repeat-heading">{t("recurring.repeatThisInvoice")}</h2>
+      <p className={ui.muted}>{t("recurring.createsACopyOnA")}</p>
       <form onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
         <div className={ui.formGrid}>
           <div className={ui.field}>
-            <label htmlFor="rec-freq">Repeat</label>
+            <label htmlFor="rec-freq">{t("recurring.repeat")}</label>
             <select id="rec-freq" className={ui.input} value={frequency} onChange={(e) => setFrequency(e.target.value)}>
-              <option value="WEEKLY">Weekly</option><option value="MONTHLY">Monthly</option><option value="QUARTERLY">Quarterly</option><option value="YEARLY">Yearly</option>
+              <option value="WEEKLY">{t("recurring.weekly")}</option><option value="MONTHLY">{t("recurring.monthly")}</option><option value="QUARTERLY">{t("recurring.quarterly")}</option><option value="YEARLY">{t("recurring.yearly")}</option>
             </select>
           </div>
           <div className={ui.field}>
-            <label htmlFor="rec-every">Every</label>
+            <label htmlFor="rec-every">{t("recurring.every")}</label>
             <input id="rec-every" type="number" min={1} max={24} className={ui.input} value={every} onChange={(e) => setEvery(Number(e.target.value))} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="rec-first">First copy on</label>
+            <label htmlFor="rec-first">{t("recurring.firstCopyOn")}</label>
             <input id="rec-first" type="date" min={todayISO()} required className={ui.input} value={first} onChange={(e) => setFirst(e.target.value)} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="rec-end">Stop after (optional)</label>
+            <label htmlFor="rec-end">{t("recurring.stopAfterOptional")}</label>
             <input id="rec-end" type="date" className={ui.input} value={end} onChange={(e) => setEnd(e.target.value)} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="rec-email">Email each invoice to (optional)</label>
+            <label htmlFor="rec-email">{t("recurring.emailEachInvoiceToOptional")}</label>
             <input id="rec-email" type="email" className={ui.input} value={email} disabled={!auto} onChange={(e) => setEmail(e.target.value)} />
           </div>
         </div>
@@ -73,7 +75,7 @@ export function RepeatInvoiceForm({ documentId }: { documentId: string }) {
         </label>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}>
           <button type="submit" className={ui.btnPrimary} disabled={create.isPending}>{create.isPending ? "Saving…" : "Start repeating"}</button>
-          {create.isSuccess ? <span role="status">Scheduled.</span> : null}
+          {create.isSuccess ? <span role="status">{t("recurring.scheduled")}</span> : null}
         </div>
         {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : "Could not schedule this invoice."}</p> : null}
       </form>
@@ -83,6 +85,7 @@ export function RepeatInvoiceForm({ documentId }: { documentId: string }) {
 
 /** All recurring schedules, with pause, resume and delete. */
 export function RecurringList() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["recurring"], queryFn: () => api.getListField<Schedule>("/recurring", "schedules") });
   const refresh = () => void qc.invalidateQueries({ queryKey: ["recurring"] });
@@ -91,11 +94,11 @@ export function RecurringList() {
   if (!q.data || q.data.length === 0) return null;
   return (
     <section className={layout.panel} aria-labelledby="recurring-heading">
-      <h2 id="recurring-heading">Recurring invoices</h2>
+      <h2 id="recurring-heading">{t("recurring.recurringInvoices")}</h2>
       <div className={ui.tableScroll} tabIndex={0}>
         <table className={ui.table}>
-          <caption className="sr-only">Recurring invoice schedules</caption>
-          <thead><tr><th scope="col">Customer</th><th scope="col">Based on</th><th scope="col">Repeats</th><th scope="col">Next copy</th><th scope="col">Made</th><th scope="col">Mode</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+          <caption className="sr-only">{t("recurring.recurringInvoiceSchedules")}</caption>
+          <thead><tr><th scope="col">{t("recurring.customer")}</th><th scope="col">{t("recurring.basedOn")}</th><th scope="col">{t("recurring.repeats")}</th><th scope="col">{t("recurring.nextCopy")}</th><th scope="col">{t("recurring.made")}</th><th scope="col">{t("recurring.mode")}</th><th scope="col"><span className="sr-only">{t("recurring.actions")}</span></th></tr></thead>
           <tbody>
             {q.data.map((s) => (
               <tr key={s.id}>
@@ -107,7 +110,7 @@ export function RecurringList() {
                 <td>{s.auto_finalize ? "Finalized" : "Draft"}{s.email_to ? ` · emailed to ${s.email_to}` : ""}</td>
                 <td>
                   <button type="button" className={ui.btnGhost} onClick={() => toggle.mutate(s)}>{s.active ? "Pause" : "Resume"}</button>{" "}
-                  <button type="button" className={ui.btnGhost} onClick={() => remove.mutate(s.id)}>Delete</button>
+                  <button type="button" className={ui.btnGhost} onClick={() => remove.mutate(s.id)}>{t("recurring.delete")}</button>
                 </td>
               </tr>
             ))}

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { api } from "../lib/api-client";
@@ -38,6 +39,7 @@ interface Step {
  * a manual tick list), hides itself once everything is done, and stops
  * querying after that so it costs nothing on later loads. */
 export function SetupChecklist() {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const [finished, setFinished] = useState(readDone);
   const enabled = !finished && !!org.legalEntity;
@@ -112,7 +114,7 @@ export function SetupChecklist() {
     <section className={styles.card} aria-labelledby="setup-title">
       <div className={styles.head}>
         <div>
-          <h2 id="setup-title">Get started</h2>
+          <h2 id="setup-title">{t("setupChecklist.getStarted")}</h2>
           <p className={styles.sub}>
             {doneCount} of {steps.length} steps done. Next: {next.title.toLowerCase()}.
           </p>
@@ -125,7 +127,7 @@ export function SetupChecklist() {
             setFinished(true);
           }}
         >
-          Hide
+          {t("setupChecklist.hide")}
         </button>
       </div>
       <div
@@ -134,7 +136,7 @@ export function SetupChecklist() {
         aria-valuemin={0}
         aria-valuemax={steps.length}
         aria-valuenow={doneCount}
-        aria-label="Setup progress"
+        aria-label={t("setupChecklist.setupProgress")}
       >
         <span style={{ width: `${(doneCount / steps.length) * 100}%` }} />
       </div>
@@ -147,7 +149,7 @@ export function SetupChecklist() {
             <div className={styles.text}>
               <strong>
                 {s.title}
-                {s.done ? <span className="srOnly"> (done)</span> : null}
+                {s.done ? <span className="srOnly"> {t("setupChecklist.done")}</span> : null}
               </strong>
               {!s.done ? <span>{s.hint}</span> : null}
             </div>

@@ -1,0 +1,9 @@
+{
+ "eInvoiceCard.checkingEInvoiceStatus": "Checking e-Invoice status…",
+ "eInvoiceCard.couldnTCheckTheE": "Couldn't check the e-Invoice status for this sale.",
+ "eInvoiceCard.notGenerated": "Not generated",
+ "eInvoiceCard.noEInvoiceHasBeen": "No e-Invoice has been generated for this document yet.",
+ "eInvoiceCard.generated": "Generated",
+ "eInvoiceCard.generating": "Generating…",
+ "eInvoiceCard.weReSubmittingThisInvoice": "We're submitting this invoice to the government e-Invoice system automatically. This usually takes a few seconds."
+}

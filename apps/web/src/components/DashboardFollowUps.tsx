@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { api } from "../lib/api-client";
 import { isoDay } from "../lib/dashboardMath";
@@ -32,6 +33,7 @@ export function DashboardFollowUps({ legalEntityId }: { legalEntityId: string | 
 }
 
 function Collect() {
+  const { t } = useTranslation();
   const q = useQuery({
     queryKey: ["receivables-detailed"], // same key as ReceivablesPanel, so it is fetched once
     queryFn: () => api.getListField<ReceivableRow>("/reports/accounting/receivables/detailed", "parties"),
@@ -40,15 +42,15 @@ function Collect() {
 
   return (
     <section className={styles.panel} aria-labelledby="collect-heading">
-      <h2 id="collect-heading">Collect payments</h2>
+      <h2 id="collect-heading">{t("dashboardFollowUps.collectPayments")}</h2>
       {q.isPending ? (
         <div className={styles.skeleton} style={{ height: 140 }} aria-hidden="true" />
       ) : q.isError ? (
         <p className={styles.errorState} role="alert">
-          Couldn't load who owes you.
+          {t("dashboardFollowUps.couldnTLoadWhoOwes")}
         </p>
       ) : rows.length === 0 ? (
-        <p className={styles.emptyState}>Nobody owes you anything right now.</p>
+        <p className={styles.emptyState}>{t("dashboardFollowUps.nobodyOwesYouAnythingRight")}</p>
       ) : (
         <>
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
@@ -74,7 +76,7 @@ function Collect() {
             })}
           </ul>
           <p style={{ margin: "12px 0 0" }}>
-            <Link to="/contacts">All customers and balances →</Link>
+            <Link to="/contacts">{t("dashboardFollowUps.allCustomersAndBalances")}</Link>
           </p>
         </>
       )}
@@ -83,21 +85,22 @@ function Collect() {
 }
 
 function Reorder({ legalEntityId }: { legalEntityId: string | undefined }) {
+  const { t } = useTranslation();
   const q = useReportTable(withLegalEntity("/reports/inventory/low-stock?format=json", legalEntityId));
   // headers: Warehouse, Product, SKU, Qty On Hand, Reorder Level
   const rows = (q.data?.rows ?? []).slice(0, SHOWN);
 
   return (
     <section className={styles.panel} aria-labelledby="reorder-heading">
-      <h2 id="reorder-heading">Running low</h2>
+      <h2 id="reorder-heading">{t("dashboardFollowUps.runningLow")}</h2>
       {q.isPending ? (
         <div className={styles.skeleton} style={{ height: 140 }} aria-hidden="true" />
       ) : q.isError ? (
         <p className={styles.errorState} role="alert">
-          Couldn't load stock levels.
+          {t("dashboardFollowUps.couldnTLoadStockLevels")}
         </p>
       ) : rows.length === 0 ? (
-        <p className={styles.emptyState}>Nothing is running low.</p>
+        <p className={styles.emptyState}>{t("dashboardFollowUps.nothingIsRunningLow")}</p>
       ) : (
         <>
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
@@ -116,8 +119,8 @@ function Reorder({ legalEntityId }: { legalEntityId: string | undefined }) {
             ))}
           </ul>
           <p style={{ margin: "12px 0 0", display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <Link to="/purchases">Create a purchase →</Link>
-            <Link to="/inventory">All stock →</Link>
+            <Link to="/purchases">{t("dashboardFollowUps.createAPurchase")}</Link>
+            <Link to="/inventory">{t("dashboardFollowUps.allStock")}</Link>
           </p>
         </>
       )}
@@ -131,6 +134,7 @@ const METHOD_COLOUR = ["var(--color-accent)", "var(--color-warning, #9a6a00)", "
 
 /** What customers paid in the chosen period, by method. Built from the receipts already recorded against invoices. */
 export function PaymentModesPanel({ days, legalEntityId, currency }: { days: number; legalEntityId: string | undefined; currency: string }) {
+  const { t } = useTranslation();
   const end = new Date();
   const from = isoDay(new Date(end.getFullYear(), end.getMonth(), end.getDate() - (days - 1)));
   const to = isoDay(end);
@@ -142,12 +146,12 @@ export function PaymentModesPanel({ days, legalEntityId, currency }: { days: num
 
   return (
     <section className={styles.panel} aria-labelledby="modes-heading">
-      <h2 id="modes-heading">How customers paid</h2>
+      <h2 id="modes-heading">{t("dashboardFollowUps.howCustomersPaid")}</h2>
       {q.isPending ? (
         <div className={styles.skeleton} style={{ height: 96 }} aria-hidden="true" />
       ) : q.isError ? (
         <p className={styles.errorState} role="alert">
-          Couldn't load payment methods.
+          {t("dashboardFollowUps.couldnTLoadPaymentMethods")}
         </p>
       ) : total <= 0 ? (
         <p className={styles.emptyState}>No payments received in the last {days} days.</p>
@@ -184,6 +188,7 @@ export function PaymentModesPanel({ days, legalEntityId, currency }: { days: num
 
 /** Money received from customers against money paid to suppliers, month by month. Every bar is labelled, so colour is never the only signal. */
 export function CashFlowPanel({ legalEntityId, currency }: { legalEntityId: string | undefined; currency: string }) {
+  const { t } = useTranslation();
   const end = new Date();
   const from = isoDay(new Date(end.getFullYear(), end.getMonth() - 5, 1));
   const to = isoDay(end);
@@ -197,15 +202,15 @@ export function CashFlowPanel({ legalEntityId, currency }: { legalEntityId: stri
 
   return (
     <section className={styles.panel} aria-labelledby="cashflow-heading">
-      <h2 id="cashflow-heading">Money in and out</h2>
+      <h2 id="cashflow-heading">{t("dashboardFollowUps.moneyInAndOut")}</h2>
       {q.isPending ? (
         <div className={styles.skeleton} style={{ height: 96 }} aria-hidden="true" />
       ) : q.isError ? (
         <p className={styles.errorState} role="alert">
-          Couldn't load cash flow.
+          {t("dashboardFollowUps.couldnTLoadCashFlow")}
         </p>
       ) : max <= 0 ? (
-        <p className={styles.emptyState}>No payments received or made in the last 6 months.</p>
+        <p className={styles.emptyState}>{t("dashboardFollowUps.noPaymentsReceivedOrMade")}</p>
       ) : (
         <>
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import styles from "./AppShell.module.css";
 import { BuildingIcon, CheckIcon, ChevronDownIcon, PlusIcon } from "./icons";
@@ -25,6 +26,7 @@ interface BranchResponse {
  * company" is one form instead of three separate screens. No new
  * backend endpoint — every call already existed. */
 function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onOpenChange: (open: boolean) => void; onCreated: (legalEntityId: string) => void }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const org = useOrgContext();
   const activeCountry = org.legalEntity?.CountryCode || "IN";
@@ -93,10 +95,10 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
 
   return (
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
-      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label="New company" onClick={(e) => e.stopPropagation()}>
+      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("companySwitcher.newCompany")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
           <h2>New company</h2>
-          <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => onOpenChange(false)}>
+          <button type="button" className={modal.closeButton} aria-label={t("companySwitcher.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>
         </div>
@@ -108,11 +110,11 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
         >
           <div className={modal.body}>
             <div className={ui.field}>
-              <label htmlFor="new-company-name">Legal name*</label>
+              <label htmlFor="new-company-name">{t("companySwitcher.legalName")}</label>
               <input id="new-company-name" className={ui.input} autoFocus value={legalName} onChange={(e) => setLegalName(e.target.value)} required />
             </div>
             <div className={ui.field}>
-              <label htmlFor="new-company-country">Country*</label>
+              <label htmlFor="new-company-country">{t("companySwitcher.country")}</label>
               <select id="new-company-country" className={ui.select} value={countryCode} onChange={(e) => setCountryCode(e.target.value)}>
                 {sortByName(countries.data ?? [], (c) => countryName(c.code, c.name)).map((c) => (
                   <option key={c.code} value={c.code}>
@@ -124,10 +126,10 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
             {isIndia ? (
               <>
                 <div className={ui.field}>
-                  <label htmlFor="new-company-state">Business state*</label>
+                  <label htmlFor="new-company-state">{t("companySwitcher.businessState")}</label>
                   <select id="new-company-state" className={ui.select} value={stateCode} onChange={(e) => setStateCode(e.target.value)} required>
                     <option value="" disabled>
-                      Select a state…
+                      {t("companySwitcher.selectAState")}
                     </option>
                     {GST_STATE_CODES.map((s) => (
                       <option key={s.code} value={s.code}>
@@ -136,27 +138,27 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
                     ))}
                   </select>
                   <p className={ui.muted} style={{ marginTop: 4 }}>
-                    Determines intra- vs. inter-state tax on this company's invoices — required even if not GST-registered.
+                    {t("companySwitcher.determinesIntraVsInterState")}
                   </p>
                 </div>
                 <div className={ui.field}>
-                  <label htmlFor="new-company-gstin">GSTIN (optional)</label>
-                  <input id="new-company-gstin" className={ui.input} placeholder="Leave blank if not GST-registered" value={gstin} onChange={(e) => setGstin(e.target.value)} maxLength={15} />
+                  <label htmlFor="new-company-gstin">{t("companySwitcher.gstinOptional")}</label>
+                  <input id="new-company-gstin" className={ui.input} placeholder={t("companySwitcher.leaveBlankIfNotGst")} value={gstin} onChange={(e) => setGstin(e.target.value)} maxLength={15} />
                 </div>
               </>
             ) : null}
             <div className={ui.formGrid}>
               <div className={ui.field}>
-                <label htmlFor="new-company-branch">First branch name</label>
+                <label htmlFor="new-company-branch">{t("companySwitcher.firstBranchName")}</label>
                 <input id="new-company-branch" className={ui.input} value={branchName} onChange={(e) => setBranchName(e.target.value)} />
               </div>
               <div className={ui.field}>
-                <label htmlFor="new-company-warehouse">First warehouse name</label>
+                <label htmlFor="new-company-warehouse">{t("companySwitcher.firstWarehouseName")}</label>
                 <input id="new-company-warehouse" className={ui.input} value={warehouseName} onChange={(e) => setWarehouseName(e.target.value)} />
               </div>
             </div>
             <p className={ui.muted} style={{ margin: 0 }}>
-              You can rename these, or add more branches/warehouses, later in Settings.
+              {t("companySwitcher.youCanRenameTheseOr")}
             </p>
             {create.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)", margin: 0 }}>
@@ -166,7 +168,7 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
           </div>
           <div className={modal.footer}>
             <button type="button" className={ui.btnSecondary} onClick={() => onOpenChange(false)}>
-              Cancel
+              {t("companySwitcher.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={!legalName.trim() || (isIndia && !stateCode) || create.isPending}>
               {create.isPending ? "Creating…" : "Create company"}
@@ -184,6 +186,7 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
  * Sales/Purchases/Inventory/GST data — see useOrgContext's own doc
  * comment) gets created or made active. */
 export function CompanySwitcher() {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const [open, setOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -216,7 +219,7 @@ export function CompanySwitcher() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-haspopup="menu"
-          aria-label="Switch company"
+          aria-label={t("companySwitcher.switchCompany")}
           title={org.legalEntity.LegalName}
         >
           <BuildingIcon className={styles.companyButtonIcon} />

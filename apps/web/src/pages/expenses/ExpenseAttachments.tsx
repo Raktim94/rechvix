@@ -1,4 +1,5 @@
 import { PaperclipIcon } from "../../components/icons";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
@@ -37,6 +38,7 @@ export function readFileAsBase64(file: File): Promise<string> {
  * per-row expandable panel rather than its own page, since this is
  * usually a single photo of a paper receipt, not a document library. */
 export function ExpenseAttachments({ journalId }: { journalId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -90,9 +92,9 @@ export function ExpenseAttachments({ journalId }: { journalId: string }) {
       {open ? (
         <div style={{ marginTop: 6, display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-start" }}>
           {attachments.isPending ? (
-            <span className={ui.muted}>Loading…</span>
+            <span className={ui.muted}>{t("expenseAttachments.loading")}</span>
           ) : (attachments.data ?? []).length === 0 ? (
-            <span className={ui.muted}>No documents attached yet.</span>
+            <span className={ui.muted}>{t("expenseAttachments.noDocumentsAttachedYet")}</span>
           ) : (
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4 }}>
               {(attachments.data ?? []).map((a) => (
@@ -102,7 +104,7 @@ export function ExpenseAttachments({ journalId }: { journalId: string }) {
                   </a>
                   <span className={ui.muted}>({formatBytes(a.FileSizeBytes)})</span>
                   <button type="button" className={ui.btnGhost} disabled={remove.isPending} onClick={() => remove.mutate(a.ID)}>
-                    Remove
+                    {t("expenseAttachments.remove")}
                   </button>
                 </li>
               ))}

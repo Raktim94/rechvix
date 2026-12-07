@@ -1,0 +1,6 @@
+{
+ "emailDocument.emailIsNotSetUp": "Email is not set up on this server (an administrator sets SMTP_HOST), so documents can be shared by link or WhatsApp only.",
+ "emailDocument.emailThisDocumentTo": "Email this document to",
+ "emailDocument.messageOptional": "Message (optional)",
+ "emailDocument.queuedItIsSentIn": "Queued. It is sent in the background."
+}

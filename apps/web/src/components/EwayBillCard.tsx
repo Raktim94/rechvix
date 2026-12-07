@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import { GST_STATE_CODES } from "../lib/gstStateCodes";
@@ -60,6 +61,7 @@ function capitalize(s: string) {
  * is the fully-functional core of that experience, not a placeholder.
  */
 export function EwayBillCard({ documentId }: { documentId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showManualForm, setShowManualForm] = useState(false);
   const [ewbNumber, setEwbNumber] = useState("");
@@ -172,7 +174,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
         <div className={styles.header}>
           <h2>e-Way Bill</h2>
         </div>
-        <p className={styles.explainer}>Checking whether this sale needs an e-Way Bill…</p>
+        <p className={styles.explainer}>{t("ewayBillCard.checkingWhetherThisSaleNeeds")}</p>
       </div>
     );
   }
@@ -184,7 +186,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
           <h2>e-Way Bill</h2>
         </div>
         <p className={styles.errorText} role="alert">
-          Couldn't check the e-Way Bill status for this sale.
+          {t("ewayBillCard.couldnTCheckTheE")}
         </p>
       </div>
     );
@@ -203,7 +205,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
         <div className={styles.header}>
           <h2>e-Way Bill</h2>
           <span className={ui.badge} data-tone="positive">
-            Complete
+            {t("ewayBillCard.complete")}
           </span>
         </div>
         <p className={styles.explainer}>
@@ -222,10 +224,10 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
         <div className={styles.header}>
           <h2>e-Way Bill</h2>
           <span className={ui.badge} data-tone="warning">
-            Needs information
+            {t("ewayBillCard.needsInformation")}
           </span>
         </div>
-        <p className={styles.explainer}>A few more details are needed before this can be prepared.</p>
+        <p className={styles.explainer}>{t("ewayBillCard.aFewMoreDetailsAre")}</p>
         {eligibility.Missing?.length ? (
           <ul className={styles.missingList}>
             {eligibility.Missing.map((m, i) => (
@@ -235,14 +237,14 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
         ) : null}
         <div className={styles.form}>
           <div className={ui.field}>
-            <label htmlFor="ewb-vehicle">Vehicle number</label>
+            <label htmlFor="ewb-vehicle">{t("ewayBillCard.vehicleNumber")}</label>
             <input
               id="ewb-vehicle"
               className={ui.input}
               list="ewb-vehicle-options"
               value={vehicleNumber}
               onChange={(e) => setVehicleNumber(e.target.value)}
-              placeholder="e.g. MH12AB1234"
+              placeholder={t("ewayBillCard.eGMh12ab1234")}
               autoComplete="off"
             />
             <datalist id="ewb-vehicle-options">
@@ -254,7 +256,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
             </datalist>
           </div>
           <div className={ui.field}>
-            <label htmlFor="ewb-transporter">Transporter name</label>
+            <label htmlFor="ewb-transporter">{t("ewayBillCard.transporterName")}</label>
             <input
               id="ewb-transporter"
               className={ui.input}
@@ -270,26 +272,26 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
             </datalist>
           </div>
           <div className={ui.field}>
-            <label htmlFor="ewb-distance">Transport distance (km)</label>
+            <label htmlFor="ewb-distance">{t("ewayBillCard.transportDistanceKm")}</label>
             <input
               id="ewb-distance"
               className={ui.input}
               inputMode="decimal"
               value={distanceKm}
               onChange={(e) => setDistanceKm(e.target.value)}
-              placeholder="e.g. 42"
+              placeholder={t("ewayBillCard.eG42")}
             />
           </div>
           {eligibility.Missing?.some((m) => m.Field === "ship_to.state_code") ? (
             <div className={ui.field}>
-              <label htmlFor="ewb-ship-to-state">Ship-to state</label>
+              <label htmlFor="ewb-ship-to-state">{t("ewayBillCard.shipToState")}</label>
               <select
                 id="ewb-ship-to-state"
                 className={ui.select}
                 value={shipToStateCode}
                 onChange={(e) => setShipToStateCode(e.target.value)}
               >
-                <option value="">Select a state…</option>
+                <option value="">{t("ewayBillCard.selectAState")}</option>
                 {GST_STATE_CODES.map((s) => (
                   <option key={s.code} value={s.code}>
                     {s.name}
@@ -305,7 +307,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
               disabled={updateTransportInfo.isPending || (!vehicleNumber && !transporterName && !distanceKm && !shipToStateCode)}
               onClick={() => updateTransportInfo.mutate()}
             >
-              Save details
+              {t("ewayBillCard.saveDetails")}
             </button>
           </div>
           {updateTransportInfo.isError ? (
@@ -339,7 +341,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
             <p className={styles.detail}>
               Portal didn't open?{" "}
               <a href={portalUrl.data.url} target="_blank" rel="noopener noreferrer">
-                Open it here
+                {t("ewayBillCard.openItHere")}
               </a>
               .
             </p>
@@ -358,7 +360,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
           {prepare.isPending ? "Preparing…" : record?.Status === "AWAITING_PORTAL_COMPLETION" ? "Prepare again" : "Prepare & open portal"}
         </button>
         <button type="button" className={ui.btnSecondary} onClick={() => setShowManualForm((v) => !v)}>
-          I already have a number
+          {t("ewayBillCard.iAlreadyHaveANumber")}
         </button>
       </div>
       {prepare.isError ? (
@@ -369,12 +371,12 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
       {showManualForm ? (
         <div className={styles.form}>
           <div className={ui.field}>
-            <label htmlFor="ewb-number">e-Way Bill number</label>
+            <label htmlFor="ewb-number">{t("ewayBillCard.eWayBillNumber")}</label>
             <input id="ewb-number" className={ui.input} value={ewbNumber} onChange={(e) => setEwbNumber(e.target.value)} />
           </div>
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="ewb-valid-from">Valid from</label>
+              <label htmlFor="ewb-valid-from">{t("ewayBillCard.validFrom")}</label>
               <input
                 id="ewb-valid-from"
                 type="datetime-local"
@@ -384,7 +386,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
               />
             </div>
             <div className={ui.field}>
-              <label htmlFor="ewb-valid-until">Valid until</label>
+              <label htmlFor="ewb-valid-until">{t("ewayBillCard.validUntil")}</label>
               <input
                 id="ewb-valid-until"
                 type="datetime-local"
@@ -401,7 +403,7 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
               disabled={!ewbNumber || !validFrom || !validUntil || manualResult.isPending}
               onClick={() => manualResult.mutate()}
             >
-              Save e-Way Bill number
+              {t("ewayBillCard.saveEWayBillNumber")}
             </button>
           </div>
           {manualResult.isError ? (

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState, type CSSProperties } from "react";
 import layout from "../pages/DashboardPage.module.css";
 import ui from "./ui.module.css";
@@ -55,6 +56,7 @@ export function PaymentPanel({
   grandTotal: Money | null;
   direction: "RECEIVE" | "PAY";
 }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [amount, setAmount] = useState("");
@@ -152,7 +154,7 @@ export function PaymentPanel({
         <div className={ui.toolbarSpacer} />
         {!showForm && outstanding <= 0 && grandTotalNumber > 0 ? (
           <span className={ui.badge} data-tone="positive">
-            Paid in full
+            {t("payment.paidInFull")}
           </span>
         ) : null}
         {!showForm && !(outstanding <= 0 && grandTotalNumber > 0) ? (
@@ -171,17 +173,17 @@ export function PaymentPanel({
       {grandTotal ? (
         <div className={ui.formGrid} style={{ marginBottom: 16 }}>
           <div>
-            <span className={ui.muted}>Total</span>
+            <span className={ui.muted}>{t("payment.total")}</span>
             <div className="num">{formatMoney(grandTotal)}</div>
           </div>
           <div>
-            <span className={ui.muted}>Paid</span>
+            <span className={ui.muted}>{t("payment.paid")}</span>
             <div className="num" style={{ color: "var(--color-positive)" }}>
               {formatMoney({ amount: String(totalPaid), currency })}
             </div>
           </div>
           <div>
-            <span className={ui.muted}>Outstanding</span>
+            <span className={ui.muted}>{t("payment.outstanding")}</span>
             <div className="num" style={{ color: outstanding > 0 ? "var(--color-negative)" : undefined }}>
               {formatMoney({ amount: String(outstanding), currency })}
             </div>
@@ -201,7 +203,7 @@ export function PaymentPanel({
                   style={quickPick === "FULL" ? QUICK_PICK_ACTIVE_STYLE : undefined}
                   onClick={() => pickQuickAmount("FULL")}
                 >
-                  Full payment
+                  {t("payment.fullPayment")}
                 </button>
                 {([25, 50, 75] as const).map((pct) => (
                   <button
@@ -223,14 +225,14 @@ export function PaymentPanel({
                     setAmount("");
                   }}
                 >
-                  Custom
+                  {t("payment.custom")}
                 </button>
               </div>
             </div>
           ) : null}
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="payment-amount">Amount</label>
+              <label htmlFor="payment-amount">{t("payment.amount")}</label>
               <input
                 id="payment-amount"
                 className={ui.input}
@@ -244,7 +246,7 @@ export function PaymentPanel({
               />
             </div>
             <div className={ui.field}>
-              <label htmlFor="payment-method">Method</label>
+              <label htmlFor="payment-method">{t("payment.method")}</label>
               <select id="payment-method" className={ui.select} value={method} onChange={(e) => setMethod(e.target.value)}>
                 {Object.entries(METHOD_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -254,14 +256,14 @@ export function PaymentPanel({
               </select>
             </div>
             <div className={ui.field}>
-              <label htmlFor="payment-reference">Reference (optional)</label>
-              <input id="payment-reference" className={ui.input} value={reference} onChange={(e) => setReference(e.target.value)} placeholder="UTR / cheque no." />
+              <label htmlFor="payment-reference">{t("payment.referenceOptional")}</label>
+              <input id="payment-reference" className={ui.input} value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t("payment.utrChequeNo")} />
             </div>
             {activeBankAccounts.length > 0 ? (
               <div className={ui.field}>
                 <label htmlFor="payment-bank-account">{isReceive ? "Deposited to" : "Paid from"}</label>
                 <select id="payment-bank-account" className={ui.select} value={bankAccountId} onChange={(e) => setBankAccountId(e.target.value)}>
-                  <option value="">Cash</option>
+                  <option value="">{t("payment.cash")}</option>
                   {activeBankAccounts.map((a) => (
                     <option key={a.ID} value={a.ID}>
                       {a.Name}
@@ -281,7 +283,7 @@ export function PaymentPanel({
                 setQuickPick(null);
               }}
             >
-              Cancel
+              {t("payment.cancel")}
             </button>
             <button type="button" className={ui.btnPrimary} disabled={!amount || !(Number(amount) > 0) || record.isPending} onClick={() => record.mutate()}>
               {record.isPending ? "Saving…" : "Save"}
@@ -304,39 +306,39 @@ export function PaymentPanel({
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Method</th>
-                <th scope="col">Reference</th>
-                <th scope="col">Amount</th>
-                {isReceive ? <th scope="col">Action</th> : null}
+                <th scope="col">{t("payment.date")}</th>
+                <th scope="col">{t("payment.method")}</th>
+                <th scope="col">{t("payment.reference")}</th>
+                <th scope="col">{t("payment.amount")}</th>
+                {isReceive ? <th scope="col">{t("payment.action")}</th> : null}
               </tr>
             </thead>
             <tbody>
-              {(transactions.data ?? []).map((t) => (
-                <tr key={t.ID} style={t.ReversedAt ? { textDecoration: "line-through", opacity: 0.6 } : undefined}>
-                  <td>{new Date((t.ReceivedAt ?? t.PaidAt) as string).toLocaleDateString()}</td>
-                  <td>{METHOD_LABELS[t.Method] ?? t.Method}</td>
-                  <td>{t.ReferenceNumber || "—"}</td>
-                  <td className="num">{formatMoney(t.Amount)}</td>
+              {(transactions.data ?? []).map((tx) => (
+                <tr key={tx.ID} style={tx.ReversedAt ? { textDecoration: "line-through", opacity: 0.6 } : undefined}>
+                  <td>{new Date((tx.ReceivedAt ?? tx.PaidAt) as string).toLocaleDateString()}</td>
+                  <td>{METHOD_LABELS[tx.Method] ?? tx.Method}</td>
+                  <td>{tx.ReferenceNumber || "—"}</td>
+                  <td className="num">{formatMoney(tx.Amount)}</td>
                   {isReceive ? (
                     <td style={{ textDecoration: "none" }}>
-                      {t.ReversedAt ? (
+                      {tx.ReversedAt ? (
                         <span className={ui.badge} data-tone="negative">
-                          Reversed
+                          {t("payment.reversed")}
                         </span>
-                      ) : reversingId === t.ID ? (
+                      ) : reversingId === tx.ID ? (
                         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                           <input
-                            aria-label="Reason for reversing this payment"
-                            placeholder="Why is it being reversed?"
+                            aria-label={t("payment.reasonForReversingThisPayment")}
+                            placeholder={t("payment.whyIsItBeingReversed")}
                             value={reverseReason}
                             onChange={(e) => setReverseReason(e.target.value)}
                           />
-                          <button type="button" className={ui.btnPrimary} disabled={!reverseReason.trim() || reverse.isPending} onClick={() => reverse.mutate(t.ID)}>
+                          <button type="button" className={ui.btnPrimary} disabled={!reverseReason.trim() || reverse.isPending} onClick={() => reverse.mutate(tx.ID)}>
                             {reverse.isPending ? "Reversing…" : "Confirm"}
                           </button>
                           <button type="button" className={ui.btnSecondary} onClick={() => { setReversingId(null); setReverseReason(""); }}>
-                            Cancel
+                            {t("payment.cancel")}
                           </button>
                           {reverse.isError ? (
                             <span role="alert" style={{ color: "var(--color-negative)" }}>
@@ -345,8 +347,8 @@ export function PaymentPanel({
                           ) : null}
                         </div>
                       ) : (
-                        <button type="button" className={ui.btnGhost} onClick={() => { reverse.reset(); setReversingId(t.ID); }}>
-                          Reverse
+                        <button type="button" className={ui.btnGhost} onClick={() => { reverse.reset(); setReversingId(tx.ID); }}>
+                          {t("payment.reverse")}
                         </button>
                       )}
                     </td>

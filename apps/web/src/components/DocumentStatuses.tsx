@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
@@ -29,6 +30,7 @@ export function StatusBadge({ name, color }: { name: string; color: string }) {
 
 /** A workflow label on a document ("Waiting for client"). It never changes the document's accounting state. */
 export function DocumentStatusPicker({ documentId }: { documentId: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const statuses = useDocStatuses();
   const current = useDocAssignments([documentId]);
@@ -41,9 +43,9 @@ export function DocumentStatusPicker({ documentId }: { documentId: string }) {
   if (active.length === 0 && !value) return null;
   return (
     <div className={ui.field} style={{ marginTop: 12, maxWidth: 320 }}>
-      <label htmlFor="doc-status">Workflow status</label>
+      <label htmlFor="doc-status">{t("documentStatuses.workflowStatus")}</label>
       <select id="doc-status" className={ui.input} value={value} disabled={set.isPending} onChange={(e) => set.mutate(e.target.value || null)}>
-        <option value="">None</option>
+        <option value="">{t("documentStatuses.none")}</option>
         {(statuses.data ?? []).filter((s) => s.active || s.id === value).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
       </select>
       {set.isError ? <p role="alert">{set.error instanceof ApiError ? set.error.message : "Could not change the status."}</p> : null}
@@ -53,6 +55,7 @@ export function DocumentStatusPicker({ documentId }: { documentId: string }) {
 
 /** Settings: define the labels. */
 export function DocumentStatusSettings() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const statuses = useDocStatuses();
   const [name, setName] = useState("");
@@ -64,19 +67,19 @@ export function DocumentStatusSettings() {
   const err = [create, toggle, remove].find((m) => m.isError)?.error;
   return (
     <section className={layout.panel} aria-labelledby="docstatus-heading">
-      <h2 id="docstatus-heading">Workflow statuses</h2>
-      <p className={ui.muted}>Your own labels for following a sale through your process, like "Waiting for client" or "Ready to ship". They do not change the invoice itself.</p>
+      <h2 id="docstatus-heading">{t("documentStatuses.workflowStatuses")}</h2>
+      <p className={ui.muted}>{t("documentStatuses.yourOwnLabelsForFollowing")}</p>
       <form onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
         <div className={ui.formGrid}>
-          <div className={ui.field}><label htmlFor="ds-name">Name</label><input id="ds-name" className={ui.input} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} /></div>
+          <div className={ui.field}><label htmlFor="ds-name">{t("documentStatuses.name")}</label><input id="ds-name" className={ui.input} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} /></div>
           <div className={ui.field}>
-            <label htmlFor="ds-color">Colour</label>
+            <label htmlFor="ds-color">{t("documentStatuses.colour")}</label>
             <select id="ds-color" className={ui.input} value={color} onChange={(e) => setColor(e.target.value)}>
               {["neutral", "blue", "green", "amber", "red", "purple"].map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
         </div>
-        <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!name.trim() || create.isPending}>Add status</button></div>
+        <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!name.trim() || create.isPending}>{t("documentStatuses.addStatus")}</button></div>
       </form>
       {err ? <p role="alert">{err instanceof ApiError ? err.message : "Something went wrong."}</p> : null}
       {statuses.data && statuses.data.length > 0 ? (
@@ -86,7 +89,7 @@ export function DocumentStatusSettings() {
               <StatusBadge name={s.name} color={s.color} />
               <span className={ui.muted}>{s.in_use} document{s.in_use === 1 ? "" : "s"}{s.active ? "" : " · switched off"}</span>
               <button type="button" className={ui.btnGhost} onClick={() => toggle.mutate(s)}>{s.active ? "Switch off" : "Switch on"}</button>
-              {s.in_use === 0 ? <button type="button" className={ui.btnGhost} onClick={() => remove.mutate(s.id)}>Delete</button> : null}
+              {s.in_use === 0 ? <button type="button" className={ui.btnGhost} onClick={() => remove.mutate(s.id)}>{t("documentStatuses.delete")}</button> : null}
             </li>
           ))}
         </ul>

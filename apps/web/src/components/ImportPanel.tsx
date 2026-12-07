@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
 import ui from "./ui.module.css";
@@ -120,6 +121,7 @@ export function ImportPanel({
   defaultOpen?: boolean;
   onImported: () => void;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(defaultOpen);
   const [file, setFile] = useState<File | null>(null);
   const [report, setReport] = useState<ImportReport | null>(null);
@@ -232,9 +234,9 @@ export function ImportPanel({
                 <table className={ui.table}>
                   <thead>
                     <tr>
-                      <th scope="col">Rechvix field</th>
-                      <th scope="col">Your column</th>
-                      <th scope="col">First row</th>
+                      <th scope="col">{t("import.rechvixField")}</th>
+                      <th scope="col">{t("import.yourColumn")}</th>
+                      <th scope="col">{t("import.firstRow")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -267,7 +269,7 @@ export function ImportPanel({
                                   {h}
                                 </option>
                               ))}
-                              <option value={CONSTANT}>Same value for every row…</option>
+                              <option value={CONSTANT}>{t("import.sameValueForEveryRow")}</option>
                             </select>
                             {isConstant ? (
                               <input
@@ -316,9 +318,9 @@ export function ImportPanel({
                   <table className={ui.table}>
                     <thead>
                       <tr>
-                        <th scope="col">Row</th>
-                        <th scope="col">Outcome</th>
-                        <th scope="col">Message</th>
+                        <th scope="col">{t("import.row")}</th>
+                        <th scope="col">{t("import.outcome")}</th>
+                        <th scope="col">{t("import.message")}</th>
                       </tr>
                     </thead>
                     <tbody>

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import { LABEL_COLOURS } from "../lib/labelColours";
@@ -28,6 +29,7 @@ export function LabelChip({ label }: { label: Label }) {
 /** Labels and custom fields for one contact, product or document. Shows nothing when the organisation has defined neither and the
  *  person cannot define them, so a plain screen stays plain. */
 export function TagsPanel({ kind, id }: { kind: TagKind; id: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const key = ["tags", kind, id];
   const tags = useQuery({ queryKey: key, queryFn: () => api.get<Tags>(`/tags/${kind}/${id}`) });
@@ -60,17 +62,17 @@ export function TagsPanel({ kind, id }: { kind: TagKind; id: string }) {
 
   return (
     <div className={layout.panel} aria-labelledby={`tags-${id}`}>
-      <h2 id={`tags-${id}`}>Labels and details</h2>
+      <h2 id={`tags-${id}`}>{t("tags.labelsAndDetails")}</h2>
       {note ? <p role={note.ok ? "status" : "alert"} style={{ color: note.ok ? "var(--color-positive)" : "var(--color-negative)" }}>{note.text}</p> : null}
 
-      <div role="group" aria-label="Labels" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
+      <div role="group" aria-label={t("tags.labels")} style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
         {available.map((l) => (
           <button key={l.id} type="button" className={ui.btnGhost} aria-pressed={onItem.has(l.id)} disabled={setLabels.isPending} onClick={() => toggle(l)}
             style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: onItem.has(l.id) ? 700 : 400, opacity: onItem.has(l.id) ? 1 : 0.7 }}>
             <LabelDot colour={l.colour} />{onItem.has(l.id) ? "✓ " : ""}{l.name}
           </button>
         ))}
-        {available.length === 0 ? <span className={ui.muted}>No labels yet. Add some under Settings.</span> : null}
+        {available.length === 0 ? <span className={ui.muted}>{t("tags.noLabelsYetAddSome")}</span> : null}
       </div>
 
       {fields.length > 0 ? (
@@ -88,7 +90,7 @@ export function TagsPanel({ kind, id }: { kind: TagKind; id: string }) {
             ))}
             <div className={ui.formActions}>
               <button type="submit" className={ui.btnPrimary} disabled={setFields.isPending}>{setFields.isPending ? "Saving…" : "Save"}</button>
-              <button type="button" className={ui.btnGhost} onClick={() => { setEditing(false); setDraft({}); setNote(null); }}>Cancel</button>
+              <button type="button" className={ui.btnGhost} onClick={() => { setEditing(false); setDraft({}); setNote(null); }}>{t("tags.cancel")}</button>
             </div>
           </form>
         ) : (
@@ -96,7 +98,7 @@ export function TagsPanel({ kind, id }: { kind: TagKind; id: string }) {
             <dl style={{ display: "grid", gridTemplateColumns: "max-content 1fr", gap: "4px 16px", margin: "8px 0" }}>
               {fields.map((f) => <div key={f.id} style={{ display: "contents" }}><dt className={ui.muted}>{f.name}</dt><dd style={{ margin: 0 }}>{f.value ? (f.type === "YES_NO" ? (f.value === "yes" ? "Yes" : "No") : f.value) : "—"}</dd></div>)}
             </dl>
-            <button type="button" className={ui.btnSecondary} onClick={() => { setEditing(true); setNote(null); }}>Edit details</button>
+            <button type="button" className={ui.btnSecondary} onClick={() => { setEditing(true); setNote(null); }}>{t("tags.editDetails")}</button>
           </>
         )
       ) : null}

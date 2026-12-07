@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import modal from "./Modal.module.css";
 import ui from "./ui.module.css";
@@ -42,6 +43,7 @@ export function QuickAddItemModal({
   defaultName?: string;
   onCreated: (item: NewItem) => void;
 }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const org = useOrgContext();
   const [name, setName] = useState("");
@@ -184,10 +186,10 @@ export function QuickAddItemModal({
 
   return (
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
-      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label="Add new item" onClick={(e) => e.stopPropagation()}>
+      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("quickAddItemModal.addNewItem")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
           <h2>Add new item</h2>
-          <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => onOpenChange(false)}>
+          <button type="button" className={modal.closeButton} aria-label={t("quickAddItemModal.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>
         </div>
@@ -199,26 +201,26 @@ export function QuickAddItemModal({
         >
           <div className={modal.body}>
             <div className={ui.field}>
-              <label htmlFor="qai-name">Item name*</label>
+              <label htmlFor="qai-name">{t("quickAddItemModal.itemName")}</label>
               <input id="qai-name" ref={ref(0)} className={ui.input} autoFocus required value={name} onChange={(e) => setName(e.target.value)} onKeyDown={onEnter(0)} autoComplete="off" />
             </div>
             <div className={ui.formGrid}>
               <div className={ui.field}>
-                <label htmlFor="qai-rate">Sale rate</label>
+                <label htmlFor="qai-rate">{t("quickAddItemModal.saleRate")}</label>
                 <input id="qai-rate" ref={ref(1)} className={ui.input} inputMode="decimal" value={salePrice} onChange={(e) => setSalePrice(e.target.value.replace(/[^\d.]/g, ""))} onKeyDown={onEnter(1)} />
               </div>
               <div className={ui.field}>
-                <label htmlFor="qai-mrp">MRP</label>
+                <label htmlFor="qai-mrp">{t("quickAddItemModal.mrp")}</label>
                 <input id="qai-mrp" ref={ref(2)} className={ui.input} inputMode="decimal" value={mrp} onChange={(e) => setMrp(e.target.value.replace(/[^\d.]/g, ""))} onKeyDown={onEnter(2)} />
               </div>
             </div>
             <div className={ui.formGrid}>
               <div className={ui.field}>
-                <label htmlFor="qai-hsn">HSN code</label>
+                <label htmlFor="qai-hsn">{t("quickAddItemModal.hsnCode")}</label>
                 <input id="qai-hsn" ref={ref(3)} className={ui.input} inputMode="numeric" value={hsn} onChange={(e) => setHsn(e.target.value.replace(/\D/g, "").slice(0, 8))} onKeyDown={onEnter(3)} />
               </div>
               <div className={ui.field}>
-                <label htmlFor="qai-tax">Tax rate (GST %)</label>
+                <label htmlFor="qai-tax">{t("quickAddItemModal.taxRateGst")}</label>
                 <input id="qai-tax" ref={ref(4)} className={ui.input} inputMode="decimal" list="qai-slabs" value={taxRate} onChange={(e) => setTaxRate(e.target.value.replace(/[^\d.]/g, ""))} onKeyDown={onEnter(4)} />
                 <datalist id="qai-slabs">
                   {GST_SLABS.map((s) => (
@@ -228,7 +230,7 @@ export function QuickAddItemModal({
               </div>
             </div>
             <div className={ui.field}>
-              <label htmlFor="qai-unit">Unit</label>
+              <label htmlFor="qai-unit">{t("quickAddItemModal.unit")}</label>
               <select id="qai-unit" ref={ref(5)} className={ui.select} value={unitId} onChange={(e) => setUnitId(e.target.value)}>
                 {units.data?.map((u) => (
                   <option key={u.ID} value={u.ID}>
@@ -245,7 +247,7 @@ export function QuickAddItemModal({
           </div>
           <div className={modal.footer}>
             <button type="button" className={ui.btnSecondary} onClick={() => onOpenChange(false)}>
-              Cancel
+              {t("quickAddItemModal.cancel")}
             </button>
             <button
               type="button"

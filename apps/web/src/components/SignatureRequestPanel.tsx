@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import ui from "./ui.module.css";
@@ -7,6 +8,7 @@ interface Req { id: string; status: string; requested_name?: string; requested_e
 
 /** Ask a customer to sign a document electronically, and see who signed, when, and the evidence kept. */
 export function SignatureRequestPanel({ documentId }: { documentId: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const key = ["signature-requests", documentId];
   const list = useQuery({ queryKey: key, queryFn: () => api.getListField<Req>(`/sales/documents/${documentId}/signature-requests`, "requests") });
@@ -23,8 +25,8 @@ export function SignatureRequestPanel({ documentId }: { documentId: string }) {
       <h3>Electronic signature</h3>
       <form onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
         <div className={ui.formGrid}>
-          <div className={ui.field}><label htmlFor="sig-name">Signer's name (optional)</label><input id="sig-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} /></div>
-          <div className={ui.field}><label htmlFor="sig-email">Email the link to (optional)</label><input id="sig-email" type="email" className={ui.input} value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+          <div className={ui.field}><label htmlFor="sig-name">{t("signatureRequest.signerSNameOptional")}</label><input id="sig-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} /></div>
+          <div className={ui.field}><label htmlFor="sig-email">{t("signatureRequest.emailTheLinkToOptional")}</label><input id="sig-email" type="email" className={ui.input} value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         </div>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}>
           <button type="submit" className={ui.btnSecondary} disabled={create.isPending}>{create.isPending ? "Creating…" : "Ask for a signature"}</button>
@@ -32,7 +34,7 @@ export function SignatureRequestPanel({ documentId }: { documentId: string }) {
         {create.isError ? <p role="alert">{create.error instanceof ApiError ? create.error.message : "Could not create the request."}</p> : null}
       </form>
       {link ? (
-        <p role="status">Signing link (shown once, valid 14 days): <input readOnly value={link} className={ui.input} onFocus={(e) => e.currentTarget.select()} aria-label="Signing link" style={{ width: "100%", maxWidth: 520 }} /></p>
+        <p role="status">{t("signatureRequest.signingLinkShownOnceValid")} <input readOnly value={link} className={ui.input} onFocus={(e) => e.currentTarget.select()} aria-label={t("signatureRequest.signingLink")} style={{ width: "100%", maxWidth: 520 }} /></p>
       ) : null}
       {list.data && list.data.length > 0 ? (
         <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
@@ -40,8 +42,8 @@ export function SignatureRequestPanel({ documentId }: { documentId: string }) {
             <li key={r.id} style={{ display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
               <span className={ui.badge} data-tone={r.status === "SIGNED" ? "positive" : r.status === "PENDING" ? "warning" : "neutral"}>{r.status.toLowerCase()}</span>
               <span>{r.status === "SIGNED" ? `${r.signer_name} signed ${r.signed_at ? new Date(r.signed_at).toLocaleString() : ""}${r.has_drawing ? " (drawn)" : ""}${r.signer_ip ? ` from ${r.signer_ip}` : ""}` : r.status === "DECLINED" ? `Declined${r.decline_reason ? `: ${r.decline_reason}` : ""}` : `Waiting${r.requested_name ? ` for ${r.requested_name}` : ""}, expires ${new Date(r.expires_at).toLocaleDateString()}`}</span>
-              <span className={ui.muted} title="SHA-256 fingerprint of the document content they were shown">ref {r.document_hash.slice(0, 12)}</span>
-              {r.status === "PENDING" ? <button type="button" className={ui.btnGhost} onClick={() => revoke.mutate(r.id)}>Withdraw</button> : null}
+              <span className={ui.muted} title={t("signatureRequest.sha256FingerprintOfThe")}>ref {r.document_hash.slice(0, 12)}</span>
+              {r.status === "PENDING" ? <button type="button" className={ui.btnGhost} onClick={() => revoke.mutate(r.id)}>{t("signatureRequest.withdraw")}</button> : null}
             </li>
           ))}
         </ul>

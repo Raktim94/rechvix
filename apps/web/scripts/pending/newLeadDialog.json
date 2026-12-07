@@ -1,0 +1,12 @@
+{
+ "newLeadDialog.newLead": "New lead",
+ "newLeadDialog.cancel": "Cancel",
+ "newLeadDialog.whatIsItAbout": "What is it about",
+ "newLeadDialog.company": "Company",
+ "newLeadDialog.contactPerson": "Contact person",
+ "newLeadDialog.phone": "Phone",
+ "newLeadDialog.email": "Email",
+ "newLeadDialog.expectedValue": "Expected value",
+ "newLeadDialog.currency": "Currency",
+ "newLeadDialog.aCompanyOrAContact": "A company or a contact person is needed so the lead can be found and called later."
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -21,6 +22,7 @@ type FormValues = z.infer<typeof schema>;
 /** Completes the link POST /auth/password-reset/request sent — the token
  * comes in as `?token=`, this screen never sees or needs the email. */
 export function ResetPasswordPage({ token }: { token: string | undefined }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
   const {
@@ -50,13 +52,13 @@ export function ResetPasswordPage({ token }: { token: string | undefined }) {
           <Logo />
           rechvix
         </div>
-        <h1 className={styles.title}>Set a new password</h1>
-        <p className={styles.subtitle}>Choose a new password for your account.</p>
+        <h1 className={styles.title}>{t("resetPassword.setANewPassword")}</h1>
+        <p className={styles.subtitle}>{t("resetPassword.chooseANewPasswordFor")}</p>
 
         {!token ? (
           <div className={styles.formError} role="alert">
             This link is missing its reset token. Request a new one from the{" "}
-            <Link to="/forgot-password">password reset</Link> page.
+            <Link to="/forgot-password">{t("resetPassword.passwordReset")}</Link> page.
           </div>
         ) : (
           <>
@@ -68,12 +70,12 @@ export function ResetPasswordPage({ token }: { token: string | undefined }) {
             {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
               <div className={styles.field}>
-                <label htmlFor="password">New password</label>
+                <label htmlFor="password">{t("resetPassword.newPassword")}</label>
                 <input id="password" type="password" autoComplete="new-password" {...register("password")} />
                 {errors.password ? <p className={styles.error}>{errors.password.message}</p> : null}
               </div>
               <div className={styles.field}>
-                <label htmlFor="confirmPassword">Confirm password</label>
+                <label htmlFor="confirmPassword">{t("resetPassword.confirmPassword")}</label>
                 <input id="confirmPassword" type="password" autoComplete="new-password" {...register("confirmPassword")} />
                 {errors.confirmPassword ? <p className={styles.error}>{errors.confirmPassword.message}</p> : null}
               </div>
@@ -87,7 +89,7 @@ export function ResetPasswordPage({ token }: { token: string | undefined }) {
       <p className={styles.brandFooter}>
         Built by{" "}
         <a href="https://www.nodedr.com/" target="_blank" rel="noopener noreferrer">
-          NodeDR Infotech Private Limited
+          {t("resetPassword.nodedrInfotechPrivateLimited")}
         </a>
       </p>
     </main>

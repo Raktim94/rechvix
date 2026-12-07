@@ -1,0 +1,17 @@
+{
+ "reminders.overdueReminders": "Overdue reminders",
+ "reminders.emailsCustomersWhoseInvoicesAre": "Emails customers whose invoices are past due. Each email links to the invoice, and you can see on the invoice when the customer opened it.",
+ "reminders.emailIsNotSetUp": "Email is not set up on this server. An administrator sets SMTP_HOST (and SMTP_FROM) first.",
+ "reminders.anAdministratorMustSetPublic": "An administrator must set PUBLIC_BASE_URL so the links in reminders point to this server.",
+ "reminders.sendAfterTheDueDate": "Send after the due date by (days)",
+ "reminders.repeatEveryDays": "Repeat every (days)",
+ "reminders.atMostRemindersPerInvoice": "At most (reminders per invoice)",
+ "reminders.subject": "Subject",
+ "reminders.message": "Message",
+ "reminders.saved": "Saved.",
+ "reminders.remindersSent": "Reminders sent",
+ "reminders.invoice": "Invoice",
+ "reminders.sentTo": "Sent to",
+ "reminders.outstanding": "Outstanding",
+ "reminders.when": "When"
+}

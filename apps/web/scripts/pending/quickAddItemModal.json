@@ -1,0 +1,11 @@
+{
+ "quickAddItemModal.addNewItem": "Add new item",
+ "quickAddItemModal.close": "Close",
+ "quickAddItemModal.itemName": "Item name*",
+ "quickAddItemModal.saleRate": "Sale rate",
+ "quickAddItemModal.mrp": "MRP",
+ "quickAddItemModal.hsnCode": "HSN code",
+ "quickAddItemModal.taxRateGst": "Tax rate (GST %)",
+ "quickAddItemModal.unit": "Unit",
+ "quickAddItemModal.cancel": "Cancel"
+}

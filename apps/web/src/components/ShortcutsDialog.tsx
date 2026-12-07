@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styles from "./CommandPalette.module.css";
 
 const SHORTCUTS: { keys: string[]; label: string }[] = [
@@ -11,6 +12,7 @@ const SHORTCUTS: { keys: string[]; label: string }[] = [
 ];
 
 export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const { t } = useTranslation();
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -24,10 +26,10 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
 
   return (
     <div className={styles.overlay} onClick={() => onOpenChange(false)}>
-      <div className={styles.dialog} style={{ maxHeight: "none" }} role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" onClick={(e) => e.stopPropagation()}>
+      <div className={styles.dialog} style={{ maxHeight: "none" }} role="dialog" aria-modal="true" aria-label={t("shortcutsDialog.keyboardShortcuts")} onClick={(e) => e.stopPropagation()}>
         <div className={styles.dialogHeader}>
           <h2>Keyboard shortcuts</h2>
-          <kbd className={styles.escHint}>Esc</kbd>
+          <kbd className={styles.escHint}>{t("shortcutsDialog.esc")}</kbd>
         </div>
         <div className={styles.shortcutsGrid}>
           {SHORTCUTS.map((s) => (

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -19,6 +20,7 @@ type FormValues = z.infer<typeof schema>;
  * to branch on either.
  */
 export function ForgotPasswordPage() {
+  const { t } = useTranslation();
   const [done, setDone] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const {
@@ -44,8 +46,8 @@ export function ForgotPasswordPage() {
           <Logo />
           rechvix
         </div>
-        <h1 className={styles.title}>Reset your password</h1>
-        <p className={styles.subtitle}>Enter your work email and we'll send you a reset link.</p>
+        <h1 className={styles.title}>{t("forgotPassword.resetYourPassword")}</h1>
+        <p className={styles.subtitle}>{t("forgotPassword.enterYourWorkEmailAnd")}</p>
 
         {serverError ? (
           <div className={styles.formError} role="alert">
@@ -55,13 +57,13 @@ export function ForgotPasswordPage() {
 
         {done ? (
           <p className={styles.subtitle} role="status" style={{ marginBottom: 0 }}>
-            If an account exists for that email, a reset link is on its way.
+            {t("forgotPassword.ifAnAccountExistsFor")}
           </p>
         ) : (
           // eslint-disable-next-line @typescript-eslint/no-misused-promises
           <form onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className={styles.field}>
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">{t("forgotPassword.email")}</label>
               <input id="email" type="email" autoComplete="username" {...register("email")} />
               {errors.email ? <p className={styles.error}>{errors.email.message}</p> : null}
             </div>
@@ -72,13 +74,13 @@ export function ForgotPasswordPage() {
         )}
 
         <p className={styles.subtitle} style={{ marginTop: "var(--space-4)", marginBottom: 0 }}>
-          <Link to="/login">Back to sign in</Link>
+          <Link to="/login">{t("forgotPassword.backToSignIn")}</Link>
         </p>
       </div>
       <p className={styles.brandFooter}>
         Built by{" "}
         <a href="https://www.nodedr.com/" target="_blank" rel="noopener noreferrer">
-          NodeDR Infotech Private Limited
+          {t("forgotPassword.nodedrInfotechPrivateLimited")}
         </a>
       </p>
     </main>

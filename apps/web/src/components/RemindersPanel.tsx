@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
@@ -18,6 +19,7 @@ interface LogRow { document_id: string; document_number: string; sent_to: string
 
 /** Automatic overdue-invoice reminders by email. Each one carries a secure link, so opens are recorded on the invoice. */
 export function RemindersPanel() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const settings = useQuery({ queryKey: ["reminders"], queryFn: () => api.get<Settings>("/reminders/settings") });
   const log = useQuery({ queryKey: ["reminders", "log"], queryFn: () => api.getListField<LogRow>("/reminders/log", "reminders") });
@@ -36,31 +38,31 @@ export function RemindersPanel() {
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setForm({ ...form, [k]: v });
   return (
     <section className={layout.panel} aria-labelledby="reminders-heading">
-      <h2 id="reminders-heading">Overdue reminders</h2>
-      <p className={ui.muted}>Emails customers whose invoices are past due. Each email links to the invoice, and you can see on the invoice when the customer opened it.</p>
-      {!settings.data.email_configured ? <p role="status">Email is not set up on this server. An administrator sets SMTP_HOST (and SMTP_FROM) first.</p> : null}
-      {settings.data.email_configured && !settings.data.public_base_url_set ? <p role="status">An administrator must set PUBLIC_BASE_URL so the links in reminders point to this server.</p> : null}
+      <h2 id="reminders-heading">{t("reminders.overdueReminders")}</h2>
+      <p className={ui.muted}>{t("reminders.emailsCustomersWhoseInvoicesAre")}</p>
+      {!settings.data.email_configured ? <p role="status">{t("reminders.emailIsNotSetUp")}</p> : null}
+      {settings.data.email_configured && !settings.data.public_base_url_set ? <p role="status">{t("reminders.anAdministratorMustSetPublic")}</p> : null}
       <form onSubmit={(e) => { e.preventDefault(); save.mutate(form); }}>
         <div className={ui.formGrid}>
           <div className={ui.field}>
-            <label htmlFor="rem-days">Send after the due date by (days)</label>
+            <label htmlFor="rem-days">{t("reminders.sendAfterTheDueDate")}</label>
             <input id="rem-days" type="number" min={0} max={365} className={ui.input} value={form.days_after_due} onChange={(e) => set("days_after_due", Number(e.target.value))} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="rem-repeat">Repeat every (days)</label>
+            <label htmlFor="rem-repeat">{t("reminders.repeatEveryDays")}</label>
             <input id="rem-repeat" type="number" min={1} max={365} className={ui.input} value={form.repeat_every_days} onChange={(e) => set("repeat_every_days", Number(e.target.value))} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="rem-max">At most (reminders per invoice)</label>
+            <label htmlFor="rem-max">{t("reminders.atMostRemindersPerInvoice")}</label>
             <input id="rem-max" type="number" min={1} max={20} className={ui.input} value={form.max_reminders} onChange={(e) => set("max_reminders", Number(e.target.value))} />
           </div>
           <div className={ui.field}>
-            <label htmlFor="rem-subject">Subject</label>
+            <label htmlFor="rem-subject">{t("reminders.subject")}</label>
             <input id="rem-subject" className={ui.input} value={form.subject} maxLength={200} onChange={(e) => set("subject", e.target.value)} />
           </div>
         </div>
         <div className={ui.field}>
-          <label htmlFor="rem-message">Message</label>
+          <label htmlFor="rem-message">{t("reminders.message")}</label>
           <textarea id="rem-message" className={ui.input} rows={3} value={form.message} maxLength={2000} onChange={(e) => set("message", e.target.value)} />
           <p className={ui.muted}>You can use {"{{number}}"}, {"{{amount}}"}, {"{{due_date}}"} and {"{{customer}}"}.</p>
         </div>
@@ -69,15 +71,15 @@ export function RemindersPanel() {
         </label>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}>
           <button type="submit" className={ui.btnPrimary} disabled={save.isPending}>{save.isPending ? "Saving…" : "Save"}</button>
-          {save.isSuccess ? <span role="status">Saved.</span> : null}
+          {save.isSuccess ? <span role="status">{t("reminders.saved")}</span> : null}
         </div>
         {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : "Could not save."}</p> : null}
       </form>
       {log.data && log.data.length > 0 ? (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
-            <caption className="sr-only">Reminders sent</caption>
-            <thead><tr><th scope="col">Invoice</th><th scope="col">Sent to</th><th scope="col">#</th><th scope="col">Outstanding</th><th scope="col">When</th></tr></thead>
+            <caption className="sr-only">{t("reminders.remindersSent")}</caption>
+            <thead><tr><th scope="col">{t("reminders.invoice")}</th><th scope="col">{t("reminders.sentTo")}</th><th scope="col">#</th><th scope="col">{t("reminders.outstanding")}</th><th scope="col">{t("reminders.when")}</th></tr></thead>
             <tbody>{log.data.map((r, i) => <tr key={`${r.document_id}-${i}`}><td>{r.document_number}</td><td>{r.sent_to}</td><td>{r.reminder_number}</td><td>{r.outstanding}</td><td>{new Date(r.queued_at).toLocaleString()}</td></tr>)}</tbody>
           </table>
         </div>

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import ui from "../../components/ui.module.css";
 import layout from "../DashboardPage.module.css";
 import { ContactActions } from "./ContactActions";
@@ -40,13 +41,14 @@ const GROUPS: { title: string; ranks: number[] }[] = [
 ];
 
 export function MyDay({ opps, tasks, stages, onOpen }: { opps: Opp[]; tasks: Activity[]; stages: Stage[]; onOpen: (id: string) => void }) {
+  const { t } = useTranslation();
   const queue = useMemo(() => buildQueue(opps, tasks, stages), [opps, tasks, stages]);
   const next = queue.find((q) => q.opp.contact_phone) ?? queue[0];
   return (
     <section className={layout.panel} aria-labelledby="myday-heading">
       <div className={styles.dayHead}>
         <div>
-          <h2 id="myday-heading">My day</h2>
+          <h2 id="myday-heading">{t("myDay.myDay")}</h2>
           <p className={ui.muted} style={{ margin: 0 }}>
             {queue.length === 0 ? "You are all caught up." : `${queue.length} ${queue.length === 1 ? "lead needs" : "leads need"} you, most urgent first.`}
           </p>
@@ -64,7 +66,7 @@ export function MyDay({ opps, tasks, stages, onOpen }: { opps: Opp[]; tasks: Act
         ) : null}
       </div>
       {queue.length === 0 ? (
-        <p className={layout.emptyState}>Nothing is overdue or due today. Add a follow-up to a lead and it appears here on the day.</p>
+        <p className={layout.emptyState}>{t("myDay.nothingIsOverdueOrDue")}</p>
       ) : (
         GROUPS.map((g) => {
           const rows = queue.filter((q) => g.ranks.includes(q.rank));

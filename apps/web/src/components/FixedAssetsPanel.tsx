@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
@@ -22,6 +23,7 @@ const EMPTY = { name: "", code: "", category: "", purchase_date: today(), cost: 
 /** Register of long-lived assets (vehicles, machines, computers). Depreciation is booked one month at a time for every asset together, and
  *  running it twice never doubles anything. Disposal removes the asset and books the gain or loss. */
 export function FixedAssetsPanel() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const reg = useQuery({ queryKey: ["fixed-assets"], queryFn: () => api.get<Register>("/accounting/fixed-assets") });
   const [adding, setAdding] = useState(false);
@@ -58,8 +60,8 @@ export function FixedAssetsPanel() {
   const assets = reg.data?.assets ?? [];
   return (
     <div className={layout.panel} aria-labelledby="fixed-assets-h">
-      <h2 id="fixed-assets-h">Fixed assets</h2>
-      <p className={ui.muted}>Vehicles, machines and equipment you keep for years. Each month's depreciation is booked as one entry for all assets.</p>
+      <h2 id="fixed-assets-h">{t("fixedAssets.fixedAssets")}</h2>
+      <p className={ui.muted}>{t("fixedAssets.vehiclesMachinesAndEquipmentYou")}</p>
       {reg.isError ? <p role="alert">{msg(reg.error)}</p> : null}
       {note ? <p role={note.ok ? "status" : "alert"} style={{ color: note.ok ? "var(--color-positive)" : "var(--color-negative)" }}>{note.text}</p> : null}
 
@@ -80,30 +82,30 @@ export function FixedAssetsPanel() {
           <label className={ui.field}><span>Value at the end of its life</span><input className={ui.input} inputMode="decimal" value={f.residual_value} onChange={set("residual_value")} placeholder="0" /></label>
           <label className={ui.field}><span>Useful life (years)</span><input className={ui.input} inputMode="decimal" value={f.life_years} onChange={set("life_years")} required /></label>
           <label className={ui.field}><span>Method</span>
-            <select className={ui.select} value={f.method} onChange={set("method")}><option value="STRAIGHT_LINE">Straight line (same every month)</option><option value="DECLINING_BALANCE">Declining balance (percent of book value)</option></select>
+            <select className={ui.select} value={f.method} onChange={set("method")}><option value="STRAIGHT_LINE">{t("fixedAssets.straightLineSameEveryMonth")}</option><option value="DECLINING_BALANCE">{t("fixedAssets.decliningBalancePercentOfBook")}</option></select>
           </label>
           {f.method === "DECLINING_BALANCE" ? <label className={ui.field}><span>Yearly rate (%)</span><input className={ui.input} inputMode="decimal" value={f.rate_percent} onChange={set("rate_percent")} required /></label> : null}
           <label className={ui.field}><span>Book the purchase now?</span>
             <select className={ui.select} value={f.book_acquisition_from} onChange={set("book_acquisition_from")}>
-              <option value="">No, the cost is already in my books</option><option value="1010">Yes, paid from bank</option><option value="1000">Yes, paid in cash</option>
-              <option value="2000">Yes, still owed to the supplier</option><option value="3100">Yes, owned before I started (opening balance)</option>
+              <option value="">{t("fixedAssets.noTheCostIsAlready")}</option><option value="1010">{t("fixedAssets.yesPaidFromBank")}</option><option value="1000">{t("fixedAssets.yesPaidInCash")}</option>
+              <option value="2000">{t("fixedAssets.yesStillOwedToThe")}</option><option value="3100">{t("fixedAssets.yesOwnedBeforeIStarted")}</option>
             </select>
           </label>
           <div className={ui.formActions}><button type="submit" className={ui.btnPrimary} disabled={create.isPending}>{create.isPending ? "Saving…" : "Save asset"}</button></div>
         </form>
       ) : null}
 
-      {reg.isLoading ? <p className={ui.muted}>Loading…</p> : assets.length === 0 && !adding ? <p>No assets yet. Add the first one above.</p> : assets.length > 0 ? (
+      {reg.isLoading ? <p className={ui.muted}>{t("fixedAssets.loading")}</p> : assets.length === 0 && !adding ? <p>No assets yet. Add the first one above.</p> : assets.length > 0 ? (
         <>
-          <p style={{ margin: "var(--space-3) 0" }}>Cost <strong>{show(reg.data!.total_cost)}</strong> · depreciated so far <strong>{show(reg.data!.total_accumulated_depreciation)}</strong> · book value <strong>{show(reg.data!.total_book_value)}</strong> <span className={ui.muted}>(assets in use)</span></p>
+          <p style={{ margin: "var(--space-3) 0" }}>{t("fixedAssets.cost")} <strong>{show(reg.data!.total_cost)}</strong> · depreciated so far <strong>{show(reg.data!.total_accumulated_depreciation)}</strong> · book value <strong>{show(reg.data!.total_book_value)}</strong> <span className={ui.muted}>{t("fixedAssets.assetsInUse")}</span></p>
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={ui.table}>
-              <thead><tr><th scope="col">Asset</th><th scope="col">Bought</th><th scope="col" style={{ textAlign: "right" }}>Cost</th><th scope="col" style={{ textAlign: "right" }}>Depreciated</th><th scope="col" style={{ textAlign: "right" }}>Book value</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+              <thead><tr><th scope="col">{t("fixedAssets.asset")}</th><th scope="col">{t("fixedAssets.bought")}</th><th scope="col" style={{ textAlign: "right" }}>{t("fixedAssets.cost")}</th><th scope="col" style={{ textAlign: "right" }}>{t("fixedAssets.depreciated")}</th><th scope="col" style={{ textAlign: "right" }}>{t("fixedAssets.bookValue")}</th><th scope="col">{t("fixedAssets.status")}</th><th scope="col">{t("fixedAssets.action")}</th></tr></thead>
               <tbody>
                 {assets.map((a) => (
                   <tr key={a.id}>
                     <td>{a.name}{a.code ? <span className={ui.muted}> · {a.code}</span> : null}<div className={ui.muted}>{a.method === "STRAIGHT_LINE" ? "Straight line" : `${a.rate_percent}% declining`} · {a.life_months % 12 === 0 ? `${a.life_months / 12} yr` : `${a.life_months} mo`}</div>
-                      {open === a.id ? (sched.isLoading ? <div className={ui.muted}>Loading…</div> : <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>{(sched.data ?? []).map((e) => <li key={e.period_end}>{e.period_end.slice(0, 7)}: {show(e.amount)}</li>)}{(sched.data ?? []).length === 0 ? <li>No depreciation booked yet.</li> : null}</ul>) : null}
+                      {open === a.id ? (sched.isLoading ? <div className={ui.muted}>{t("fixedAssets.loading")}</div> : <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>{(sched.data ?? []).map((e) => <li key={e.period_end}>{e.period_end.slice(0, 7)}: {show(e.amount)}</li>)}{(sched.data ?? []).length === 0 ? <li>No depreciation booked yet.</li> : null}</ul>) : null}
                     </td>
                     <td><time dateTime={a.purchase_date}>{a.purchase_date}</time></td>
                     <td style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{show(a.cost)}</td>
@@ -115,13 +117,13 @@ export function FixedAssetsPanel() {
                         <button type="button" className={ui.btnGhost} aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? null : a.id)}>{open === a.id ? "Hide months" : "Months"}</button>
                         {a.status === "ACTIVE" ? (disposing === a.id ? (
                           <form onSubmit={(e) => { e.preventDefault(); setNote(null); dispose.mutate(a.id); }} style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                            <input className={ui.input} type="date" aria-label="Disposal date" value={d.date} onChange={(e) => setD({ ...d, date: e.target.value })} required />
-                            <input className={ui.input} inputMode="decimal" aria-label="Sale proceeds" placeholder="Sold for (0 if scrapped)" value={d.proceeds} onChange={(e) => setD({ ...d, proceeds: e.target.value })} />
-                            {Number(d.proceeds) > 0 ? <select className={ui.select} aria-label="Money received into" value={d.proceeds_account} onChange={(e) => setD({ ...d, proceeds_account: e.target.value })}><option value="1010">Bank</option><option value="1000">Cash</option></select> : null}
-                            <button type="submit" className={ui.btnDanger} disabled={dispose.isPending}>Dispose</button>
-                            <button type="button" className={ui.btnGhost} onClick={() => setDisposing(null)}>Cancel</button>
+                            <input className={ui.input} type="date" aria-label={t("fixedAssets.disposalDate")} value={d.date} onChange={(e) => setD({ ...d, date: e.target.value })} required />
+                            <input className={ui.input} inputMode="decimal" aria-label={t("fixedAssets.saleProceeds")} placeholder={t("fixedAssets.soldFor0IfScrapped")} value={d.proceeds} onChange={(e) => setD({ ...d, proceeds: e.target.value })} />
+                            {Number(d.proceeds) > 0 ? <select className={ui.select} aria-label={t("fixedAssets.moneyReceivedInto")} value={d.proceeds_account} onChange={(e) => setD({ ...d, proceeds_account: e.target.value })}><option value="1010">{t("fixedAssets.bank")}</option><option value="1000">{t("fixedAssets.cash")}</option></select> : null}
+                            <button type="submit" className={ui.btnDanger} disabled={dispose.isPending}>{t("fixedAssets.dispose")}</button>
+                            <button type="button" className={ui.btnGhost} onClick={() => setDisposing(null)}>{t("fixedAssets.cancel")}</button>
                           </form>
-                        ) : <button type="button" className={ui.btnGhost} onClick={() => { setDisposing(a.id); setNote(null); }}>Sell or scrap…</button>) : null}
+                        ) : <button type="button" className={ui.btnGhost} onClick={() => { setDisposing(a.id); setNote(null); }}>{t("fixedAssets.sellOrScrap")}</button>) : null}
                       </div>
                     </td>
                   </tr>

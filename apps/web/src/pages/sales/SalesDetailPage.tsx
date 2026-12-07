@@ -100,7 +100,7 @@ export function SalesDetailPage({ id }: { id: string }) {
     return (
       <div className={layout.page}>
         <p className={layout.errorState} role="alert">
-          Couldn't load this sale.
+          {t("salesDetail.couldnTLoadThisSale")}
         </p>
       </div>
     );
@@ -139,7 +139,7 @@ export function SalesDetailPage({ id }: { id: string }) {
         </div>
         {document.Status === "DRAFT" ? (
           <Link to="/sales/new" search={{ resume: document.ID }} className={ui.btnPrimary}>
-            Continue billing
+            {t("salesDetail.continueBilling")}
           </Link>
         ) : (
           <div className={styles.headerActions}>
@@ -155,7 +155,7 @@ export function SalesDetailPage({ id }: { id: string }) {
                   doc.getElementById("record-payment-RECEIVE")?.click();
                 }}
               >
-                Record payment
+                {t("salesDetail.recordPayment")}
               </button>
             ) : null}
             <PrintTemplateMenu documentId={document.ID} />
@@ -174,12 +174,12 @@ export function SalesDetailPage({ id }: { id: string }) {
               : null}
             {document.Status === "FINALIZED" && PAYABLE_TYPES.has(document.DocumentType) ? (
               <button type="button" className={ui.btnSecondary} onClick={() => setReturnModalOpen(true)}>
-                Return / credit note
+                {t("salesDetail.returnCreditNote")}
               </button>
             ) : null}
             {document.Status === "FINALIZED" ? (
               <button type="button" className={ui.btnSecondary} onClick={() => setCancelModalOpen(true)}>
-                Cancel invoice
+                {t("salesDetail.cancelInvoice")}
               </button>
             ) : null}
             {(() => {
@@ -213,7 +213,7 @@ export function SalesDetailPage({ id }: { id: string }) {
               type="button"
               className={ui.btnSecondary}
               disabled={sharePdf.isPending}
-              title="Share the actual PDF file via WhatsApp, Mail, or any app on this device"
+              title={t("salesDetail.shareTheActualPdfFile")}
               onClick={() => sharePdf.mutate({ documentId: document.ID, documentNumber: document.DocumentNumber })}
             >
               {sharePdf.isPending ? "Preparing…" : "Share PDF"}
@@ -228,7 +228,7 @@ export function SalesDetailPage({ id }: { id: string }) {
       ) : null}
       {sharePdf.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)" }}>
-          Could not share the PDF.
+          {t("salesDetail.couldNotShareThePdf")}
         </p>
       ) : null}
       {convert.isError ? (
@@ -248,18 +248,18 @@ export function SalesDetailPage({ id }: { id: string }) {
               </span>
             </div>
             {lines.length === 0 ? (
-              <p className={layout.emptyState}>No items on this document.</p>
+              <p className={layout.emptyState}>{t("salesDetail.noItemsOnThisDocument")}</p>
             ) : (
               <div className={ui.tableScroll} tabIndex={0}>
                 <table className={ui.table}>
                   <thead>
                     <tr>
                       <th scope="col">#</th>
-                      <th scope="col">Item</th>
+                      <th scope="col">{t("salesDetail.item")}</th>
                       <th scope="col">{isIndia ? "HSN/SAC" : t("tax.category")}</th>
-                      <th scope="col">Qty</th>
-                      <th scope="col">Rate</th>
-                      <th scope="col">Total</th>
+                      <th scope="col">{t("salesDetail.qty")}</th>
+                      <th scope="col">{t("salesDetail.rate")}</th>
+                      <th scope="col">{t("salesDetail.total")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -277,7 +277,7 @@ export function SalesDetailPage({ id }: { id: string }) {
                 </table>
               </div>
             )}
-            <p className={layout.subtitle}>Totals and tax are worked out when the sale is finalized.</p>
+            <p className={layout.subtitle}>{t("salesDetail.totalsAndTaxAreWorked")}</p>
           </div>
         ) : (
           <InvoicePaper documentId={document.ID} company={org.legalEntities?.find((le) => le.ID === document.LegalEntityID)} stamp={document.Status === "CANCELLED" ? "Cancelled" : undefined} />

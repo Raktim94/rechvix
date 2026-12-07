@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
@@ -28,6 +29,7 @@ export function CancelPurchaseModal({
   documentNumber: string;
   currencyCode: string;
 }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
 
   const payments = useQuery({
@@ -50,10 +52,10 @@ export function CancelPurchaseModal({
 
   return (
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
-      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label="Cancel purchase" onClick={(e) => e.stopPropagation()}>
+      <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("cancelPurchaseModal.cancelPurchase")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
           <h2>Cancel {documentNumber || "this purchase"}?</h2>
-          <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => onOpenChange(false)}>
+          <button type="button" className={modal.closeButton} aria-label={t("cancelPurchaseModal.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>
         </div>
@@ -77,7 +79,7 @@ export function CancelPurchaseModal({
         </div>
         <div className={modal.footer}>
           <button type="button" className={ui.btnSecondary} onClick={() => onOpenChange(false)}>
-            Keep purchase
+            {t("cancelPurchaseModal.keepPurchase")}
           </button>
           <button type="button" className={ui.btnDanger} disabled={cancel.isPending} onClick={() => cancel.mutate()}>
             {cancel.isPending ? "Cancelling…" : "Cancel purchase"}

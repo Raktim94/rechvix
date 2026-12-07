@@ -1,0 +1,9 @@
+{
+ "priceRule.pricesFromPurchases": "Prices from purchases",
+ "priceRule.whenYouFinalizeAPurchase": "When you finalize a purchase, update the selling price on your default price list to the purchase cost plus a markup. Purchases in a different currency from the price list are skipped.",
+ "priceRule.markupOverCost": "Markup over cost (%)",
+ "priceRule.whenTheNewCostIs": "When the new cost is lower",
+ "priceRule.keepTheCurrentPriceOnly": "Keep the current price (only raise prices)",
+ "priceRule.lowerThePriceToo": "Lower the price too",
+ "priceRule.saved": "Saved."
+}

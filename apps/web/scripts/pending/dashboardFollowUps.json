@@ -1,0 +1,16 @@
+{
+ "dashboardFollowUps.collectPayments": "Collect payments",
+ "dashboardFollowUps.couldnTLoadWhoOwes": "Couldn't load who owes you.",
+ "dashboardFollowUps.nobodyOwesYouAnythingRight": "Nobody owes you anything right now.",
+ "dashboardFollowUps.allCustomersAndBalances": "All customers and balances →",
+ "dashboardFollowUps.runningLow": "Running low",
+ "dashboardFollowUps.couldnTLoadStockLevels": "Couldn't load stock levels.",
+ "dashboardFollowUps.nothingIsRunningLow": "Nothing is running low.",
+ "dashboardFollowUps.createAPurchase": "Create a purchase →",
+ "dashboardFollowUps.allStock": "All stock →",
+ "dashboardFollowUps.howCustomersPaid": "How customers paid",
+ "dashboardFollowUps.couldnTLoadPaymentMethods": "Couldn't load payment methods.",
+ "dashboardFollowUps.moneyInAndOut": "Money in and out",
+ "dashboardFollowUps.couldnTLoadCashFlow": "Couldn't load cash flow.",
+ "dashboardFollowUps.noPaymentsReceivedOrMade": "No payments received or made in the last 6 months."
+}

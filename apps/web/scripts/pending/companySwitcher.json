@@ -1,0 +1,16 @@
+{
+ "companySwitcher.newCompany": "New company",
+ "companySwitcher.close": "Close",
+ "companySwitcher.legalName": "Legal name*",
+ "companySwitcher.country": "Country*",
+ "companySwitcher.businessState": "Business state*",
+ "companySwitcher.selectAState": "Select a state…",
+ "companySwitcher.determinesIntraVsInterState": "Determines intra- vs. inter-state tax on this company's invoices — required even if not GST-registered.",
+ "companySwitcher.gstinOptional": "GSTIN (optional)",
+ "companySwitcher.leaveBlankIfNotGst": "Leave blank if not GST-registered",
+ "companySwitcher.firstBranchName": "First branch name",
+ "companySwitcher.firstWarehouseName": "First warehouse name",
+ "companySwitcher.youCanRenameTheseOr": "You can rename these, or add more branches/warehouses, later in Settings.",
+ "companySwitcher.cancel": "Cancel",
+ "companySwitcher.switchCompany": "Switch company"
+}

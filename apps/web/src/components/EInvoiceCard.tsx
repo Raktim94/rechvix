@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import ui from "./ui.module.css";
 import { api, ApiError } from "../lib/api-client";
 import styles from "./EwayBillCard.module.css";
@@ -28,6 +29,7 @@ interface StatusResponse {
  * (e.g. adding the legal entity's missing GSTIN in Settings). The Retry
  * button below is the only mutation this card has. */
 export function EInvoiceCard({ documentId }: { documentId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const status = useQuery({
     queryKey: ["einvoice-status", documentId],
@@ -61,7 +63,7 @@ export function EInvoiceCard({ documentId }: { documentId: string }) {
         <div className={styles.header}>
           <h2>e-Invoice</h2>
         </div>
-        <p className={styles.explainer}>Checking e-Invoice status…</p>
+        <p className={styles.explainer}>{t("eInvoiceCard.checkingEInvoiceStatus")}</p>
       </div>
     );
   }
@@ -73,7 +75,7 @@ export function EInvoiceCard({ documentId }: { documentId: string }) {
           <h2>e-Invoice</h2>
         </div>
         <p className={styles.errorText} role="alert">
-          Couldn't check the e-Invoice status for this sale.
+          {t("eInvoiceCard.couldnTCheckTheE")}
         </p>
       </div>
     );
@@ -87,10 +89,10 @@ export function EInvoiceCard({ documentId }: { documentId: string }) {
         <div className={styles.header}>
           <h2>e-Invoice</h2>
           <span className={ui.badge} data-tone="neutral">
-            Not generated
+            {t("eInvoiceCard.notGenerated")}
           </span>
         </div>
-        <p className={styles.explainer}>No e-Invoice has been generated for this document yet.</p>
+        <p className={styles.explainer}>{t("eInvoiceCard.noEInvoiceHasBeen")}</p>
       </div>
     );
   }
@@ -101,7 +103,7 @@ export function EInvoiceCard({ documentId }: { documentId: string }) {
         <div className={styles.header}>
           <h2>e-Invoice</h2>
           <span className={ui.badge} data-tone="positive">
-            Generated
+            {t("eInvoiceCard.generated")}
           </span>
         </div>
         <p className={styles.explainer}>
@@ -123,10 +125,10 @@ export function EInvoiceCard({ documentId }: { documentId: string }) {
         <div className={styles.header}>
           <h2>e-Invoice</h2>
           <span className={ui.badge} data-tone="warning">
-            Generating…
+            {t("eInvoiceCard.generating")}
           </span>
         </div>
-        <p className={styles.explainer}>We're submitting this invoice to the government e-Invoice system automatically. This usually takes a few seconds.</p>
+        <p className={styles.explainer}>{t("eInvoiceCard.weReSubmittingThisInvoice")}</p>
       </div>
     );
   }

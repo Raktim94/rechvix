@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import modal from "../../components/Modal.module.css";
@@ -27,6 +28,7 @@ export function CreateReturnModal({
   document: SalesDocument;
   lines: SalesDocumentLine[];
 }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [returnType, setReturnType] = useState<ReturnType>("SALES_RETURN");
   const [quantities, setQuantities] = useState<Record<string, string>>({});
@@ -57,10 +59,10 @@ export function CreateReturnModal({
 
   return (
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
-      <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label="Create return or credit note" onClick={(e) => e.stopPropagation()}>
+      <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label={t("createReturnModal.createReturnOrCreditNote")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
           <h2>Return or credit note</h2>
-          <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => onOpenChange(false)}>
+          <button type="button" className={modal.closeButton} aria-label={t("createReturnModal.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>
         </div>
@@ -70,14 +72,14 @@ export function CreateReturnModal({
               <input type="radio" name="return-type" checked={returnType === "SALES_RETURN"} onChange={() => setReturnType("SALES_RETURN")} style={{ marginTop: 4 }} />
               <span>
                 <strong>Sales return</strong>
-                <div className={ui.muted}>The item is physically coming back — stock goes back up.</div>
+                <div className={ui.muted}>{t("createReturnModal.theItemIsPhysicallyComing")}</div>
               </span>
             </label>
             <label style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
               <input type="radio" name="return-type" checked={returnType === "CREDIT_NOTE"} onChange={() => setReturnType("CREDIT_NOTE")} style={{ marginTop: 4 }} />
               <span>
                 <strong>Credit note</strong>
-                <div className={ui.muted}>A financial adjustment only (e.g. price correction, damaged write-off) — no stock change.</div>
+                <div className={ui.muted}>{t("createReturnModal.aFinancialAdjustmentOnlyE")}</div>
               </span>
             </label>
           </div>
@@ -86,10 +88,10 @@ export function CreateReturnModal({
             <table className={ui.table}>
               <thead>
                 <tr>
-                  <th scope="col">Item</th>
-                  <th scope="col">Sold qty</th>
-                  <th scope="col">Rate</th>
-                  <th scope="col">Return qty</th>
+                  <th scope="col">{t("createReturnModal.item")}</th>
+                  <th scope="col">{t("createReturnModal.soldQty")}</th>
+                  <th scope="col">{t("createReturnModal.rate")}</th>
+                  <th scope="col">{t("createReturnModal.returnQty")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -122,7 +124,7 @@ export function CreateReturnModal({
         </div>
         <div className={modal.footer}>
           <button type="button" className={ui.btnSecondary} onClick={() => onOpenChange(false)}>
-            Cancel
+            {t("createReturnModal.cancel")}
           </button>
           <button type="button" className={ui.btnPrimary} disabled={!anyQuantitySet || create.isPending} onClick={() => create.mutate()}>
             {create.isPending ? "Creating…" : returnType === "SALES_RETURN" ? "Create sales return" : "Create credit note"}

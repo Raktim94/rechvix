@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useState } from "react";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
@@ -56,6 +57,7 @@ function CreateProductInline({
   onCreated: (product: ProductOption) => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation();
   const [name, setName] = useState(initialName);
   const [hsn, setHsn] = useState("");
   const [unitId, setUnitId] = useState("");
@@ -91,8 +93,8 @@ function CreateProductInline({
 
   return (
     <div className={styles.createInline}>
-      <input className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder="Product name" />
-      <input className={ui.input} value={hsn} onChange={(e) => setHsn(e.target.value)} placeholder="HSN/SAC (optional)" />
+      <input className={ui.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("purchaseScanReviewModal.productName")} />
+      <input className={ui.input} value={hsn} onChange={(e) => setHsn(e.target.value)} placeholder={t("purchaseScanReviewModal.hsnSacOptional")} />
       <select className={ui.select} value={unitId} onChange={(e) => setUnitId(e.target.value)}>
         {(units.data ?? []).map((u) => (
           <option key={u.ID} value={u.ID}>
@@ -105,7 +107,7 @@ function CreateProductInline({
           {create.isPending ? "Creating…" : "Create"}
         </button>
         <button type="button" className={ui.btnGhost} onClick={onCancel}>
-          Cancel
+          {t("purchaseScanReviewModal.cancel")}
         </button>
       </div>
       {create.isError ? (
@@ -118,6 +120,7 @@ function CreateProductInline({
 }
 
 function ProductMatchCell({ line, onMatch }: { line: ReviewLine; onMatch: (product: ProductOption | null) => void }) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState(line.matched ? line.matched.Name : line.description);
   const [results, setResults] = useState<ProductOption[]>([]);
   const [open, setOpen] = useState(false);
@@ -166,7 +169,7 @@ function ProductMatchCell({ line, onMatch }: { line: ReviewLine; onMatch: (produ
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
-        placeholder="Match to a catalogue product…"
+        placeholder={t("purchaseScanReviewModal.matchToACatalogueProduct")}
       />
       {open && (results.length > 0 || query.trim().length >= 2) ? (
         <ul className={styles.productDropdown} role="menu">
@@ -227,6 +230,7 @@ export function PurchaseScanReviewModal({
   committing?: boolean;
   onCommitted: (result: { supplierId: string; lines: ResolvedScanLine[] }) => void;
 }) {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const isIndia = (org.legalEntity?.CountryCode || "IN") === "IN";
   const [name, setName] = useState("");
@@ -361,16 +365,16 @@ export function PurchaseScanReviewModal({
 
   return (
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
-      <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label="Review scanned bill" onClick={(e) => e.stopPropagation()}>
+      <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label={t("purchaseScanReviewModal.reviewScannedBill")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
           <h2>Review scanned bill</h2>
-          <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => onOpenChange(false)}>
+          <button type="button" className={modal.closeButton} aria-label={t("purchaseScanReviewModal.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>
         </div>
         <div className={modal.body}>
           <div className={styles.section}>
-            <p className={styles.sectionTitle}>Distributor</p>
+            <p className={styles.sectionTitle}>{t("purchaseScanReviewModal.distributor")}</p>
             {candidates.length > 0 ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {candidates.map((p) => (
@@ -403,7 +407,7 @@ export function PurchaseScanReviewModal({
                   }}
                 >
                   <div className={styles.matchCardBody}>
-                    <div className={styles.matchCardTitle}>Create a new distributor</div>
+                    <div className={styles.matchCardTitle}>{t("purchaseScanReviewModal.createANewDistributor")}</div>
                     <div className={styles.matchCardMeta}>None of the above — add "{name || "this distributor"}" as a new supplier.</div>
                   </div>
                 </button>
@@ -412,7 +416,7 @@ export function PurchaseScanReviewModal({
 
             <div className={ui.formGrid}>
               <div className={ui.field}>
-                <label htmlFor="scan-name">Name</label>
+                <label htmlFor="scan-name">{t("purchaseScanReviewModal.name")}</label>
                 <input
                   id="scan-name"
                   className={ui.input}
@@ -426,7 +430,7 @@ export function PurchaseScanReviewModal({
                 />
               </div>
               <div className={ui.field}>
-                <label htmlFor="scan-phone">Phone</label>
+                <label htmlFor="scan-phone">{t("purchaseScanReviewModal.phone")}</label>
                 <input id="scan-phone" className={ui.input} value={phone} onChange={(e) => setPhone(e.target.value)} disabled={supplierMode === "existing"} />
               </div>
               <div className={ui.field}>
@@ -438,7 +442,7 @@ export function PurchaseScanReviewModal({
               <p className={ui.muted}>
                 Using existing supplier <strong>{selectedSupplier.LegalName}</strong>.{" "}
                 <button type="button" className={modal.disclosure} onClick={() => setSupplierMode("new")}>
-                  Use a new one instead
+                  {t("purchaseScanReviewModal.useANewOneInstead")}
                 </button>
               </p>
             ) : null}
@@ -449,17 +453,17 @@ export function PurchaseScanReviewModal({
               Line items ({readyCount}/{includedLines.length} matched to a catalogue product)
             </p>
             {lines.length === 0 ? (
-              <p className={ui.muted}>No line items were detected in this scan — you can still create the purchase and add items manually.</p>
+              <p className={ui.muted}>{t("purchaseScanReviewModal.noLineItemsWereDetected")}</p>
             ) : (
               <div className={ui.tableScroll} tabIndex={0}>
                 <table className={ui.table}>
                   <thead>
                     <tr>
-                      <th scope="col">Description (as scanned)</th>
-                      <th scope="col">Match</th>
-                      <th scope="col">Qty</th>
-                      <th scope="col">Unit price</th>
-                      <th scope="col"><span className="srOnly">Actions</span></th>
+                      <th scope="col">{t("purchaseScanReviewModal.descriptionAsScanned")}</th>
+                      <th scope="col">{t("purchaseScanReviewModal.match")}</th>
+                      <th scope="col">{t("purchaseScanReviewModal.qty")}</th>
+                      <th scope="col">{t("purchaseScanReviewModal.unitPrice")}</th>
+                      <th scope="col"><span className="srOnly">{t("purchaseScanReviewModal.actions")}</span></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -481,7 +485,7 @@ export function PurchaseScanReviewModal({
                             className={`${ui.input} ${styles.priceInput}`}
                             value={l.unitPrice}
                             onChange={(e) => updateLine(l.key, { unitPrice: e.target.value })}
-                            title="Edit if this differs from what you actually negotiated with the distributor"
+                            title={t("purchaseScanReviewModal.editIfThisDiffersFrom")}
                           />
                         </td>
                         <td>
@@ -513,7 +517,7 @@ export function PurchaseScanReviewModal({
         </div>
         <div className={modal.footer}>
           <button type="button" className={ui.btnSecondary} onClick={() => onOpenChange(false)}>
-            Cancel
+            {t("purchaseScanReviewModal.cancel")}
           </button>
           <button
             type="button"

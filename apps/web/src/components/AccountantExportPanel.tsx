@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, apiUrl } from "../lib/api-client";
 import type { LegalEntity } from "../lib/useOrgContext";
@@ -30,6 +31,7 @@ function previousMonth(): {from: string; to: string} {
 /** No government credentials or submission action: downloads stay within the
  * authenticated company and all generated files carry the same review checks. */
 export function AccountantExportPanel({ company }: { company: LegalEntity }) {
+  const { t } = useTranslation();
  const initial = previousMonth();
  const [from,setFrom] = useState(initial.from);
  const [to,setTo] = useState(initial.to);
@@ -42,25 +44,25 @@ export function AccountantExportPanel({ company }: { company: LegalEntity }) {
  const updateFrom = (v:string)=>{setFrom(v);review.reset();};
  const updateTo = (v:string)=>{setTo(v);review.reset();};
  return <section className={layout.panel} aria-labelledby="accountant-export-heading">
-  <h2 id="accountant-export-heading">Files for your accountant</h2>
+  <h2 id="accountant-export-heading">{t("accountantExport.filesForYourAccountant")}</h2>
   <p className={ui.muted}>{company.LegalName}: sales, purchases, tax calculations, credit notes, reconciliation and {country==="ES" ? "Modelo 303 worksheets" : country==="GB" ? "VAT return worksheets" : country==="IN" ? "GST worksheets and eligible offline-tool CSVs" : "state-by-state sales-tax schedules"}. No return is submitted.</p>
   <form onSubmit={e=>{e.preventDefault();review.mutate();}}>
    <div className={ui.formGrid}>
-    <div className={ui.field}><label htmlFor="accountant-from">Period start</label><input id="accountant-from" type="date" className={ui.input} required min={`${MAPPING_YEAR}-01-01`} max={to||`${MAPPING_YEAR}-12-31`} value={from} disabled={review.isPending} onChange={e=>updateFrom(e.target.value)} /></div>
-    <div className={ui.field}><label htmlFor="accountant-to">Period end</label><input id="accountant-to" type="date" className={ui.input} required min={from||`${MAPPING_YEAR}-01-01`} max={`${MAPPING_YEAR}-12-31`} value={to} disabled={review.isPending} onChange={e=>updateTo(e.target.value)} /></div>
+    <div className={ui.field}><label htmlFor="accountant-from">{t("accountantExport.periodStart")}</label><input id="accountant-from" type="date" className={ui.input} required min={`${MAPPING_YEAR}-01-01`} max={to||`${MAPPING_YEAR}-12-31`} value={from} disabled={review.isPending} onChange={e=>updateFrom(e.target.value)} /></div>
+    <div className={ui.field}><label htmlFor="accountant-to">{t("accountantExport.periodEnd")}</label><input id="accountant-to" type="date" className={ui.input} required min={from||`${MAPPING_YEAR}-01-01`} max={`${MAPPING_YEAR}-12-31`} value={to} disabled={review.isPending} onChange={e=>updateTo(e.target.value)} /></div>
    </div>
    <p className={ui.muted} style={{ marginTop: 8 }}>Tax mappings are verified for {MAPPING_YEAR} only, so periods must fall inside {MAPPING_YEAR}. Other years become available once their mappings are verified.</p>
    <div className={ui.formActions} style={{ marginTop: 12, flexWrap: "wrap", justifyContent: "flex-start", gap: 8 }}>
     <button type="submit" className={ui.btnPrimary} disabled={!from||!to||from>to||review.isPending}>{review.isPending ? "Checking records…" : "Check accountant package"}</button>
-    {review.data ? <><a className={ui.btnPrimary} href={apiUrl(path+"&format=zip")}>Download CA package</a><a className={ui.btnSecondary} href={apiUrl(path+"&format=xlsx")}>Workbook only</a></> : null}
+    {review.data ? <><a className={ui.btnPrimary} href={apiUrl(path+"&format=zip")}>{t("accountantExport.downloadCaPackage")}</a><a className={ui.btnSecondary} href={apiUrl(path+"&format=xlsx")}>{t("accountantExport.workbookOnly")}</a></> : null}
    </div>
   </form>
   {review.isError ? <p role="alert">{review.error instanceof Error ? review.error.message : "Could not prepare the package. Try again."}</p> : null}
   {review.data ? <div>
    <p role="status">{review.data.document_count} finalized documents · {errors.length ? `${errors.length} issues need attention` : "Ready for accountant review"}. Files include the review checklist.</p>
-   {country==="IN"&&errors.length ? <p role="alert">GST import CSVs are withheld while errors remain. The workbook and source registers still include all records for your CA to resolve.</p> : null}
+   {country==="IN"&&errors.length ? <p role="alert">{t("accountantExport.gstImportCsvsAreWithheld")}</p> : null}
    <details><summary>Review checks ({review.data.checks.length})</summary><ul>{review.data.checks.map((c,i)=><li key={`${c.code}-${i}`}><strong>{c.severity}{c.document ? ` · ${c.document}` : ""}:</strong> {c.message}</li>)}</ul></details>
-   <details><summary>Calculated filing worksheet</summary><div className={ui.tableScroll} tabIndex={0}><table className={ui.table}><thead><tr><th scope="col">Field</th><th scope="col">Description</th><th scope="col">Recorded calculation</th></tr></thead><tbody>{review.data.boxes.map(b=><tr key={b.code}><td>{b.code}</td><td>{b.label}</td><td>{b.amount||"CA input required"}</td></tr>)}</tbody></table></div></details>
+   <details><summary>Calculated filing worksheet</summary><div className={ui.tableScroll} tabIndex={0}><table className={ui.table}><thead><tr><th scope="col">{t("accountantExport.field")}</th><th scope="col">{t("accountantExport.description")}</th><th scope="col">{t("accountantExport.recordedCalculation")}</th></tr></thead><tbody>{review.data.boxes.map(b=><tr key={b.code}><td>{b.code}</td><td>{b.label}</td><td>{b.amount||"CA input required"}</td></tr>)}</tbody></table></div></details>
   </div> : null}
  </section>;
 }

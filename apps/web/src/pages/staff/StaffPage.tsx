@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
@@ -22,6 +23,7 @@ interface AttendanceRecord {
 const SUMMARY_WINDOW_DAYS = 30;
 
 export function StaffPage() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -78,16 +80,16 @@ export function StaffPage() {
         >
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="staff-name">Name</label>
+              <label htmlFor="staff-name">{t("staff.name")}</label>
               <input id="staff-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} required />
             </div>
             <div className={ui.field}>
-              <label htmlFor="staff-phone">Phone</label>
+              <label htmlFor="staff-phone">{t("staff.phone")}</label>
               <input id="staff-phone" className={ui.input} value={phone} onChange={(e) => setPhone(e.target.value)} />
             </div>
             <div className={ui.field}>
-              <label htmlFor="staff-role">Role</label>
-              <input id="staff-role" className={ui.input} value={roleTitle} onChange={(e) => setRoleTitle(e.target.value)} placeholder="e.g. Helper, Delivery" />
+              <label htmlFor="staff-role">{t("staff.role")}</label>
+              <input id="staff-role" className={ui.input} value={roleTitle} onChange={(e) => setRoleTitle(e.target.value)} placeholder={t("staff.eGHelperDelivery")} />
             </div>
           </div>
           <div className={ui.formActions} style={{ marginTop: 16 }}>
@@ -108,18 +110,18 @@ export function StaffPage() {
         {staff.isPending ? (
           <div className={layout.skeleton} style={{ height: 160 }} aria-hidden="true" />
         ) : (staff.data ?? []).length === 0 ? (
-          <p className={layout.emptyState}>No staff members yet.</p>
+          <p className={layout.emptyState}>{t("staff.noStaffMembersYet")}</p>
         ) : (
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={ui.table}>
               <thead>
                 <tr>
-                  <th scope="col">Name</th>
-                  <th scope="col">Role</th>
-                  <th scope="col">Phone</th>
-                  <th scope="col">Present</th>
-                  <th scope="col">Absent</th>
-                  <th scope="col">Leave</th>
+                  <th scope="col">{t("staff.name")}</th>
+                  <th scope="col">{t("staff.role")}</th>
+                  <th scope="col">{t("staff.phone")}</th>
+                  <th scope="col">{t("staff.present")}</th>
+                  <th scope="col">{t("staff.absent")}</th>
+                  <th scope="col">{t("staff.leave")}</th>
                 </tr>
               </thead>
               <tbody>

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
 import { parseAiMarkdownBill } from "../../lib/aiMarkdownParser";
@@ -64,6 +65,7 @@ function useCopyToClipboard() {
  * lands on the exact same review/product-matching/commit-to-purchase
  * screen. */
 export function ImportAiMarkdownButton() {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const [promptOpen, setPromptOpen] = useState(false);
   const [parsedBill, setParsedBill] = useState<ParsedBill | null>(null);
@@ -97,15 +99,15 @@ export function ImportAiMarkdownButton() {
   return (
     <>
       <button type="button" className={ui.btnSecondary} onClick={() => setPromptOpen(true)}>
-        Import from AI
+        {t("importAiMarkdownButton.importFromAi")}
       </button>
 
       {promptOpen ? (
         <div className={modal.overlay} onClick={() => setPromptOpen(false)}>
-          <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label="Import from an AI chat tool" onClick={(e) => e.stopPropagation()}>
+          <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label={t("importAiMarkdownButton.importFromAnAiChat")} onClick={(e) => e.stopPropagation()}>
             <div className={modal.header}>
               <h2>Import from an AI chat tool</h2>
-              <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => setPromptOpen(false)}>
+              <button type="button" className={modal.closeButton} aria-label={t("importAiMarkdownButton.close")} onClick={() => setPromptOpen(false)}>
                 ×
               </button>
             </div>

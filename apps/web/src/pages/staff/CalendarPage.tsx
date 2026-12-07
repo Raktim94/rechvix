@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
@@ -46,6 +47,7 @@ const STATUS_OPTIONS: { status: AttendanceStatus; label: string; tone: "positive
  * grid (per the brief: attendance should be "logged in calendar", not a
  * separate screen from tasks) — click a day to see/edit both. */
 export function CalendarPage() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const today = new Date();
   const [viewYear, setViewYear] = useState(today.getFullYear());
@@ -131,7 +133,7 @@ export function CalendarPage() {
       <div className={layout.heading}>
         <div>
           <h1>Calendar</h1>
-          <p className={layout.subtitle}>Staff attendance and tasks, day by day.</p>
+          <p className={layout.subtitle}>{t("calendar.staffAttendanceAndTasksDay")}</p>
         </div>
         <button type="button" className={ui.btnPrimary} onClick={() => setComposerOpen(true)}>
           + New task
@@ -140,18 +142,18 @@ export function CalendarPage() {
 
       <div className={layout.panel}>
         <div className={styles.monthNav}>
-          <button type="button" className={ui.btnSecondary} onClick={() => changeMonth(-1)} aria-label="Previous month">
+          <button type="button" className={ui.btnSecondary} onClick={() => changeMonth(-1)} aria-label={t("calendar.previousMonth")}>
             ‹
           </button>
           <span className={styles.monthLabel}>
             {new Date(viewYear, viewMonth, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" })}
           </span>
-          <button type="button" className={ui.btnSecondary} onClick={() => changeMonth(1)} aria-label="Next month">
+          <button type="button" className={ui.btnSecondary} onClick={() => changeMonth(1)} aria-label={t("calendar.nextMonth")}>
             ›
           </button>
           <div className={ui.toolbarSpacer} />
           <button type="button" className={ui.btnSecondary} onClick={() => setSelectedIso(toLocalIsoDate(today))}>
-            Today
+            {t("calendar.today")}
           </button>
         </div>
 
@@ -179,7 +181,7 @@ export function CalendarPage() {
                   setSelectedIso(cell.iso);
                   setComposerOpen(true);
                 }}
-                title="Click to open this day · double-click to add a task"
+                title={t("calendar.clickToOpenThisDay")}
               >
                 <span className={styles.dayNumber}>{cell.date.getDate()}</span>
                 <span className={styles.dayBadges}>
@@ -205,10 +207,10 @@ export function CalendarPage() {
         <div className={styles.detailPanel}>
           <div>
             <p className={ui.muted} style={{ marginBottom: 8 }}>
-              Attendance
+              {t("calendar.attendance")}
             </p>
             {activeStaff.length === 0 ? (
-              <p className={layout.emptyState}>No staff members yet — add one on the Staff page.</p>
+              <p className={layout.emptyState}>{t("calendar.noStaffMembersYetAdd")}</p>
             ) : (
               activeStaff.map((member) => {
                 const current = statusByStaffId.get(member.ID);
@@ -238,9 +240,9 @@ export function CalendarPage() {
 
           <div>
             <p className={ui.muted} style={{ marginBottom: 8 }}>
-              Tasks
+              {t("calendar.tasks")}
             </p>
-            {selectedTasks.length === 0 ? <p className={layout.emptyState}>No tasks for this day yet.</p> : null}
+            {selectedTasks.length === 0 ? <p className={layout.emptyState}>{t("calendar.noTasksForThisDay")}</p> : null}
             {selectedTasks.map((task) => (
               <div key={task.ID} className={styles.taskRow} data-done={task.Status === "DONE"}>
                 <input
@@ -266,12 +268,12 @@ export function CalendarPage() {
               <input
                 className={ui.input}
                 style={{ flex: 1 }}
-                placeholder="New task for this day…"
+                placeholder={t("calendar.newTaskForThisDay")}
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
               />
-              <select className={ui.select} aria-label="Assign to" value={newTaskAssignee} onChange={(e) => setNewTaskAssignee(e.target.value)} style={{ maxWidth: 160 }}>
-                <option value="">Unassigned</option>
+              <select className={ui.select} aria-label={t("calendar.assignTo")} value={newTaskAssignee} onChange={(e) => setNewTaskAssignee(e.target.value)} style={{ maxWidth: 160 }}>
+                <option value="">{t("calendar.unassigned")}</option>
                 {activeStaff.map((m) => (
                   <option key={m.ID} value={m.ID}>
                     {m.Name}
@@ -279,7 +281,7 @@ export function CalendarPage() {
                 ))}
               </select>
               <button type="submit" className={ui.btnPrimary} disabled={!newTaskTitle.trim() || addTask.isPending}>
-                Add
+                {t("calendar.add")}
               </button>
             </form>
             {addTask.isError ? (
@@ -293,10 +295,10 @@ export function CalendarPage() {
 
       {composerOpen ? (
         <div className={modal.overlay} onClick={() => setComposerOpen(false)}>
-          <div className={modal.dialog} role="dialog" aria-modal="true" aria-label="New task" onClick={(e) => e.stopPropagation()}>
+          <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("calendar.newTask")} onClick={(e) => e.stopPropagation()}>
             <div className={modal.header}>
               <h2>New task</h2>
-              <button type="button" className={modal.closeButton} aria-label="Close" onClick={() => setComposerOpen(false)}>
+              <button type="button" className={modal.closeButton} aria-label={t("calendar.close")} onClick={() => setComposerOpen(false)}>
                 ×
               </button>
             </div>
@@ -311,25 +313,25 @@ export function CalendarPage() {
             >
               <div className={modal.body}>
                 <div className={ui.field}>
-                  <label htmlFor="composer-title">Task</label>
+                  <label htmlFor="composer-title">{t("calendar.task")}</label>
                   <input
                     id="composer-title"
                     className={ui.input}
                     autoFocus
                     value={newTaskTitle}
                     onChange={(e) => setNewTaskTitle(e.target.value)}
-                    placeholder="e.g. Pay electricity bill"
+                    placeholder={t("calendar.eGPayElectricityBill")}
                   />
                 </div>
                 <div className={ui.formGrid}>
                   <div className={ui.field}>
-                    <label htmlFor="composer-date">Date</label>
+                    <label htmlFor="composer-date">{t("calendar.date")}</label>
                     <input id="composer-date" type="date" className={ui.input} value={selectedIso} onChange={(e) => setSelectedIso(e.target.value)} />
                   </div>
                   <div className={ui.field}>
-                    <label htmlFor="composer-assignee">Assign to</label>
+                    <label htmlFor="composer-assignee">{t("calendar.assignTo")}</label>
                     <select id="composer-assignee" className={ui.select} value={newTaskAssignee} onChange={(e) => setNewTaskAssignee(e.target.value)}>
-                      <option value="">Unassigned</option>
+                      <option value="">{t("calendar.unassigned")}</option>
                       {activeStaff.map((m) => (
                         <option key={m.ID} value={m.ID}>
                           {m.Name}
@@ -341,7 +343,7 @@ export function CalendarPage() {
               </div>
               <div className={modal.footer}>
                 <button type="button" className={ui.btnSecondary} onClick={() => setComposerOpen(false)}>
-                  Cancel
+                  {t("calendar.cancel")}
                 </button>
                 <button type="submit" className={ui.btnPrimary} disabled={!newTaskTitle.trim() || addTask.isPending}>
                   {addTask.isPending ? "Saving…" : "Add task"}

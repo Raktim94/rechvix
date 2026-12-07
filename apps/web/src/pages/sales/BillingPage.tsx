@@ -697,7 +697,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
                   checked={taxDetails.pricesIncludeTax}
                   onChange={(e) => setTaxDetails({ ...taxDetails, pricesIncludeTax: e.target.checked })}
                 />
-                Prices include GST
+                {t("billing.pricesIncludeGst")}
               </label>
               {!placeOfSupply ? (
                 <p className={ui.muted} style={{ marginTop: 4 }} role="status">

@@ -525,6 +525,7 @@ export function DashboardPage() {
 }
 
 function SalesTrendChart({ current, previous, dark, currency }: { current: DayPoint[]; previous: DayPoint[]; dark: boolean; currency: string }) {
+  const { t } = useTranslation();
   const { accent, muted, text: textColor, grid: gridColor } = chartPalette(dark);
 
   // echarts-for-react renders to a bare <canvas> with no text alternative
@@ -535,8 +536,8 @@ function SalesTrendChart({ current, previous, dark, currency }: { current: DayPo
       <caption>Daily sales total, most recent {current.length} day(s)</caption>
       <thead>
         <tr>
-          <th scope="col">Date</th>
-          <th scope="col">Total</th>
+          <th scope="col">{t("dashboard.date")}</th>
+          <th scope="col">{t("dashboard.total")}</th>
         </tr>
       </thead>
       <tbody>
@@ -611,6 +612,7 @@ function SalesTrendChart({ current, previous, dark, currency }: { current: DayPo
 // not polarity: outstanding-anything is a "watch this" state either way,
 // same read as the two StatCards above using the same "warning" tone.
 function ReceivablePayableChart({ receivable, payable, dark }: { receivable: Money; payable: Money; dark: boolean }) {
+  const { t } = useTranslation();
   const { accent: receivableColor, warning: payableColor, text: textColor, grid: gridColor } = chartPalette(dark);
 
   const receivableValue = moneyToApproxNumber(receivable);
@@ -621,8 +623,8 @@ function ReceivablePayableChart({ receivable, payable, dark }: { receivable: Mon
       <caption>Outstanding receivable vs. payable</caption>
       <thead>
         <tr>
-          <th scope="col">Type</th>
-          <th scope="col">Amount</th>
+          <th scope="col">{t("dashboard.type")}</th>
+          <th scope="col">{t("dashboard.amount")}</th>
         </tr>
       </thead>
       <tbody>

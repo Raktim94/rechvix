@@ -1,0 +1,21 @@
+{
+ "ewayBillCard.checkingWhetherThisSaleNeeds": "Checking whether this sale needs an e-Way Bill…",
+ "ewayBillCard.couldnTCheckTheE": "Couldn't check the e-Way Bill status for this sale.",
+ "ewayBillCard.complete": "Complete",
+ "ewayBillCard.needsInformation": "Needs information",
+ "ewayBillCard.aFewMoreDetailsAre": "A few more details are needed before this can be prepared.",
+ "ewayBillCard.vehicleNumber": "Vehicle number",
+ "ewayBillCard.eGMh12ab1234": "e.g. MH12AB1234",
+ "ewayBillCard.transporterName": "Transporter name",
+ "ewayBillCard.transportDistanceKm": "Transport distance (km)",
+ "ewayBillCard.eG42": "e.g. 42",
+ "ewayBillCard.shipToState": "Ship-to state",
+ "ewayBillCard.selectAState": "Select a state…",
+ "ewayBillCard.saveDetails": "Save details",
+ "ewayBillCard.openItHere": "Open it here",
+ "ewayBillCard.iAlreadyHaveANumber": "I already have a number",
+ "ewayBillCard.eWayBillNumber": "e-Way Bill number",
+ "ewayBillCard.validFrom": "Valid from",
+ "ewayBillCard.validUntil": "Valid until",
+ "ewayBillCard.saveEWayBillNumber": "Save e-Way Bill number"
+}

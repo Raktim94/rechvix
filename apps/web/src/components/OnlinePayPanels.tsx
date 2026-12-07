@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
@@ -8,6 +9,7 @@ interface Provider { provider: "STRIPE" | "PAYPAL"; enabled: boolean; live: bool
 interface PayLink { id: string; provider: string; url: string; amount: string; currency: string; status: string; paid_at?: string; note?: string; created_at: string }
 
 function ProviderForm({ p, webhookUrl }: { p: Provider; webhookUrl: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const [enabled, setEnabled] = useState(p.enabled);
   const [live, setLive] = useState(p.live);
@@ -24,24 +26,24 @@ function ProviderForm({ p, webhookUrl }: { p: Provider; webhookUrl: string }) {
     <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }} style={{ marginBottom: 16 }}>
       <h3>{stripe ? "Card payments (Stripe)" : "PayPal"}</h3>
       <div className={ui.formGrid}>
-        {!stripe ? <div className={ui.field}><label htmlFor={`${id}-client`}>Client ID</label><input id={`${id}-client`} className={ui.input} value={clientId} autoComplete="off" onChange={(e) => setClientId(e.target.value)} /></div> : null}
+        {!stripe ? <div className={ui.field}><label htmlFor={`${id}-client`}>{t("onlinePayPanels.clientId")}</label><input id={`${id}-client`} className={ui.input} value={clientId} autoComplete="off" onChange={(e) => setClientId(e.target.value)} /></div> : null}
         <div className={ui.field}>
           <label htmlFor={`${id}-secret`}>{stripe ? "Secret key" : "Client secret"}</label>
           <input id={`${id}-secret`} type="password" className={ui.input} value={secret} autoComplete="new-password" placeholder={p.has_secret ? "Saved. Type a new one to replace it." : ""} onChange={(e) => setSecret(e.target.value)} />
         </div>
         {stripe ? (
           <div className={ui.field}>
-            <label htmlFor="stripe-hook">Webhook signing secret</label>
+            <label htmlFor="stripe-hook">{t("onlinePayPanels.webhookSigningSecret")}</label>
             <input id="stripe-hook" type="password" className={ui.input} value={hook} autoComplete="new-password" placeholder={p.has_webhook_secret ? "Saved. Type a new one to replace it." : "whsec_…"} onChange={(e) => setHook(e.target.value)} />
           </div>
         ) : null}
       </div>
-      {stripe ? <p className={ui.muted}>In Stripe, add a webhook endpoint at <code>{webhookUrl}</code> for the event <code>checkout.session.completed</code>, then paste its signing secret above. Payments are recorded only when Stripe confirms them through this webhook.</p> : <p className={ui.muted}>PayPal payments are captured when the customer returns from PayPal.</p>}
-      <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "4px 0" }}><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> Allow payment links for this provider</label>
-      {!stripe ? <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "4px 0" }}><input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} /> Live account (leave off to test in PayPal's sandbox)</label> : null}
+      {stripe ? <p className={ui.muted}>{t("onlinePayPanels.inStripeAddAWebhook")} <code>{webhookUrl}</code> for the event <code>checkout.session.completed</code>, then paste its signing secret above. Payments are recorded only when Stripe confirms them through this webhook.</p> : <p className={ui.muted}>{t("onlinePayPanels.paypalPaymentsAreCapturedWhen")}</p>}
+      <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "4px 0" }}><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> {t("onlinePayPanels.allowPaymentLinksForThis")}</label>
+      {!stripe ? <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "4px 0" }}><input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} /> {t("onlinePayPanels.liveAccountLeaveOffTo")}</label> : null}
       <div className={ui.formActions} style={{ justifyContent: "flex-start" }}>
         <button type="submit" className={ui.btnPrimary} disabled={save.isPending}>{save.isPending ? "Saving…" : "Save"}</button>
-        {save.isSuccess ? <span role="status">Saved.</span> : null}
+        {save.isSuccess ? <span role="status">{t("onlinePayPanels.saved")}</span> : null}
       </div>
       {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : "Could not save."}</p> : null}
     </form>
@@ -50,13 +52,14 @@ function ProviderForm({ p, webhookUrl }: { p: Provider; webhookUrl: string }) {
 
 /** Settings: connect Stripe and PayPal so invoices can be paid online. Secrets are stored encrypted and never shown again. */
 export function OnlinePaymentsSettings({ organisationId }: { organisationId: string }) {
+  const { t } = useTranslation();
   const q = useQuery({ queryKey: ["payment-providers"], queryFn: () => api.getListField<Provider>("/payments/providers", "providers") });
   if (!q.data) return null;
   const webhookUrl = `${window.location.origin}/api/v1/payments/stripe/webhook/${organisationId}`;
   return (
     <section className={layout.panel} aria-labelledby="onlinepay-heading">
-      <h2 id="onlinepay-heading">Online payments</h2>
-      <p className={ui.muted}>Let customers pay invoices by card or PayPal from a link. A confirmed payment is recorded on the invoice for you. Only invoices in your company currency can be paid online.</p>
+      <h2 id="onlinepay-heading">{t("onlinePayPanels.onlinePayments")}</h2>
+      <p className={ui.muted}>{t("onlinePayPanels.letCustomersPayInvoicesBy")}</p>
       {q.data.map((p) => <ProviderForm key={p.provider + String(p.enabled) + String(p.has_secret)} p={p} webhookUrl={webhookUrl} />)}
     </section>
   );

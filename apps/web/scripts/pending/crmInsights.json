@@ -1,0 +1,20 @@
+{
+ "crmInsights.reportsAppearHereOnceYou": "Reports appear here once you have leads.",
+ "crmInsights.keyFigures": "Key figures",
+ "crmInsights.openPipeline": "Open pipeline",
+ "crmInsights.weightedForecast": "Weighted forecast",
+ "crmInsights.openValueChanceOfWinning": "Open value × chance of winning by stage",
+ "crmInsights.winRate": "Win rate",
+ "crmInsights.newIn14Days": "New in 14 days",
+ "crmInsights.funnel": "Funnel",
+ "crmInsights.newLeadsLast14Days": "New leads, last 14 days",
+ "crmInsights.whereLeadsComeFrom": "Where leads come from",
+ "crmInsights.source": "Source",
+ "crmInsights.leads": "Leads",
+ "crmInsights.won": "Won",
+ "crmInsights.conversion": "Conversion",
+ "crmInsights.byOwner": "By owner",
+ "crmInsights.owner": "Owner",
+ "crmInsights.open": "Open",
+ "crmInsights.openValue": "Open value"
+}
