@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PaymentPanel } from "../../components/PaymentPanel";
 import { QuickAddPartyModal } from "../../components/QuickAddPartyModal";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
 import { parseBillText, type ParsedBill } from "../../lib/billParser";
+import { formatDate } from "../../lib/dates";
 import { formatMoney } from "../../lib/money";
 import { runOcr } from "../../lib/ocr";
 import type { Party } from "../../lib/partyTypes";
@@ -14,7 +16,6 @@ import layout from "../DashboardPage.module.css";
 import { CancelPurchaseModal } from "./CancelPurchaseModal";
 import { ImportAiMarkdownButton } from "./ImportAiMarkdownButton";
 import { PurchaseEntry } from "./PurchaseEntry";
-import { humanize } from "../../lib/humanize";
 import { PurchaseScanReviewModal, type ResolvedScanLine } from "./PurchaseScanReviewModal";
 
 type PurchaseStatus = "DRAFT" | "FINALIZED" | "CANCELLED";
@@ -50,6 +51,7 @@ interface ProductVariant {
 }
 
 export function PurchasesPage() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const org = useOrgContext();
   const [creating, setCreating] = useState(false);
@@ -115,7 +117,7 @@ export function PurchasesPage() {
 
   const startPurchase = useMutation({
     mutationFn: () => {
-      if (!supplier || !org.branch || !org.warehouse) throw new Error("Missing organisation context.");
+      if (!supplier || !org.branch || !org.warehouse) throw new Error(t("purchases.missingContext"));
       return api.post<PurchaseDocument>("/purchases/documents", {
         branch_id: org.branch.ID,
         warehouse_id: org.warehouse.ID,
@@ -140,7 +142,7 @@ export function PurchasesPage() {
       setParsedBill(parseBillText(text));
       setReviewOpen(true);
     } catch (err) {
-      setScanError(err instanceof Error ? err.message : "Could not read this image.");
+      setScanError(err instanceof Error ? err.message : t("purchases.scanReadFailed"));
     } finally {
       setScanning(false);
     }
@@ -153,14 +155,14 @@ export function PurchasesPage() {
   // one-field-at-a-time, since the modal already resolved every field.
   const commitScan = useMutation({
     mutationFn: async (result: { supplierId: string; lines: ResolvedScanLine[] }) => {
-      if (!org.branch || !org.warehouse) throw new Error("Missing organisation context.");
+      if (!org.branch || !org.warehouse) throw new Error(t("purchases.missingContext"));
       const doc = await api.post<PurchaseDocument>("/purchases/documents", {
         branch_id: org.branch.ID,
         warehouse_id: org.warehouse.ID,
         supplier_party_id: result.supplierId,
         document_type: "PURCHASE_INVOICE",
         currency_code: org.organisation?.DefaultCurrencyCode || "INR",
-        notes: "Created from a scanned distributor bill.",
+        notes: t("purchases.scanNote"),
       });
       for (const line of result.lines) {
         await api.post(`/purchases/documents/${doc.ID}/lines`, {
@@ -181,7 +183,7 @@ export function PurchasesPage() {
       setActiveDocId(doc.ID);
     },
     onError: (err) => {
-      setScanError(err instanceof ApiError ? err.message : "Could not create the purchase from this scan.");
+      setScanError(err instanceof ApiError ? err.message : t("purchases.scanCreateFailed"));
     },
   });
 
@@ -199,7 +201,7 @@ export function PurchasesPage() {
     mutationFn: async (product: Product) => {
       const variants = await api.getListField<ProductVariant>(`/catalogue/products/${product.ID}/variants`, "variants");
       const variant = variants[0];
-      if (!variant) throw new Error("This product has no variant yet.");
+      if (!variant) throw new Error(t("purchases.noVariant"));
       return api.post(`/purchases/documents/${activeDocId}/lines`, {
         product_variant_id: variant.ID,
         unit_id: product.BaseUOMID,
@@ -252,8 +254,8 @@ export function PurchasesPage() {
       <div className={layout.page}>
         <div className={layout.heading}>
           <div>
-            <h1>{activeDoc.data?.document.DocumentNumber || (activeDocId ? "Purchase" : "New purchase")}</h1>
-            <p className={layout.subtitle}>{activeDocId ? "Items received, payment made and what is still owed to this supplier." : "Record what you bought from a supplier."}</p>
+            <h1>{activeDoc.data?.document.DocumentNumber || (activeDocId ? t("purchases.purchaseTitle") : t("purchases.newPurchaseTitle"))}</h1>
+            <p className={layout.subtitle}>{activeDocId ? t("purchases.subtitleOpen") : t("purchases.subtitleNew")}</p>
           </div>
           <button
             type="button"
@@ -264,19 +266,19 @@ export function PurchasesPage() {
               setSupplier(null);
             }}
           >
-            Back to list
+            {t("purchases.backToList")}
           </button>
         </div>
 
         {!activeDocId ? (
           <div className={layout.panel}>
             <div className={ui.field} style={{ maxWidth: 360, position: "relative" }}>
-              <label htmlFor="supplier-search">Supplier</label>
+              <label htmlFor="supplier-search">{t("purchases.supplier")}</label>
               {supplier ? (
                 <div>
                   <strong>{supplier.LegalName}</strong>{" "}
                   <button type="button" className={ui.btnSecondary} onClick={() => setSupplier(null)}>
-                    Change
+                    {t("purchases.change")}
                   </button>
                 </div>
               ) : (
@@ -287,11 +289,11 @@ export function PurchasesPage() {
                       className={ui.input}
                       value={supplierQuery}
                       onChange={(e) => setSupplierQuery(e.target.value)}
-                      placeholder="Search supplier…"
+                      placeholder={t("purchases.searchSupplier")}
                       style={{ flex: 1 }}
                     />
                     <button type="button" className={ui.btnSecondary} onClick={() => setQuickAddSupplierOpen(true)}>
-                      + New
+                      {t("purchases.newShort")}
                     </button>
                   </div>
                   {supplierQuery.trim().length >= 2 ? (
@@ -305,7 +307,7 @@ export function PurchasesPage() {
                       ))}
                       <li>
                         <button type="button" className={ui.btnSecondary} style={{ margin: "0 4px 4px 0", color: "var(--color-accent)" }} onClick={() => setQuickAddSupplierOpen(true)}>
-                          + New supplier "{supplierQuery.trim()}"
+                          {t("purchases.newSupplierNamed", { name: supplierQuery.trim() })}
                         </button>
                       </li>
                     </ul>
@@ -326,12 +328,12 @@ export function PurchasesPage() {
             />
             <div className={ui.formActions} style={{ marginTop: 12 }}>
               <button type="button" className={ui.btnPrimary} disabled={!supplier || startPurchase.isPending} onClick={() => startPurchase.mutate()}>
-                Start purchase
+                {t("purchases.start")}
               </button>
             </div>
             {startPurchase.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)" }}>
-                {startPurchase.error instanceof ApiError ? startPurchase.error.message : "Could not start this purchase."}
+                {startPurchase.error instanceof ApiError ? startPurchase.error.message : t("purchases.startFailed")}
               </p>
             ) : null}
           </div>
@@ -341,7 +343,7 @@ export function PurchasesPage() {
               <div className={layout.panel}>
                 <div className={ui.formGrid}>
                   <div className={ui.field} style={{ gridColumn: "span 2" }}>
-                    <label htmlFor="purchase-product-search">Product</label>
+                    <label htmlFor="purchase-product-search">{t("purchases.product")}</label>
                     <input
                       id="purchase-product-search"
                       className={ui.input}
@@ -350,11 +352,11 @@ export function PurchasesPage() {
                     />
                   </div>
                   <div className={ui.field}>
-                    <label htmlFor="purchase-qty">Quantity</label>
+                    <label htmlFor="purchase-qty">{t("purchases.quantity")}</label>
                     <input id="purchase-qty" className={ui.input} value={qty} onChange={(e) => setQty(e.target.value)} />
                   </div>
                   <div className={ui.field}>
-                    <label htmlFor="purchase-price">Unit cost</label>
+                    <label htmlFor="purchase-price">{t("purchases.unitCost")}</label>
                     <input id="purchase-price" className={ui.input} value={price} onChange={(e) => setPrice(e.target.value)} />
                   </div>
                 </div>
@@ -363,7 +365,7 @@ export function PurchasesPage() {
                     {productResults.map((p) => (
                       <li key={p.ID}>
                         <button type="button" className={ui.btnPrimary} style={{ margin: "4px 4px 0 0" }} onClick={() => addLine.mutate(p)}>
-                          Add {p.Name}
+                          {t("purchases.addProduct", { name: p.Name })}
                         </button>
                       </li>
                     ))}
@@ -373,26 +375,26 @@ export function PurchasesPage() {
             ) : null}
 
             <div className={layout.panel}>
-              <h2>Items</h2>
+              <h2>{t("purchases.items")}</h2>
               {lines.length === 0 ? (
-                <p className={layout.emptyState}>No items yet.</p>
+                <p className={layout.emptyState}>{t("purchases.noItems")}</p>
               ) : (
                 <div className={ui.tableScroll} tabIndex={0}>
                   <table className={ui.table}>
                     <thead>
                       <tr>
                         <th scope="col">#</th>
-                        <th scope="col">Item</th>
-                        <th scope="col">Qty</th>
-                        <th scope="col">Cost</th>
-                        <th scope="col">Total</th>
+                        <th scope="col">{t("purchases.lineItem")}</th>
+                        <th scope="col">{t("purchases.lineQty")}</th>
+                        <th scope="col">{t("purchases.lineCost")}</th>
+                        <th scope="col">{t("purchases.lineTotal")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {lines.map((l) => (
                         <tr key={l.ID}>
                           <td className="num">{l.LineNumber}</td>
-                          <td>{activeDoc.data?.line_names?.[l.ProductVariantID] ?? <span className={ui.muted}>Item {l.LineNumber}</span>}</td>
+                          <td>{activeDoc.data?.line_names?.[l.ProductVariantID] ?? <span className={ui.muted}>{t("purchases.lineNumber", { n: l.LineNumber })}</span>}</td>
                           <td className="num">{l.Quantity}</td>
                           <td className="num">{formatMoney(l.UnitPrice)}</td>
                           <td className="num">{formatMoney(l.LineTotal)}</td>
@@ -405,20 +407,20 @@ export function PurchasesPage() {
               {editable ? (
                 <div className={ui.formActions} style={{ marginTop: 12 }}>
                   <button type="button" className={ui.btnPrimary} disabled={lines.length === 0 || finalize.isPending} onClick={() => finalize.mutate()}>
-                    Finalize purchase
+                    {t("purchases.finalize")}
                   </button>
                 </div>
               ) : cancelled ? (
                 <p className={ui.badge} data-tone="negative" style={{ marginTop: 12 }}>
-                  Cancelled
+                  {t("salesList.status.CANCELLED")}
                 </p>
               ) : (
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 12 }}>
                   <p className={ui.badge} data-tone="positive" style={{ margin: 0 }}>
-                    Finalized
+                    {t("salesList.status.FINALIZED")}
                   </p>
                   <button type="button" className={ui.btnSecondary} onClick={() => setCancelModalOpen(true)}>
-                    Cancel purchase
+                    {t("purchases.cancelPurchase")}
                   </button>
                 </div>
               )}
@@ -460,8 +462,8 @@ export function PurchasesPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Purchases</h1>
-          <p className={layout.subtitle}>What you've bought from suppliers.</p>
+          <h1>{t("purchases.title")}</h1>
+          <p className={layout.subtitle}>{t("purchases.subtitle")}</p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <input
@@ -477,11 +479,11 @@ export function PurchasesPage() {
             }}
           />
           <button type="button" className={ui.btnSecondary} disabled={scanning} onClick={() => scanInputRef.current?.click()}>
-            {scanning ? `Scanning… ${Math.round(scanProgress * 100)}%` : "Scan bill"}
+            {scanning ? t("purchases.scanning", { percent: Math.round(scanProgress * 100) }) : t("purchases.scanBill")}
           </button>
           <ImportAiMarkdownButton />
           <button type="button" className={ui.btnPrimary} onClick={() => setCreating(true)}>
-            + New purchase
+            {t("purchases.newPurchase")}
           </button>
         </div>
       </div>
@@ -494,41 +496,41 @@ export function PurchasesPage() {
         <div className={ui.toolbar} style={{ marginBottom: 12 }}>
           <input
             className={ui.input}
-            placeholder="Search by number or supplier…"
-            aria-label="Search purchases"
+            placeholder={t("purchases.searchPlaceholder")}
+            aria-label={t("purchases.searchLabel")}
             value={listQuery}
             onChange={(e) => setListQuery(e.target.value)}
             style={{ maxWidth: 280 }}
           />
-          <select className={ui.select} aria-label="Filter by status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}>
-            <option value="ALL">All statuses</option>
-            <option value="DRAFT">Draft</option>
-            <option value="FINALIZED">Finalized</option>
-            <option value="CANCELLED">Cancelled</option>
+          <select className={ui.select} aria-label={t("salesList.filterStatus")} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}>
+            <option value="ALL">{t("salesList.allStatuses")}</option>
+            <option value="DRAFT">{t("salesList.status.DRAFT")}</option>
+            <option value="FINALIZED">{t("salesList.status.FINALIZED")}</option>
+            <option value="CANCELLED">{t("salesList.status.CANCELLED")}</option>
           </select>
           <label className={ui.muted} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            From
-            <input type="date" className={ui.input} aria-label="From date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
+            {t("salesList.from")}
+            <input type="date" className={ui.input} aria-label={t("salesList.fromDate")} value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
           </label>
           <label className={ui.muted} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            To
-            <input type="date" className={ui.input} aria-label="To date" value={toDate} onChange={(e) => setToDate(e.target.value)} />
+            {t("salesList.to")}
+            <input type="date" className={ui.input} aria-label={t("salesList.toDate")} value={toDate} onChange={(e) => setToDate(e.target.value)} />
           </label>
         </div>
         {documents.isError ? (
           <p className={layout.errorState} role="alert">
-            Couldn't load purchases.
+            {t("purchases.loadFailed")}
           </p>
         ) : documents.isPending ? (
           <div className={layout.skeleton} style={{ height: 200 }} aria-hidden="true" />
         ) : filteredDocuments.length === 0 ? (
           <div className={layout.emptyState}>
             <p style={{ margin: "0 0 var(--space-3)" }}>
-              {documents.data.length === 0 ? "No purchases yet. Record a supplier bill to add stock and track what you owe." : "No purchases match these filters."}
+              {documents.data.length === 0 ? t("purchases.emptyNone") : t("purchases.emptyFiltered")}
             </p>
             {documents.data.length === 0 ? (
               <button type="button" className={ui.btnPrimary} onClick={() => setCreating(true)}>
-                + New purchase
+                {t("purchases.newPurchase")}
               </button>
             ) : null}
           </div>
@@ -537,12 +539,12 @@ export function PurchasesPage() {
             <table className={`${ui.table} ${ui.tableStack}`}>
               <thead>
                 <tr>
-                  <th scope="col">Number</th>
-                  <th scope="col">Supplier</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Date</th>
-                  <th scope="col">Total</th>
+                  <th scope="col">{t("salesList.col.number")}</th>
+                  <th scope="col">{t("purchases.col.supplier")}</th>
+                  <th scope="col">{t("salesList.col.type")}</th>
+                  <th scope="col">{t("salesList.col.status")}</th>
+                  <th scope="col">{t("salesList.col.date")}</th>
+                  <th scope="col">{t("salesList.col.total")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -555,17 +557,17 @@ export function PurchasesPage() {
                           focusable/keyboard-operable control) instead of
                           the previous unfocusable `<tr onClick>`. */}
                       <button type="button" className={ui.linkRowButton} onClick={() => setActiveDocId(d.ID)}>
-                        {d.DocumentNumber || "(draft)"}
+                        {d.DocumentNumber || t("salesList.draftNumber")}
                       </button>
                     </td>
-                    <td data-label="Supplier">{supplierNameById.get(d.SupplierPartyID) ?? "—"}</td>
-                    <td data-label="Type">{humanize(d.DocumentType)}</td>
+                    <td data-label={t("purchases.col.supplier")}>{supplierNameById.get(d.SupplierPartyID) ?? "—"}</td>
+                    <td data-label={t("salesList.col.type")}>{t(`purchases.type.${d.DocumentType}`, { defaultValue: d.DocumentType })}</td>
                     <td>
                       <span className={ui.badge} data-tone={d.Status === "FINALIZED" ? "positive" : d.Status === "CANCELLED" ? "negative" : "warning"}>
-                        {humanize(d.Status)}
+                        {t(`salesList.status.${d.Status}`)}
                       </span>
                     </td>
-                    <td data-label="Date">{new Date(d.DocumentDate).toLocaleDateString()}</td>
+                    <td data-label={t("salesList.col.date")}>{formatDate(d.DocumentDate)}</td>
                     <td className="num" data-end>
                       {d.LinesTotal && d.CurrencyCode ? formatMoney({ amount: d.LinesTotal, currency: d.CurrencyCode }) : "—"}
                     </td>

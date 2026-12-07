@@ -5,7 +5,7 @@ import ui from "../../components/ui.module.css";
 import { ReceivablesPanel } from "../../components/ReceivablesPanel";
 import { ReportTable } from "../../components/ReportTable";
 import { formatMoney, moneyToApproxNumber } from "../../lib/money";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useCompanyCurrency, useOrgContext } from "../../lib/useOrgContext";
 import { chartPalette } from "../../lib/chartColors";
 import { useReportTable, withLegalEntity } from "../../lib/useReportTable";
 import { useTheme } from "../../theme/ThemeProvider";
@@ -128,6 +128,7 @@ export function ReportsPage() {
 // — magnitude comparison across products, not a trend, so grouped bars
 // beat a line here.
 function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; legalEntityId: string | undefined; period: Period | null }) {
+  const currency = useCompanyCurrency();
   const query = useReportTable(withPeriod(withLegalEntity("/reports/sales/gross-profit?format=json", legalEntityId), period));
 
   if (query.isPending) {
@@ -151,8 +152,8 @@ function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; lega
     .reverse(); // echarts category axis renders bottom-to-top; reverse so #1 lands on top
 
   const products = top.map((r) => r[0] ?? "");
-  const revenue = top.map((r) => moneyToApproxNumber({ amount: r[3] ?? "0", currency: "INR" }));
-  const profit = top.map((r) => moneyToApproxNumber({ amount: r[5] ?? "0", currency: "INR" }));
+  const revenue = top.map((r) => moneyToApproxNumber({ amount: r[3] ?? "0", currency }));
+  const profit = top.map((r) => moneyToApproxNumber({ amount: r[5] ?? "0", currency }));
 
   const { accent: profitColor, text: revenueColor, grid: gridColor } = chartPalette(dark);
   const textColor = revenueColor;
@@ -198,8 +199,8 @@ function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; lega
           {top.map((r, i) => (
             <tr key={r[1] ?? i}>
               <td>{r[0]}</td>
-              <td>{formatMoney({ amount: r[3] ?? "0", currency: "INR" })}</td>
-              <td>{formatMoney({ amount: r[5] ?? "0", currency: "INR" })}</td>
+              <td>{formatMoney({ amount: r[3] ?? "0", currency })}</td>
+              <td>{formatMoney({ amount: r[5] ?? "0", currency })}</td>
             </tr>
           ))}
         </tbody>
@@ -216,6 +217,7 @@ function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; lega
 // plotted as bars rather than the Dashboard's line so the two daily-trend
 // charts in this app don't read as the same chart with different data.
 function PurchaseSummaryChart({ dark, legalEntityId, period }: { dark: boolean; legalEntityId: string | undefined; period: Period | null }) {
+  const currency = useCompanyCurrency();
   const query = useReportTable(withPeriod(withLegalEntity("/reports/purchases/summary?format=json", legalEntityId), period));
 
   if (query.isPending) {
@@ -234,7 +236,7 @@ function PurchaseSummaryChart({ dark, legalEntityId, period }: { dark: boolean; 
   }
 
   const keys = rows.map((r) => r[0] ?? "");
-  const totals = rows.map((r) => moneyToApproxNumber({ amount: r[2] ?? "0", currency: "INR" }));
+  const totals = rows.map((r) => moneyToApproxNumber({ amount: r[2] ?? "0", currency }));
 
   const { warning: accent, text: textColor, grid: gridColor } = chartPalette(dark);
 
@@ -279,7 +281,7 @@ function PurchaseSummaryChart({ dark, legalEntityId, period }: { dark: boolean; 
             <tr key={r[0] ?? i}>
               <td>{r[0]}</td>
               <td>{r[1]}</td>
-              <td>{formatMoney({ amount: r[2] ?? "0", currency: "INR" })}</td>
+              <td>{formatMoney({ amount: r[2] ?? "0", currency })}</td>
             </tr>
           ))}
         </tbody>

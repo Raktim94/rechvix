@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { formatLocale } from "../i18n";
 import { apiUrl } from "../lib/api-client";
 import { useReportTable, withFormat } from "../lib/useReportTable";
 import layout from "../pages/DashboardPage.module.css";
@@ -28,7 +30,7 @@ function formatCell(value: string, header: string): { text: string; numeric: boo
   const n = Number(value);
   if (!Number.isFinite(n) || Math.abs(n) > Number.MAX_SAFE_INTEGER) return { text: value, numeric: true };
   return {
-    text: n.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
+    text: n.toLocaleString(formatLocale(), { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
     numeric: true,
   };
 }
@@ -37,7 +39,11 @@ function formatCell(value: string, header: string): { text: string; numeric: boo
 // Purchases, Accounting, GST, Reports) — each screen just points this at
 // a path instead of hand-building a table per report.
 export function ReportTable({ path, emptyLabel }: { path: string; emptyLabel?: string }) {
+  const { t } = useTranslation();
   const query = useReportTable(path);
+  const headerLabel = (h: string) => t(`reportHeader.${h.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")}`, { defaultValue: h });
+  const cellLabel = (text: string, raw: string, header: string) =>
+    raw !== text && ENUM_HEADER.test(header) ? t([`salesList.type.${raw}`, `purchases.type.${raw}`, `salesList.status.${raw}`], { defaultValue: text }) : text;
 
   if (query.isPending) {
     return <div className={layout.skeleton} style={{ height: 120 }} aria-hidden="true" />;
@@ -45,7 +51,7 @@ export function ReportTable({ path, emptyLabel }: { path: string; emptyLabel?: s
   if (query.isError) {
     return (
       <p className={layout.errorState} role="alert">
-        Couldn't load this report.
+        {t("report.loadFailed")}
       </p>
     );
   }
@@ -54,13 +60,13 @@ export function ReportTable({ path, emptyLabel }: { path: string; emptyLabel?: s
   // A column is numeric when every non-empty cell is, so headers align with their figures.
   const numericCols = headers.map((h, j) => rows.length > 0 && rows.every((r) => !String(r[j] ?? "") || formatCell(String(r[j]), h).numeric));
   if (rows.length === 0) {
-    return <p className={layout.emptyState}>{emptyLabel ?? "Nothing to show yet."}</p>;
+    return <p className={layout.emptyState}>{emptyLabel ?? t("report.nothing")}</p>;
   }
   const shown = headers.map((_, j) => j).filter((j) => !(/\bid$/i.test(headers[j] ?? "") && rows.every((r) => UUID.test(String(r[j] ?? "")))));
   return (
     <div>
       <div className={ui.exportRow}>
-        <span className={ui.exportLabel}>Export:</span>
+        <span className={ui.exportLabel}>{t("report.export")}</span>
         <a className={ui.btnSecondary} href={apiUrl(withFormat(path, "csv"))}>
           CSV
         </a>
@@ -76,7 +82,7 @@ export function ReportTable({ path, emptyLabel }: { path: string; emptyLabel?: s
           <thead>
             <tr>
               {shown.map((i) => (
-                <th key={i} scope="col" style={numericCols[i] ? { textAlign: "right" } : undefined}>{headers[i]}</th>
+                <th key={i} scope="col" style={numericCols[i] ? { textAlign: "right" } : undefined}>{headerLabel(headers[i] ?? "")}</th>
               ))}
             </tr>
           </thead>
@@ -88,7 +94,7 @@ export function ReportTable({ path, emptyLabel }: { path: string; emptyLabel?: s
                   const f = formatCell(String(cell ?? ""), headers[j] ?? "");
                   return (
                     <td key={j} className={f.numeric ? "num" : undefined} style={f.numeric ? { textAlign: "right" } : undefined}>
-                      {f.text}
+                      {cellLabel(f.text, String(cell ?? ""), headers[j] ?? "")}
                     </td>
                   );
                 })}

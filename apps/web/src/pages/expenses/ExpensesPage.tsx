@@ -1,11 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { StatCard } from "../../components/StatCard";
 import { WalletIcon } from "../../components/icons";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
+import { accountLabel } from "../../lib/accountNames";
+import { formatDate } from "../../lib/dates";
 import { formatMoney } from "../../lib/money";
+import { useCompanyCurrency } from "../../lib/useOrgContext";
 import layout from "../DashboardPage.module.css";
 import { ALLOWED_TYPES, ExpenseAttachments, MAX_ATTACHMENT_BYTES, readFileAsBase64 } from "./ExpenseAttachments";
 
@@ -50,6 +54,8 @@ function todayIsoDate(): string {
  * recording "paid ₹500 for electricity" shouldn't need to think in
  * debits/credits to do it. */
 export function ExpensesPage() {
+  const { t } = useTranslation();
+  const currency = useCompanyCurrency();
   const queryClient = useQueryClient();
   const [category, setCategory] = useState("");
   const [paidVia, setPaidVia] = useState("");
@@ -114,7 +120,7 @@ export function ExpensesPage() {
           // don't make a receipt-photo upload failure look like the
           // whole entry failed. Surfaced separately so the shop owner
           // knows to attach it again from the row below instead.
-          setAttachError(err instanceof ApiError ? err.message : "Expense recorded, but the attachment could not be uploaded.");
+          setAttachError(err instanceof ApiError ? err.message : t("expenses.attachFailed"));
         }
       }
       return journal;
@@ -134,23 +140,23 @@ export function ExpensesPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Expenses</h1>
-          <p className={layout.subtitle}>Day-to-day shop expenses — rent, electricity, wages, delivery charges.</p>
+          <h1>{t("expenses.title")}</h1>
+          <p className={layout.subtitle}>{t("expenses.subtitle")}</p>
         </div>
       </div>
 
       <div className={layout.cardGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
-        <StatCard label="Today's expenses" value={formatMoney({ amount: String(todayTotal), currency: "INR" })} icon={<WalletIcon />} />
-        <StatCard label="This month's expenses" value={formatMoney({ amount: String(monthTotal), currency: "INR" })} icon={<WalletIcon />} />
+        <StatCard label={t("expenses.today")} value={formatMoney({ amount: String(todayTotal), currency })} icon={<WalletIcon />} />
+        <StatCard label={t("expenses.month")} value={formatMoney({ amount: String(monthTotal), currency })} icon={<WalletIcon />} />
       </div>
 
       <div className={layout.panel}>
-        <h2>Record an expense</h2>
+        <h2>{t("expenses.record")}</h2>
         {accounts.isPending ? (
           <div className={layout.skeleton} style={{ height: 100 }} aria-hidden="true" />
         ) : expenseAccounts.length === 0 || paidViaAccounts.length === 0 ? (
           <p className={layout.emptyState}>
-            Set up your chart of accounts on the <Link to="/accounting">Accounting</Link> page first.
+            <Trans i18nKey="expenses.setupFirst" components={{ link: <Link to="/accounting" /> }} />
           </p>
         ) : (
           <form
@@ -161,46 +167,46 @@ export function ExpensesPage() {
           >
             <div className={ui.formGrid}>
               <div className={ui.field}>
-                <label htmlFor="expense-category">Category</label>
+                <label htmlFor="expense-category">{t("expenses.category")}</label>
                 <select id="expense-category" className={ui.select} value={category || expenseAccounts[0]?.Code} onChange={(e) => setCategory(e.target.value)}>
                   {expenseAccounts.map((a) => (
                     <option key={a.ID} value={a.Code}>
-                      {a.Code === OTHER_CATEGORY_CODE ? "Other (describe below)" : a.Name}
+                      {a.Code === OTHER_CATEGORY_CODE ? t("expenses.otherCategory") : accountLabel(t, a.Code, a.Name)}
                     </option>
                   ))}
                 </select>
               </div>
               <div className={ui.field}>
-                <label htmlFor="expense-paid-via">Paid via</label>
+                <label htmlFor="expense-paid-via">{t("expenses.paidVia")}</label>
                 <select id="expense-paid-via" className={ui.select} value={paidVia || paidViaAccounts[0]?.Code} onChange={(e) => setPaidVia(e.target.value)}>
                   {paidViaAccounts.map((a) => (
                     <option key={a.ID} value={a.Code}>
-                      {a.Name}
+                      {accountLabel(t, a.Code, a.Name)}
                     </option>
                   ))}
                 </select>
               </div>
               <div className={ui.field}>
-                <label htmlFor="expense-amount">Amount</label>
+                <label htmlFor="expense-amount">{t("expenses.amount")}</label>
                 <input id="expense-amount" className={ui.input} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" />
               </div>
               <div className={ui.field}>
-                <label htmlFor="expense-date">Date</label>
+                <label htmlFor="expense-date">{t("expenses.date")}</label>
                 <input id="expense-date" type="date" className={ui.input} value={date} onChange={(e) => setDate(e.target.value)} />
               </div>
               <div className={ui.field} style={{ gridColumn: "span 2" }}>
-                <label htmlFor="expense-note">{isOther ? "What was this expense for? (required)" : "Note"}</label>
+                <label htmlFor="expense-note">{isOther ? t("expenses.noteRequired") : t("expenses.note")}</label>
                 <input
                   id="expense-note"
                   className={ui.input}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder={isOther ? "e.g. Diwali decorations for the shop front" : "e.g. Electricity bill for August"}
+                  placeholder={isOther ? t("expenses.notePlaceholderOther") : t("expenses.notePlaceholder")}
                   required={isOther}
                 />
               </div>
               <div className={ui.field} style={{ gridColumn: "span 2" }}>
-                <label htmlFor="expense-attachment">Attach a receipt or bill (optional)</label>
+                <label htmlFor="expense-attachment">{t("expenses.attach")}</label>
                 <input
                   id="expense-attachment"
                   type="file"
@@ -210,12 +216,12 @@ export function ExpensesPage() {
                     setAttachError(null);
                     const file = e.target.files?.[0] ?? null;
                     if (file && file.size > MAX_ATTACHMENT_BYTES) {
-                      setAttachError("File is too large — please use one under 8MB.");
+                      setAttachError(t("expenses.fileTooLarge"));
                       e.target.value = "";
                       return;
                     }
                     if (file && !ALLOWED_TYPES.has(file.type)) {
-                      setAttachError("Please attach a PNG, JPEG, WEBP, or PDF file.");
+                      setAttachError(t("expenses.fileType"));
                       e.target.value = "";
                       return;
                     }
@@ -226,12 +232,12 @@ export function ExpensesPage() {
             </div>
             <div className={ui.formActions} style={{ marginTop: 16 }}>
               <button type="submit" className={ui.btnPrimary} disabled={!ready || record.isPending}>
-                {record.isPending ? "Saving…" : "Record expense"}
+                {record.isPending ? t("expenses.saving") : t("expenses.recordButton")}
               </button>
             </div>
             {record.isError ? (
               <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-                {record.error instanceof ApiError ? record.error.message : "Could not record this expense."}
+                {record.error instanceof ApiError ? record.error.message : t("expenses.recordFailed")}
               </p>
             ) : null}
             {attachError ? (
@@ -244,32 +250,32 @@ export function ExpensesPage() {
       </div>
 
       <div className={layout.panel}>
-        <h2>Recent expenses</h2>
+        <h2>{t("expenses.recent")}</h2>
         {expenses.isPending ? (
           <div className={layout.skeleton} style={{ height: 160 }} aria-hidden="true" />
         ) : expenses.isError ? (
           <p className={layout.errorState} role="alert">
-            Couldn't load expenses.
+            {t("expenses.loadFailed")}
           </p>
         ) : (expenses.data ?? []).length === 0 ? (
-          <p className={layout.emptyState}>No expenses recorded yet.</p>
+          <p className={layout.emptyState}>{t("expenses.none")}</p>
         ) : (
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={ui.table}>
               <thead>
                 <tr>
-                  <th scope="col">Date</th>
-                  <th scope="col">Category</th>
-                  <th scope="col">Note</th>
-                  <th scope="col">Amount</th>
-                  <th scope="col">Documents</th>
+                  <th scope="col">{t("expenses.date")}</th>
+                  <th scope="col">{t("expenses.category")}</th>
+                  <th scope="col">{t("expenses.note")}</th>
+                  <th scope="col">{t("expenses.amount")}</th>
+                  <th scope="col">{t("expenses.documents")}</th>
                 </tr>
               </thead>
               <tbody>
                 {(expenses.data ?? []).map((e) => (
                   <tr key={e.JournalID}>
-                    <td>{new Date(e.JournalDate).toLocaleDateString()}</td>
-                    <td>{e.AccountName}</td>
+                    <td>{formatDate(e.JournalDate)}</td>
+                    <td>{e.AccountCode ? accountLabel(t, e.AccountCode, e.AccountName) : e.AccountName}</td>
                     <td>{e.Description || "—"}</td>
                     <td className="num">{formatMoney(e.Amount)}</td>
                     <td>

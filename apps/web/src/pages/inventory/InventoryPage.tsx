@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ReportTable } from "../../components/ReportTable";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
 import { formatMoney } from "../../lib/money";
+import { formatDate } from "../../lib/dates";
 import { useCompanyCurrency, useOrgContext } from "../../lib/useOrgContext";
 import { withLegalEntity } from "../../lib/useReportTable";
 import layout from "../DashboardPage.module.css";
@@ -37,22 +39,6 @@ interface StockMovement {
   CreatedAt: string;
 }
 
-const MOVEMENT_TYPE_LABELS: Record<string, string> = {
-  OPENING: "Opening stock",
-  PURCHASE_RECEIPT: "Purchase",
-  PURCHASE_RETURN: "Purchase return",
-  SALE: "Sale",
-  SALE_RETURN: "Sale return",
-  TRANSFER_IN: "Transfer in",
-  TRANSFER_OUT: "Transfer out",
-  ADJUSTMENT_IN: "Adjustment (added)",
-  ADJUSTMENT_OUT: "Adjustment (removed)",
-  ASSEMBLY_IN: "Assembly in",
-  ASSEMBLY_OUT: "Assembly out",
-  DAMAGE: "Damage",
-  EXPIRY: "Expiry",
-};
-
 /** Selected product's stock card — current/reserved/available/average
  * cost, a movement timeline, and a manual adjustment form. None of
  * internal/modules/inventory's GET /inventory/balances, GET
@@ -60,6 +46,7 @@ const MOVEMENT_TYPE_LABELS: Record<string, string> = {
  * caller before this — the whole module was reachable only via two
  * report tables (low-stock, valuation), never a real per-product view. */
 function StockCard({ product, warehouseId, baseUOMID }: { product: LookupResult; warehouseId: string; baseUOMID: string }) {
+  const { t } = useTranslation();
   const currency = useCompanyCurrency();
   const isIndia = (useOrgContext().legalEntity?.CountryCode ?? "IN") === "IN";
   const queryClient = useQueryClient();
@@ -83,7 +70,7 @@ function StockCard({ product, warehouseId, baseUOMID }: { product: LookupResult;
     mutationFn: () =>
       api.post("/inventory/adjustments", {
         warehouse_id: warehouseId,
-        reason: adjReason || MOVEMENT_TYPE_LABELS[adjType],
+        reason: adjReason || t(`inventory.move.${adjType}`),
         notes: "",
         lines: [{ product_variant_id: product.ProductVariantID, unit_id: baseUOMID, quantity: adjQty, movement_type: adjType }],
       }),
@@ -132,54 +119,54 @@ function StockCard({ product, warehouseId, baseUOMID }: { product: LookupResult;
         {product.ProductName} <span className={ui.muted}>· {product.SKUCode}</span>
       </h2>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        {isIndia ? "HSN/SAC" : "Tax category"}: {product.HSNSACCode || "—"}
+        {isIndia ? "HSN/SAC" : t("inventory.taxCategory")}: {product.HSNSACCode || "—"}
       </p>
 
       {balance.isPending ? (
         <div className={layout.skeleton} style={{ height: 60 }} aria-hidden="true" />
       ) : balance.isError ? (
-        <p className={layout.errorState} role="alert">Couldn't load stock for this product.</p>
+        <p className={layout.errorState} role="alert">{t("inventory.stockLoadFailed")}</p>
       ) : (
         <div className={ui.formGrid} style={{ marginBottom: 20 }}>
           <div>
-            <span className={ui.muted}>Current stock</span>
+            <span className={ui.muted}>{t("inventory.current")}</span>
             <div className="num">{onHand}</div>
           </div>
           <div>
-            <span className={ui.muted}>Reserved</span>
+            <span className={ui.muted}>{t("inventory.reserved")}</span>
             <div className="num">{reserved}</div>
           </div>
           <div>
-            <span className={ui.muted}>Available</span>
+            <span className={ui.muted}>{t("inventory.available")}</span>
             <div className="num">{onHand - reserved}</div>
           </div>
           {projection.data && (Number(projection.data.committed_on_sales_orders) > 0 || Number(projection.data.incoming_on_purchase_orders) > 0) ? (
             <>
               <div>
-                <span className={ui.muted}>Promised on sales orders</span>
+                <span className={ui.muted}>{t("inventory.promised")}</span>
                 <div className="num">{Number(projection.data.committed_on_sales_orders)}</div>
               </div>
               <div>
-                <span className={ui.muted}>Expected on purchase orders</span>
+                <span className={ui.muted}>{t("inventory.expected")}</span>
                 <div className="num">{Number(projection.data.incoming_on_purchase_orders)}</div>
               </div>
               <div>
-                <span className={ui.muted}>Projected available</span>
+                <span className={ui.muted}>{t("inventory.projected")}</span>
                 <div className="num">{Number(projection.data.projected_available)}</div>
               </div>
             </>
           ) : null}
           <div>
-            <span className={ui.muted}>Average cost</span>
+            <span className={ui.muted}>{t("inventory.avgCost")}</span>
             <div className="num">{formatMoney({ amount: balance.data?.AverageCost ?? "0", currency })}</div>
           </div>
         </div>
       )}
 
-      <h3 style={{ marginBottom: 8 }}>Low-stock level</h3>
+      <h3 style={{ marginBottom: 8 }}>{t("inventory.lowLevelTitle")}</h3>
       <div className={ui.formGrid} style={{ marginBottom: 20 }}>
         <div className={ui.field}>
-          <label htmlFor="reorder-level">Warn me when stock is at or below</label>
+          <label htmlFor="reorder-level">{t("inventory.warnAt")}</label>
           <input
             id="reorder-level"
             className={ui.input}
@@ -189,65 +176,65 @@ function StockCard({ product, warehouseId, baseUOMID }: { product: LookupResult;
           />
         </div>
         <button type="button" className={ui.btnSecondary} disabled={level === null || level === "" || savePolicy.isPending} onClick={() => savePolicy.mutate()}>
-          {savePolicy.isPending ? "Saving…" : "Save level"}
+          {savePolicy.isPending ? t("inventory.saving") : t("inventory.saveLevel")}
         </button>
       </div>
       {savePolicy.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginBottom: 12 }}>
-          {savePolicy.error instanceof ApiError ? savePolicy.error.message : "Could not save the low-stock level."}
+          {savePolicy.error instanceof ApiError ? savePolicy.error.message : t("inventory.saveLevelFailed")}
         </p>
       ) : null}
 
-      <h3 style={{ marginBottom: 8 }}>Stock adjustment</h3>
+      <h3 style={{ marginBottom: 8 }}>{t("inventory.adjustTitle")}</h3>
       <div className={ui.formGrid}>
         <div className={ui.field}>
-          <label htmlFor="adj-type">Type</label>
+          <label htmlFor="adj-type">{t("inventory.adjType")}</label>
           <select id="adj-type" className={ui.select} value={adjType} onChange={(e) => setAdjType(e.target.value)}>
-            <option value="ADJUSTMENT_IN">Add stock (found / recount)</option>
-            <option value="ADJUSTMENT_OUT">Remove stock (recount)</option>
-            <option value="DAMAGE">Damaged</option>
-            <option value="EXPIRY">Expired</option>
+            <option value="ADJUSTMENT_IN">{t("inventory.adjIn")}</option>
+            <option value="ADJUSTMENT_OUT">{t("inventory.adjOut")}</option>
+            <option value="DAMAGE">{t("inventory.damaged")}</option>
+            <option value="EXPIRY">{t("inventory.expired")}</option>
           </select>
         </div>
         <div className={ui.field}>
-          <label htmlFor="adj-qty">Quantity</label>
+          <label htmlFor="adj-qty">{t("inventory.quantity")}</label>
           <input id="adj-qty" className={ui.input} value={adjQty} onChange={(e) => setAdjQty(e.target.value)} placeholder="0" />
         </div>
         <div className={ui.field}>
-          <label htmlFor="adj-reason">Reason (optional)</label>
+          <label htmlFor="adj-reason">{t("inventory.reason")}</label>
           <input id="adj-reason" className={ui.input} value={adjReason} onChange={(e) => setAdjReason(e.target.value)} />
         </div>
         <button type="button" className={ui.btnSecondary} disabled={!adjQty || adjust.isPending} onClick={() => adjust.mutate()}>
-          {adjust.isPending ? "Saving…" : "Record adjustment"}
+          {adjust.isPending ? t("inventory.saving") : t("inventory.recordAdjustment")}
         </button>
       </div>
       {adjust.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {adjust.error instanceof ApiError ? adjust.error.message : "Could not record this adjustment."}
+          {adjust.error instanceof ApiError ? adjust.error.message : t("inventory.adjustFailed")}
         </p>
       ) : null}
 
-      <h3 style={{ margin: "20px 0 8px" }}>Recent movements</h3>
+      <h3 style={{ margin: "20px 0 8px" }}>{t("inventory.recentMovements")}</h3>
       {movements.isPending ? (
         <div className={layout.skeleton} style={{ height: 120 }} aria-hidden="true" />
       ) : (movements.data ?? []).length === 0 ? (
-        <p className={layout.emptyState}>No stock movements recorded yet for this product.</p>
+        <p className={layout.emptyState}>{t("inventory.noMovements")}</p>
       ) : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Type</th>
-                <th scope="col">Quantity</th>
-                <th scope="col">Notes</th>
+                <th scope="col">{t("inventory.col.date")}</th>
+                <th scope="col">{t("inventory.col.type")}</th>
+                <th scope="col">{t("inventory.col.quantity")}</th>
+                <th scope="col">{t("inventory.col.notes")}</th>
               </tr>
             </thead>
             <tbody>
               {(movements.data ?? []).map((m) => (
                 <tr key={m.ID}>
-                  <td>{new Date(m.CreatedAt).toLocaleString()}</td>
-                  <td>{MOVEMENT_TYPE_LABELS[m.MovementType] ?? m.MovementType}</td>
+                  <td>{formatDate(m.CreatedAt)}</td>
+                  <td>{t(`inventory.move.${m.MovementType}`, { defaultValue: m.MovementType })}</td>
                   <td className="num">{m.Quantity}</td>
                   <td>{m.Notes || "—"}</td>
                 </tr>
@@ -261,6 +248,7 @@ function StockCard({ product, warehouseId, baseUOMID }: { product: LookupResult;
 }
 
 export function InventoryPage() {
+  const { t } = useTranslation();
   const org = useOrgContext();
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<{ result: LookupResult; baseUOMID: string } | null>(null);
@@ -281,34 +269,34 @@ export function InventoryPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Inventory</h1>
-          <p className={layout.subtitle}>What you have on the shelf, what is running low, and what it is worth.</p>
+          <h1>{t("inventory.title")}</h1>
+          <p className={layout.subtitle}>{t("inventory.subtitle")}</p>
         </div>
         {/* This page could only ever search products that already existed —
             someone realising mid-stocktake that a product isn't in the
             system had to work out on their own that products are created
             over on Catalogue. */}
         <Link to="/catalogue" search={{ new: true }} className={ui.btnPrimary}>
-          + New product
+          {t("inventory.newProduct")}
         </Link>
       </div>
 
       <div className={layout.panel}>
         <div className={ui.field} style={{ maxWidth: 420, position: "relative" }}>
-          <label htmlFor="inventory-search">Search a product by name or SKU</label>
+          <label htmlFor="inventory-search">{t("inventory.searchLabel")}</label>
           <input
             id="inventory-search"
             className={ui.input}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search to adjust stock or see history, e.g. Hex bolt"
+            placeholder={t("inventory.searchPlaceholder")}
           />
           {lookup.data?.results?.length ? (
             <ul style={{ listStyle: "none", margin: "4px 0 0", padding: 0, border: "1px solid var(--color-border)", borderRadius: "var(--radius-md)" }}>
               {lookup.data.results.map((r) => (
                 <li key={r.ProductVariantID}>
                   <button type="button" className={ui.linkRowButton} style={{ padding: "8px 10px" }} onClick={() => void selectProduct(r)}>
-                    {r.ProductName} <span className={ui.muted}>· {r.SKUCode} · {r.QuantityOnHand} in stock</span>
+                    {r.ProductName} <span className={ui.muted}>· {r.SKUCode} · {t("inventory.inStock", { count: Number(r.QuantityOnHand) })}</span>
                   </button>
                 </li>
               ))}
@@ -322,19 +310,19 @@ export function InventoryPage() {
       ) : null}
 
       <div className={layout.panel}>
-        <h2>Stock on hand</h2>
+        <h2>{t("inventory.stockOnHand")}</h2>
         <ReportTable
           path={withLegalEntity("/reports/inventory/valuation?format=json", org.legalEntity?.ID)}
-          emptyLabel="No stock recorded yet. Search for a product above and choose “Add stock”, receive a purchase, or import opening stock from a spreadsheet."
+          emptyLabel={t("inventory.emptyStock")}
         />
         <p className={ui.muted} style={{ marginTop: "var(--space-3)" }}>
-          Need to correct a count? Search the product above to open its stock card, history and adjustments.
+          {t("inventory.correctHint")}
         </p>
       </div>
 
       <div className={layout.panel}>
-        <h2>Low stock</h2>
-        <ReportTable path={withLegalEntity("/reports/inventory/low-stock?format=json", org.legalEntity?.ID)} emptyLabel="Nothing is running low." />
+        <h2>{t("inventory.lowStock")}</h2>
+        <ReportTable path={withLegalEntity("/reports/inventory/low-stock?format=json", org.legalEntity?.ID)} emptyLabel={t("inventory.nothingLow")} />
       </div>
     </div>
   );

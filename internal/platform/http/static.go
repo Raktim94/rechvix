@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 )
@@ -46,11 +47,25 @@ func MountSPA(r chi.Router, dir string) {
 		// the path client-side.
 		if requested := filepath.Join(dir, filepath.Clean(req.URL.Path)); requested != indexPath {
 			if st, err := os.Stat(requested); err == nil && !st.IsDir() {
+				setSPACacheHeader(w, req.URL.Path)
 				fileServer.ServeHTTP(w, req)
 				return
 			}
 		}
 
+		setSPACacheHeader(w, "/index.html")
 		http.ServeFile(w, req, indexPath)
 	})
+}
+
+// setSPACacheHeader keeps a deploy from being hidden behind a stale page. Files under /assets/ carry a
+// content hash in their name, so they can be cached for good; everything else (index.html above all,
+// which names the current hashed bundles) must be revalidated, or a browser can keep opening the previous
+// version for hours after an update.
+func setSPACacheHeader(w http.ResponseWriter, urlPath string) {
+	if strings.HasPrefix(urlPath, "/assets/") {
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		return
+	}
+	w.Header().Set("Cache-Control", "no-cache")
 }
