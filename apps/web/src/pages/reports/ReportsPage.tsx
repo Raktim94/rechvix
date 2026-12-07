@@ -164,18 +164,18 @@ function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; lega
     legend: {
       data: ["Revenue", "Profit"],
       bottom: 0,
-      textStyle: { color: textColor, fontFamily: "IBM Plex Sans" },
+      textStyle: { color: textColor, fontFamily: "Source Sans 3" },
     },
     xAxis: {
       type: "value" as const,
       splitLine: { lineStyle: { color: gridColor } },
-      axisLabel: { color: textColor, fontFamily: "IBM Plex Mono" },
+      axisLabel: { color: textColor, fontFamily: "Source Sans 3" },
     },
     yAxis: {
       type: "category" as const,
       data: products,
       axisLine: { lineStyle: { color: gridColor } },
-      axisLabel: { color: textColor, fontFamily: "IBM Plex Sans" },
+      axisLabel: { color: textColor, fontFamily: "Source Sans 3" },
     },
     tooltip: { trigger: "axis" as const, axisPointer: { type: "shadow" as const } },
     series: [
@@ -246,12 +246,12 @@ function PurchaseSummaryChart({ dark, legalEntityId, period }: { dark: boolean; 
       type: "category" as const,
       data: keys,
       axisLine: { lineStyle: { color: gridColor } },
-      axisLabel: { color: textColor, fontFamily: "IBM Plex Sans" },
+      axisLabel: { color: textColor, fontFamily: "Source Sans 3" },
     },
     yAxis: {
       type: "value" as const,
       splitLine: { lineStyle: { color: gridColor } },
-      axisLabel: { color: textColor, fontFamily: "IBM Plex Mono" },
+      axisLabel: { color: textColor, fontFamily: "Source Sans 3" },
     },
     tooltip: { trigger: "axis" as const, axisPointer: { type: "shadow" as const } },
     series: [

@@ -33,7 +33,7 @@ Personality: credible, quiet, technically adept, utilitarian. Art direction **Sl
 
 Semantic color never appears without text and icon. Red is never a brand accent. Every pairing is contrast-tested in code in both themes.
 
-Typography: Inter (OFL, bundled locally, no CDN); numeric/code mono (system or IBM Plex Mono); Noto Sans Devanagari only when needed. Body 14/1.5 desktop, 15–16 mobile; data rows 13–14; page title 24/1.25; section 17–18; micro ≥12. Tabular numerals; right-aligned money; locale-formatted, timezone-aware. Exact decimals come from the backend; formatted strings are never source values.
+Typography: Source Sans 3 (OFL, bundled locally via @fontsource, no CDN) for everything, with tabular numerals for figures; Noto Sans Devanagari behind it for Hindi. Body 14/1.5 desktop, 15–16 mobile; data rows 13–14; page title 24/1.25; section 17–18; micro ≥12. Tabular numerals; right-aligned money; locale-formatted, timezone-aware. Exact decimals come from the backend; formatted strings are never source values.
 
 Spacing 4px scale (4…48). Sidebar 248/64px, header 56–64px. Borders 1px; radii 12 cards / 8 inputs / 14 dialogs. Touch targets ≥44px mobile; focus ring 2–3px; destructive actions visibly separated. Tooltips are never the sole label.
 
@@ -63,7 +63,7 @@ WCAG 2.2 AA. Test 360/390/768 and 1280/1440/1920, 200% zoom, screen-reader smoke
 Per UI phase: route map, roles/journeys, wireframes, permissions matrix, components/tokens, mobile flow, empty/loading/error/offline states; afterwards screenshots, keyboard test, WCAG review, performance check. No dead buttons, fake counters, alert-based CRUD, fake signature/GPS/read-receipt/payment/OCR certainty, or tax/legal claims without configured rules. Sign-off requires a tested end-to-end workflow.
 
 ## 10. Decisions on conflicts with the shipped UI (resolved 2026-10-21)
-- **Type: keep the shipped IBM Plex Sans / IBM Plex Mono (+ Space Grotesk for headings/wordmark), not Inter.** They are already self-hosted, give true tabular figures for money columns and passed the Stage 11 contrast audit. Changing family would cost a full visual regression pass for no user benefit. §3 "Inter" is superseded.
+- **Type: Source Sans 3 (2026-12-07), replacing IBM Plex Sans / Plex Mono / Space Grotesk.** The earlier set felt techy for an accounting product, its monospace made amounts look like a terminal, and Hindi fell back to a mismatched system font. Source Sans 3 is neutral, has real tabular figures, and pairs with Noto Sans Devanagari. §3 "Inter" is superseded.
 - **Color: keep the shipped ledger-green accent (`--color-accent #0f6e5c`) and token names** in `apps/web/src/styles/tokens.css`; the Slate & Signal table in §3 is the reference for *new* tokens only. Added `--color-info` / `--color-info-soft` (light and both dark blocks; contrast 5.9–7.8:1) for quote, pipeline and service statuses. Amber stays the "needs attention" color (`--color-warning`).
 - **Navigation:** adopt §4 groups incrementally as modules ship; current shell stays stable until then.
 
@@ -72,7 +72,7 @@ The skill (`~/.claude/skills/awwwards`, read and vetted 2026-10-21: Markdown onl
 1. **Emotion on first load:** calm confidence — "my books and stock are under control." Not excitement.
 2. **Vertical:** industrial distribution, workshops and field service. Language: ledger paper, spec sheets, stamped job cards. Not SaaS gradients.
 3. **Archetype:** *Warm editorial restraint* in the app (paper surfaces, one accent, strong numerals); the public marketing site may be bolder. No dark-immersive or 3D in work screens.
-4. **Typography (90% of the design):** Plex for data, Space Grotesk only for titles, tabular figures everywhere money or quantity appears, right-aligned. Fluid `clamp()` sizing applies to marketing/portal pages only; dense app screens use the fixed scale in §3.
+4. **Typography (90% of the design):** Source Sans 3 throughout, tabular figures everywhere money or quantity appears, right-aligned. Fluid `clamp()` sizing applies to marketing/portal pages only; dense app screens use the fixed scale in §3.
 5. **Layout rhythm:** vary density deliberately — dense tables for work, generous whitespace on the Overview and document previews. Avoid identical card rows; the one signature element is the **document stamp** (status chip + document number + timeline rail) reused on quote, order, delivery, invoice and job card so a document looks the same wherever it appears.
 6. **Motion:** only motion that answers "what changed": row insert/status change fades (150ms), panel slide (220ms). Honour `prefers-reduced-motion`. No scroll-jacking, parallax, custom cursor, or smooth-scroll libraries on app screens.
 Skill anti-patterns we adopt: no stock photography, no auto-rotating carousels, no hover-only affordances on touch, no pure black/white backgrounds, one animation system only.

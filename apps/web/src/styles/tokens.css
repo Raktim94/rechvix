@@ -10,12 +10,10 @@
  * numerals everywhere a number appears, so columns of rupee figures
  * actually line up the way they would on a printed statement.
  *
- * Type: Space Grotesk (display — used sparingly, headings/wordmark only),
- * IBM Plex Sans (body — built for data-dense UI, distinct from the
- * ubiquitous Inter default), IBM Plex Mono (financial figures — real
- * tabular digits, not a decorative monospace choice). All three are
- * self-hosted via @fontsource (no runtime call to Google Fonts or any
- * other external host — consistent with this project's "no external
+ * Type: Source Sans 3 for everything (a calm, neutral sans with real tabular
+ * numerals, so columns of figures line up), with Noto Sans Devanagari behind
+ * it for Hindi. Self-hosted via @fontsource (no runtime call to Google Fonts
+ * or any other external host — consistent with this project's "no external
  * connection required for core operation" principle, docs/architecture.md
  * §9b / README).
  *
@@ -103,13 +101,14 @@
   --color-rail-active: #29c191;
   --color-rail-active-bg: rgba(41, 193, 145, 0.14);
 
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Source Sans 3", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Figures use the body face with tabular numerals (see .num); a monospace face made amounts look like a terminal. */
+  --font-mono: "Source Sans 3", "Noto Sans Devanagari", system-ui, sans-serif;
 
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
+  --text-base: 1rem;
   --text-md: 1.0625rem;
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;

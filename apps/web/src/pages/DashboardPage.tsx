@@ -558,7 +558,7 @@ function SalesTrendChart({ current, previous, dark, currency }: { current: DayPo
       boundaryGap: false,
       axisLine: { lineStyle: { color: gridColor } },
       axisTick: { show: false },
-      axisLabel: { color: textColor, fontFamily: "IBM Plex Sans", hideOverlap: true },
+      axisLabel: { color: textColor, fontFamily: "Source Sans 3", hideOverlap: true },
     },
     yAxis: {
       type: "value" as const,
@@ -566,7 +566,7 @@ function SalesTrendChart({ current, previous, dark, currency }: { current: DayPo
       splitLine: { lineStyle: { color: gridColor, opacity: 0.6 } },
       axisLabel: {
         color: textColor,
-        fontFamily: "IBM Plex Mono",
+        fontFamily: "Source Sans 3",
         formatter: (v: number) => new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 }).format(v),
       },
     },
@@ -649,13 +649,13 @@ function ReceivablePayableChart({ receivable, payable, dark }: { receivable: Mon
       splitNumber: 3,
       boundaryGap: [0, "30%"] as [number, string], // room for the value label beside the longest bar
       splitLine: { lineStyle: { color: gridColor } },
-      axisLabel: { color: textColor, fontFamily: "IBM Plex Mono", hideOverlap: true, formatter: compact },
+      axisLabel: { color: textColor, fontFamily: "Source Sans 3", hideOverlap: true, formatter: compact },
     },
     yAxis: {
       type: "category" as const,
       data: ["Payable", "Receivable"],
       axisLine: { lineStyle: { color: gridColor } },
-      axisLabel: { color: textColor, fontFamily: "IBM Plex Sans" },
+      axisLabel: { color: textColor, fontFamily: "Source Sans 3" },
     },
     tooltip: { trigger: "item" as const },
     series: [
@@ -670,7 +670,7 @@ function ReceivablePayableChart({ receivable, payable, dark }: { receivable: Mon
           show: true,
           position: "right" as const,
           color: textColor,
-          fontFamily: "IBM Plex Mono",
+          fontFamily: "Source Sans 3",
           formatter: (p: { value: number }) => `${currencySymbol(receivable.currency)}${compact(p.value)}`,
         },
       },
