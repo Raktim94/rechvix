@@ -45,7 +45,7 @@ for (const width of [375, 768, 1440]) {
     // Dashboard header button (the page's main landmark), not just the top bar.
     await page.getByRole("main").getByRole("link", { name: "Create Invoice" }).first().click();
     await expect(page).toHaveURL(/\/sales\/new$/);
-    await expect(page.getByPlaceholder("Search customer by name or phone…")).toBeVisible();
+    await expect(page.getByPlaceholder("Customer name or phone")).toBeVisible();
 
     // Top-bar action is available from other screens too.
     await page.goto("/sales");

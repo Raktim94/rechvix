@@ -42,7 +42,7 @@ for (const width of [375, 768, 1440]) {
   await page.goto("/sales/new");
   await expect(page.getByLabel("Invoice currency", { exact:true })).toHaveValue("USD");
   await page.getByLabel("Invoice language", { exact:true }).selectOption("hi");
-  await page.getByPlaceholder("Search customer by name or phone…").fill("Fixture");
+  await page.getByPlaceholder("Customer name or phone").fill("Fixture");
   await page.getByRole("menuitem", { name:"Fixture Customer" }).click();
   const start = page.getByRole("button", { name:"Start sale", exact:true });
   await expect(start).toBeDisabled();
