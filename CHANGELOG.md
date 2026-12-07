@@ -13,6 +13,15 @@
 
 # Changelog
 
+## 0.27.0
+
+- **Web app: translated in full.** Every page, dialog, button, message and help text now follows the chosen language (English, Spanish, French, German, Italian, Portuguese, Dutch, Hindi), including the dashboard, setup checklist, Settings, Catalogue, GST, backup and cancel dialogs. Translations are machine-made and await native-speaker review.
+- A breadcrumb above each page title (Panel, group, page).
+- The sales list now reads Number, Date, Status, Customer, Type, Total, Balance due, with right-aligned amounts.
+- Fixed buttons stretching into tall blocks inside form grids (for example Settings, tax details).
+- Phone app 2.6.1 (code 14): version bump over 2.6.0, no behaviour change.
+- No database migration.
+
 ## 0.26.2
 
 - **Web: report tables no longer show a column of database IDs.** The CSV, Excel and PDF exports still include it. Packaging release: the Debian packages and server images now carry this fix (the 0.26.1 packages predate it). No server logic, database or phone change.
