@@ -249,7 +249,7 @@ export function ImportPanel({
                           <th scope="row">
                             <label htmlFor={`map-${f.name}`}>
                               {f.label}
-                              {f.required ? <span aria-label="required"> *</span> : null}
+                              {f.required ? <span aria-label={t("importPanel.required")}> *</span> : null}
                             </label>
                           </th>
                           <td>

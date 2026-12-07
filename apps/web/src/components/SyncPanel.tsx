@@ -42,10 +42,10 @@ export function SyncPanel() {
       {s.linked ? (
         <>
           <dl className={ui.muted} style={{ margin: "12px 0" }}>
-            <div><strong>Server:</strong> {s.remote_url}</div>
-            <div><strong>Last sync:</strong> {s.last_sync_at ? new Date(s.last_sync_at).toLocaleString() : "not yet"}</div>
-            <div><strong>Last round:</strong> {s.last_pushed} sent, {s.last_pulled} received{s.last_conflicts ? `, ${s.last_conflicts} could not be applied` : ""}</div>
-            <div><strong>Waiting to send:</strong> {s.waiting}</div>
+            <div><strong>{t("sync.server")}</strong> {s.remote_url}</div>
+            <div><strong>{t("sync.lastSync")}</strong> {s.last_sync_at ? new Date(s.last_sync_at).toLocaleString() : "not yet"}</div>
+            <div><strong>{t("sync.lastRound")}</strong> {s.last_pushed} sent, {s.last_pulled} received{s.last_conflicts ? `, ${s.last_conflicts} could not be applied` : ""}</div>
+            <div><strong>{t("sync.waitingToSend")}</strong> {s.waiting}</div>
           </dl>
           {s.last_error ? <p role="alert" style={{ color: "var(--color-negative)" }}>{s.last_error}</p> : null}
           {s.last_conflicts ? <p role="status">{t("sync.someItemsCouldNotBe")}</p> : null}

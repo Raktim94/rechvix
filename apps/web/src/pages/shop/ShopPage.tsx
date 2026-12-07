@@ -24,8 +24,8 @@ export function ShopPage({ slug }: { slug: string }) {
     mutationFn: () => api.post<{ reference: string; total: string; currency: string }>(`/shop/${slug}/orders`, { ...f, lines: Object.entries(cart).filter(([, n]) => n > 0).map(([variant_id, quantity]) => ({ variant_id, quantity })) }),
     onSuccess: () => setCart({}),
   });
-  if (shop.isPending) return <main className={layout.page}><p>Loading…</p></main>;
-  if (shop.isError || !shop.data) return <main className={layout.page}><h1>Shop not found</h1><p>This shop does not exist or is closed.</p></main>;
+  if (shop.isPending) return <main className={layout.page}><p>{t("shop.loading")}</p></main>;
+  if (shop.isError || !shop.data) return <main className={layout.page}><h1>{t("shop.shopNotFound")}</h1><p>{t("shop.thisShopDoesNotExist")}</p></main>;
   const s = shop.data;
   const byId = new Map(s.products.map((p) => [p.variant_id, p]));
   const lines = Object.entries(cart).filter(([, n]) => n > 0);
@@ -35,7 +35,7 @@ export function ShopPage({ slug }: { slug: string }) {
   if (order.isSuccess) {
     return (
       <main className={layout.page} style={{ maxWidth: 720, margin: "0 auto" }}>
-        <h1>Thank you</h1>
+        <h1>{t("shop.thankYou")}</h1>
         <p role="status">{t("shop.yourOrder")} <strong>{order.data.reference}</strong> for {money(Number(order.data.total), order.data.currency)} was received. We will confirm it by email.</p>
         <p><a href={`/portal/${slug}`}>{t("shop.goToYourClientArea")}</a></p>
       </main>

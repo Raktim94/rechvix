@@ -1,14 +1,6 @@
 {
- "shop.yourOrder": "Your order",
- "shop.goToYourClientArea": "Go to your client area",
- "shop.clientAreaYourInvoicesAnd": "Client area: your invoices and quotations",
- "shop.searchProducts": "Search products",
- "shop.search": "Search",
- "shop.noProductsToShow": "No products to show.",
- "shop.taxesAndDeliveryAreConfirmed": "(taxes and delivery are confirmed by the seller)",
- "shop.yourName": "Your name",
- "shop.email": "Email",
- "shop.phoneOptional": "Phone (optional)",
- "shop.deliveryAddress": "Delivery address",
- "shop.notesOptional": "Notes (optional)"
+ "shop.loading": "Loading…",
+ "shop.shopNotFound": "Shop not found",
+ "shop.thisShopDoesNotExist": "This shop does not exist or is closed.",
+ "shop.thankYou": "Thank you"
 }

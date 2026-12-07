@@ -490,7 +490,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Catalogue</h1>
+          <h1>{t("catalogue.catalogue")}</h1>
           <p className={layout.subtitle}>{t("catalogue.productsSoldAsAtLeast")}</p>
         </div>
         <button

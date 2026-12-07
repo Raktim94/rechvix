@@ -62,7 +62,7 @@ function LossDialog({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: 
     <div className={modal.overlay} onClick={onCancel}>
       <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("lossReason.whyWasThisLeadLost")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
-          <h2>Why was this lost?</h2>
+          <h2>{t("lossReason.whyWasThisLost")}</h2>
           <button type="button" className={modal.closeButton} aria-label={t("lossReason.close")} onClick={onCancel}>
             ×
           </button>

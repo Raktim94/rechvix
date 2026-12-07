@@ -311,12 +311,12 @@ function TeamPanel() {
           <table className={ui.table}>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Status</th>
+                <th>{t("settings.name")}</th>
+                <th>{t("settings.email")}</th>
+                <th>{t("settings.status")}</th>
                 <th>2FA</th>
-                {legalEntities.length > 1 ? <th>Companies</th> : null}
-                <th>Last login</th>
+                {legalEntities.length > 1 ? <th>{t("settings.companies")}</th> : null}
+                <th>{t("settings.lastLogin")}</th>
                 {legalEntities.length > 1 ? <th /> : null}
               </tr>
             </thead>
@@ -586,7 +586,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
 
   return (
     <div className={layout.panel}>
-      <h2>Invoice branding</h2>
+      <h2>{t("settings.invoiceBranding")}</h2>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
         {t("settings.shownOnEveryPrintedInvoice")}
       </p>
@@ -680,8 +680,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
             placeholder={t("settings.6DigitPinCode")}
           />
           <p className={ui.muted} style={{ marginTop: 4 }}>
-            Required by the government e-Way Bill portal — without this, prepared e-Way Bill files will be missing
-            your business's PIN code.
+            {t("settings.pinRequired")}
           </p>
         </div>
         ) : null}
@@ -708,7 +707,7 @@ function InvoiceBrandingForm({ legalEntity }: { legalEntity: LegalEntity }) {
           <input id="ib-signatory" className={ui.input} value={fields.authorizedSignatoryName} onChange={setField("authorizedSignatoryName")} />
         </div>
         <div className={ui.field} style={{ gridColumn: "1 / -1" }}>
-          <label htmlFor="ib-terms">Default terms &amp; conditions</label>
+          <label htmlFor="ib-terms">{t("settings.defaultTerms")}</label>
           <textarea
             id="ib-terms"
             className={ui.input}
@@ -762,7 +761,7 @@ function ChangePasswordPanel() {
 
   return (
     <div className={layout.panel}>
-      <h2>Change password</h2>
+      <h2>{t("settings.changePassword")}</h2>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -1075,7 +1074,7 @@ function BranchesPanel({ legalEntityId }: { legalEntityId: string }) {
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
-        <h2 style={{ margin: 0 }}>Branches &amp; warehouses</h2>
+        <h2 style={{ margin: 0 }}>{t("settings.branchesWarehouses")}</h2>
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
@@ -1196,7 +1195,7 @@ export function SettingsPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Settings</h1>
+          <h1>{t("settings.settings")}</h1>
           <p className={layout.subtitle}>{t("settings.yourBusinessLegalEntityBranch")}</p>
         </div>
       </div>
@@ -1256,7 +1255,7 @@ export function SettingsPage() {
 
       {org.legalEntity && org.legalEntity.CountryCode === "IN" ? (
         <div className={layout.panel}>
-          <h2>GST &amp; e-Way Bill</h2>
+          <h2>{t("settings.gstEwayBill")}</h2>
           <p className={layout.emptyState} style={{ textAlign: "left", padding: 0 }}>
             Tax rates, e-Way Bill mode, vehicles, and transporters live on the{" "}
             <Link to="/gst">{t("settings.gstTax")}</Link> page.

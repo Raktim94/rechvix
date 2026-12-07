@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import i18n from "../i18n";
 
 interface Props {
   children: ReactNode;
@@ -28,10 +29,10 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.error) {
       return (
-        <div style={{ maxWidth: 480, margin: "80px auto", padding: 24, textAlign: "center", fontFamily: "sans-serif" }}>
-          <h1 style={{ fontSize: 20, marginBottom: 8 }}>Something went wrong</h1>
-          <p style={{ color: "#666", marginBottom: 20 }}>
-            This page hit an unexpected error. Reloading usually fixes it — your data is safe, this only affected the display.
+        <div style={{ maxWidth: 480, margin: "80px auto", padding: 24, textAlign: "center", fontFamily: "inherit" }}>
+          <h1 style={{ fontSize: 20, marginBottom: 8 }}>{i18n.t("errorBoundary.somethingWentWrong")}</h1>
+          <p style={{ color: "var(--color-text-muted, #666)", marginBottom: 20 }}>
+            {i18n.t("errorBoundary.thisPageHitAnUnexpected")}
           </p>
           <button
             type="button"
@@ -39,9 +40,9 @@ export class ErrorBoundary extends Component<Props, State> {
               this.setState({ error: null });
               window.location.reload();
             }}
-            style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 14 }}
+            style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "var(--color-accent, #0f6e5c)", color: "#fff", cursor: "pointer", fontSize: 14 }}
           >
-            Reload
+            {i18n.t("errorBoundary.reload")}
           </button>
         </div>
       );

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import { GST_STATE_CODES } from "../lib/gstStateCodes";
@@ -349,15 +349,12 @@ export function EwayBillCard({ documentId }: { documentId: string }) {
         </>
       ) : (
         <p className={styles.explainer}>
-          This sale is ready. We'll prepare a file for the official government e-Way Bill portal and open the portal
-          for you in a new tab. Once there, go to <strong>e-Waybill → Generate Bulk</strong> and upload the file we
-          prepared — you complete that last step yourself, in your own browser tab. We never see your government
-          portal login.
+          <Trans i18nKey="ewayBillCard.readyExplainer" components={{ b: <strong /> }} />
         </p>
       )}
       <div className={styles.actions}>
         <button type="button" className={ui.btnPrimary} disabled={prepare.isPending} onClick={() => prepare.mutate()}>
-          {prepare.isPending ? "Preparing…" : record?.Status === "AWAITING_PORTAL_COMPLETION" ? "Prepare again" : "Prepare & open portal"}
+          {prepare.isPending ? t("ewayBillCard.preparing") : record?.Status === "AWAITING_PORTAL_COMPLETION" ? t("ewayBillCard.prepareAgain") : t("ewayBillCard.prepareAndOpen")}
         </button>
         <button type="button" className={ui.btnSecondary} onClick={() => setShowManualForm((v) => !v)}>
           {t("ewayBillCard.iAlreadyHaveANumber")}

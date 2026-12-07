@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
@@ -61,8 +61,7 @@ export function CancelDocumentModal({
         </div>
         <div className={modal.body}>
           <p>
-            This voids the invoice: stock is put back, and the sale is reversed out of the books. The document stays on record as{" "}
-            <strong>CANCELLED</strong> — it can't be undone.
+            <Trans i18nKey="cancelDoc.invoiceBody" components={{ b: <strong /> }} />
           </p>
           {totalReceived > 0 ? (
             <p role="alert" style={{ color: "var(--color-warning, #b45309)" }}>

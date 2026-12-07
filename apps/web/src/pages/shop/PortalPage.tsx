@@ -18,9 +18,9 @@ function SignIn({ slug }: { slug: string }) {
   const expired = new URLSearchParams(window.location.search).get("expired");
   return (
     <main className={layout.page} style={{ maxWidth: 560, margin: "0 auto" }}>
-      <h1>Your client area</h1>
+      <h1>{t("portal.yourClientArea")}</h1>
       {expired ? <p role="alert">{t("portal.thatLinkHasExpiredOr")}</p> : null}
-      <p>Enter the email address we have for you and we will send a one-time sign-in link. There is no password to remember.</p>
+      <p>{t("portal.enterTheEmailAddressWe")}</p>
       <form onSubmit={(e) => { e.preventDefault(); ask.mutate(); }}>
         <div className={ui.field}><label htmlFor="p-email">{t("portal.email")}</label><input id="p-email" type="email" className={ui.input} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div className={ui.formActions} style={{ justifyContent: "flex-start" }}><button type="submit" className={ui.btnPrimary} disabled={!email.includes("@") || ask.isPending}>{t("portal.emailMeALink")}</button></div>
@@ -43,13 +43,13 @@ export function PortalPage({ slug }: { slug: string }) {
     onSuccess: (r) => { window.location.assign(r.url); },
   });
   const signout = useMutation({ mutationFn: () => api.post(`/shop/${slug}/portal/signout`), onSuccess: () => void qc.invalidateQueries({ queryKey: ["portal", slug] }) });
-  if (q.isPending) return <main className={layout.page}><p>Loading…</p></main>;
+  if (q.isPending) return <main className={layout.page}><p>{t("portal.loading")}</p></main>;
   if (q.isError || !q.data) return <SignIn slug={slug} />;
   const p = q.data;
   return (
     <main className={layout.page} style={{ maxWidth: 1000, margin: "0 auto" }}>
       <h1>{p.shop}</h1>
-      <p>Signed in as <strong>{p.customer}</strong>. <button type="button" className={ui.btnGhost} onClick={() => signout.mutate()}>{t("portal.signOut")}</button> · <a href={`/shop/${slug}`}>{t("portal.shop")}</a></p>
+      <p>{t("portal.signedInAs")} <strong>{p.customer}</strong>. <button type="button" className={ui.btnGhost} onClick={() => signout.mutate()}>{t("portal.signOut")}</button> · <a href={`/shop/${slug}`}>{t("portal.shop")}</a></p>
       {p.documents.length === 0 ? <p className={layout.emptyState}>{t("portal.youHaveNoDocumentsYet")}</p> : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>

@@ -97,7 +97,7 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
       <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("companySwitcher.newCompany")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
-          <h2>New company</h2>
+          <h2>{t("companySwitcher.newCompany")}</h2>
           <button type="button" className={modal.closeButton} aria-label={t("companySwitcher.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>

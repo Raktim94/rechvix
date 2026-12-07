@@ -82,7 +82,7 @@ export function MobileNav() {
       >
         <div className={styles.sheetHead}>
           <strong>{t("nav.more")}</strong>
-          <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label="Close">
+          <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label={t("mobileNav.close")}>
             ×
           </button>
         </div>

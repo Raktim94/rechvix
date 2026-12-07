@@ -8,7 +8,7 @@ src = open(f, encoding="utf8").read(); lines = src.split("\n")
 base = os.path.basename(f).rsplit(".", 1)[0]
 base = re.sub(r"(Page|Panel)$", "", base) or base
 ns = base[0].lower() + base[1:]
-TXT = re.compile(r"(?<![=\-\w])>([^<>{}\n]*[A-Za-zऀ-ॿ][^<>{}\n]*)<")
+TXT = re.compile(r"(?<![=\-])>([^<>{}\n]*[A-Za-zऀ-ॿ][^<>{}\n]*)<")
 ATTR = re.compile(r'\b(placeholder|title|aria-label|label|alt)="([^"{}]*[A-Za-z][^"{}]*)"')
 def ok(s):
     s2 = s.strip()

@@ -301,7 +301,7 @@ export function ServicePage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Field service</h1>
+          <h1>{t("service.fieldService")}</h1>
           <p className={layout.subtitle}>{t("service.equipmentYourCustomersOwnThe")}</p>
         </div>
       </div>

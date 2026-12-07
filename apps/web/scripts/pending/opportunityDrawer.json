@@ -1,20 +1,8 @@
 {
- "opportunityDrawer.close": "Close",
- "opportunityDrawer.whyThisScore": "Why this score?",
- "opportunityDrawer.pipelineStage": "Pipeline stage",
- "opportunityDrawer.owner": "Owner",
- "opportunityDrawer.unassigned": "Unassigned",
- "opportunityDrawer.createAQuotation": "Create a quotation",
- "opportunityDrawer.openCustomer": "Open customer",
- "opportunityDrawer.activity": "Activity",
- "opportunityDrawer.type": "Type",
- "opportunityDrawer.whatHappenedOrWhatIs": "What happened, or what is to do",
- "opportunityDrawer.due": "Due",
- "opportunityDrawer.add": "Add",
- "opportunityDrawer.loadingActivity": "Loading activity…",
- "opportunityDrawer.retry": "Retry",
- "opportunityDrawer.nothingLoggedYetNoteA": "Nothing logged yet. Note a call or schedule a follow-up above.",
- "opportunityDrawer.deleteThisLeadAndIts": "Delete this lead and its activity?",
- "opportunityDrawer.keep": "Keep",
- "opportunityDrawer.deleteLead": "Delete lead"
+ "opportunityDrawer.value": "Value",
+ "opportunityDrawer.expectedClose": "Expected close",
+ "opportunityDrawer.contact": "Contact",
+ "opportunityDrawer.phone": "Phone",
+ "opportunityDrawer.email": "Email",
+ "opportunityDrawer.source": "Source"
 }

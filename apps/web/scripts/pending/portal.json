@@ -1,19 +1,6 @@
 {
- "portal.thatLinkHasExpiredOr": "That link has expired or was already used. Ask for a new one.",
- "portal.email": "Email",
- "portal.emailMeALink": "Email me a link",
- "portal.backToTheShop": "Back to the shop",
- "portal.signOut": "Sign out",
- "portal.shop": "Shop",
- "portal.youHaveNoDocumentsYet": "You have no documents yet.",
- "portal.yourDocuments": "Your documents",
- "portal.document": "Document",
- "portal.date": "Date",
- "portal.total": "Total",
- "portal.toPay": "To pay",
- "portal.actions": "Actions",
- "portal.open": "Open",
- "portal.payByCard": "Pay by card",
- "portal.paypal": "PayPal",
- "portal.sign": "Sign"
+ "portal.yourClientArea": "Your client area",
+ "portal.enterTheEmailAddressWe": "Enter the email address we have for you and we will send a one-time sign-in link. There is no password to remember.",
+ "portal.loading": "Loading…",
+ "portal.signedInAs": "Signed in as"
 }

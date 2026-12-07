@@ -367,7 +367,7 @@ export function PurchaseScanReviewModal({
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
       <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label={t("purchaseScanReviewModal.reviewScannedBill")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
-          <h2>Review scanned bill</h2>
+          <h2>{t("purchaseScanReviewModal.reviewScannedBill")}</h2>
           <button type="button" className={modal.closeButton} aria-label={t("purchaseScanReviewModal.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>

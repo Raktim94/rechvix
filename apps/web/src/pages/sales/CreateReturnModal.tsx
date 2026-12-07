@@ -61,7 +61,7 @@ export function CreateReturnModal({
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
       <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label={t("createReturnModal.createReturnOrCreditNote")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
-          <h2>Return or credit note</h2>
+          <h2>{t("createReturnModal.returnOrCreditNote")}</h2>
           <button type="button" className={modal.closeButton} aria-label={t("createReturnModal.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>
@@ -71,14 +71,14 @@ export function CreateReturnModal({
             <label style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
               <input type="radio" name="return-type" checked={returnType === "SALES_RETURN"} onChange={() => setReturnType("SALES_RETURN")} style={{ marginTop: 4 }} />
               <span>
-                <strong>Sales return</strong>
+                <strong>{t("createReturnModal.salesReturn")}</strong>
                 <div className={ui.muted}>{t("createReturnModal.theItemIsPhysicallyComing")}</div>
               </span>
             </label>
             <label style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
               <input type="radio" name="return-type" checked={returnType === "CREDIT_NOTE"} onChange={() => setReturnType("CREDIT_NOTE")} style={{ marginTop: 4 }} />
               <span>
-                <strong>Credit note</strong>
+                <strong>{t("createReturnModal.creditNote")}</strong>
                 <div className={ui.muted}>{t("createReturnModal.aFinancialAdjustmentOnlyE")}</div>
               </span>
             </label>

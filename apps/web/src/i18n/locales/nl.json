@@ -251,7 +251,10 @@
     "date": "Datum",
     "total": "Totaal",
     "type": "Type",
-    "amount": "Bedrag"
+    "amount": "Bedrag",
+    "outstandingReceivableVsPayable": "Openstaande vorderingen vs. schulden",
+    "receivable": "Te ontvangen",
+    "payable": "Te betalen"
   },
   "quick": {
     "label": "Snelle toegang",
@@ -933,7 +936,18 @@
     "warehouse": "Magazijn",
     "currency": "Valuta",
     "gstTax": "Btw / Belasting",
-    "hidesCrmServiceAccountingSepa": "Verbergt CRM, Service, Boekhouding, SEPA en Integraties in het menu zodat facturatie, artikelen, contacten en rapporten vooraan blijven. Zet uit om weer alles te zien."
+    "hidesCrmServiceAccountingSepa": "Verbergt CRM, Service, Boekhouding, SEPA en Integraties in het menu zodat facturatie, artikelen, contacten en rapporten vooraan blijven. Zet uit om weer alles te zien.",
+    "status": "Status",
+    "companies": "Bedrijven",
+    "lastLogin": "Laatste aanmelding",
+    "invoiceBranding": "Factuurbranding",
+    "changePassword": "Wachtwoord wijzigen",
+    "settings": "Instellingen",
+    "pinRequired": "Vereist door het e-Way Bill-portaal van de overheid — zonder dit ontbreekt de postcode van uw bedrijf in de voorbereide e-Way Bill-bestanden.",
+    "defaultTerms": "Standaardvoorwaarden",
+    "twoFa": "2FA",
+    "branchesWarehouses": "Filialen & magazijnen",
+    "gstEwayBill": "GST & e-Way Bill"
   },
   "catalogue": {
     "type": "Type",
@@ -994,7 +1008,8 @@
     "restore": "Herstellen",
     "previous": "Vorige",
     "next": "Volgende",
-    "bulkImportProducts": "Producten in bulk importeren"
+    "bulkImportProducts": "Producten in bulk importeren",
+    "catalogue": "Catalogus"
   },
   "gst": {
     "chooseHowEWayBills": "Kies hoe e-Way Bills voor dit bedrijf worden gegenereerd.",
@@ -1041,7 +1056,25 @@
     "onThisPage": "Op deze pagina",
     "filingAndAccountantFiles": "Bestanden voor aangifte en boekhouder",
     "eWayBillEInvoice": "e-Way Bill, e-Invoice en tarieven",
-    "couldnTLoadYourCompany": "Uw bedrijf kon niet worden geladen. Controleer uw verbinding en laad opnieuw."
+    "couldnTLoadYourCompany": "Uw bedrijf kon niet worden geladen. Controleer uw verbinding en laad opnieuw.",
+    "freeModeDesc": "<b>Gratis overheidsportaal</b> (aanbevolen) — wij maken het bestand klaar, u uploadt het zelf op de officiële overheidswebsite. Geen extra kosten, geen account bij ons nodig.",
+    "autoModeDesc": "<b>Automatisch</b> — direct gegenereerd via een betaalde, door de overheid goedgekeurde koppeling. Vereist een apart abonnement.",
+    "configuredLine": "Ingesteld — GSTIN <b>{{gstin}}</b>, gebruikersnaam <b>{{username}}</b>",
+    "eInvoiceMockIntro": "Standaard wordt elke e-Invoice-IRN door een testprovider gegenereerd — veilig om te testen, maar hij bereikt de overheid nooit (bevestigingsnummers beginnen met \"MOCKACK\"). Stel hier echte NIC e-Invoice API-gegevens in om echt in te dienen.",
+    "bulkIntro": "Selecteer meerdere facturen en download één ZIP met uploadbestanden voor het overheidsportaal, in plaats van elk apart vanaf de eigen factuurpagina voor te bereiden.",
+    "gstr1Intro": "Opgesteld op basis van uw afgeronde verkopen met de huidige gegevens — geen indiening. Exporteer het voor uw boekhouder of gebruik het om het GSTR-1-formulier zelf in te vullen.",
+    "recommendedNote": "(aanbevolen)",
+    "eWayBill": "e-Way Bill",
+    "eInvoiceProvider": "e-Invoice-provider",
+    "vehicles": "Voertuigen",
+    "transporters": "Vervoerders",
+    "taxRates": "Belastingtarieven",
+    "bulkEWayBillPrepare": "e-Way Bill bulksgewijs voorbereiden",
+    "gstTax": "Btw / Belasting",
+    "hsnSummary": "HSN-overzicht",
+    "taxRateSummary": "Overzicht per belastingtarief",
+    "gstr1Summary": "GSTR-1-overzicht",
+    "gstr3bSummary": "GSTR-3B-overzicht"
   },
   "service": {
     "close": "Sluiten",
@@ -1202,7 +1235,8 @@
     "sameValueForEveryRow": "Dezelfde waarde voor elke rij…",
     "row": "Rij",
     "outcome": "Uitkomst",
-    "message": "Bericht"
+    "message": "Bericht",
+    "importYourData": "Importeer uw gegevens"
   },
   "contactDetail": {
     "actions": "Acties",
@@ -1245,7 +1279,10 @@
     "credit": "Credit",
     "balance": "Saldo",
     "couldnTLoadThisContact": "Dit contact kon niet worden geladen.",
-    "backToContacts": "Terug naar contacten"
+    "backToContacts": "Terug naar contacten",
+    "addresses": "Adressen",
+    "recordAPayment": "Betaling registreren",
+    "ledger": "Grootboek"
   },
   "sepa": {
     "yourCreditorDetails": "Uw incassantgegevens",
@@ -1291,7 +1328,8 @@
     "date": "Datum",
     "total": "Totaal",
     "collectionDate": "Incassodatum",
-    "collectEuroInvoicesFromCustomers": "Incasseer eurofacturen van klanten die een SEPA Core-mandaat hebben getekend."
+    "collectEuroInvoicesFromCustomers": "Incasseer eurofacturen van klanten die een SEPA Core-mandaat hebben getekend.",
+    "directDebitSepa": "Automatische incasso (SEPA)"
   },
   "integrations": {
     "apiKeys": "API-sleutels",
@@ -1321,7 +1359,10 @@
     "activeNoSetupNeeded": "Actief — geen configuratie nodig",
     "sales": "Verkopen",
     "contacts": "Contacten",
-    "whatsappBillingApiKeysAnd": "WhatsApp-facturatie, API-sleutels en webhooks om dit bedrijf met de buitenwereld te verbinden."
+    "whatsappBillingApiKeysAnd": "WhatsApp-facturatie, API-sleutels en webhooks om dit bedrijf met de buitenwereld te verbinden.",
+    "shareViaWhatsapp": "Delen via WhatsApp",
+    "integrations": "Integraties",
+    "whatsappBlurb": "Elke afgeronde verkoop kan als werkende link naar de factuur-pdf rechtstreeks naar de WhatsApp van de klant worden gestuurd — zonder WhatsApp Business API-account of gegevens in te stellen. Zoek <b>Delen via WhatsApp</b> op de detailpagina van een verkoop, of het WhatsApp-icoon op een rij in de lijst <sales>Verkopen</sales>; het verschijnt alleen als die klant een telefoonnummer heeft onder <contacts>Contacten</contacts>."
   },
   "accountantExport": {
     "filesForYourAccountant": "Bestanden voor uw boekhouder",
@@ -1332,7 +1373,8 @@
     "gstImportCsvsAreWithheld": "GST-import-CSV's worden achtergehouden zolang er fouten zijn. De werkmap en bronregisters bevatten nog alle records zodat uw accountant ze kan oplossen.",
     "field": "Veld",
     "description": "Omschrijving",
-    "recordedCalculation": "Vastgelegde berekening"
+    "recordedCalculation": "Vastgelegde berekening",
+    "worksheet": "Berekend aangiftewerkblad"
   },
   "backup": {
     "backupDownloaded": "Back-up gedownload.",
@@ -1342,7 +1384,13 @@
     "size": "Grootte",
     "postgresqlVersion": "PostgreSQL-versie",
     "restoreCompleteSignInAgain": "Herstel voltooid. Log opnieuw in om te controleren of alles klopt.",
-    "aCompleteEncryptedCopyOf": "Een volledige, versleutelde kopie van de gegevens van deze installatie — download en bewaar haar veilig."
+    "aCompleteEncryptedCopyOf": "Een volledige, versleutelde kopie van de gegevens van deze installatie — download en bewaar haar veilig.",
+    "title": "Back-up en herstel",
+    "exportBlurb": "Downloadt één versleuteld bestand met alle gegevens van elke organisatie op deze instantie — producten, klanten, facturen, het volledige grootboek, alles. Bewaar het veilig; het is de enige kopie buiten deze server.",
+    "restoreWarning": "<b>Dit vervangt alles wat nu in de database staat</b> door de inhoud van de back-up. Elke organisatie, factuur en product dat sinds die back-up is aangemaakt, gaat verloren. De app is tijdens de uitvoering even niet beschikbaar. Doe dit alleen als u het zeker weet — er is geen ongedaan maken.",
+    "notSetUp": "Back-up en herstel zijn nog niet ingesteld voor deze installatie. Een beheerder moet <c>BACKUP_DATABASE_DSN</c> instellen (zie <c>docs/operations/deployment.md</c>) — de standaard docker-compose-installatie doet dit al automatisch.",
+    "exportABackup": "Back-up exporteren",
+    "restoreFromABackup": "Herstellen vanuit een back-up"
   },
   "bankReconciliation": {
     "bankReconciliation": "Bankafstemming",
@@ -1367,7 +1415,14 @@
     "ignore2": "Negeren…",
     "undoMatch": "Match ongedaan maken",
     "undoIgnore": "Negeren ongedaan maken",
-    "aMatchNeedsTheSame": "Een match vereist dezelfde bankrekening, exact hetzelfde bedrag en een boeking binnen een week van de bankdatum. Een teruggedraaide ontvangst wordt nooit aangeboden en één ontvangst kan maar één bankregel dekken."
+    "aMatchNeedsTheSame": "Een match vereist dezelfde bankrekening, exact hetzelfde bedrag en een boeking binnen een week van de bankdatum. Een teruggedraaide ontvangst wordt nooit aangeboden en één ontvangst kan maar één bankregel dekken.",
+    "addABankAccountIn": "Voeg eerst een bankrekening toe in Instellingen en boek er ontvangsten en betalingen op.",
+    "bankAccount": "Bankrekening",
+    "statementFileCsv": "Afschriftbestand (CSV)",
+    "datesAreWritten": "Datumnotatie",
+    "toMatch": "af te letteren ·",
+    "matched": "afgeletterd ·",
+    "in": "ontvangsten,"
   },
   "calendar": {
     "staffAttendanceAndTasksDay": "Aanwezigheid en taken van medewerkers, dag voor dag.",
@@ -1388,7 +1443,8 @@
     "task": "Taak",
     "eGPayElectricityBill": "bijv. Elektriciteitsrekening betalen",
     "date": "Datum",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "calendar": "Agenda"
   },
   "cancelDocumentModal": {
     "cancelInvoice": "Factuur annuleren",
@@ -1434,7 +1490,10 @@
     "soldQty": "Aantal verkocht",
     "rate": "Tarief",
     "returnQty": "Retouraantal",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "returnOrCreditNote": "Retour of creditnota",
+    "salesReturn": "Verkoopretour",
+    "creditNote": "Creditnota"
   },
   "crmInsights": {
     "reportsAppearHereOnceYou": "Rapporten verschijnen hier zodra u leads heeft.",
@@ -1516,7 +1575,11 @@
     "eWayBillNumber": "e-Way Bill-nummer",
     "validFrom": "Geldig vanaf",
     "validUntil": "Geldig tot",
-    "saveEWayBillNumber": "e-Way Bill-nummer opslaan"
+    "saveEWayBillNumber": "e-Way Bill-nummer opslaan",
+    "readyExplainer": "Deze verkoop is klaar. We maken een bestand voor het officiële e-Way Bill-portaal klaar en openen het portaal in een nieuw tabblad. Ga daar naar <b>e-Waybill → Generate Bulk</b> en upload het bestand — die laatste stap doet u zelf, in uw eigen browser. We zien nooit uw portaalgegevens.",
+    "preparing": "Voorbereiden…",
+    "prepareAgain": "Opnieuw voorbereiden",
+    "prepareAndOpen": "Voorbereiden & portaal openen"
   },
   "expenseAttachments": {
     "loading": "Laden…",
@@ -1550,7 +1613,21 @@
     "moneyReceivedInto": "Geld ontvangen op",
     "dispose": "Afstoten",
     "cancel": "Annuleren",
-    "sellOrScrap": "Verkopen of afdanken…"
+    "sellOrScrap": "Verkopen of afdanken…",
+    "bookDepreciationUpTo": "Afschrijving boeken tot",
+    "name": "Naam",
+    "codeOptional": "Code (optioneel)",
+    "categoryOptional": "Categorie (optioneel)",
+    "purchaseDate": "Aankoopdatum",
+    "valueAtTheEndOf": "Waarde aan het einde van de levensduur",
+    "usefulLifeYears": "Gebruiksduur (jaren)",
+    "method": "Methode",
+    "yearlyRate": "Jaarlijks percentage (%)",
+    "bookThePurchaseNow": "Aankoop nu boeken?",
+    "noAssetsYetAddThe": "Nog geen activa. Voeg hierboven de eerste toe.",
+    "depreciatedSoFar": "· tot nu toe afgeschreven",
+    "bookValueInline": "· boekwaarde",
+    "noDepreciationBookedYet": "Nog geen afschrijving geboekt."
   },
   "forgotPassword": {
     "resetYourPassword": "Reset uw wachtwoord",
@@ -1563,7 +1640,10 @@
   "importAiMarkdownButton": {
     "importFromAi": "Importeren uit AI",
     "importFromAnAiChat": "Importeren uit een AI-chattool",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "openChatgptGeminiOrA": "Open ChatGPT, Gemini of een vergelijkbare AI-chatsite en upload daar een foto of pdf van de factuur van de distributeur.",
+    "saveTheAiSReply": "Sla het antwoord van de AI op als .md- of .txt-bestand (alles selecteren, kopiëren, in een tekstbestand plakken, opslaan).",
+    "uploadThatFileBelow": "Upload dat bestand hieronder."
   },
   "labelsFieldsSettings": {
     "labelsAndCustomFields": "Labels en aangepaste velden",
@@ -1572,7 +1652,14 @@
     "customFields": "Aangepaste velden",
     "delete": "Verwijderen",
     "goldSilverBronze": "Goud, Zilver, Brons",
-    "addField": "Veld toevoegen"
+    "addField": "Veld toevoegen",
+    "labels": "Labels",
+    "newLabel": "Nieuw label",
+    "colour": "Kleur",
+    "appliesTo": "Geldt voor",
+    "fieldName": "Veldnaam",
+    "type": "Type",
+    "choicesSeparatedByCommas": "Keuzes, gescheiden door komma's"
   },
   "lossReason": {
     "whyWasThisLeadLost": "Waarom ging deze lead verloren?",
@@ -1580,7 +1667,8 @@
     "reason": "Reden",
     "anythingToAddOptional": "Nog iets toe te voegen? (optioneel)",
     "cancel": "Annuleren",
-    "markAsLost": "Markeren als verloren"
+    "markAsLost": "Markeren als verloren",
+    "whyWasThisLost": "Waarom is deze verloren?"
   },
   "myDay": {
     "myDay": "Mijn dag",
@@ -1607,7 +1695,9 @@
     "liveAccountLeaveOffTo": "Live-account (laat uit om in de PayPal-sandbox te testen)",
     "saved": "Opgeslagen.",
     "onlinePayments": "Online betalingen",
-    "letCustomersPayInvoicesBy": "Laat klanten facturen met kaart of PayPal betalen via een link. Een bevestigde betaling wordt voor u op de factuur geregistreerd. Alleen facturen in uw bedrijfsvaluta kunnen online worden betaald."
+    "letCustomersPayInvoicesBy": "Laat klanten facturen met kaart of PayPal betalen via een link. Een bevestigde betaling wordt voor u op de factuur geregistreerd. Alleen facturen in uw bedrijfsvaluta kunnen online worden betaald.",
+    "stripeWebhook": "Voeg in Stripe een webhook-endpoint toe op <c>{{url}}</c> voor de gebeurtenis <c>checkout.session.completed</c> en plak het ondertekeningsgeheim hierboven. Betalingen worden alleen geboekt wanneer Stripe ze via deze webhook bevestigt.",
+    "payOnline": "Online betalen"
   },
   "opportunityDrawer": {
     "close": "Sluiten",
@@ -1627,7 +1717,13 @@
     "nothingLoggedYetNoteA": "Nog niets vastgelegd. Noteer hierboven een gesprek of plan een opvolging.",
     "deleteThisLeadAndIts": "Deze lead en zijn activiteit verwijderen?",
     "keep": "Behouden",
-    "deleteLead": "Lead verwijderen"
+    "deleteLead": "Lead verwijderen",
+    "value": "Waarde",
+    "expectedClose": "Verwachte afsluiting",
+    "contact": "Contact",
+    "phone": "Telefoon",
+    "email": "E-mail",
+    "source": "Bron"
   },
   "payment": {
     "paidInFull": "Volledig betaald",
@@ -1648,7 +1744,8 @@
     "reversed": "Teruggedraaid",
     "reasonForReversingThisPayment": "Reden voor het terugdraaien van deze betaling",
     "whyIsItBeingReversed": "Waarom wordt het teruggedraaid?",
-    "reverse": "Terugdraaien"
+    "reverse": "Terugdraaien",
+    "quickAmount": "Snelbedrag"
   },
   "portal": {
     "thatLinkHasExpiredOr": "Die link is verlopen of al gebruikt. Vraag een nieuwe aan.",
@@ -1667,7 +1764,11 @@
     "open": "Open",
     "payByCard": "Betalen met kaart",
     "paypal": "PayPal",
-    "sign": "Ondertekenen"
+    "sign": "Ondertekenen",
+    "yourClientArea": "Uw klantenportaal",
+    "enterTheEmailAddressWe": "Voer het e-mailadres in dat wij van u hebben en we sturen een eenmalige inloglink. U hoeft geen wachtwoord te onthouden.",
+    "loading": "Laden…",
+    "signedInAs": "Aangemeld als"
   },
   "priceRule": {
     "pricesFromPurchases": "Prijzen uit inkopen",
@@ -1701,11 +1802,14 @@
     "qty": "Aantal",
     "unit": "Eenheid",
     "rateBeforeDiscount": "Tarief (vóór korting)",
-    "discount": "Korting %",
+    "discount": "Korting",
     "amount": "Bedrag",
     "remove": "Verwijderen",
     "typeAnItemNameOr": "Typ een artikelnaam of scan een streepjescode",
-    "saveAsDraft": "Opslaan als concept"
+    "saveAsDraft": "Opslaan als concept",
+    "totalBeforeTax": "Totaal vóór belasting",
+    "gstNote": "De GST op deze factuur wordt bij het opslaan berekend uit de HSN-code van elk artikel en de GST-gegevens van de leverancier.",
+    "newPurchase": "Nieuwe inkoop"
   },
   "purchaseScanReviewModal": {
     "productName": "Productnaam",
@@ -1800,7 +1904,8 @@
     "qty": "Aantal",
     "rate": "Tarief",
     "total": "Totaal",
-    "totalsAndTaxAreWorked": "Totalen en belasting worden berekend wanneer de verkoop wordt afgerond."
+    "totalsAndTaxAreWorked": "Totalen en belasting worden berekend wanneer de verkoop wordt afgerond.",
+    "moreWays": "Meer manieren om te delen, te ondertekenen en te automatiseren"
   },
   "setupChecklist": {
     "getStarted": "Aan de slag",
@@ -1839,7 +1944,10 @@
     "openInvoice": "Factuur openen",
     "createInvoice": "Factuur maken",
     "whatsapp": "WhatsApp",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "yourShop": "Uw winkel:",
+    "products": "Producten",
+    "onlineOrders": "Online bestellingen"
   },
   "shop": {
     "yourOrder": "Uw bestelling",
@@ -1853,7 +1961,11 @@
     "email": "E-mail",
     "phoneOptional": "Telefoon (optioneel)",
     "deliveryAddress": "Afleveradres",
-    "notesOptional": "Notities (optioneel)"
+    "notesOptional": "Notities (optioneel)",
+    "loading": "Laden…",
+    "shopNotFound": "Winkel niet gevonden",
+    "thisShopDoesNotExist": "Deze winkel bestaat niet of is gesloten.",
+    "thankYou": "Bedankt"
   },
   "shortcutsDialog": {
     "keyboardShortcuts": "Sneltoetsen",
@@ -1865,7 +1977,8 @@
     "signingLinkShownOnceValid": "Ondertekeningslink (eenmalig getoond, 14 dagen geldig):",
     "signingLink": "Ondertekeningslink",
     "sha256FingerprintOfThe": "SHA-256-vingerafdruk van de getoonde documentinhoud",
-    "withdraw": "Intrekken"
+    "withdraw": "Intrekken",
+    "electronicSignature": "Elektronische handtekening"
   },
   "sign": {
     "signedBy": "Getekend door",
@@ -1881,7 +1994,10 @@
     "iDoNotAgree": "Ik ga niet akkoord",
     "whyOptional": "Waarom (optioneel)",
     "declineTheDocument": "Het document weigeren",
-    "yourNameTheTimeYour": "Uw naam, de tijd, uw netwerkadres en uw browser worden als bewijs met uw handtekening vastgelegd. Dit is een gewone elektronische handtekening."
+    "yourNameTheTimeYour": "Uw naam, de tijd, uw netwerkadres en uw browser worden als bewijs met uw handtekening vastgelegd. Dit is een gewone elektronische handtekening.",
+    "loading": "Laden…",
+    "thisLinkCannotBeUsed": "Deze link kan niet worden gebruikt",
+    "itMayHaveExpiredBeen": "Mogelijk is de link verlopen, ingetrokken of al gebruikt. Vraag de afzender om een nieuwe."
   },
   "staff": {
     "name": "Naam",
@@ -1891,7 +2007,10 @@
     "noStaffMembersYet": "Nog geen medewerkers.",
     "present": "Aanwezig",
     "absent": "Afwezig",
-    "leave": "Verlaten"
+    "leave": "Verlaten",
+    "staff": "Medewerkers",
+    "addAStaffMember": "Medewerker toevoegen",
+    "staffSummary": "Overzicht medewerkers"
   },
   "sync": {
     "syncWithYourServer": "Synchroniseren met uw server",
@@ -1900,7 +2019,11 @@
     "disconnect": "Verbinding verbreken",
     "serverAddress": "Serveradres",
     "apiKey": "API-sleutel",
-    "onTheServerIntegrationsApi": "Op de server: Integraties, API-sleutels, nieuwe sleutel met de scope"
+    "onTheServerIntegrationsApi": "Op de server: Integraties, API-sleutels, nieuwe sleutel met de scope",
+    "server": "Server:",
+    "lastSync": "Laatste synchronisatie:",
+    "lastRound": "Laatste ronde:",
+    "waitingToSend": "Wacht om te verzenden:"
   },
   "tags": {
     "labelsAndDetails": "Labels en details",
@@ -1908,5 +2031,24 @@
     "noLabelsYetAddSome": "Nog geen labels. Voeg er toe onder Instellingen.",
     "cancel": "Annuleren",
     "editDetails": "Details bewerken"
+  },
+  "mobileNav": {
+    "close": "Sluiten"
+  },
+  "shareLinks": {
+    "shareLinks": "Deellinks",
+    "revoke": "Intrekken"
+  },
+  "errorBoundary": {
+    "somethingWentWrong": "Er is iets misgegaan",
+    "thisPageHitAnUnexpected": "Deze pagina kreeg een onverwachte fout. Opnieuw laden lost dit meestal op — uw gegevens zijn veilig, alleen de weergave was getroffen.",
+    "reload": "Opnieuw laden"
+  },
+  "importPanel": {
+    "required": "verplicht"
+  },
+  "cancelDoc": {
+    "purchaseBody": "Dit annuleert de inkoop: de voorraad wordt weer afgeboekt en de factuur wordt uit de boeken teruggedraaid. Het document blijft bewaard als <b>GEANNULEERD</b> — dit kan niet ongedaan worden gemaakt.",
+    "invoiceBody": "Dit annuleert de factuur: de voorraad wordt teruggeboekt en de verkoop wordt uit de boeken teruggedraaid. Het document blijft bewaard als <b>GEANNULEERD</b> — dit kan niet ongedaan worden gemaakt."
   }
 }

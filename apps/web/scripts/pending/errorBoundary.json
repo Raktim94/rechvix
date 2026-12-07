@@ -1,0 +1,5 @@
+{
+ "errorBoundary.somethingWentWrong": "Something went wrong",
+ "errorBoundary.thisPageHitAnUnexpected": "This page hit an unexpected error. Reloading usually fixes it — your data is safe, this only affected the display.",
+ "errorBoundary.reload": "Reload"
+}

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import ui from "./ui.module.css";
 import { api } from "../lib/api-client";
 
@@ -18,6 +19,7 @@ interface ShareLink {
  * revoke one early. Shown only when at least one link exists, so a
  * document nobody has shared yet doesn't grow an empty panel. */
 export function ShareLinksPanel({ documentType, documentId }: { documentType: string; documentId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const queryKey = ["share-links", documentType, documentId];
 
@@ -35,7 +37,7 @@ export function ShareLinksPanel({ documentType, documentId }: { documentType: st
 
   return (
     <div className={ui.field} style={{ marginTop: 16 }}>
-      <label>Share links</label>
+      <label>{t("shareLinks.shareLinks")}</label>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }}>
         {links.data.map((l) => {
           const isLive = !l.RevokedAt && new Date(l.ExpiresAt) > new Date();
@@ -53,7 +55,7 @@ export function ShareLinksPanel({ documentType, documentId }: { documentType: st
               </span>
               {isLive ? (
                 <button type="button" className={ui.btnGhost} disabled={revoke.isPending} onClick={() => revoke.mutate(l.ID)}>
-                  Revoke
+                  {t("shareLinks.revoke")}
                 </button>
               ) : null}
             </li>

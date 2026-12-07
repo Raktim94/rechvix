@@ -68,24 +68,24 @@ export function FixedAssetsPanel() {
       <div className={ui.toolbar}>
         <button type="button" className={ui.btnPrimary} onClick={() => { setAdding((v) => !v); setNote(null); }} aria-expanded={adding}>{adding ? "Close" : "Add asset"}</button>
         <span className={ui.toolbarSpacer} />
-        <label className={ui.field}><span>Book depreciation up to</span><input className={ui.input} type="date" value={through} onChange={(e) => setThrough(e.target.value)} /></label>
+        <label className={ui.field}><span>{t("fixedAssets.bookDepreciationUpTo")}</span><input className={ui.input} type="date" value={through} onChange={(e) => setThrough(e.target.value)} /></label>
         <button type="button" className={ui.btnSecondary} disabled={run.isPending || assets.every((a) => a.status !== "ACTIVE")} onClick={() => { setNote(null); run.mutate(); }}>{run.isPending ? "Booking…" : "Book depreciation"}</button>
       </div>
 
       {adding ? (
         <form className={ui.formGrid} onSubmit={(e) => { e.preventDefault(); setNote(null); create.mutate(); }}>
-          <label className={ui.field}><span>Name</span><input className={ui.input} value={f.name} onChange={set("name")} required maxLength={200} /></label>
-          <label className={ui.field}><span>Code (optional)</span><input className={ui.input} value={f.code} onChange={set("code")} maxLength={60} /></label>
-          <label className={ui.field}><span>Category (optional)</span><input className={ui.input} value={f.category} onChange={set("category")} maxLength={100} /></label>
-          <label className={ui.field}><span>Purchase date</span><input className={ui.input} type="date" value={f.purchase_date} onChange={set("purchase_date")} required /></label>
-          <label className={ui.field}><span>Cost</span><input className={ui.input} inputMode="decimal" value={f.cost} onChange={set("cost")} required /></label>
-          <label className={ui.field}><span>Value at the end of its life</span><input className={ui.input} inputMode="decimal" value={f.residual_value} onChange={set("residual_value")} placeholder="0" /></label>
-          <label className={ui.field}><span>Useful life (years)</span><input className={ui.input} inputMode="decimal" value={f.life_years} onChange={set("life_years")} required /></label>
-          <label className={ui.field}><span>Method</span>
+          <label className={ui.field}><span>{t("fixedAssets.name")}</span><input className={ui.input} value={f.name} onChange={set("name")} required maxLength={200} /></label>
+          <label className={ui.field}><span>{t("fixedAssets.codeOptional")}</span><input className={ui.input} value={f.code} onChange={set("code")} maxLength={60} /></label>
+          <label className={ui.field}><span>{t("fixedAssets.categoryOptional")}</span><input className={ui.input} value={f.category} onChange={set("category")} maxLength={100} /></label>
+          <label className={ui.field}><span>{t("fixedAssets.purchaseDate")}</span><input className={ui.input} type="date" value={f.purchase_date} onChange={set("purchase_date")} required /></label>
+          <label className={ui.field}><span>{t("fixedAssets.cost")}</span><input className={ui.input} inputMode="decimal" value={f.cost} onChange={set("cost")} required /></label>
+          <label className={ui.field}><span>{t("fixedAssets.valueAtTheEndOf")}</span><input className={ui.input} inputMode="decimal" value={f.residual_value} onChange={set("residual_value")} placeholder="0" /></label>
+          <label className={ui.field}><span>{t("fixedAssets.usefulLifeYears")}</span><input className={ui.input} inputMode="decimal" value={f.life_years} onChange={set("life_years")} required /></label>
+          <label className={ui.field}><span>{t("fixedAssets.method")}</span>
             <select className={ui.select} value={f.method} onChange={set("method")}><option value="STRAIGHT_LINE">{t("fixedAssets.straightLineSameEveryMonth")}</option><option value="DECLINING_BALANCE">{t("fixedAssets.decliningBalancePercentOfBook")}</option></select>
           </label>
-          {f.method === "DECLINING_BALANCE" ? <label className={ui.field}><span>Yearly rate (%)</span><input className={ui.input} inputMode="decimal" value={f.rate_percent} onChange={set("rate_percent")} required /></label> : null}
-          <label className={ui.field}><span>Book the purchase now?</span>
+          {f.method === "DECLINING_BALANCE" ? <label className={ui.field}><span>{t("fixedAssets.yearlyRate")}</span><input className={ui.input} inputMode="decimal" value={f.rate_percent} onChange={set("rate_percent")} required /></label> : null}
+          <label className={ui.field}><span>{t("fixedAssets.bookThePurchaseNow")}</span>
             <select className={ui.select} value={f.book_acquisition_from} onChange={set("book_acquisition_from")}>
               <option value="">{t("fixedAssets.noTheCostIsAlready")}</option><option value="1010">{t("fixedAssets.yesPaidFromBank")}</option><option value="1000">{t("fixedAssets.yesPaidInCash")}</option>
               <option value="2000">{t("fixedAssets.yesStillOwedToThe")}</option><option value="3100">{t("fixedAssets.yesOwnedBeforeIStarted")}</option>
@@ -95,9 +95,9 @@ export function FixedAssetsPanel() {
         </form>
       ) : null}
 
-      {reg.isLoading ? <p className={ui.muted}>{t("fixedAssets.loading")}</p> : assets.length === 0 && !adding ? <p>No assets yet. Add the first one above.</p> : assets.length > 0 ? (
+      {reg.isLoading ? <p className={ui.muted}>{t("fixedAssets.loading")}</p> : assets.length === 0 && !adding ? <p>{t("fixedAssets.noAssetsYetAddThe")}</p> : assets.length > 0 ? (
         <>
-          <p style={{ margin: "var(--space-3) 0" }}>{t("fixedAssets.cost")} <strong>{show(reg.data!.total_cost)}</strong> · depreciated so far <strong>{show(reg.data!.total_accumulated_depreciation)}</strong> · book value <strong>{show(reg.data!.total_book_value)}</strong> <span className={ui.muted}>{t("fixedAssets.assetsInUse")}</span></p>
+          <p style={{ margin: "var(--space-3) 0" }}>{t("fixedAssets.cost")} <strong>{show(reg.data!.total_cost)}</strong> {t("fixedAssets.depreciatedSoFar")} <strong>{show(reg.data!.total_accumulated_depreciation)}</strong> {t("fixedAssets.bookValueInline")} <strong>{show(reg.data!.total_book_value)}</strong> <span className={ui.muted}>{t("fixedAssets.assetsInUse")}</span></p>
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={ui.table}>
               <thead><tr><th scope="col">{t("fixedAssets.asset")}</th><th scope="col">{t("fixedAssets.bought")}</th><th scope="col" style={{ textAlign: "right" }}>{t("fixedAssets.cost")}</th><th scope="col" style={{ textAlign: "right" }}>{t("fixedAssets.depreciated")}</th><th scope="col" style={{ textAlign: "right" }}>{t("fixedAssets.bookValue")}</th><th scope="col">{t("fixedAssets.status")}</th><th scope="col">{t("fixedAssets.action")}</th></tr></thead>
@@ -105,7 +105,7 @@ export function FixedAssetsPanel() {
                 {assets.map((a) => (
                   <tr key={a.id}>
                     <td>{a.name}{a.code ? <span className={ui.muted}> · {a.code}</span> : null}<div className={ui.muted}>{a.method === "STRAIGHT_LINE" ? "Straight line" : `${a.rate_percent}% declining`} · {a.life_months % 12 === 0 ? `${a.life_months / 12} yr` : `${a.life_months} mo`}</div>
-                      {open === a.id ? (sched.isLoading ? <div className={ui.muted}>{t("fixedAssets.loading")}</div> : <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>{(sched.data ?? []).map((e) => <li key={e.period_end}>{e.period_end.slice(0, 7)}: {show(e.amount)}</li>)}{(sched.data ?? []).length === 0 ? <li>No depreciation booked yet.</li> : null}</ul>) : null}
+                      {open === a.id ? (sched.isLoading ? <div className={ui.muted}>{t("fixedAssets.loading")}</div> : <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>{(sched.data ?? []).map((e) => <li key={e.period_end}>{e.period_end.slice(0, 7)}: {show(e.amount)}</li>)}{(sched.data ?? []).length === 0 ? <li>{t("fixedAssets.noDepreciationBookedYet")}</li> : null}</ul>) : null}
                     </td>
                     <td><time dateTime={a.purchase_date}>{a.purchase_date}</time></td>
                     <td style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{show(a.cost)}</td>

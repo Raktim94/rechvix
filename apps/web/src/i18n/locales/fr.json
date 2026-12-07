@@ -252,7 +252,10 @@
     "date": "Date",
     "total": "Total",
     "type": "Type",
-    "amount": "Montant"
+    "amount": "Montant",
+    "outstandingReceivableVsPayable": "Créances en attente vs dettes en attente",
+    "receivable": "À encaisser",
+    "payable": "À payer"
   },
   "quick": {
     "label": "Accès rapide",
@@ -934,7 +937,18 @@
     "warehouse": "Entrepôt",
     "currency": "Devise",
     "gstTax": "TVA / Taxes",
-    "hidesCrmServiceAccountingSepa": "Masque CRM, Service, Comptabilité, SEPA et Intégrations du menu pour garder la facturation, les articles, les contacts et les rapports au premier plan. Désactivez pour tout revoir."
+    "hidesCrmServiceAccountingSepa": "Masque CRM, Service, Comptabilité, SEPA et Intégrations du menu pour garder la facturation, les articles, les contacts et les rapports au premier plan. Désactivez pour tout revoir.",
+    "status": "Statut",
+    "companies": "Sociétés",
+    "lastLogin": "Dernière connexion",
+    "invoiceBranding": "Image de marque des factures",
+    "changePassword": "Changer le mot de passe",
+    "settings": "Paramètres",
+    "pinRequired": "Exigé par le portail e-Way Bill du gouvernement — sans cela, les fichiers e-Way Bill préparés n'auront pas le code postal de votre entreprise.",
+    "defaultTerms": "Conditions générales par défaut",
+    "twoFa": "2FA",
+    "branchesWarehouses": "Succursales et entrepôts",
+    "gstEwayBill": "GST et e-Way Bill"
   },
   "catalogue": {
     "type": "Type",
@@ -995,7 +1009,8 @@
     "restore": "Restaurer",
     "previous": "Précédent",
     "next": "Suivant",
-    "bulkImportProducts": "Importer des produits en masse"
+    "bulkImportProducts": "Importer des produits en masse",
+    "catalogue": "Catalogue"
   },
   "gst": {
     "chooseHowEWayBills": "Choisissez comment les e-Way Bills sont générés pour cette entreprise.",
@@ -1042,7 +1057,25 @@
     "onThisPage": "Sur cette page",
     "filingAndAccountantFiles": "Fichiers de déclaration et pour le comptable",
     "eWayBillEInvoice": "e-Way Bill, e-Invoice et taux",
-    "couldnTLoadYourCompany": "Impossible de charger votre société. Vérifiez votre connexion et rechargez."
+    "couldnTLoadYourCompany": "Impossible de charger votre société. Vérifiez votre connexion et rechargez.",
+    "freeModeDesc": "<b>Portail gouvernemental gratuit</b> (recommandé) — nous préparons le fichier, vous le téléversez vous-même sur le site officiel. Sans frais supplémentaires ni compte chez nous.",
+    "autoModeDesc": "<b>Automatique</b> — généré instantanément via une connexion payante agréée par l'administration. Nécessite un abonnement distinct.",
+    "configuredLine": "Configuré — GSTIN <b>{{gstin}}</b>, identifiant <b>{{username}}</b>",
+    "eInvoiceMockIntro": "Par défaut, chaque IRN de facture électronique est généré par un fournisseur factice — sûr pour les tests, mais il n'atteint jamais l'administration (les numéros d'accusé commencent par « MOCKACK »). Configurez ici de vrais identifiants de l'API NIC e-Invoice pour soumettre réellement.",
+    "bulkIntro": "Sélectionnez plusieurs factures et téléchargez un ZIP de fichiers à téléverser sur le portail, au lieu de les préparer une par une depuis chaque facture.",
+    "gstr1Intro": "Préparé à partir de vos ventes finalisées avec les données actuelles — ce n'est pas un dépôt. Exportez-le pour votre comptable, ou utilisez-le pour remplir vous-même le formulaire GSTR-1.",
+    "recommendedNote": "(recommandé)",
+    "eWayBill": "e-Way Bill",
+    "eInvoiceProvider": "Fournisseur de facture électronique",
+    "vehicles": "Véhicules",
+    "transporters": "Transporteurs",
+    "taxRates": "Taux de taxe",
+    "bulkEWayBillPrepare": "Préparation e-Way Bill en lot",
+    "gstTax": "TVA / Taxes",
+    "hsnSummary": "Récapitulatif HSN",
+    "taxRateSummary": "Récapitulatif par taux de taxe",
+    "gstr1Summary": "Récapitulatif GSTR-1",
+    "gstr3bSummary": "Récapitulatif GSTR-3B"
   },
   "service": {
     "close": "Fermer",
@@ -1203,7 +1236,8 @@
     "sameValueForEveryRow": "La même valeur pour chaque ligne…",
     "row": "Ligne",
     "outcome": "Issue",
-    "message": "Message"
+    "message": "Message",
+    "importYourData": "Importez vos données"
   },
   "contactDetail": {
     "actions": "Actions",
@@ -1246,7 +1280,10 @@
     "credit": "Crédit",
     "balance": "Solde",
     "couldnTLoadThisContact": "Impossible de charger ce contact.",
-    "backToContacts": "Retour aux contacts"
+    "backToContacts": "Retour aux contacts",
+    "addresses": "Adresses",
+    "recordAPayment": "Enregistrer un paiement",
+    "ledger": "Grand livre"
   },
   "sepa": {
     "yourCreditorDetails": "Vos coordonnées de créancier",
@@ -1292,7 +1329,8 @@
     "date": "Date",
     "total": "Total",
     "collectionDate": "Date d'encaissement",
-    "collectEuroInvoicesFromCustomers": "Encaissez des factures en euros auprès de clients ayant signé un mandat SEPA Core."
+    "collectEuroInvoicesFromCustomers": "Encaissez des factures en euros auprès de clients ayant signé un mandat SEPA Core.",
+    "directDebitSepa": "Prélèvement (SEPA)"
   },
   "integrations": {
     "apiKeys": "Clés API",
@@ -1322,7 +1360,10 @@
     "activeNoSetupNeeded": "Actif — aucune configuration nécessaire",
     "sales": "Ventes",
     "contacts": "Contacts",
-    "whatsappBillingApiKeysAnd": "Facturation WhatsApp, clés API et webhooks pour connecter cette entreprise au monde extérieur."
+    "whatsappBillingApiKeysAnd": "Facturation WhatsApp, clés API et webhooks pour connecter cette entreprise au monde extérieur.",
+    "shareViaWhatsapp": "Partager via WhatsApp",
+    "integrations": "Intégrations",
+    "whatsappBlurb": "Chaque vente finalisée peut être envoyée directement sur le WhatsApp du client sous forme de lien réel vers sa facture PDF — sans compte WhatsApp Business API ni identifiants à configurer. Cherchez <b>Partager via WhatsApp</b> sur la page d'une vente, ou l'icône WhatsApp sur n'importe quelle ligne de la liste des <sales>Ventes</sales> ; elle n'apparaît que si ce client a un numéro de téléphone enregistré dans <contacts>Contacts</contacts>."
   },
   "accountantExport": {
     "filesForYourAccountant": "Fichiers pour votre comptable",
@@ -1333,7 +1374,8 @@
     "gstImportCsvsAreWithheld": "Les CSV d'import TVA sont retenus tant qu'il reste des erreurs. Le classeur et les registres sources incluent toujours tous les enregistrements pour que votre comptable les résolve.",
     "field": "Champ",
     "description": "Description",
-    "recordedCalculation": "Calcul enregistré"
+    "recordedCalculation": "Calcul enregistré",
+    "worksheet": "Feuille de calcul de la déclaration"
   },
   "backup": {
     "backupDownloaded": "Sauvegarde téléchargée.",
@@ -1343,7 +1385,13 @@
     "size": "Taille",
     "postgresqlVersion": "Version de PostgreSQL",
     "restoreCompleteSignInAgain": "Restauration terminée. Reconnectez-vous pour vérifier que tout est correct.",
-    "aCompleteEncryptedCopyOf": "Une copie complète et chiffrée des données de cette instance — téléchargez-la et conservez-la en lieu sûr."
+    "aCompleteEncryptedCopyOf": "Une copie complète et chiffrée des données de cette instance — téléchargez-la et conservez-la en lieu sûr.",
+    "title": "Sauvegarde et restauration",
+    "exportBlurb": "Télécharge un fichier chiffré contenant toutes les données de chaque organisation de cette instance : produits, clients, factures, le grand livre complet, tout. Conservez-le en lieu sûr ; c'est la seule copie hors de ce serveur.",
+    "restoreWarning": "<b>Cela remplace tout le contenu actuel de la base de données</b> par celui de la sauvegarde. Toutes les organisations, factures et produits créés depuis cette sauvegarde seront perdus. L'application sera indisponible un instant pendant l'opération. Ne le faites que si vous en êtes sûr — il n'y a pas d'annulation.",
+    "notSetUp": "La sauvegarde et la restauration ne sont pas encore configurées sur ce déploiement. Un opérateur doit définir <c>BACKUP_DATABASE_DSN</c> (voir <c>docs/operations/deployment.md</c>) — l'installation docker-compose standard le fait déjà automatiquement.",
+    "exportABackup": "Exporter une sauvegarde",
+    "restoreFromABackup": "Restaurer depuis une sauvegarde"
   },
   "bankReconciliation": {
     "bankReconciliation": "Rapprochement bancaire",
@@ -1368,7 +1416,14 @@
     "ignore2": "Ignorer…",
     "undoMatch": "Annuler le rapprochement",
     "undoIgnore": "Annuler l'ignorance",
-    "aMatchNeedsTheSame": "Un rapprochement exige le même compte bancaire, exactement le même montant et une écriture à moins d'une semaine de la date bancaire. Un encaissement annulé n'est jamais proposé et un encaissement ne couvre qu'une seule ligne bancaire."
+    "aMatchNeedsTheSame": "Un rapprochement exige le même compte bancaire, exactement le même montant et une écriture à moins d'une semaine de la date bancaire. Un encaissement annulé n'est jamais proposé et un encaissement ne couvre qu'une seule ligne bancaire.",
+    "addABankAccountIn": "Ajoutez d'abord un compte bancaire dans Paramètres, puis enregistrez-y les encaissements et les paiements.",
+    "bankAccount": "Compte bancaire",
+    "statementFileCsv": "Fichier du relevé (CSV)",
+    "datesAreWritten": "Format des dates",
+    "toMatch": "à rapprocher ·",
+    "matched": "rapprochés ·",
+    "in": "entrées,"
   },
   "calendar": {
     "staffAttendanceAndTasksDay": "Présence et tâches du personnel, jour après jour.",
@@ -1389,7 +1444,8 @@
     "task": "Tâche",
     "eGPayElectricityBill": "p. ex. Payer la facture d'électricité",
     "date": "Date",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "calendar": "Calendrier"
   },
   "cancelDocumentModal": {
     "cancelInvoice": "Annuler la facture",
@@ -1435,7 +1491,10 @@
     "soldQty": "Qté vendue",
     "rate": "Taux",
     "returnQty": "Qté retournée",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "returnOrCreditNote": "Retour ou avoir",
+    "salesReturn": "Retour de vente",
+    "creditNote": "Avoir"
   },
   "crmInsights": {
     "reportsAppearHereOnceYou": "Les rapports apparaîtront ici dès que vous aurez des prospects.",
@@ -1517,7 +1576,11 @@
     "eWayBillNumber": "Numéro d'e-Way Bill",
     "validFrom": "Valable à partir du",
     "validUntil": "Valable jusqu'au",
-    "saveEWayBillNumber": "Enregistrer le numéro d'e-Way Bill"
+    "saveEWayBillNumber": "Enregistrer le numéro d'e-Way Bill",
+    "readyExplainer": "Cette vente est prête. Nous préparons un fichier pour le portail officiel e-Way Bill et l'ouvrons dans un nouvel onglet. Sur place, allez dans <b>e-Waybill → Generate Bulk</b> et téléversez le fichier préparé — vous faites cette dernière étape vous-même, dans votre navigateur. Nous ne voyons jamais vos identifiants du portail.",
+    "preparing": "Préparation…",
+    "prepareAgain": "Préparer à nouveau",
+    "prepareAndOpen": "Préparer et ouvrir le portail"
   },
   "expenseAttachments": {
     "loading": "Chargement…",
@@ -1551,7 +1614,21 @@
     "moneyReceivedInto": "Argent reçu sur",
     "dispose": "Céder",
     "cancel": "Annuler",
-    "sellOrScrap": "Vendre ou mettre au rebut…"
+    "sellOrScrap": "Vendre ou mettre au rebut…",
+    "bookDepreciationUpTo": "Comptabiliser l'amortissement jusqu'au",
+    "name": "Nom",
+    "codeOptional": "Code (facultatif)",
+    "categoryOptional": "Catégorie (facultatif)",
+    "purchaseDate": "Date d'achat",
+    "valueAtTheEndOf": "Valeur à la fin de sa durée de vie",
+    "usefulLifeYears": "Durée d'utilisation (années)",
+    "method": "Méthode",
+    "yearlyRate": "Taux annuel (%)",
+    "bookThePurchaseNow": "Comptabiliser l'achat maintenant ?",
+    "noAssetsYetAddThe": "Aucun actif pour le moment. Ajoutez le premier ci-dessus.",
+    "depreciatedSoFar": "· amorti à ce jour",
+    "bookValueInline": "· valeur comptable",
+    "noDepreciationBookedYet": "Aucun amortissement comptabilisé pour le moment."
   },
   "forgotPassword": {
     "resetYourPassword": "Réinitialisez votre mot de passe",
@@ -1564,7 +1641,10 @@
   "importAiMarkdownButton": {
     "importFromAi": "Importer depuis l'IA",
     "importFromAnAiChat": "Importer depuis un outil de chat IA",
-    "close": "Fermer"
+    "close": "Fermer",
+    "openChatgptGeminiOrA": "Ouvrez ChatGPT, Gemini ou un site de chat IA similaire et envoyez-y une photo ou un PDF de la facture du distributeur.",
+    "saveTheAiSReply": "Enregistrez la réponse de l'IA dans un fichier .md ou .txt (tout sélectionner, copier, coller dans un fichier texte, enregistrer).",
+    "uploadThatFileBelow": "Envoyez ce fichier ci-dessous."
   },
   "labelsFieldsSettings": {
     "labelsAndCustomFields": "Étiquettes et champs personnalisés",
@@ -1573,7 +1653,14 @@
     "customFields": "Champs personnalisés",
     "delete": "Supprimer",
     "goldSilverBronze": "Or, Argent, Bronze",
-    "addField": "Ajouter un champ"
+    "addField": "Ajouter un champ",
+    "labels": "Étiquettes",
+    "newLabel": "Nouvelle étiquette",
+    "colour": "Couleur",
+    "appliesTo": "S'applique à",
+    "fieldName": "Nom du champ",
+    "type": "Type",
+    "choicesSeparatedByCommas": "Choix, séparés par des virgules"
   },
   "lossReason": {
     "whyWasThisLeadLost": "Pourquoi ce prospect a-t-il été perdu ?",
@@ -1581,7 +1668,8 @@
     "reason": "Motif",
     "anythingToAddOptional": "Quelque chose à ajouter ? (facultatif)",
     "cancel": "Annuler",
-    "markAsLost": "Marquer comme perdue"
+    "markAsLost": "Marquer comme perdue",
+    "whyWasThisLost": "Pourquoi a-t-elle été perdue ?"
   },
   "myDay": {
     "myDay": "Ma journée",
@@ -1608,7 +1696,9 @@
     "liveAccountLeaveOffTo": "Compte réel (laissez désactivé pour tester dans le bac à sable PayPal)",
     "saved": "Enregistré.",
     "onlinePayments": "Paiements en ligne",
-    "letCustomersPayInvoicesBy": "Permettez aux clients de payer leurs factures par carte ou PayPal depuis un lien. Un paiement confirmé est enregistré sur la facture pour vous. Seules les factures dans la devise de votre société peuvent être payées en ligne."
+    "letCustomersPayInvoicesBy": "Permettez aux clients de payer leurs factures par carte ou PayPal depuis un lien. Un paiement confirmé est enregistré sur la facture pour vous. Seules les factures dans la devise de votre société peuvent être payées en ligne.",
+    "stripeWebhook": "Dans Stripe, ajoutez un endpoint de webhook à <c>{{url}}</c> pour l'événement <c>checkout.session.completed</c>, puis collez sa clé de signature ci-dessus. Les paiements ne sont enregistrés que lorsque Stripe les confirme via ce webhook.",
+    "payOnline": "Payer en ligne"
   },
   "opportunityDrawer": {
     "close": "Fermer",
@@ -1628,7 +1718,13 @@
     "nothingLoggedYetNoteA": "Rien d'enregistré. Notez un appel ou planifiez une relance ci-dessus.",
     "deleteThisLeadAndIts": "Supprimer ce prospect et son activité ?",
     "keep": "Conserver",
-    "deleteLead": "Supprimer le prospect"
+    "deleteLead": "Supprimer le prospect",
+    "value": "Valeur",
+    "expectedClose": "Clôture prévue",
+    "contact": "Contact",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "source": "Source"
   },
   "payment": {
     "paidInFull": "Payé intégralement",
@@ -1649,7 +1745,8 @@
     "reversed": "Annulé",
     "reasonForReversingThisPayment": "Motif de l'annulation de ce paiement",
     "whyIsItBeingReversed": "Pourquoi est-il annulé ?",
-    "reverse": "Annuler"
+    "reverse": "Annuler",
+    "quickAmount": "Montant rapide"
   },
   "portal": {
     "thatLinkHasExpiredOr": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
@@ -1668,7 +1765,11 @@
     "open": "Ouvert",
     "payByCard": "Payer par carte",
     "paypal": "PayPal",
-    "sign": "Signer"
+    "sign": "Signer",
+    "yourClientArea": "Votre espace client",
+    "enterTheEmailAddressWe": "Saisissez l'adresse e-mail que nous avons pour vous et nous vous enverrons un lien de connexion à usage unique. Aucun mot de passe à retenir.",
+    "loading": "Chargement…",
+    "signedInAs": "Connecté en tant que"
   },
   "priceRule": {
     "pricesFromPurchases": "Prix issus des achats",
@@ -1702,11 +1803,14 @@
     "qty": "Qté",
     "unit": "Unité",
     "rateBeforeDiscount": "Tarif (avant remise)",
-    "discount": "Remise %",
+    "discount": "Remise",
     "amount": "Montant",
     "remove": "Retirer",
     "typeAnItemNameOr": "Saisissez un nom d'article ou scannez un code-barres",
-    "saveAsDraft": "Enregistrer en brouillon"
+    "saveAsDraft": "Enregistrer en brouillon",
+    "totalBeforeTax": "Total avant taxes",
+    "gstNote": "La TPS/GST de cette facture est calculée à partir du code HSN de chaque article et des informations GST du fournisseur à l'enregistrement.",
+    "newPurchase": "Nouvel achat"
   },
   "purchaseScanReviewModal": {
     "productName": "Nom du produit",
@@ -1801,7 +1905,8 @@
     "qty": "Qté",
     "rate": "Taux",
     "total": "Total",
-    "totalsAndTaxAreWorked": "Les totaux et la taxe sont calculés à la finalisation de la vente."
+    "totalsAndTaxAreWorked": "Les totaux et la taxe sont calculés à la finalisation de la vente.",
+    "moreWays": "Autres façons de partager, signer et automatiser"
   },
   "setupChecklist": {
     "getStarted": "Commencer",
@@ -1840,7 +1945,10 @@
     "openInvoice": "Ouvrir la facture",
     "createInvoice": "Créer une facture",
     "whatsapp": "WhatsApp",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "yourShop": "Votre boutique :",
+    "products": "Produits",
+    "onlineOrders": "Commandes en ligne"
   },
   "shop": {
     "yourOrder": "Votre commande",
@@ -1854,7 +1962,11 @@
     "email": "E-mail",
     "phoneOptional": "Téléphone (facultatif)",
     "deliveryAddress": "Adresse de livraison",
-    "notesOptional": "Notes (facultatif)"
+    "notesOptional": "Notes (facultatif)",
+    "loading": "Chargement…",
+    "shopNotFound": "Boutique introuvable",
+    "thisShopDoesNotExist": "Cette boutique n'existe pas ou est fermée.",
+    "thankYou": "Merci"
   },
   "shortcutsDialog": {
     "keyboardShortcuts": "Raccourcis clavier",
@@ -1866,7 +1978,8 @@
     "signingLinkShownOnceValid": "Lien de signature (affiché une seule fois, valable 14 jours) :",
     "signingLink": "Lien de signature",
     "sha256FingerprintOfThe": "Empreinte SHA-256 du contenu du document qui leur a été présenté",
-    "withdraw": "Retirer"
+    "withdraw": "Retirer",
+    "electronicSignature": "Signature électronique"
   },
   "sign": {
     "signedBy": "Signé par",
@@ -1882,7 +1995,10 @@
     "iDoNotAgree": "Je n'accepte pas",
     "whyOptional": "Pourquoi (facultatif)",
     "declineTheDocument": "Refuser le document",
-    "yourNameTheTimeYour": "Votre nom, l'heure, votre adresse réseau et votre navigateur sont enregistrés avec votre signature comme preuve. Il s'agit d'une signature électronique simple."
+    "yourNameTheTimeYour": "Votre nom, l'heure, votre adresse réseau et votre navigateur sont enregistrés avec votre signature comme preuve. Il s'agit d'une signature électronique simple.",
+    "loading": "Chargement…",
+    "thisLinkCannotBeUsed": "Ce lien ne peut pas être utilisé",
+    "itMayHaveExpiredBeen": "Il a peut-être expiré, été retiré ou déjà été utilisé. Demandez-en un nouveau à l'expéditeur."
   },
   "staff": {
     "name": "Nom",
@@ -1892,7 +2008,10 @@
     "noStaffMembersYet": "Aucun membre du personnel pour le moment.",
     "present": "Présent",
     "absent": "Absent",
-    "leave": "Quitter"
+    "leave": "Quitter",
+    "staff": "Personnel",
+    "addAStaffMember": "Ajouter un membre du personnel",
+    "staffSummary": "Récapitulatif du personnel"
   },
   "sync": {
     "syncWithYourServer": "Synchroniser avec votre serveur",
@@ -1901,7 +2020,11 @@
     "disconnect": "Déconnecter",
     "serverAddress": "Adresse du serveur",
     "apiKey": "Clé API",
-    "onTheServerIntegrationsApi": "Sur le serveur : Intégrations, Clés API, nouvelle clé avec la portée"
+    "onTheServerIntegrationsApi": "Sur le serveur : Intégrations, Clés API, nouvelle clé avec la portée",
+    "server": "Serveur :",
+    "lastSync": "Dernière synchronisation :",
+    "lastRound": "Dernier cycle :",
+    "waitingToSend": "En attente d'envoi :"
   },
   "tags": {
     "labelsAndDetails": "Étiquettes et détails",
@@ -1909,5 +2032,24 @@
     "noLabelsYetAddSome": "Aucune étiquette pour le moment. Ajoutez-en dans Paramètres.",
     "cancel": "Annuler",
     "editDetails": "Modifier les détails"
+  },
+  "mobileNav": {
+    "close": "Fermer"
+  },
+  "shareLinks": {
+    "shareLinks": "Liens de partage",
+    "revoke": "Révoquer"
+  },
+  "errorBoundary": {
+    "somethingWentWrong": "Une erreur s'est produite",
+    "thisPageHitAnUnexpected": "Cette page a rencontré une erreur inattendue. Un rechargement la résout généralement — vos données sont en sécurité, seul l'affichage a été touché.",
+    "reload": "Recharger"
+  },
+  "importPanel": {
+    "required": "obligatoire"
+  },
+  "cancelDoc": {
+    "purchaseBody": "Cela annule l'achat : le stock est retiré et la facture est extournée de la comptabilité. Le document reste enregistré comme <b>ANNULÉ</b> — c'est irréversible.",
+    "invoiceBody": "Cela annule la facture : le stock est remis et la vente est extournée de la comptabilité. Le document reste enregistré comme <b>ANNULÉ</b> — c'est irréversible."
   }
 }

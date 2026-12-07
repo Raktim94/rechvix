@@ -1,8 +1,3 @@
 {
- "signatureRequest.signerSNameOptional": "Signer's name (optional)",
- "signatureRequest.emailTheLinkToOptional": "Email the link to (optional)",
- "signatureRequest.signingLinkShownOnceValid": "Signing link (shown once, valid 14 days):",
- "signatureRequest.signingLink": "Signing link",
- "signatureRequest.sha256FingerprintOfThe": "SHA-256 fingerprint of the document content they were shown",
- "signatureRequest.withdraw": "Withdraw"
+ "signatureRequest.electronicSignature": "Electronic signature"
 }

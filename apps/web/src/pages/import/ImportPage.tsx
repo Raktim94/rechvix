@@ -34,7 +34,7 @@ export function ImportPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Import your data</h1>
+          <h1>{t("import.importYourData")}</h1>
           <p className={layout.subtitle}>{t("import.moveFromVyaparTallyMarg")}</p>
         </div>
       </div>

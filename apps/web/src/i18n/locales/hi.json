@@ -251,7 +251,10 @@
     "date": "तारीख",
     "total": "कुल",
     "type": "प्रकार",
-    "amount": "राशि"
+    "amount": "राशि",
+    "outstandingReceivableVsPayable": "बकाया प्राप्य बनाम देय",
+    "receivable": "प्राप्य",
+    "payable": "देय"
   },
   "quick": {
     "label": "त्वरित पहुँच",
@@ -933,7 +936,18 @@
     "warehouse": "गोदाम",
     "currency": "मुद्रा",
     "gstTax": "जीएसटी / कर",
-    "hidesCrmServiceAccountingSepa": "CRM, सेवा, लेखा, SEPA और इंटीग्रेशन को मेनू से छिपाता है ताकि बिलिंग, आइटम, संपर्क और रिपोर्ट सामने रहें। सब कुछ फिर देखने के लिए इसे बंद करें।"
+    "hidesCrmServiceAccountingSepa": "CRM, सेवा, लेखा, SEPA और इंटीग्रेशन को मेनू से छिपाता है ताकि बिलिंग, आइटम, संपर्क और रिपोर्ट सामने रहें। सब कुछ फिर देखने के लिए इसे बंद करें।",
+    "status": "स्थिति",
+    "companies": "कंपनियाँ",
+    "lastLogin": "अंतिम लॉगिन",
+    "invoiceBranding": "इनवॉइस ब्रांडिंग",
+    "changePassword": "पासवर्ड बदलें",
+    "settings": "सेटिंग्स",
+    "pinRequired": "सरकारी e-Way Bill पोर्टल के लिए आवश्यक — इसके बिना तैयार e-Way Bill फ़ाइलों में आपके व्यवसाय का पिन कोड नहीं होगा।",
+    "defaultTerms": "डिफ़ॉल्ट नियम और शर्तें",
+    "twoFa": "2FA",
+    "branchesWarehouses": "शाखाएँ और गोदाम",
+    "gstEwayBill": "GST और e-Way Bill"
   },
   "catalogue": {
     "type": "प्रकार",
@@ -994,7 +1008,8 @@
     "restore": "पुनर्स्थापित करें",
     "previous": "पिछला",
     "next": "अगला",
-    "bulkImportProducts": "उत्पाद थोक आयात करें"
+    "bulkImportProducts": "उत्पाद थोक आयात करें",
+    "catalogue": "कैटलॉग"
   },
   "gst": {
     "chooseHowEWayBills": "चुनें कि इस व्यवसाय के लिए e-Way Bill कैसे बनें।",
@@ -1041,7 +1056,25 @@
     "onThisPage": "इस पृष्ठ पर",
     "filingAndAccountantFiles": "फाइलिंग और लेखाकार के लिए फ़ाइलें",
     "eWayBillEInvoice": "e-Way Bill, e-Invoice और दरें",
-    "couldnTLoadYourCompany": "आपकी कंपनी लोड नहीं हो सकी। कनेक्शन जाँचें और पुनः लोड करें।"
+    "couldnTLoadYourCompany": "आपकी कंपनी लोड नहीं हो सकी। कनेक्शन जाँचें और पुनः लोड करें।",
+    "freeModeDesc": "<b>मुफ़्त सरकारी पोर्टल</b> (अनुशंसित) — हम फ़ाइल तैयार करते हैं, आप उसे आधिकारिक सरकारी वेबसाइट पर स्वयं अपलोड करते हैं। कोई अतिरिक्त शुल्क नहीं, हमारे साथ खाता ज़रूरी नहीं।",
+    "autoModeDesc": "<b>स्वचालित</b> — सरकार-अनुमोदित सशुल्क कनेक्शन से तुरंत बनाया जाता है। अलग सदस्यता ज़रूरी है।",
+    "configuredLine": "कॉन्फ़िगर किया गया — GSTIN <b>{{gstin}}</b>, उपयोगकर्ता नाम <b>{{username}}</b>",
+    "eInvoiceMockIntro": "डिफ़ॉल्ट रूप से हर e-Invoice IRN एक नकली प्रदाता बनाता है — परीक्षण के लिए सुरक्षित, पर वह कभी सरकार तक नहीं पहुँचता (पावती संख्याएँ \"MOCKACK\" से शुरू होती हैं)। असली रूप से जमा करने के लिए यहाँ NIC e-Invoice API के वास्तविक क्रेडेंशियल सेट करें।",
+    "bulkIntro": "कई इनवॉइस चुनें और हर इनवॉइस पेज से अलग-अलग तैयार करने के बजाय सरकारी पोर्टल के अपलोड फ़ाइलों की एक ZIP डाउनलोड करें।",
+    "gstr1Intro": "वर्तमान डेटा के आपके अंतिम बिक्री रिकॉर्ड से तैयार — यह फ़ाइलिंग नहीं है। इसे अपने CA को दें, या सरकारी GSTR-1 फ़ॉर्म स्वयं भरने में उपयोग करें।",
+    "recommendedNote": "(अनुशंसित)",
+    "eWayBill": "e-Way Bill",
+    "eInvoiceProvider": "e-Invoice प्रदाता",
+    "vehicles": "वाहन",
+    "transporters": "ट्रांसपोर्टर",
+    "taxRates": "कर दरें",
+    "bulkEWayBillPrepare": "e-Way Bill थोक में तैयार करें",
+    "gstTax": "जीएसटी / कर",
+    "hsnSummary": "HSN सारांश",
+    "taxRateSummary": "कर दर सारांश",
+    "gstr1Summary": "GSTR-1 सारांश",
+    "gstr3bSummary": "GSTR-3B सारांश"
   },
   "service": {
     "close": "बंद करें",
@@ -1202,7 +1235,8 @@
     "sameValueForEveryRow": "हर पंक्ति के लिए वही मान…",
     "row": "पंक्ति",
     "outcome": "परिणाम",
-    "message": "संदेश"
+    "message": "संदेश",
+    "importYourData": "अपना डेटा आयात करें"
   },
   "contactDetail": {
     "actions": "क्रियाएँ",
@@ -1245,7 +1279,10 @@
     "credit": "जमा",
     "balance": "शेष",
     "couldnTLoadThisContact": "यह संपर्क लोड नहीं हो सका।",
-    "backToContacts": "संपर्कों पर वापस"
+    "backToContacts": "संपर्कों पर वापस",
+    "addresses": "पते",
+    "recordAPayment": "भुगतान दर्ज करें",
+    "ledger": "खाता बही"
   },
   "sepa": {
     "yourCreditorDetails": "आपके लेनदार का विवरण",
@@ -1291,7 +1328,8 @@
     "date": "तारीख",
     "total": "कुल",
     "collectionDate": "वसूली की तारीख",
-    "collectEuroInvoicesFromCustomers": "SEPA Core जनादेश पर हस्ताक्षर करने वाले ग्राहकों से यूरो चालान वसूल करें।"
+    "collectEuroInvoicesFromCustomers": "SEPA Core जनादेश पर हस्ताक्षर करने वाले ग्राहकों से यूरो चालान वसूल करें।",
+    "directDebitSepa": "डायरेक्ट डेबिट (SEPA)"
   },
   "integrations": {
     "apiKeys": "API कुंजियाँ",
@@ -1321,7 +1359,10 @@
     "activeNoSetupNeeded": "सक्रिय — किसी सेटअप की आवश्यकता नहीं",
     "sales": "बिक्री",
     "contacts": "संपर्क",
-    "whatsappBillingApiKeysAnd": "इस व्यवसाय को बाहरी दुनिया से जोड़ने के लिए WhatsApp बिलिंग, API कुंजियाँ और वेबहुक।"
+    "whatsappBillingApiKeysAnd": "इस व्यवसाय को बाहरी दुनिया से जोड़ने के लिए WhatsApp बिलिंग, API कुंजियाँ और वेबहुक।",
+    "shareViaWhatsapp": "WhatsApp से भेजें",
+    "integrations": "इंटीग्रेशन",
+    "whatsappBlurb": "हर अंतिम बिक्री सीधे ग्राहक के WhatsApp पर उसके इनवॉइस PDF के असली लिंक के रूप में भेजी जा सकती है — WhatsApp Business API खाता या क्रेडेंशियल सेट करने की ज़रूरत नहीं। बिक्री के विवरण पेज पर <b>WhatsApp से भेजें</b> देखें, या <sales>बिक्री</sales> सूची की किसी भी पंक्ति में WhatsApp आइकन; यह तभी दिखता है जब उस ग्राहक का फ़ोन नंबर <contacts>संपर्क</contacts> में सहेजा हो।"
   },
   "accountantExport": {
     "filesForYourAccountant": "आपके लेखाकार के लिए फ़ाइलें",
@@ -1332,7 +1373,8 @@
     "gstImportCsvsAreWithheld": "जब तक त्रुटियाँ हैं, GST आयात CSV रोके जाते हैं। वर्कबुक और स्रोत रजिस्टर में फिर भी सभी रिकॉर्ड रहते हैं ताकि आपका CA उन्हें सुलझा सके।",
     "field": "फ़ील्ड",
     "description": "विवरण",
-    "recordedCalculation": "दर्ज की गई गणना"
+    "recordedCalculation": "दर्ज की गई गणना",
+    "worksheet": "गणना की गई फ़ाइलिंग वर्कशीट"
   },
   "backup": {
     "backupDownloaded": "बैकअप डाउनलोड हो गया।",
@@ -1342,7 +1384,13 @@
     "size": "आकार",
     "postgresqlVersion": "PostgreSQL संस्करण",
     "restoreCompleteSignInAgain": "पुनर्स्थापना पूर्ण। सब ठीक है, यह देखने के लिए फिर से साइन इन करें।",
-    "aCompleteEncryptedCopyOf": "इस इंस्टेंस के डेटा की पूरी, एन्क्रिप्टेड प्रति — इसे डाउनलोड करें और सुरक्षित रखें।"
+    "aCompleteEncryptedCopyOf": "इस इंस्टेंस के डेटा की पूरी, एन्क्रिप्टेड प्रति — इसे डाउनलोड करें और सुरक्षित रखें।",
+    "title": "बैकअप और रीस्टोर",
+    "exportBlurb": "इस इंस्टेंस की हर संस्था का पूरा डेटा — उत्पाद, ग्राहक, इनवॉइस, पूरी लेखा बही, सब कुछ — एक एन्क्रिप्टेड फ़ाइल में डाउनलोड होता है। इसे सुरक्षित रखें; इस सर्वर के बाहर यही एकमात्र प्रति है।",
+    "restoreWarning": "<b>यह डेटाबेस में अभी मौजूद सब कुछ बदलकर बैकअप फ़ाइल की सामग्री रख देगा।</b> उस बैकअप के बाद बनी हर संस्था, इनवॉइस और उत्पाद हट जाएगा। चलने के दौरान ऐप कुछ देर अनुपलब्ध रहेगा। यह तभी करें जब आप सचमुच चाहते हों — इसे वापस नहीं किया जा सकता।",
+    "notSetUp": "इस डिप्लॉयमेंट पर बैकअप और रीस्टोर अभी सेट नहीं है। किसी ऑपरेटर को <c>BACKUP_DATABASE_DSN</c> सेट करना होगा (देखें <c>docs/operations/deployment.md</c>) — मानक docker-compose इंस्टॉल यह अपने-आप कर देता है।",
+    "exportABackup": "बैकअप निर्यात करें",
+    "restoreFromABackup": "बैकअप से रीस्टोर करें"
   },
   "bankReconciliation": {
     "bankReconciliation": "बैंक मिलान",
@@ -1367,7 +1415,14 @@
     "ignore2": "अनदेखा करें…",
     "undoMatch": "मिलान पूर्ववत करें",
     "undoIgnore": "अनदेखा करना पूर्ववत करें",
-    "aMatchNeedsTheSame": "मिलान के लिए वही बैंक खाता, ठीक वही राशि और बैंक तारीख के एक सप्ताह के भीतर की प्रविष्टि चाहिए। रद्द की गई प्राप्ति कभी नहीं दिखाई जाती, और एक प्राप्ति केवल एक बैंक पंक्ति को पूरा कर सकती है।"
+    "aMatchNeedsTheSame": "मिलान के लिए वही बैंक खाता, ठीक वही राशि और बैंक तारीख के एक सप्ताह के भीतर की प्रविष्टि चाहिए। रद्द की गई प्राप्ति कभी नहीं दिखाई जाती, और एक प्राप्ति केवल एक बैंक पंक्ति को पूरा कर सकती है।",
+    "addABankAccountIn": "पहले सेटिंग्स में बैंक खाता जोड़ें, फिर उसमें प्राप्तियाँ और भुगतान दर्ज करें।",
+    "bankAccount": "बैंक खाता",
+    "statementFileCsv": "विवरण फ़ाइल (CSV)",
+    "datesAreWritten": "तारीख़ का प्रारूप",
+    "toMatch": "मिलान बाकी ·",
+    "matched": "मिलान हुए ·",
+    "in": "जमा,"
   },
   "calendar": {
     "staffAttendanceAndTasksDay": "स्टाफ़ की उपस्थिति और कार्य, दिन-प्रतिदिन।",
@@ -1388,7 +1443,8 @@
     "task": "कार्य",
     "eGPayElectricityBill": "जैसे बिजली का बिल भरें",
     "date": "तारीख",
-    "cancel": "रद्द करें"
+    "cancel": "रद्द करें",
+    "calendar": "कैलेंडर"
   },
   "cancelDocumentModal": {
     "cancelInvoice": "चालान रद्द करें",
@@ -1434,7 +1490,10 @@
     "soldQty": "बिकी मात्रा",
     "rate": "दर",
     "returnQty": "वापसी मात्रा",
-    "cancel": "रद्द करें"
+    "cancel": "रद्द करें",
+    "returnOrCreditNote": "वापसी या क्रेडिट नोट",
+    "salesReturn": "बिक्री वापसी",
+    "creditNote": "क्रेडिट नोट"
   },
   "crmInsights": {
     "reportsAppearHereOnceYou": "लीड आने पर रिपोर्ट यहाँ दिखेंगी।",
@@ -1516,7 +1575,11 @@
     "eWayBillNumber": "e-Way Bill संख्या",
     "validFrom": "से मान्य",
     "validUntil": "तक मान्य",
-    "saveEWayBillNumber": "e-Way Bill संख्या सहेजें"
+    "saveEWayBillNumber": "e-Way Bill संख्या सहेजें",
+    "readyExplainer": "यह बिक्री तैयार है। हम सरकारी e-Way Bill पोर्टल के लिए फ़ाइल तैयार करेंगे और पोर्टल को नए टैब में खोलेंगे। वहाँ <b>e-Waybill → Generate Bulk</b> पर जाकर तैयार फ़ाइल अपलोड करें — वह आख़िरी चरण आप अपने ब्राउज़र में स्वयं करते हैं। हम आपका पोर्टल लॉगिन कभी नहीं देखते।",
+    "preparing": "तैयार हो रहा है…",
+    "prepareAgain": "फिर से तैयार करें",
+    "prepareAndOpen": "तैयार करें और पोर्टल खोलें"
   },
   "expenseAttachments": {
     "loading": "लोड हो रहा है…",
@@ -1550,7 +1613,21 @@
     "moneyReceivedInto": "पैसा यहाँ प्राप्त हुआ",
     "dispose": "निपटाएं",
     "cancel": "रद्द करें",
-    "sellOrScrap": "बेचें या कबाड़ करें…"
+    "sellOrScrap": "बेचें या कबाड़ करें…",
+    "bookDepreciationUpTo": "मूल्यह्रास यहाँ तक दर्ज करें",
+    "name": "नाम",
+    "codeOptional": "कोड (वैकल्पिक)",
+    "categoryOptional": "श्रेणी (वैकल्पिक)",
+    "purchaseDate": "खरीद की तारीख़",
+    "valueAtTheEndOf": "आयु समाप्ति पर मूल्य",
+    "usefulLifeYears": "उपयोगी आयु (वर्ष)",
+    "method": "तरीका",
+    "yearlyRate": "वार्षिक दर (%)",
+    "bookThePurchaseNow": "क्या अभी खरीद दर्ज करें?",
+    "noAssetsYetAddThe": "अभी कोई संपत्ति नहीं है। ऊपर पहली जोड़ें।",
+    "depreciatedSoFar": "· अब तक मूल्यह्रास",
+    "bookValueInline": "· बही मूल्य",
+    "noDepreciationBookedYet": "अभी तक कोई मूल्यह्रास दर्ज नहीं हुआ।"
   },
   "forgotPassword": {
     "resetYourPassword": "अपना पासवर्ड रीसेट करें",
@@ -1563,7 +1640,10 @@
   "importAiMarkdownButton": {
     "importFromAi": "AI से आयात करें",
     "importFromAnAiChat": "AI चैट टूल से आयात करें",
-    "close": "बंद करें"
+    "close": "बंद करें",
+    "openChatgptGeminiOrA": "ChatGPT, Gemini या किसी ऐसी ही AI चैट साइट पर जाएँ और वहाँ वितरक के बिल की फ़ोटो या PDF अपलोड करें।",
+    "saveTheAiSReply": "AI के उत्तर को .md या .txt फ़ाइल के रूप में सहेजें (सब चुनें, कॉपी करें, सादा टेक्स्ट फ़ाइल में पेस्ट करें, सहेजें)।",
+    "uploadThatFileBelow": "वह फ़ाइल नीचे अपलोड करें।"
   },
   "labelsFieldsSettings": {
     "labelsAndCustomFields": "लेबल और कस्टम फ़ील्ड",
@@ -1572,7 +1652,14 @@
     "customFields": "कस्टम फ़ील्ड",
     "delete": "हटाएं",
     "goldSilverBronze": "स्वर्ण, रजत, कांस्य",
-    "addField": "फ़ील्ड जोड़ें"
+    "addField": "फ़ील्ड जोड़ें",
+    "labels": "लेबल",
+    "newLabel": "नया लेबल",
+    "colour": "रंग",
+    "appliesTo": "इन पर लागू",
+    "fieldName": "फ़ील्ड का नाम",
+    "type": "प्रकार",
+    "choicesSeparatedByCommas": "विकल्प, अल्पविराम से अलग"
   },
   "lossReason": {
     "whyWasThisLeadLost": "यह लीड क्यों खोई?",
@@ -1580,7 +1667,8 @@
     "reason": "कारण",
     "anythingToAddOptional": "कुछ जोड़ना है? (वैकल्पिक)",
     "cancel": "रद्द करें",
-    "markAsLost": "खोया हुआ चिह्नित करें"
+    "markAsLost": "खोया हुआ चिह्नित करें",
+    "whyWasThisLost": "यह क्यों हारी गई?"
   },
   "myDay": {
     "myDay": "मेरा दिन",
@@ -1607,7 +1695,9 @@
     "liveAccountLeaveOffTo": "लाइव खाता (PayPal सैंडबॉक्स में परखने के लिए बंद रखें)",
     "saved": "सहेजा गया।",
     "onlinePayments": "ऑनलाइन भुगतान",
-    "letCustomersPayInvoicesBy": "ग्राहकों को लिंक से कार्ड या PayPal द्वारा चालान चुकाने दें। पुष्टि हुआ भुगतान आपके लिए चालान पर दर्ज हो जाता है। केवल आपकी कंपनी की मुद्रा के चालान ऑनलाइन चुकाए जा सकते हैं।"
+    "letCustomersPayInvoicesBy": "ग्राहकों को लिंक से कार्ड या PayPal द्वारा चालान चुकाने दें। पुष्टि हुआ भुगतान आपके लिए चालान पर दर्ज हो जाता है। केवल आपकी कंपनी की मुद्रा के चालान ऑनलाइन चुकाए जा सकते हैं।",
+    "stripeWebhook": "Stripe में <c>{{url}}</c> पर इवेंट <c>checkout.session.completed</c> के लिए वेबहुक एंडपॉइंट जोड़ें, फिर उसका साइनिंग सीक्रेट ऊपर चिपकाएँ। भुगतान तभी दर्ज होते हैं जब Stripe उन्हें इस वेबहुक से पुष्टि करता है।",
+    "payOnline": "ऑनलाइन भुगतान"
   },
   "opportunityDrawer": {
     "close": "बंद करें",
@@ -1627,7 +1717,13 @@
     "nothingLoggedYetNoteA": "अभी कुछ दर्ज नहीं। ऊपर कॉल नोट करें या फ़ॉलो-अप निर्धारित करें।",
     "deleteThisLeadAndIts": "इस लीड और उसकी गतिविधि को हटाएं?",
     "keep": "रखें",
-    "deleteLead": "लीड हटाएं"
+    "deleteLead": "लीड हटाएं",
+    "value": "मान",
+    "expectedClose": "अपेक्षित समापन",
+    "contact": "संपर्क",
+    "phone": "फ़ोन",
+    "email": "ईमेल",
+    "source": "स्रोत"
   },
   "payment": {
     "paidInFull": "पूरा भुगतान हुआ",
@@ -1648,7 +1744,8 @@
     "reversed": "रद्द किया गया",
     "reasonForReversingThisPayment": "इस भुगतान को रद्द करने का कारण",
     "whyIsItBeingReversed": "इसे क्यों रद्द किया जा रहा है?",
-    "reverse": "रद्द करें"
+    "reverse": "रद्द करें",
+    "quickAmount": "त्वरित राशि"
   },
   "portal": {
     "thatLinkHasExpiredOr": "वह लिंक समाप्त हो चुका है या पहले उपयोग हो चुका है। नया माँगें।",
@@ -1667,7 +1764,11 @@
     "open": "खुला",
     "payByCard": "कार्ड से भुगतान करें",
     "paypal": "PayPal",
-    "sign": "हस्ताक्षर करें"
+    "sign": "हस्ताक्षर करें",
+    "yourClientArea": "आपका क्लाइंट क्षेत्र",
+    "enterTheEmailAddressWe": "हमारे पास दर्ज अपना ईमेल पता डालें, हम आपको एक बार का साइन-इन लिंक भेजेंगे। कोई पासवर्ड याद रखने की ज़रूरत नहीं।",
+    "loading": "लोड हो रहा है…",
+    "signedInAs": "इस रूप में साइन इन:"
   },
   "priceRule": {
     "pricesFromPurchases": "खरीद से कीमतें",
@@ -1701,11 +1802,14 @@
     "qty": "मात्रा",
     "unit": "इकाई",
     "rateBeforeDiscount": "दर (छूट से पहले)",
-    "discount": "छूट %",
+    "discount": "छूट",
     "amount": "राशि",
     "remove": "हटाएं",
     "typeAnItemNameOr": "आइटम का नाम टाइप करें या बारकोड स्कैन करें",
-    "saveAsDraft": "ड्राफ़्ट के रूप में सहेजें"
+    "saveAsDraft": "ड्राफ़्ट के रूप में सहेजें",
+    "totalBeforeTax": "कर से पहले कुल",
+    "gstNote": "इस बिल का GST सहेजने पर हर आइटम के HSN कोड और आपूर्तिकर्ता के GST विवरण से निकाला जाता है।",
+    "newPurchase": "नई खरीद"
   },
   "purchaseScanReviewModal": {
     "productName": "उत्पाद का नाम",
@@ -1800,7 +1904,8 @@
     "qty": "मात्रा",
     "rate": "दर",
     "total": "कुल",
-    "totalsAndTaxAreWorked": "बिक्री अंतिम होने पर कुल और कर निकाले जाते हैं।"
+    "totalsAndTaxAreWorked": "बिक्री अंतिम होने पर कुल और कर निकाले जाते हैं।",
+    "moreWays": "साझा करने, हस्ताक्षर करने और स्वचालित करने के और तरीके"
   },
   "setupChecklist": {
     "getStarted": "शुरू करें",
@@ -1839,7 +1944,10 @@
     "openInvoice": "चालान खोलें",
     "createInvoice": "चालान बनाएं",
     "whatsapp": "WhatsApp",
-    "cancel": "रद्द करें"
+    "cancel": "रद्द करें",
+    "yourShop": "आपकी दुकान:",
+    "products": "उत्पाद",
+    "onlineOrders": "ऑनलाइन ऑर्डर"
   },
   "shop": {
     "yourOrder": "आपका ऑर्डर",
@@ -1853,7 +1961,11 @@
     "email": "ईमेल",
     "phoneOptional": "फ़ोन (वैकल्पिक)",
     "deliveryAddress": "डिलीवरी का पता",
-    "notesOptional": "टिप्पणियाँ (वैकल्पिक)"
+    "notesOptional": "टिप्पणियाँ (वैकल्पिक)",
+    "loading": "लोड हो रहा है…",
+    "shopNotFound": "दुकान नहीं मिली",
+    "thisShopDoesNotExist": "यह दुकान मौजूद नहीं है या बंद है।",
+    "thankYou": "धन्यवाद"
   },
   "shortcutsDialog": {
     "keyboardShortcuts": "कीबोर्ड शॉर्टकट",
@@ -1865,7 +1977,8 @@
     "signingLinkShownOnceValid": "हस्ताक्षर लिंक (एक बार दिखता है, 14 दिन मान्य):",
     "signingLink": "हस्ताक्षर लिंक",
     "sha256FingerprintOfThe": "उन्हें दिखाई गई दस्तावेज़ सामग्री का SHA-256 फ़िंगरप्रिंट",
-    "withdraw": "वापस लें"
+    "withdraw": "वापस लें",
+    "electronicSignature": "इलेक्ट्रॉनिक हस्ताक्षर"
   },
   "sign": {
     "signedBy": "हस्ताक्षरकर्ता",
@@ -1881,7 +1994,10 @@
     "iDoNotAgree": "मैं सहमत नहीं हूँ",
     "whyOptional": "क्यों (वैकल्पिक)",
     "declineTheDocument": "दस्तावेज़ अस्वीकार करें",
-    "yourNameTheTimeYour": "आपका नाम, समय, नेटवर्क पता और ब्राउज़र प्रमाण के रूप में आपके हस्ताक्षर के साथ दर्ज होते हैं। यह एक साधारण इलेक्ट्रॉनिक हस्ताक्षर है।"
+    "yourNameTheTimeYour": "आपका नाम, समय, नेटवर्क पता और ब्राउज़र प्रमाण के रूप में आपके हस्ताक्षर के साथ दर्ज होते हैं। यह एक साधारण इलेक्ट्रॉनिक हस्ताक्षर है।",
+    "loading": "लोड हो रहा है…",
+    "thisLinkCannotBeUsed": "इस लिंक का उपयोग नहीं हो सकता",
+    "itMayHaveExpiredBeen": "हो सकता है यह समाप्त हो गया हो, वापस ले लिया गया हो या पहले ही उपयोग हो चुका हो। भेजने वाले से नया माँगें।"
   },
   "staff": {
     "name": "नाम",
@@ -1891,7 +2007,10 @@
     "noStaffMembersYet": "अभी कोई स्टाफ़ सदस्य नहीं।",
     "present": "उपस्थित",
     "absent": "अनुपस्थित",
-    "leave": "छोड़ें"
+    "leave": "छोड़ें",
+    "staff": "स्टाफ",
+    "addAStaffMember": "स्टाफ सदस्य जोड़ें",
+    "staffSummary": "स्टाफ सारांश"
   },
   "sync": {
     "syncWithYourServer": "अपने सर्वर के साथ सिंक करें",
@@ -1900,7 +2019,11 @@
     "disconnect": "डिस्कनेक्ट करें",
     "serverAddress": "सर्वर पता",
     "apiKey": "API कुंजी",
-    "onTheServerIntegrationsApi": "सर्वर पर: इंटीग्रेशन, API कुंजियाँ, इस स्कोप वाली नई कुंजी"
+    "onTheServerIntegrationsApi": "सर्वर पर: इंटीग्रेशन, API कुंजियाँ, इस स्कोप वाली नई कुंजी",
+    "server": "सर्वर:",
+    "lastSync": "अंतिम सिंक:",
+    "lastRound": "पिछला चक्र:",
+    "waitingToSend": "भेजने की प्रतीक्षा में:"
   },
   "tags": {
     "labelsAndDetails": "लेबल और विवरण",
@@ -1908,5 +2031,24 @@
     "noLabelsYetAddSome": "अभी कोई लेबल नहीं। सेटिंग में कुछ जोड़ें।",
     "cancel": "रद्द करें",
     "editDetails": "विवरण संपादित करें"
+  },
+  "mobileNav": {
+    "close": "बंद करें"
+  },
+  "shareLinks": {
+    "shareLinks": "साझा लिंक",
+    "revoke": "रद्द करें"
+  },
+  "errorBoundary": {
+    "somethingWentWrong": "कुछ गड़बड़ हो गई",
+    "thisPageHitAnUnexpected": "इस पेज पर अनपेक्षित त्रुटि आई। रीलोड करने से आमतौर पर ठीक हो जाता है — आपका डेटा सुरक्षित है, केवल डिस्प्ले प्रभावित हुआ।",
+    "reload": "रीलोड करें"
+  },
+  "importPanel": {
+    "required": "आवश्यक"
+  },
+  "cancelDoc": {
+    "purchaseBody": "इससे खरीद रद्द हो जाती है: स्टॉक वापस घटाया जाता है और बिल खातों से उलट दिया जाता है। दस्तावेज़ <b>रद्द</b> के रूप में रिकॉर्ड में रहता है — इसे वापस नहीं किया जा सकता।",
+    "invoiceBody": "इससे इनवॉइस रद्द हो जाता है: स्टॉक वापस जोड़ा जाता है और बिक्री खातों से उलट दी जाती है। दस्तावेज़ <b>रद्द</b> के रूप में रिकॉर्ड में रहता है — इसे वापस नहीं किया जा सकता।"
   }
 }

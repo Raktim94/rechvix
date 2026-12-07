@@ -1,9 +1,3 @@
 {
- "import.rechvixField": "Rechvix field",
- "import.yourColumn": "Your column",
- "import.firstRow": "First row",
- "import.sameValueForEveryRow": "Same value for every row…",
- "import.row": "Row",
- "import.outcome": "Outcome",
- "import.message": "Message"
+ "import.importYourData": "Import your data"
 }

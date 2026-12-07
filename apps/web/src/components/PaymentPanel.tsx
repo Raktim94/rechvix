@@ -195,7 +195,7 @@ export function PaymentPanel({
         <div style={{ marginBottom: 20 }}>
           {outstanding > 0 ? (
             <div className={ui.field} style={{ marginBottom: 12 }}>
-              <label>Quick amount</label>
+              <label>{t("payment.quickAmount")}</label>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <button
                   type="button"

@@ -61,9 +61,9 @@ export function SignPage({ token }: { token: string }) {
     onSuccess: (d) => { meta.refetch(); void d; },
   });
 
-  if (meta.isPending) return <main className={layout.page}><p>Loading…</p></main>;
+  if (meta.isPending) return <main className={layout.page}><p>{t("sign.loading")}</p></main>;
   if (meta.isError || !meta.data) {
-    return <main className={layout.page}><h1>This link cannot be used</h1><p>It may have expired, been withdrawn or already been used. Ask the sender for a new one.</p></main>;
+    return <main className={layout.page}><h1>{t("sign.thisLinkCannotBeUsed")}</h1><p>{t("sign.itMayHaveExpiredBeen")}</p></main>;
   }
   const m = meta.data;
   const closed = m.status === "SIGNED" || m.status === "DECLINED";

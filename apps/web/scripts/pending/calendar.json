@@ -1,21 +1,4 @@
 {
- "calendar.staffAttendanceAndTasksDay": "Staff attendance and tasks, day by day.",
- "calendar.previousMonth": "Previous month",
- "calendar.nextMonth": "Next month",
- "calendar.today": "Today",
- "calendar.clickToOpenThisDay": "Click to open this day · double-click to add a task",
- "calendar.attendance": "Attendance",
- "calendar.noStaffMembersYetAdd": "No staff members yet — add one on the Staff page.",
- "calendar.tasks": "Tasks",
- "calendar.noTasksForThisDay": "No tasks for this day yet.",
- "calendar.newTaskForThisDay": "New task for this day…",
- "calendar.assignTo": "Assign to",
- "calendar.unassigned": "Unassigned",
- "calendar.add": "Add",
- "calendar.newTask": "New task",
- "calendar.close": "Close",
- "calendar.task": "Task",
- "calendar.eGPayElectricityBill": "e.g. Pay electricity bill",
- "calendar.date": "Date",
- "calendar.cancel": "Cancel"
+ "calendar.calendar": "Calendar",
+ "calendar.newTask": "New task"
 }

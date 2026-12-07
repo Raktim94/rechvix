@@ -1,11 +1,3 @@
 {
- "onlinePayPanels.clientId": "Client ID",
- "onlinePayPanels.webhookSigningSecret": "Webhook signing secret",
- "onlinePayPanels.inStripeAddAWebhook": "In Stripe, add a webhook endpoint at",
- "onlinePayPanels.paypalPaymentsAreCapturedWhen": "PayPal payments are captured when the customer returns from PayPal.",
- "onlinePayPanels.allowPaymentLinksForThis": "Allow payment links for this provider",
- "onlinePayPanels.liveAccountLeaveOffTo": "Live account (leave off to test in PayPal's sandbox)",
- "onlinePayPanels.saved": "Saved.",
- "onlinePayPanels.onlinePayments": "Online payments",
- "onlinePayPanels.letCustomersPayInvoicesBy": "Let customers pay invoices by card or PayPal from a link. A confirmed payment is recorded on the invoice for you. Only invoices in your company currency can be paid online."
+ "onlinePayPanels.payOnline": "Pay online"
 }

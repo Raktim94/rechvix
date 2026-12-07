@@ -1,21 +1,3 @@
 {
- "payment.paidInFull": "Paid in full",
- "payment.total": "Total",
- "payment.paid": "Paid",
- "payment.outstanding": "Outstanding",
- "payment.fullPayment": "Full payment",
- "payment.custom": "Custom",
- "payment.amount": "Amount",
- "payment.method": "Method",
- "payment.referenceOptional": "Reference (optional)",
- "payment.utrChequeNo": "UTR / cheque no.",
- "payment.cash": "Cash",
- "payment.cancel": "Cancel",
- "payment.date": "Date",
- "payment.reference": "Reference",
- "payment.action": "Action",
- "payment.reversed": "Reversed",
- "payment.reasonForReversingThisPayment": "Reason for reversing this payment",
- "payment.whyIsItBeingReversed": "Why is it being reversed?",
- "payment.reverse": "Reverse"
+ "payment.quickAmount": "Quick amount"
 }

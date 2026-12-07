@@ -62,7 +62,7 @@ export function AccountantExportPanel({ company }: { company: LegalEntity }) {
    <p role="status">{review.data.document_count} finalized documents · {errors.length ? `${errors.length} issues need attention` : "Ready for accountant review"}. Files include the review checklist.</p>
    {country==="IN"&&errors.length ? <p role="alert">{t("accountantExport.gstImportCsvsAreWithheld")}</p> : null}
    <details><summary>Review checks ({review.data.checks.length})</summary><ul>{review.data.checks.map((c,i)=><li key={`${c.code}-${i}`}><strong>{c.severity}{c.document ? ` · ${c.document}` : ""}:</strong> {c.message}</li>)}</ul></details>
-   <details><summary>Calculated filing worksheet</summary><div className={ui.tableScroll} tabIndex={0}><table className={ui.table}><thead><tr><th scope="col">{t("accountantExport.field")}</th><th scope="col">{t("accountantExport.description")}</th><th scope="col">{t("accountantExport.recordedCalculation")}</th></tr></thead><tbody>{review.data.boxes.map(b=><tr key={b.code}><td>{b.code}</td><td>{b.label}</td><td>{b.amount||"CA input required"}</td></tr>)}</tbody></table></div></details>
+   <details><summary>{t("accountantExport.worksheet")}</summary><div className={ui.tableScroll} tabIndex={0}><table className={ui.table}><thead><tr><th scope="col">{t("accountantExport.field")}</th><th scope="col">{t("accountantExport.description")}</th><th scope="col">{t("accountantExport.recordedCalculation")}</th></tr></thead><tbody>{review.data.boxes.map(b=><tr key={b.code}><td>{b.code}</td><td>{b.label}</td><td>{b.amount||"CA input required"}</td></tr>)}</tbody></table></div></details>
   </div> : null}
  </section>;
 }

@@ -1,20 +1,3 @@
 {
- "purchaseScanReviewModal.productName": "Product name",
- "purchaseScanReviewModal.hsnSacOptional": "HSN/SAC (optional)",
- "purchaseScanReviewModal.cancel": "Cancel",
- "purchaseScanReviewModal.matchToACatalogueProduct": "Match to a catalogue product…",
- "purchaseScanReviewModal.reviewScannedBill": "Review scanned bill",
- "purchaseScanReviewModal.close": "Close",
- "purchaseScanReviewModal.distributor": "Distributor",
- "purchaseScanReviewModal.createANewDistributor": "Create a new distributor",
- "purchaseScanReviewModal.name": "Name",
- "purchaseScanReviewModal.phone": "Phone",
- "purchaseScanReviewModal.useANewOneInstead": "Use a new one instead",
- "purchaseScanReviewModal.noLineItemsWereDetected": "No line items were detected in this scan — you can still create the purchase and add items manually.",
- "purchaseScanReviewModal.descriptionAsScanned": "Description (as scanned)",
- "purchaseScanReviewModal.match": "Match",
- "purchaseScanReviewModal.qty": "Qty",
- "purchaseScanReviewModal.unitPrice": "Unit price",
- "purchaseScanReviewModal.actions": "Actions",
- "purchaseScanReviewModal.editIfThisDiffersFrom": "Edit if this differs from what you actually negotiated with the distributor"
+ "purchaseScanReviewModal.reviewScannedBill": "Review scanned bill"
 }

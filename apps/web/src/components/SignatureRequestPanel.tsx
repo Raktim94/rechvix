@@ -22,7 +22,7 @@ export function SignatureRequestPanel({ documentId }: { documentId: string }) {
   const revoke = useMutation({ mutationFn: (id: string) => api.delete(`/signature-requests/${id}`), onSuccess: () => void qc.invalidateQueries({ queryKey: key }) });
   return (
     <div style={{ marginTop: 16 }}>
-      <h3>Electronic signature</h3>
+      <h3>{t("signatureRequest.electronicSignature")}</h3>
       <form onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
         <div className={ui.formGrid}>
           <div className={ui.field}><label htmlFor="sig-name">{t("signatureRequest.signerSNameOptional")}</label><input id="sig-name" className={ui.input} value={name} onChange={(e) => setName(e.target.value)} /></div>

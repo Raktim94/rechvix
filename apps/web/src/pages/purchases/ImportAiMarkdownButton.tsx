@@ -106,22 +106,22 @@ export function ImportAiMarkdownButton() {
         <div className={modal.overlay} onClick={() => setPromptOpen(false)}>
           <div className={`${modal.dialog} ${modal.dialogWide}`} role="dialog" aria-modal="true" aria-label={t("importAiMarkdownButton.importFromAnAiChat")} onClick={(e) => e.stopPropagation()}>
             <div className={modal.header}>
-              <h2>Import from an AI chat tool</h2>
+              <h2>{t("importAiMarkdownButton.importFromAnAiChat")}</h2>
               <button type="button" className={modal.closeButton} aria-label={t("importAiMarkdownButton.close")} onClick={() => setPromptOpen(false)}>
                 ×
               </button>
             </div>
             <div className={modal.body}>
               <ol style={{ margin: "0 0 16px", paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6 }}>
-                <li>Open ChatGPT, Gemini, or a similar AI chat site and upload a photo or PDF of the distributor bill there.</li>
+                <li>{t("importAiMarkdownButton.openChatgptGeminiOrA")}</li>
                 <li>
                   Copy the prompt below and paste it into that same chat.{" "}
                   <button type="button" className={ui.btnSecondary} onClick={() => void copy(AI_PROMPT)}>
                     {copied ? "Copied!" : "Copy prompt"}
                   </button>
                 </li>
-                <li>Save the AI's reply as a .md or .txt file (select all, copy, paste into a plain text file, save).</li>
-                <li>Upload that file below.</li>
+                <li>{t("importAiMarkdownButton.saveTheAiSReply")}</li>
+                <li>{t("importAiMarkdownButton.uploadThatFileBelow")}</li>
               </ol>
               <pre
                 style={{

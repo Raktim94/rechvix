@@ -239,7 +239,7 @@ function AddressesPanel({ partyId }: { partyId: string }) {
 
   return (
     <div className={layout.panel}>
-      <h2>Addresses</h2>
+      <h2>{t("contactDetail.addresses")}</h2>
       {addresses.data?.length ? (
         <div className={ui.tableScroll} tabIndex={0} style={{ marginTop: 8, marginBottom: 16 }}>
           <table className={ui.table}>
@@ -368,7 +368,7 @@ function RecordPaymentPanel({ party }: { party: Party }) {
 
   return (
     <div className={layout.panel}>
-      <h2>Record a payment</h2>
+      <h2>{t("contactDetail.recordAPayment")}</h2>
       <div className={ui.formGrid}>
         {canReceive && canPay ? (
           <div className={ui.field}>
@@ -441,7 +441,7 @@ function LedgerPanel({ partyId }: { partyId: string }) {
 
   return (
     <div className={layout.panel}>
-      <h2>Ledger</h2>
+      <h2>{t("contactDetail.ledger")}</h2>
       {ageing.data ? (
         <div className={ui.formGrid} style={{ marginBottom: 16 }}>
           <div>

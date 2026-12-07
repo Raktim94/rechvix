@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
@@ -38,7 +38,7 @@ function ProviderForm({ p, webhookUrl }: { p: Provider; webhookUrl: string }) {
           </div>
         ) : null}
       </div>
-      {stripe ? <p className={ui.muted}>{t("onlinePayPanels.inStripeAddAWebhook")} <code>{webhookUrl}</code> for the event <code>checkout.session.completed</code>, then paste its signing secret above. Payments are recorded only when Stripe confirms them through this webhook.</p> : <p className={ui.muted}>{t("onlinePayPanels.paypalPaymentsAreCapturedWhen")}</p>}
+      {stripe ? <p className={ui.muted}><Trans i18nKey="onlinePayPanels.stripeWebhook" values={{ url: webhookUrl }} components={{ c: <code /> }} /></p> : <p className={ui.muted}>{t("onlinePayPanels.paypalPaymentsAreCapturedWhen")}</p>}
       <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "4px 0" }}><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> {t("onlinePayPanels.allowPaymentLinksForThis")}</label>
       {!stripe ? <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "4px 0" }}><input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} /> {t("onlinePayPanels.liveAccountLeaveOffTo")}</label> : null}
       <div className={ui.formActions} style={{ justifyContent: "flex-start" }}>
@@ -67,6 +67,7 @@ export function OnlinePaymentsSettings({ organisationId }: { organisationId: str
 
 /** On an invoice: create a payment link and see whether it was paid. */
 export function PaymentLinksPanel({ documentId, outstanding }: { documentId: string; outstanding: boolean }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const key = ["payment-links", documentId];
   const providers = useQuery({ queryKey: ["payment-providers"], queryFn: () => api.getListField<Provider>("/payments/providers", "providers") });
@@ -76,7 +77,7 @@ export function PaymentLinksPanel({ documentId, outstanding }: { documentId: str
   if (enabled.length === 0 && (links.data ?? []).length === 0) return null;
   return (
     <div style={{ marginTop: 16 }}>
-      <h3>Pay online</h3>
+      <h3>{t("onlinePayPanels.payOnline")}</h3>
       {outstanding ? (
         <div className={ui.formActions} style={{ justifyContent: "flex-start", gap: 8, flexWrap: "wrap" }}>
           {enabled.map((p) => <button key={p.provider} type="button" className={ui.btnSecondary} disabled={create.isPending} onClick={() => create.mutate(p.provider)}>{p.provider === "STRIPE" ? "Create card payment link" : "Create PayPal link"}</button>)}

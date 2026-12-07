@@ -50,9 +50,9 @@ export function ShopAdmin() {
         </div>
         {save.isError ? <p role="alert">{save.error instanceof ApiError ? save.error.message : "Could not save."}</p> : null}
       </form>
-      {f.enabled && url ? <p>Your shop: <a href={url} target="_blank" rel="noreferrer">{url}<span className="srOnly"> {t("shopAdmin.opensInANewTab")}</span></a></p> : null}
+      {f.enabled && url ? <p>{t("shopAdmin.yourShop")} <a href={url} target="_blank" rel="noreferrer">{url}<span className="srOnly"> {t("shopAdmin.opensInANewTab")}</span></a></p> : null}
 
-      <h3>Products</h3>
+      <h3>{t("shopAdmin.products")}</h3>
       <p className={ui.muted}>{t("shopAdmin.aProductAppearsInThe")}</p>
       {products.data && products.data.length > 0 ? (
         <div className={ui.tableScroll} tabIndex={0} style={{ maxHeight: 320, overflowY: "auto" }}>
@@ -69,7 +69,7 @@ export function ShopAdmin() {
         </div>
       ) : <p className={layout.emptyState}>{t("shopAdmin.noProductsYet")}</p>}
 
-      <h3>Online orders</h3>
+      <h3>{t("shopAdmin.onlineOrders")}</h3>
       <ShopOrders orders={orders.data ?? []} loading={orders.isPending} />
     </section>
   );

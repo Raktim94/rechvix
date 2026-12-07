@@ -1,20 +1,5 @@
 {
- "purchaseEntry.pickTheSupplierTypeThe": "Pick the supplier, type the items, press Ctrl+Enter to save.",
- "purchaseEntry.backToList": "Back to list",
- "purchaseEntry.supplier": "Supplier *",
- "purchaseEntry.change": "Change",
- "purchaseEntry.searchByNameOrPhone": "Search by name or phone…",
- "purchaseEntry.loading": "Loading…",
- "purchaseEntry.noSupplierFound": "No supplier found.",
- "purchaseEntry.supplierBillNumber": "Supplier bill number",
- "purchaseEntry.billDate": "Bill date",
- "purchaseEntry.item": "Item",
- "purchaseEntry.qty": "Qty",
- "purchaseEntry.unit": "Unit",
- "purchaseEntry.rateBeforeDiscount": "Rate (before discount)",
- "purchaseEntry.discount": "Discount %",
- "purchaseEntry.amount": "Amount",
- "purchaseEntry.remove": "Remove",
- "purchaseEntry.typeAnItemNameOr": "Type an item name or scan a barcode",
- "purchaseEntry.saveAsDraft": "Save as draft"
+ "purchaseEntry.newPurchase": "New purchase",
+ "purchaseEntry.discount": "Discount",
+ "purchaseEntry.totalBeforeTax": "Total before tax"
 }

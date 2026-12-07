@@ -174,7 +174,7 @@ export function SepaPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Direct debit (SEPA)</h1>
+          <h1>{t("sepa.directDebitSepa")}</h1>
           <p className={layout.subtitle}>{t("sepa.collectEuroInvoicesFromCustomers")}</p>
         </div>
       </div>

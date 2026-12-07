@@ -188,7 +188,7 @@ export function QuickAddItemModal({
     <div className={modal.overlay} onClick={() => onOpenChange(false)}>
       <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("quickAddItemModal.addNewItem")} onClick={(e) => e.stopPropagation()}>
         <div className={modal.header}>
-          <h2>Add new item</h2>
+          <h2>{t("quickAddItemModal.addNewItem")}</h2>
           <button type="button" className={modal.closeButton} aria-label={t("quickAddItemModal.close")} onClick={() => onOpenChange(false)}>
             ×
           </button>

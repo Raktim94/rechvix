@@ -1,9 +1,9 @@
 {
- "labelsFieldsSettings.labelsAndCustomFields": "Labels and custom fields",
- "labelsFieldsSettings.noneYet": "None yet.",
- "labelsFieldsSettings.addLabel": "Add label",
- "labelsFieldsSettings.customFields": "Custom fields",
- "labelsFieldsSettings.delete": "Delete",
- "labelsFieldsSettings.goldSilverBronze": "Gold, Silver, Bronze",
- "labelsFieldsSettings.addField": "Add field"
+ "labelsFieldsSettings.labels": "Labels",
+ "labelsFieldsSettings.newLabel": "New label",
+ "labelsFieldsSettings.colour": "Colour",
+ "labelsFieldsSettings.appliesTo": "Applies to",
+ "labelsFieldsSettings.fieldName": "Field name",
+ "labelsFieldsSettings.type": "Type",
+ "labelsFieldsSettings.choicesSeparatedByCommas": "Choices, separated by commas"
 }

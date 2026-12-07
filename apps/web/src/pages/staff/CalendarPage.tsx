@@ -132,7 +132,7 @@ export function CalendarPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Calendar</h1>
+          <h1>{t("calendar.calendar")}</h1>
           <p className={layout.subtitle}>{t("calendar.staffAttendanceAndTasksDay")}</p>
         </div>
         <button type="button" className={ui.btnPrimary} onClick={() => setComposerOpen(true)}>
@@ -297,7 +297,7 @@ export function CalendarPage() {
         <div className={modal.overlay} onClick={() => setComposerOpen(false)}>
           <div className={modal.dialog} role="dialog" aria-modal="true" aria-label={t("calendar.newTask")} onClick={(e) => e.stopPropagation()}>
             <div className={modal.header}>
-              <h2>New task</h2>
+              <h2>{t("calendar.newTask")}</h2>
               <button type="button" className={modal.closeButton} aria-label={t("calendar.close")} onClick={() => setComposerOpen(false)}>
                 ×
               </button>

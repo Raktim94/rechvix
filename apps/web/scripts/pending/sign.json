@@ -1,16 +1,5 @@
 {
- "sign.signedBy": "Signed by",
- "sign.youDeclinedThisDocumentThe": "You declined this document. The sender has been told.",
- "sign.openTheDocumentInA": "Open the document in a new tab",
- "sign.opensInANewTab": "(opens in a new tab)",
- "sign.theDocumentToSign": "The document to sign",
- "sign.sign": "Sign",
- "sign.typeYourFullName": "Type your full name",
- "sign.drawYourSignatureOptional": "Draw your signature (optional)",
- "sign.signatureDrawingArea": "Signature drawing area",
- "sign.clearDrawing": "Clear drawing",
- "sign.iDoNotAgree": "I do not agree",
- "sign.whyOptional": "Why (optional)",
- "sign.declineTheDocument": "Decline the document",
- "sign.yourNameTheTimeYour": "Your name, the time, your network address and your browser are recorded with your signature as evidence. This is a simple electronic signature."
+ "sign.loading": "Loading…",
+ "sign.thisLinkCannotBeUsed": "This link cannot be used",
+ "sign.itMayHaveExpiredBeen": "It may have expired, been withdrawn or already been used. Ask the sender for a new one."
 }

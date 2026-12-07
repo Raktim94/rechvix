@@ -1,6 +1,5 @@
 {
- "dashboard.date": "Date",
- "dashboard.total": "Total",
- "dashboard.type": "Type",
- "dashboard.amount": "Amount"
+ "dashboard.outstandingReceivableVsPayable": "Outstanding receivable vs. payable",
+ "dashboard.receivable": "Receivable",
+ "dashboard.payable": "Payable"
 }

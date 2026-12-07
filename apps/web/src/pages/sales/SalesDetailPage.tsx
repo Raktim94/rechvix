@@ -300,7 +300,7 @@ export function SalesDetailPage({ id }: { id: string }) {
       <DocumentStatusPicker documentId={document.ID} />
       {(
         <details className={styles.moreActions}>
-          <summary>More ways to share, sign and automate</summary>
+          <summary>{t("salesDetail.moreWays")}</summary>
           <div className={styles.moreActionsBody}>
             {document.Status === "FINALIZED" && (document.DocumentType === "TAX_INVOICE" || document.DocumentType === "POS_INVOICE" || document.DocumentType === "DEBIT_NOTE") ? <PaymentLinksPanel documentId={document.ID} outstanding /> : null}
             {document.Status === "FINALIZED" ? <SignatureRequestPanel documentId={document.ID} /> : null}

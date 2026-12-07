@@ -65,19 +65,19 @@ export function BankReconciliationPanel() {
       <p className={ui.muted}>{t("bankReconciliation.loadYourBankStatementAnd")}</p>
 
       {accounts.isError ? <p role="alert">{msg(accounts.error)}</p> : null}
-      {accounts.isSuccess && banks.length === 0 ? <p>Add a bank account in Settings first, and record receipts and payments against it.</p> : null}
+      {accounts.isSuccess && banks.length === 0 ? <p>{t("bankReconciliation.addABankAccountIn")}</p> : null}
 
       {bank ? (
         <>
           <div className={ui.toolbar}>
             <label className={ui.field} style={{ minWidth: 220 }}>
-              <span>Bank account</span>
+              <span>{t("bankReconciliation.bankAccount")}</span>
               <select className={ui.select} value={bank.ID} onChange={(e) => { setPicked(e.target.value); setNote(null); }}>
                 {banks.map((b) => <option key={b.ID} value={b.ID}>{b.Name}</option>)}
               </select>
             </label>
             <label className={ui.field}>
-              <span>Statement file (CSV)</span>
+              <span>{t("bankReconciliation.statementFileCsv")}</span>
               <input key={pickerKey} className={ui.input} type="file" accept=".csv,text/csv,text/plain" onChange={async (e) => {
                 const f = e.target.files?.[0];
                 setNote(null);
@@ -87,7 +87,7 @@ export function BankReconciliationPanel() {
               }} />
             </label>
             <label className={ui.field}>
-              <span>Dates are written</span>
+              <span>{t("bankReconciliation.datesAreWritten")}</span>
               <select className={ui.select} value={order} onChange={(e) => setOrder(e.target.value as DateOrder)}>
                 <option value="dmy">{t("bankReconciliation.dayMonthYear")}</option>
                 <option value="mdy">{t("bankReconciliation.monthDayYear")}</option>
@@ -119,8 +119,8 @@ export function BankReconciliationPanel() {
           {s && s.lines_total > 0 ? (
             <>
               <p style={{ margin: "var(--space-3) 0" }}>
-                <strong>{s.unmatched}</strong> to match · <strong>{s.matched}</strong> matched · <strong>{s.ignored}</strong> ignored
-                {s.unmatched > 0 ? <> {t("bankReconciliation.stillUnmatched")} <strong>{show(s.unmatched_in)}</strong> in, <strong>{show(s.unmatched_out)}</strong> out</> : null}
+                <strong>{s.unmatched}</strong> {t("bankReconciliation.toMatch")} <strong>{s.matched}</strong> {t("bankReconciliation.matched")} <strong>{s.ignored}</strong> ignored
+                {s.unmatched > 0 ? <> {t("bankReconciliation.stillUnmatched")} <strong>{show(s.unmatched_in)}</strong> {t("bankReconciliation.in")} <strong>{show(s.unmatched_out)}</strong> out</> : null}
               </p>
               {s.ready_to_sign_off ? <p role="status" style={{ color: "var(--color-positive)" }}>{t("bankReconciliation.everyLineIsMatchedOr")}</p> : null}
             </>

@@ -1,10 +1,4 @@
 {
- "backup.backupDownloaded": "Backup downloaded.",
- "backup.backupFileNodedrbackup": "Backup file (.nodedrbackup)",
- "backup.readingFile": "Reading file…",
- "backup.backupCreated": "Backup created",
- "backup.size": "Size",
- "backup.postgresqlVersion": "PostgreSQL version",
- "backup.restoreCompleteSignInAgain": "Restore complete. Sign in again to confirm everything looks right.",
- "backup.aCompleteEncryptedCopyOf": "A complete, encrypted copy of this instance's data — download it, keep it safe."
+ "backup.exportABackup": "Export a backup",
+ "backup.restoreFromABackup": "Restore from a backup"
 }

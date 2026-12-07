@@ -620,7 +620,7 @@ function ReceivablePayableChart({ receivable, payable, dark }: { receivable: Mon
 
   const accessibleTable = (
     <table className="srOnly">
-      <caption>Outstanding receivable vs. payable</caption>
+      <caption>{t("dashboard.outstandingReceivableVsPayable")}</caption>
       <thead>
         <tr>
           <th scope="col">{t("dashboard.type")}</th>
@@ -629,11 +629,11 @@ function ReceivablePayableChart({ receivable, payable, dark }: { receivable: Mon
       </thead>
       <tbody>
         <tr>
-          <td>Receivable</td>
+          <td>{t("dashboard.receivable")}</td>
           <td>{formatMoney(receivable)}</td>
         </tr>
         <tr>
-          <td>Payable</td>
+          <td>{t("dashboard.payable")}</td>
           <td>{formatMoney(payable)}</td>
         </tr>
       </tbody>

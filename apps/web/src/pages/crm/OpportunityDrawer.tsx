@@ -123,37 +123,37 @@ function DrawerBody({ opp, stages, owners, onClose }: { opp: Opp; stages: Stage[
       </ol>
 
       <dl className={styles.facts}>
-        <dt>Value</dt>
+        <dt>{t("opportunityDrawer.value")}</dt>
         <dd>
           <strong>{formatMoney({ amount: opp.value, currency: opp.currency })}</strong>
         </dd>
         {opp.expected_close ? (
           <>
-            <dt>Expected close</dt>
+            <dt>{t("opportunityDrawer.expectedClose")}</dt>
             <dd className={lateClose ? styles.late : undefined}>{close.label}</dd>
           </>
         ) : null}
         {opp.contact_name ? (
           <>
-            <dt>Contact</dt>
+            <dt>{t("opportunityDrawer.contact")}</dt>
             <dd>{opp.contact_name}</dd>
           </>
         ) : null}
         {opp.contact_phone ? (
           <>
-            <dt>Phone</dt>
+            <dt>{t("opportunityDrawer.phone")}</dt>
             <dd>{opp.contact_phone}</dd>
           </>
         ) : null}
         {opp.contact_email ? (
           <>
-            <dt>Email</dt>
+            <dt>{t("opportunityDrawer.email")}</dt>
             <dd>{opp.contact_email}</dd>
           </>
         ) : null}
         {opp.source ? (
           <>
-            <dt>Source</dt>
+            <dt>{t("opportunityDrawer.source")}</dt>
             <dd>{opp.source}</dd>
           </>
         ) : null}

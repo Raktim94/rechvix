@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
 import { api, apiUrl, ApiError } from "../../lib/api-client";
@@ -75,11 +75,9 @@ function ExportPanel() {
 
   return (
     <div className={layout.panel}>
-      <h2>Export a backup</h2>
+      <h2>{t("backup.exportABackup")}</h2>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        Downloads one encrypted file with every organisation's complete data on this instance — products, customers,
-        invoices, the full accounting ledger, everything. Keep it somewhere safe; it's the only copy outside this
-        server.
+        {t("backup.exportBlurb")}
       </p>
       <div className={ui.formActions}>
         <button type="button" className={ui.btnPrimary} disabled={busy} onClick={() => void handleExport()}>
@@ -140,11 +138,9 @@ function RestorePanel() {
 
   return (
     <div className={layout.panel} style={{ borderColor: "var(--color-negative)" }}>
-      <h2>Restore from a backup</h2>
+      <h2>{t("backup.restoreFromABackup")}</h2>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        <strong>This replaces everything currently in the database</strong> with what's in the backup file. Every
-        organisation, every invoice, every product created since that backup was taken will be gone. The app will be
-        unavailable for a moment while it runs. Do this only if you mean to — there is no undo.
+        <Trans i18nKey="backup.restoreWarning" components={{ b: <strong /> }} />
       </p>
 
       <div className={ui.field} style={{ marginBottom: 12 }}>
@@ -226,7 +222,7 @@ export function BackupPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Backup &amp; Restore</h1>
+          <h1>{t("backup.title")}</h1>
           <p className={layout.subtitle}>{t("backup.aCompleteEncryptedCopyOf")}</p>
         </div>
       </div>
@@ -236,9 +232,7 @@ export function BackupPage() {
       ) : status.isError || !status.data?.enabled ? (
         <div className={layout.panel}>
           <p className={layout.emptyState}>
-            Backup &amp; restore isn't set up on this deployment yet. An operator needs to set{" "}
-            <code>BACKUP_DATABASE_DSN</code> (see <code>docs/operations/deployment.md</code>) — the standard
-            docker-compose install already does this automatically.
+            <Trans i18nKey="backup.notSetUp" components={{ c: <code /> }} />
           </p>
         </div>
       ) : (

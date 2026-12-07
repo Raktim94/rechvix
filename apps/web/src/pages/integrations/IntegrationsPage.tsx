@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { WhatsAppIcon } from "../../components/icons";
@@ -371,10 +371,7 @@ function WhatsAppBillingPanel() {
         </span>
       </div>
       <p className={layout.subtitle} style={{ marginTop: 12, marginBottom: 0 }}>
-        Every finalized sale can be sent straight to a customer's WhatsApp as a real, working link to their invoice PDF — no
-        WhatsApp Business API account or credentials to configure. Look for <strong>Share via WhatsApp</strong> on a sale's detail
-        page, or the WhatsApp icon on any row in the <Link to="/sales">{t("integrations.sales")}</Link> list; it only appears once that customer has a
-        phone number saved under <Link to="/contacts">{t("integrations.contacts")}</Link>.
+        <Trans i18nKey="integrations.whatsappBlurb" components={{ b: <strong />, sales: <Link to="/sales" />, contacts: <Link to="/contacts" /> }} />
       </p>
     </div>
   );
@@ -386,7 +383,7 @@ export function IntegrationsPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Integrations</h1>
+          <h1>{t("integrations.integrations")}</h1>
           <p className={layout.subtitle}>{t("integrations.whatsappBillingApiKeysAnd")}</p>
         </div>
       </div>

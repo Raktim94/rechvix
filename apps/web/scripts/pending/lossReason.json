@@ -1,8 +1,3 @@
 {
- "lossReason.whyWasThisLeadLost": "Why was this lead lost?",
- "lossReason.close": "Close",
- "lossReason.reason": "Reason",
- "lossReason.anythingToAddOptional": "Anything to add? (optional)",
- "lossReason.cancel": "Cancel",
- "lossReason.markAsLost": "Mark as lost"
+ "lossReason.whyWasThisLost": "Why was this lost?"
 }

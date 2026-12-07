@@ -28,7 +28,7 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
     <div className={styles.overlay} onClick={() => onOpenChange(false)}>
       <div className={styles.dialog} style={{ maxHeight: "none" }} role="dialog" aria-modal="true" aria-label={t("shortcutsDialog.keyboardShortcuts")} onClick={(e) => e.stopPropagation()}>
         <div className={styles.dialogHeader}>
-          <h2>Keyboard shortcuts</h2>
+          <h2>{t("shortcutsDialog.keyboardShortcuts")}</h2>
           <kbd className={styles.escHint}>{t("shortcutsDialog.esc")}</kbd>
         </div>
         <div className={styles.shortcutsGrid}>

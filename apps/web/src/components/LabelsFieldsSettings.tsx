@@ -49,7 +49,7 @@ export function LabelsFieldsSettings() {
       <h2 id="labels-fields-h">{t("labelsFieldsSettings.labelsAndCustomFields")}</h2>
       {note ? <p role="alert" style={{ color: "var(--color-negative)" }}>{note.text}</p> : null}
 
-      <h3>Labels</h3>
+      <h3>{t("labelsFieldsSettings.labels")}</h3>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
         {(labels.data ?? []).map((l) => (
           <span key={l.id} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
@@ -61,8 +61,8 @@ export function LabelsFieldsSettings() {
         {labels.isSuccess && labels.data.length === 0 ? <span className={ui.muted}>{t("labelsFieldsSettings.noneYet")}</span> : null}
       </div>
       <form className={ui.toolbar} onSubmit={(e) => { e.preventDefault(); addLabel.mutate(); }}>
-        <label className={ui.field}><span>New label</span><input className={ui.input} value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required /></label>
-        <label className={ui.field}><span>Colour</span><select className={ui.select} value={colour} onChange={(e) => setColour(e.target.value)}>{Object.keys(LABEL_COLOURS).map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
+        <label className={ui.field}><span>{t("labelsFieldsSettings.newLabel")}</span><input className={ui.input} value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required /></label>
+        <label className={ui.field}><span>{t("labelsFieldsSettings.colour")}</span><select className={ui.select} value={colour} onChange={(e) => setColour(e.target.value)}>{Object.keys(LABEL_COLOURS).map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
         <button type="submit" className={ui.btnSecondary} disabled={addLabel.isPending}>{t("labelsFieldsSettings.addLabel")}</button>
       </form>
 
@@ -83,10 +83,10 @@ export function LabelsFieldsSettings() {
         );
       })}
       <form className={ui.formGrid} onSubmit={(e) => { e.preventDefault(); addField.mutate(); }}>
-        <label className={ui.field}><span>Applies to</span><select className={ui.select} value={fKind} onChange={(e) => setFKind(e.target.value as TagKind)}>{KINDS.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}</select></label>
-        <label className={ui.field}><span>Field name</span><input className={ui.input} value={fName} onChange={(e) => setFName(e.target.value)} maxLength={60} required /></label>
-        <label className={ui.field}><span>Type</span><select className={ui.select} value={fType} onChange={(e) => setFType(e.target.value)}>{TYPES.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}</select></label>
-        {fType === "CHOICE" ? <label className={ui.field}><span>Choices, separated by commas</span><input className={ui.input} value={fOptions} onChange={(e) => setFOptions(e.target.value)} placeholder={t("labelsFieldsSettings.goldSilverBronze")} required /></label> : null}
+        <label className={ui.field}><span>{t("labelsFieldsSettings.appliesTo")}</span><select className={ui.select} value={fKind} onChange={(e) => setFKind(e.target.value as TagKind)}>{KINDS.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}</select></label>
+        <label className={ui.field}><span>{t("labelsFieldsSettings.fieldName")}</span><input className={ui.input} value={fName} onChange={(e) => setFName(e.target.value)} maxLength={60} required /></label>
+        <label className={ui.field}><span>{t("labelsFieldsSettings.type")}</span><select className={ui.select} value={fType} onChange={(e) => setFType(e.target.value)}>{TYPES.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}</select></label>
+        {fType === "CHOICE" ? <label className={ui.field}><span>{t("labelsFieldsSettings.choicesSeparatedByCommas")}</span><input className={ui.input} value={fOptions} onChange={(e) => setFOptions(e.target.value)} placeholder={t("labelsFieldsSettings.goldSilverBronze")} required /></label> : null}
         <div className={ui.formActions}><button type="submit" className={ui.btnSecondary} disabled={addField.isPending}>{t("labelsFieldsSettings.addField")}</button></div>
       </form>
     </div>

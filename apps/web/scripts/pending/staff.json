@@ -1,10 +1,5 @@
 {
- "staff.name": "Name",
- "staff.phone": "Phone",
- "staff.role": "Role",
- "staff.eGHelperDelivery": "e.g. Helper, Delivery",
- "staff.noStaffMembersYet": "No staff members yet.",
- "staff.present": "Present",
- "staff.absent": "Absent",
- "staff.leave": "Leave"
+ "staff.staff": "Staff",
+ "staff.addAStaffMember": "Add a staff member",
+ "staff.staffSummary": "Staff summary"
 }

@@ -65,13 +65,13 @@ export function StaffPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Staff</h1>
+          <h1>{t("staff.staff")}</h1>
           <p className={layout.subtitle}>Who works here, and their attendance over the last {SUMMARY_WINDOW_DAYS} days.</p>
         </div>
       </div>
 
       <div className={layout.panel}>
-        <h2>Add a staff member</h2>
+        <h2>{t("staff.addAStaffMember")}</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -106,7 +106,7 @@ export function StaffPage() {
       </div>
 
       <div className={layout.panel}>
-        <h2>Staff summary</h2>
+        <h2>{t("staff.staffSummary")}</h2>
         {staff.isPending ? (
           <div className={layout.skeleton} style={{ height: 160 }} aria-hidden="true" />
         ) : (staff.data ?? []).length === 0 ? (

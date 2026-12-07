@@ -1,9 +1,6 @@
 {
- "sync.syncWithYourServer": "Sync with your server",
- "sync.productsUnitsBrandsAndContacts": "Products, units, brands and contacts are copied both ways between this install and your central Rechvix server, so you can work offline and stay in step. Sales, stock and accounting are not synced yet.",
- "sync.someItemsCouldNotBe": "Some items could not be applied, usually because the other side already has a different record with the same code or barcode. Rename one of them and the next sync will carry it over.",
- "sync.disconnect": "Disconnect",
- "sync.serverAddress": "Server address",
- "sync.apiKey": "API key",
- "sync.onTheServerIntegrationsApi": "On the server: Integrations, API keys, new key with the scope"
+ "sync.server": "Server:",
+ "sync.lastSync": "Last sync:",
+ "sync.lastRound": "Last round:",
+ "sync.waitingToSend": "Waiting to send:"
 }

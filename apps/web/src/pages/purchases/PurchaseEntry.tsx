@@ -272,7 +272,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>New purchase</h1>
+          <h1>{t("purchaseEntry.newPurchase")}</h1>
           <p className={layout.subtitle}>{t("purchaseEntry.pickTheSupplierTypeThe")}</p>
         </div>
         <button
@@ -485,17 +485,17 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
           <dl className={styles.totals}>
             {discountTotal > 0 ? (
               <>
-                <dt>Discount</dt>
+                <dt>{t("purchaseEntry.discount")}</dt>
                 <dd>− {money(discountTotal)}</dd>
               </>
             ) : null}
-            <dt>Total before tax</dt>
+            <dt>{t("purchaseEntry.totalBeforeTax")}</dt>
             <dd>
               <strong>{money(total)}</strong> {currency}
             </dd>
           </dl>
         </div>
-        <p className={ui.muted}>GST on this bill is worked out from each item&apos;s HSN code and the supplier&apos;s GST details when you save.</p>
+        <p className={ui.muted}>{t("purchaseEntry.gstNote")}</p>
       </div>
 
       {error ? (

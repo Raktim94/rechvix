@@ -1,5 +1,6 @@
 {
- "importAiMarkdownButton.importFromAi": "Import from AI",
  "importAiMarkdownButton.importFromAnAiChat": "Import from an AI chat tool",
- "importAiMarkdownButton.close": "Close"
+ "importAiMarkdownButton.openChatgptGeminiOrA": "Open ChatGPT, Gemini, or a similar AI chat site and upload a photo or PDF of the distributor bill there.",
+ "importAiMarkdownButton.saveTheAiSReply": "Save the AI's reply as a .md or .txt file (select all, copy, paste into a plain text file, save).",
+ "importAiMarkdownButton.uploadThatFileBelow": "Upload that file below."
 }
