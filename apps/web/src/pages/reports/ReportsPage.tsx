@@ -1,5 +1,6 @@
 import ReactECharts from "echarts-for-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { isValidRange, periodFor, withPeriod, type Period, type PeriodKey } from "../../lib/period";
 import ui from "../../components/ui.module.css";
 import { ReceivablesPanel } from "../../components/ReceivablesPanel";
@@ -11,16 +12,10 @@ import { useReportTable, withLegalEntity } from "../../lib/useReportTable";
 import { useTheme } from "../../theme/ThemeProvider";
 import layout from "../DashboardPage.module.css";
 
-const PERIOD_OPTIONS: { key: PeriodKey; label: string }[] = [
-  { key: "30d", label: "Last 30 days" },
-  { key: "month", label: "This month" },
-  { key: "lastMonth", label: "Last month" },
-  { key: "quarter", label: "This quarter" },
-  { key: "fy", label: "This year" },
-  { key: "custom", label: "Custom" },
-];
+const PERIOD_KEYS: PeriodKey[] = ["30d", "month", "lastMonth", "quarter", "fy", "custom"];
 
 export function ReportsPage() {
+  const { t } = useTranslation();
   const { theme } = useTheme();
   const dark = theme === "dark";
   const org = useOrgContext();
@@ -37,64 +32,64 @@ export function ReportsPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Reports</h1>
+          <h1>{t("reports.title")}</h1>
           <p className={layout.subtitle}>
-            Sales, purchases, and stock movement
-            {period ? ` · ${period.from} to ${period.to}` : " · last 30 days"}
+            {t("reports.subtitle")}
+            {period ? ` · ${t("reports.range", { from: period.from, to: period.to })}` : ` · ${t("reports.last30")}`}
           </p>
         </div>
       </div>
 
-      <div className={ui.segmented} role="group" aria-label="Report period" style={{ marginBottom: 0 }}>
-        {PERIOD_OPTIONS.map((o) => (
-          <button key={o.key} type="button" className={ui.segment} aria-pressed={key === o.key} onClick={() => setKey(o.key)}>
-            {o.key === "fy" ? (country === "IN" ? "This financial year" : "This year") : o.label}
+      <div className={ui.segmented} role="group" aria-label={t("reports.periodLabel")} style={{ marginBottom: 0 }}>
+        {PERIOD_KEYS.map((pk) => (
+          <button key={pk} type="button" className={ui.segment} aria-pressed={key === pk} onClick={() => setKey(pk)}>
+            {pk === "fy" ? (country === "IN" ? t("reports.period.fyIndia") : t("reports.period.fy")) : t(`reports.period.${pk}`)}
           </button>
         ))}
       </div>
       {key === "custom" ? (
         <div className={ui.toolbar} style={{ gap: 12 }}>
           <label className={ui.muted} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            From
+            {t("reports.from")}
             <input type="date" className={ui.input} value={customFrom} max={customTo || undefined} onChange={(e) => setCustomFrom(e.target.value)} />
           </label>
           <label className={ui.muted} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            To
+            {t("reports.to")}
             <input type="date" className={ui.input} value={customTo} min={customFrom || undefined} onChange={(e) => setCustomTo(e.target.value)} />
           </label>
-          {!period ? <span className={ui.muted}>Choose both dates to apply. Showing the last 30 days meanwhile.</span> : null}
+          {!period ? <span className={ui.muted}>{t("reports.chooseDates")}</span> : null}
         </div>
       ) : null}
 
       <div className={layout.panel}>
-        <h2>Top products by profit</h2>
+        <h2>{t("reports.topProducts")}</h2>
         <GrossProfitChart dark={dark} legalEntityId={legalEntityId} period={period} />
       </div>
 
       <div className={layout.panel}>
-        <h2>Sales invoices</h2>
+        <h2>{t("reports.salesInvoices")}</h2>
         <ReportTable path={withPeriod(withLegalEntity("/reports/sales/invoices?format=json", legalEntityId), period)} />
       </div>
       <div className={layout.panel}>
-        <h2>Gross profit</h2>
+        <h2>{t("reports.grossProfit")}</h2>
         <ReportTable path={withPeriod(withLegalEntity("/reports/sales/gross-profit?format=json", legalEntityId), period)} />
       </div>
 
       <div className={layout.panel}>
-        <h2>Purchases by day</h2>
+        <h2>{t("reports.purchasesByDay")}</h2>
         <PurchaseSummaryChart dark={dark} legalEntityId={legalEntityId} period={period} />
       </div>
       <div className={layout.panel}>
-        <h2>Purchase summary</h2>
+        <h2>{t("reports.purchaseSummary")}</h2>
         <ReportTable path={withPeriod(withLegalEntity("/reports/purchases/summary?format=json", legalEntityId), period)} />
       </div>
       <div className={layout.panel}>
-        <h2>Purchase documents</h2>
-        <ReportTable path={withPeriod(withLegalEntity("/reports/purchases/documents?format=json", legalEntityId), period)} emptyLabel="No purchases recorded yet." />
+        <h2>{t("reports.purchaseDocuments")}</h2>
+        <ReportTable path={withPeriod(withLegalEntity("/reports/purchases/documents?format=json", legalEntityId), period)} emptyLabel={t("reports.noPurchases")} />
       </div>
       <div className={layout.panel}>
-        <h2>Stock movements</h2>
-        <ReportTable path={withPeriod(withLegalEntity("/reports/inventory/movements?format=json", legalEntityId), period)} emptyLabel="No stock movements recorded yet." />
+        <h2>{t("reports.stockMovements")}</h2>
+        <ReportTable path={withPeriod(withLegalEntity("/reports/inventory/movements?format=json", legalEntityId), period)} emptyLabel={t("reports.noMovements")} />
       </div>
 
       {/* Trial balance/receivables/payables also live on Accounting
@@ -107,16 +102,16 @@ export function ReportsPage() {
           reporting/pg.Repo.TrialBalance's own doc comment; these three
           stay organisation-wide on purpose. */}
       <div className={layout.panel}>
-        <h2>Trial balance</h2>
+        <h2>{t("accounting.trialBalance")}</h2>
         <ReportTable path="/reports/accounting/trial-balance?format=json" />
       </div>
       <div className={layout.panel}>
-        <h2>Receivables (who owes you)</h2>
+        <h2>{t("accounting.receivables")}</h2>
         <ReceivablesPanel />
       </div>
       <div className={layout.panel}>
-        <h2>Payables (what you owe)</h2>
-        <ReportTable path="/reports/accounting/payables?format=json" emptyLabel="You don't owe any suppliers right now." />
+        <h2>{t("accounting.payables")}</h2>
+        <ReportTable path="/reports/accounting/payables?format=json" emptyLabel={t("accounting.noPayables")} />
       </div>
     </div>
   );
@@ -128,6 +123,7 @@ export function ReportsPage() {
 // — magnitude comparison across products, not a trend, so grouped bars
 // beat a line here.
 function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; legalEntityId: string | undefined; period: Period | null }) {
+  const { t } = useTranslation();
   const currency = useCompanyCurrency();
   const query = useReportTable(withPeriod(withLegalEntity("/reports/sales/gross-profit?format=json", legalEntityId), period));
 
@@ -137,13 +133,13 @@ function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; lega
   if (query.isError) {
     return (
       <p className={layout.errorState} role="alert">
-        Couldn't load gross profit.
+        {t("reports.gpFailed")}
       </p>
     );
   }
   const rows = query.data.rows ?? [];
   if (rows.length === 0) {
-    return <p className={layout.emptyState}>No sales to compute gross profit from yet.</p>;
+    return <p className={layout.emptyState}>{t("reports.gpEmpty")}</p>;
   }
 
   const top = [...rows]
@@ -179,20 +175,20 @@ function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; lega
     },
     tooltip: { trigger: "axis" as const, axisPointer: { type: "shadow" as const } },
     series: [
-      { name: "Revenue", type: "bar" as const, data: revenue, color: revenueColor, barGap: "10%" },
-      { name: "Profit", type: "bar" as const, data: profit, color: profitColor },
+      { name: t("reports.revenue"), type: "bar" as const, data: revenue, color: revenueColor, barGap: "10%" },
+      { name: t("reports.profit"), type: "bar" as const, data: profit, color: profitColor },
     ],
   };
 
   return (
     <>
       <table className="srOnly">
-        <caption>Top products by approximate profit</caption>
+        <caption>{t("reports.gpCaption")}</caption>
         <thead>
           <tr>
-            <th scope="col">Product</th>
-            <th scope="col">Revenue</th>
-            <th scope="col">Approx profit</th>
+            <th scope="col">{t("reports.product")}</th>
+            <th scope="col">{t("reports.revenue")}</th>
+            <th scope="col">{t("reports.approxProfit")}</th>
           </tr>
         </thead>
         <tbody>
@@ -217,6 +213,7 @@ function GrossProfitChart({ dark, legalEntityId, period }: { dark: boolean; lega
 // plotted as bars rather than the Dashboard's line so the two daily-trend
 // charts in this app don't read as the same chart with different data.
 function PurchaseSummaryChart({ dark, legalEntityId, period }: { dark: boolean; legalEntityId: string | undefined; period: Period | null }) {
+  const { t } = useTranslation();
   const currency = useCompanyCurrency();
   const query = useReportTable(withPeriod(withLegalEntity("/reports/purchases/summary?format=json", legalEntityId), period));
 
@@ -226,13 +223,13 @@ function PurchaseSummaryChart({ dark, legalEntityId, period }: { dark: boolean; 
   if (query.isError) {
     return (
       <p className={layout.errorState} role="alert">
-        Couldn't load the purchase summary.
+        {t("reports.psFailed")}
       </p>
     );
   }
   const rows = query.data.rows ?? [];
   if (rows.length === 0) {
-    return <p className={layout.emptyState}>No purchases recorded yet.</p>;
+    return <p className={layout.emptyState}>{t("reports.noPurchases")}</p>;
   }
 
   const keys = rows.map((r) => r[0] ?? "");
@@ -268,12 +265,12 @@ function PurchaseSummaryChart({ dark, legalEntityId, period }: { dark: boolean; 
   return (
     <>
       <table className="srOnly">
-        <caption>Purchase totals, most recent {rows.length} period(s)</caption>
+        <caption>{t("reports.psCaption", { count: rows.length })}</caption>
         <thead>
           <tr>
-            <th scope="col">Period</th>
-            <th scope="col">Documents</th>
-            <th scope="col">Total</th>
+            <th scope="col">{t("reports.periodCol")}</th>
+            <th scope="col">{t("reports.documents")}</th>
+            <th scope="col">{t("reports.total")}</th>
           </tr>
         </thead>
         <tbody>

@@ -1,4 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { formatLocale } from "../i18n";
 import { api, ApiError } from "../lib/api-client";
 import type { Money } from "../lib/money";
 import { formatMoney } from "../lib/money";
@@ -17,9 +19,8 @@ interface ReceivableRow {
   ReminderCount: number;
 }
 
-function formatSentAt(iso: string | null): string {
-  if (!iso) return "Not sent yet";
-  return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+function formatSentAt(iso: string): string {
+  return new Date(iso).toLocaleString(formatLocale(), { dateStyle: "medium", timeStyle: "short" });
 }
 
 /** The "Receivables (who owes you)" panel: unlike ReportTable's generic,
@@ -29,6 +30,7 @@ function formatSentAt(iso: string | null): string {
  * WhatsApp reminder per customer plus a record of when the first
  * reminder was sent (internal/modules/reporting, migrations/0042). */
 export function ReceivablesPanel() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const query = useQuery({
     queryKey: ["receivables-detailed"],
@@ -46,12 +48,12 @@ export function ReceivablesPanel() {
   if (query.isError) {
     return (
       <p className={layout.errorState} role="alert">
-        Couldn't load receivables.
+        {t("receivables.loadFailed")}
       </p>
     );
   }
   if (query.data.length === 0) {
-    return <p className={layout.emptyState}>Nobody owes you anything right now.</p>;
+    return <p className={layout.emptyState}>{t("receivables.none")}</p>;
   }
 
   return (
@@ -59,16 +61,16 @@ export function ReceivablesPanel() {
       <table className={ui.table}>
         <thead>
           <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Phone</th>
-            <th scope="col">Amount due</th>
-            <th scope="col">Reminder</th>
-            <th scope="col">First reminder sent</th>
+            <th scope="col">{t("receivables.col.name")}</th>
+            <th scope="col">{t("receivables.col.phone")}</th>
+            <th scope="col">{t("receivables.col.due")}</th>
+            <th scope="col">{t("receivables.col.reminder")}</th>
+            <th scope="col">{t("receivables.col.first")}</th>
           </tr>
         </thead>
         <tbody>
           {query.data.map((row) => {
-            const message = `Reminder: You have an outstanding balance of ${formatMoney(row.Total)} with us. Please arrange payment at your earliest convenience. Thank you!`;
+            const message = t("receivables.message", { amount: formatMoney(row.Total) });
             const waUrl = row.Phone ? whatsAppShareUrl(row.Phone, message) : null;
             return (
               <tr key={row.PartyID}>
@@ -80,17 +82,17 @@ export function ReceivablesPanel() {
                     type="button"
                     className={ui.btnSecondary}
                     disabled={!waUrl || sendReminder.isPending}
-                    title={waUrl ? "Send a WhatsApp payment reminder" : "Add a phone number for this customer to send a reminder"}
+                    title={waUrl ? t("receivables.sendTitle") : t("receivables.addPhone")}
                     onClick={() => {
                       if (!waUrl) return;
                       window.open(waUrl, "_blank", "noopener,noreferrer");
                       sendReminder.mutate(row.PartyID);
                     }}
                   >
-                    <WhatsAppIcon /> Send reminder
+                    <WhatsAppIcon /> {t("receivables.send")}
                   </button>
                 </td>
-                <td>{formatSentAt(row.FirstReminderSentAt)}</td>
+                <td>{row.FirstReminderSentAt ? formatSentAt(row.FirstReminderSentAt) : t("receivables.notSent")}</td>
               </tr>
             );
           })}
@@ -98,7 +100,7 @@ export function ReceivablesPanel() {
       </table>
       {sendReminder.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)" }}>
-          {sendReminder.error instanceof ApiError ? sendReminder.error.message : "Could not record that reminder."}
+          {sendReminder.error instanceof ApiError ? sendReminder.error.message : t("receivables.recordFailed")}
         </p>
       ) : null}
     </div>

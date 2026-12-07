@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { humanize } from "../../lib/humanize";
+import { useTranslation } from "react-i18next";
 import { ImportPanel } from "../../components/ImportPanel";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
@@ -39,6 +39,7 @@ function PartyBalanceCell({ partyId }: { partyId: string }) {
 }
 
 export function ContactsPage() {
+  const { t } = useTranslation();
   const currency = useCompanyCurrency();
   const queryClient = useQueryClient();
   const [query, setQuery] = useState("");
@@ -67,7 +68,7 @@ export function ContactsPage() {
         trade_name: "",
         phone,
         email,
-        currency_code: "INR",
+        currency_code: currency,
         credit_limit_amount: creditLimit || null,
         payment_terms_days: null,
         notes: "",
@@ -86,11 +87,11 @@ export function ContactsPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Contacts</h1>
-          <p className={layout.subtitle}>Customers and suppliers.</p>
+          <h1>{t("contacts.title")}</h1>
+          <p className={layout.subtitle}>{t("contacts.subtitle")}</p>
         </div>
         <button type="button" className={ui.btnPrimary} onClick={() => setShowForm((v) => !v)}>
-          + New contact
+          {t("contacts.newContact")}
         </button>
       </div>
 
@@ -98,36 +99,36 @@ export function ContactsPage() {
         <div className={layout.panel}>
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="party-type">Type</label>
+              <label htmlFor="party-type">{t("contacts.type")}</label>
               <select id="party-type" className={ui.select} value={partyType} onChange={(e) => setPartyType(e.target.value as PartyType)}>
-                <option value="CUSTOMER">Customer</option>
-                <option value="SUPPLIER">Supplier</option>
-                <option value="BOTH">Both</option>
+                <option value="CUSTOMER">{t("contacts.customer")}</option>
+                <option value="SUPPLIER">{t("contacts.supplier")}</option>
+                <option value="BOTH">{t("contacts.both")}</option>
               </select>
             </div>
             <div className={ui.field}>
-              <label htmlFor="party-name">Name</label>
+              <label htmlFor="party-name">{t("contacts.name")}</label>
               <input id="party-name" className={ui.input} value={legalName} onChange={(e) => setLegalName(e.target.value)} />
             </div>
             <div className={ui.field}>
-              <label htmlFor="party-phone">Phone</label>
+              <label htmlFor="party-phone">{t("contacts.phone")}</label>
               <input
                 id="party-phone"
                 className={ui.input}
                 inputMode="numeric"
                 maxLength={15}
-                placeholder="Digits only, with country code outside India"
+                placeholder={t("contacts.phonePlaceholder")}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 15))}
               />
             </div>
             <div className={ui.field}>
-              <label htmlFor="party-email">Email</label>
+              <label htmlFor="party-email">{t("contacts.email")}</label>
               <input id="party-email" type="email" className={ui.input} value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             {partyType !== "SUPPLIER" ? (
               <div className={ui.field}>
-                <label htmlFor="party-credit">Credit limit ({currencySymbol(currency)})</label>
+                <label htmlFor="party-credit">{t("contacts.creditLimit", { symbol: currencySymbol(currency) })}</label>
                 <input id="party-credit" className={ui.input} value={creditLimit} onChange={(e) => setCreditLimit(e.target.value)} />
               </div>
             ) : null}
@@ -139,12 +140,12 @@ export function ContactsPage() {
               disabled={!legalName || createParty.isPending}
               onClick={() => createParty.mutate()}
             >
-              Save contact
+              {t("contacts.save")}
             </button>
           </div>
           {createParty.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {createParty.error instanceof ApiError ? createParty.error.message : "Could not save this contact."}
+              {createParty.error instanceof ApiError ? createParty.error.message : t("contacts.saveFailed")}
             </p>
           ) : null}
         </div>
@@ -155,41 +156,41 @@ export function ContactsPage() {
         <div className={ui.toolbar} style={{ marginBottom: 12 }}>
           <input
             className={ui.input}
-            placeholder="Search by name or phone…"
-            aria-label="Search contacts"
+            placeholder={t("contacts.searchPlaceholder")}
+            aria-label={t("contacts.searchLabel")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             style={{ maxWidth: 360 }}
           />
           <select
             className={ui.select}
-            aria-label="Filter by type"
+            aria-label={t("contacts.filterType")}
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as TypeFilter)}
           >
-            <option value="ALL">All contacts</option>
-            <option value="CUSTOMER">Customers</option>
-            <option value="SUPPLIER">Suppliers</option>
+            <option value="ALL">{t("contacts.all")}</option>
+            <option value="CUSTOMER">{t("contacts.customers")}</option>
+            <option value="SUPPLIER">{t("contacts.suppliers")}</option>
           </select>
         </div>
         {parties.isError ? (
           <p className={layout.errorState} role="alert">
-            Couldn't load contacts.
+            {t("contacts.loadFailed")}
           </p>
         ) : parties.isPending ? (
           <div className={layout.skeleton} style={{ height: 200 }} aria-hidden="true" />
         ) : filteredParties.length === 0 ? (
-          <p className={layout.emptyState}>{parties.data.length === 0 ? "No contacts yet." : "No contacts match this filter."}</p>
+          <p className={layout.emptyState}>{parties.data.length === 0 ? t("contacts.none") : t("contacts.noMatch")}</p>
         ) : (
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={`${ui.table} ${ui.tableStack}`}>
               <thead>
                 <tr>
-                  <th scope="col">Name</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Phone</th>
-                  <th scope="col">Email</th>
-                  <th scope="col">Balance</th>
+                  <th scope="col">{t("contacts.name")}</th>
+                  <th scope="col">{t("contacts.type")}</th>
+                  <th scope="col">{t("contacts.phone")}</th>
+                  <th scope="col">{t("contacts.email")}</th>
+                  <th scope="col">{t("contacts.balance")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -202,11 +203,11 @@ export function ContactsPage() {
                     </td>
                     <td>
                       <span className={ui.badge} data-tone="neutral">
-                        {humanize(p.PartyType)}
+                        {t(`contacts.${p.PartyType === "BOTH" ? "both" : p.PartyType === "SUPPLIER" ? "supplier" : "customer"}`)}
                       </span>
                     </td>
-                    <td data-label="Phone">{p.Phone}</td>
-                    <td data-label="Email">{p.Email}</td>
+                    <td data-label={t("contacts.phone")}>{p.Phone}</td>
+                    <td data-label={t("contacts.email")}>{p.Email}</td>
                     <td className="num" data-end>
                       <PartyBalanceCell partyId={p.ID} />
                     </td>
@@ -218,7 +219,7 @@ export function ContactsPage() {
         )}
       </div>
       <ImportPanel
-        title="Bulk import contacts"
+        title={t("contacts.bulkImport")}
         path="/contacts/parties/import"
         mapColumns
         columns={["party_type (CUSTOMER/SUPPLIER/BOTH)", "legal_name", "phone", "email", "currency_code"]}

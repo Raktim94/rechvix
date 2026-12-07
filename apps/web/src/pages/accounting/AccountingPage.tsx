@@ -1,6 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { accountLabel, accountTypeLabel } from "../../lib/accountNames";
+import { formatDate } from "../../lib/dates";
 import { BankReconciliationPanel } from "../../components/BankReconciliationPanel";
 import { FixedAssetsPanel } from "../../components/FixedAssetsPanel";
 import { ReceivablesPanel } from "../../components/ReceivablesPanel";
@@ -43,6 +46,7 @@ function firstOfMonthIsoDate(): string {
  * SetPeriodLock) — this panel doesn't duplicate that check, it just
  * shows the server's own rejection if the current user doesn't hold it. */
 function FiscalPeriodsPanel() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [startDate, setStartDate] = useState(firstOfMonthIsoDate);
@@ -90,39 +94,39 @@ function FiscalPeriodsPanel() {
   return (
     <div className={layout.panel}>
       <div className={ui.toolbar}>
-        <h2 style={{ margin: 0 }}>Fiscal periods</h2>
+        <h2 style={{ margin: 0 }}>{t("accounting.periods")}</h2>
         <div className={ui.toolbarSpacer} />
         {!showForm ? (
           <button type="button" className={ui.btnPrimary} onClick={() => setShowForm(true)}>
-            + New period
+            {t("accounting.newPeriod")}
           </button>
         ) : null}
       </div>
       <p className={layout.subtitle} style={{ marginBottom: 16 }}>
-        Locking a period stops new entries from being posted or backdated into it — the usual month/year-end close.
+        {t("accounting.lockHint")}
       </p>
 
-      <div role="group" aria-label="Close a quarter" style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
-        <strong>Close a quarter</strong>
+      <div role="group" aria-label={t("accounting.closeQuarter")} style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
+        <strong>{t("accounting.closeQuarter")}</strong>
         {quarters.map((q, i) => {
           const found = periodFor(periods.data ?? [], q);
           const locked = !!found?.IsLocked;
           return (
             <div key={q.label} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-              <span style={{ minWidth: 170 }}>{i === 0 ? "Last quarter" : "This quarter"}: {q.label}</span>
-              {locked ? <span className={ui.badge} data-tone="positive">Locked</span> : confirming?.label === q.label ? (
+              <span style={{ minWidth: 170 }}>{i === 0 ? t("accounting.lastQuarter") : t("accounting.thisQuarter")}: {q.label}</span>
+              {locked ? <span className={ui.badge} data-tone="positive">{t("accounting.locked")}</span> : confirming?.label === q.label ? (
                 <>
-                  <span role="alert">{i === 1 ? "This quarter is not over yet, so nothing more can be posted into it. " : ""}Lock {q.label}? Entries cannot be posted or backdated into it until it is unlocked.</span>
-                  <button type="button" className={ui.btnPrimary} disabled={closeQuarter.isPending} onClick={() => closeQuarter.mutate(q)}>{closeQuarter.isPending ? "Locking…" : `Yes, lock ${q.label}`}</button>
-                  <button type="button" className={ui.btnGhost} onClick={() => setConfirming(null)}>Cancel</button>
+                  <span role="alert">{i === 1 ? `${t("accounting.notOver")} ` : ""}{t("accounting.lockConfirm", { label: q.label })}</span>
+                  <button type="button" className={ui.btnPrimary} disabled={closeQuarter.isPending} onClick={() => closeQuarter.mutate(q)}>{closeQuarter.isPending ? t("accounting.locking") : t("accounting.yesLock", { label: q.label })}</button>
+                  <button type="button" className={ui.btnGhost} onClick={() => setConfirming(null)}>{t("accounting.cancel")}</button>
                 </>
               ) : (
-                <button type="button" className={ui.btnSecondary} disabled={periods.isLoading} onClick={() => { closeQuarter.reset(); setConfirming(q); }}>{found ? "Lock this quarter" : "Create and lock this quarter"}</button>
+                <button type="button" className={ui.btnSecondary} disabled={periods.isLoading} onClick={() => { closeQuarter.reset(); setConfirming(q); }}>{found ? t("accounting.lockThis") : t("accounting.createLock")}</button>
               )}
             </div>
           );
         })}
-        {closeQuarter.isError ? <p role="alert" style={{ color: "var(--color-negative)" }}>{closeQuarter.error instanceof ApiError ? closeQuarter.error.message : "Could not close the quarter."}</p> : null}
+        {closeQuarter.isError ? <p role="alert" style={{ color: "var(--color-negative)" }}>{closeQuarter.error instanceof ApiError ? closeQuarter.error.message : t("accounting.closeFailed")}</p> : null}
       </div>
 
       {showForm ? (
@@ -135,29 +139,29 @@ function FiscalPeriodsPanel() {
         >
           <div className={ui.formGrid}>
             <div className={ui.field}>
-              <label htmlFor="fp-label">Label</label>
-              <input id="fp-label" className={ui.input} value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. September 2026" required />
+              <label htmlFor="fp-label">{t("accounting.label")}</label>
+              <input id="fp-label" className={ui.input} value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t("accounting.labelPlaceholder")} required />
             </div>
             <div className={ui.field}>
-              <label htmlFor="fp-start">Start date</label>
+              <label htmlFor="fp-start">{t("accounting.startDate")}</label>
               <input id="fp-start" type="date" className={ui.input} value={startDate} onChange={(e) => setStartDate(e.target.value)} />
             </div>
             <div className={ui.field}>
-              <label htmlFor="fp-end">End date</label>
+              <label htmlFor="fp-end">{t("accounting.endDate")}</label>
               <input id="fp-end" type="date" className={ui.input} value={endDate} onChange={(e) => setEndDate(e.target.value)} />
             </div>
           </div>
           <div className={ui.formActions} style={{ marginTop: 12 }}>
             <button type="button" className={ui.btnSecondary} onClick={() => setShowForm(false)}>
-              Cancel
+              {t("accounting.cancel")}
             </button>
             <button type="submit" className={ui.btnPrimary} disabled={!label.trim() || create.isPending}>
-              {create.isPending ? "Adding…" : "Add period"}
+              {create.isPending ? t("accounting.adding") : t("accounting.addPeriod")}
             </button>
           </div>
           {create.isError ? (
             <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-              {create.error instanceof ApiError ? create.error.message : "Could not create this fiscal period."}
+              {create.error instanceof ApiError ? create.error.message : t("accounting.periodFailed")}
             </p>
           ) : null}
         </form>
@@ -166,28 +170,28 @@ function FiscalPeriodsPanel() {
       {periods.isPending ? (
         <div className={layout.skeleton} style={{ height: 80 }} aria-hidden="true" />
       ) : (periods.data ?? []).length === 0 ? (
-        <p className={layout.emptyState}>No fiscal periods yet — without one, books can never be locked closed.</p>
+        <p className={layout.emptyState}>{t("accounting.noPeriods")}</p>
       ) : (
         <div className={ui.tableScroll} tabIndex={0}>
           <table className={ui.table}>
             <thead>
               <tr>
-                <th scope="col">Label</th>
-                <th scope="col">Start</th>
-                <th scope="col">End</th>
-                <th scope="col">Status</th>
-                <th scope="col"><span className="srOnly">Actions</span></th>
+                <th scope="col">{t("accounting.col.label")}</th>
+                <th scope="col">{t("accounting.col.start")}</th>
+                <th scope="col">{t("accounting.col.end")}</th>
+                <th scope="col">{t("accounting.col.status")}</th>
+                <th scope="col"><span className="srOnly">{t("accounting.col.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
               {(periods.data ?? []).map((p) => (
                 <tr key={p.ID}>
                   <td>{p.Label}</td>
-                  <td>{new Date(p.StartDate).toLocaleDateString()}</td>
-                  <td>{new Date(p.EndDate).toLocaleDateString()}</td>
+                  <td>{formatDate(p.StartDate)}</td>
+                  <td>{formatDate(p.EndDate)}</td>
                   <td>
                     <span className={ui.badge} data-tone={p.IsLocked ? "warning" : "positive"}>
-                      {p.IsLocked ? "Locked" : "Open"}
+                      {p.IsLocked ? t("accounting.locked") : t("accounting.open")}
                     </span>
                   </td>
                   <td>
@@ -197,7 +201,7 @@ function FiscalPeriodsPanel() {
                       disabled={setLock.isPending}
                       onClick={() => setLock.mutate({ id: p.ID, locked: !p.IsLocked })}
                     >
-                      {p.IsLocked ? "Unlock" : "Lock"}
+                      {p.IsLocked ? t("accounting.unlock") : t("accounting.lock")}
                     </button>
                   </td>
                 </tr>
@@ -208,7 +212,7 @@ function FiscalPeriodsPanel() {
       )}
       {setLock.isError ? (
         <p role="alert" style={{ color: "var(--color-negative)", marginTop: 8 }}>
-          {setLock.error instanceof ApiError ? setLock.error.message : "Could not change this period's lock."}
+          {setLock.error instanceof ApiError ? setLock.error.message : t("accounting.lockFailed")}
         </p>
       ) : null}
     </div>
@@ -216,6 +220,7 @@ function FiscalPeriodsPanel() {
 }
 
 export function AccountingPage() {
+  const { t } = useTranslation();
   const accounts = useQuery({
     queryKey: ["accounts"],
     queryFn: () => api.get<Account[]>("/accounting/accounts"),
@@ -225,60 +230,60 @@ export function AccountingPage() {
     <div className={layout.page}>
       <div className={layout.heading}>
         <div>
-          <h1>Accounting</h1>
-          <p className={layout.subtitle}>Chart of accounts, trial balance, and who owes what.</p>
+          <h1>{t("accounting.title")}</h1>
+          <p className={layout.subtitle}>{t("accounting.subtitle")}</p>
         </div>
         <Link to="/expenses" className={ui.btnPrimary}>
-          + Record expense
+          {t("accounting.recordExpense")}
         </Link>
       </div>
 
       <div className={layout.panel}>
-        <h2>Trial balance</h2>
+        <h2>{t("accounting.trialBalance")}</h2>
         <ReportTable path="/reports/accounting/trial-balance?format=json" />
       </div>
 
       <div className={layout.panel}>
-        <h2>Receivables (who owes you)</h2>
+        <h2>{t("accounting.receivables")}</h2>
         <ReceivablesPanel />
       </div>
 
       <div className={layout.panel}>
-        <h2>Receivables export</h2>
-        <ReportTable path="/reports/accounting/receivables?format=json" emptyLabel="Nobody owes you anything right now." />
+        <h2>{t("accounting.receivablesExport")}</h2>
+        <ReportTable path="/reports/accounting/receivables?format=json" emptyLabel={t("accounting.noReceivables")} />
       </div>
 
       <div className={layout.panel}>
-        <h2>Payables (what you owe)</h2>
-        <ReportTable path="/reports/accounting/payables?format=json" emptyLabel="You don't owe any suppliers right now." />
+        <h2>{t("accounting.payables")}</h2>
+        <ReportTable path="/reports/accounting/payables?format=json" emptyLabel={t("accounting.noPayables")} />
       </div>
 
       <div className={layout.panel}>
-        <h2>Chart of accounts</h2>
+        <h2>{t("accounting.chart")}</h2>
         {accounts.isError ? (
           <p className={layout.errorState} role="alert">
-            Couldn't load the chart of accounts.
+            {t("accounting.chartFailed")}
           </p>
         ) : accounts.isPending ? (
           <div className={layout.skeleton} style={{ height: 200 }} aria-hidden="true" />
         ) : accounts.data.length === 0 ? (
-          <p className={layout.emptyState}>No accounts set up yet.</p>
+          <p className={layout.emptyState}>{t("accounting.chartEmpty")}</p>
         ) : (
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={ui.table}>
               <thead>
                 <tr>
-                  <th scope="col">Code</th>
-                  <th scope="col">Name</th>
-                  <th scope="col">Type</th>
+                  <th scope="col">{t("accounting.col.code")}</th>
+                  <th scope="col">{t("accounting.col.name")}</th>
+                  <th scope="col">{t("accounting.col.type")}</th>
                 </tr>
               </thead>
               <tbody>
                 {accounts.data.map((a) => (
                   <tr key={a.ID}>
                     <td className="num">{a.Code}</td>
-                    <td>{a.Name}</td>
-                    <td>{a.AccountType}</td>
+                    <td>{accountLabel(t, a.Code, a.Name)}</td>
+                    <td>{accountTypeLabel(t, a.AccountType)}</td>
                   </tr>
                 ))}
               </tbody>
