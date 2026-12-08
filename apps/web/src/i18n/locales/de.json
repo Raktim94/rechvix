@@ -450,6 +450,16 @@
       "DEBIT_NOTE": "Belastungsanzeige",
       "SALES_RETURN": "Verkaufsretoure",
       "RECURRING_INVOICE": "Wiederkehrende Rechnung"
+    },
+    "bulk": {
+      "select": "{{number}} auswählen",
+      "count": "{{count}} ausgewählt",
+      "pdf": "PDFs herunterladen ({{count}})",
+      "csv": "CSV exportieren",
+      "pdfFailed": "{{failed}} von {{total}} PDFs konnten nicht heruntergeladen werden.",
+      "billOnly": "Lieferscheine abrechnen funktioniert nur, wenn nur Lieferscheine ausgewählt sind.",
+      "clear": "Auswahl leeren",
+      "selectAll": "Alle festgeschriebenen auswählen"
     }
   },
   "billing": {

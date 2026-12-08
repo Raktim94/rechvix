@@ -450,6 +450,16 @@
       "DEBIT_NOTE": "Debetnota",
       "SALES_RETURN": "Verkoopretour",
       "RECURRING_INVOICE": "Terugkerende factuur"
+    },
+    "bulk": {
+      "select": "{{number}} selecteren",
+      "count": "{{count}} geselecteerd",
+      "pdf": "PDF's downloaden ({{count}})",
+      "csv": "CSV exporteren",
+      "pdfFailed": "{{failed}} van {{total}} PDF's kon niet worden gedownload.",
+      "billOnly": "Pakbonnen factureren werkt alleen als alleen pakbonnen zijn geselecteerd.",
+      "clear": "Selectie wissen",
+      "selectAll": "Alle definitieve selecteren"
     }
   },
   "billing": {

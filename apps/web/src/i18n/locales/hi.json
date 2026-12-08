@@ -450,6 +450,16 @@
       "DEBIT_NOTE": "डेबिट नोट",
       "SALES_RETURN": "बिक्री वापसी",
       "RECURRING_INVOICE": "आवर्ती इनवॉइस"
+    },
+    "bulk": {
+      "select": "{{number}} चुनें",
+      "count": "{{count}} चुने गए",
+      "pdf": "PDF डाउनलोड करें ({{count}})",
+      "csv": "CSV निर्यात करें",
+      "pdfFailed": "{{total}} में से {{failed}} PDF डाउनलोड नहीं हो सके।",
+      "billOnly": "डिलीवरी नोट का बिल तभी बनता है जब केवल डिलीवरी नोट चुने गए हों।",
+      "clear": "चयन हटाएँ",
+      "selectAll": "सभी अंतिम दस्तावेज़ चुनें"
     }
   },
   "billing": {

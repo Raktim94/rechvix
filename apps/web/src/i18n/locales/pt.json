@@ -451,6 +451,16 @@
       "DEBIT_NOTE": "Nota de débito",
       "SALES_RETURN": "Devolução de venda",
       "RECURRING_INVOICE": "Fatura recorrente"
+    },
+    "bulk": {
+      "select": "Selecionar {{number}}",
+      "count": "{{count}} selecionados",
+      "pdf": "Baixar PDFs ({{count}})",
+      "csv": "Exportar CSV",
+      "pdfFailed": "Não foi possível baixar {{failed}} de {{total}} PDFs.",
+      "billOnly": "Faturar guias de remessa só funciona se apenas guias forem selecionadas.",
+      "clear": "Limpar seleção",
+      "selectAll": "Selecionar todos os finalizados"
     }
   },
   "billing": {
