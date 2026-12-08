@@ -62,8 +62,10 @@ async function preprocess(image: File): Promise<Blob> {
   const total = width * height;
   let lo = 0;
   let hi = 255;
-  for (let acc = 0; lo < 255 && (acc += hist[lo]!) < total * 0.01; lo++);
-  for (let acc = 0; hi > 0 && (acc += hist[hi]!) < total * 0.01; hi--);
+  let loCount = 0;
+  while (lo < 255 && (loCount += hist[lo]!) < total * 0.01) lo++;
+  let hiCount = 0;
+  while (hi > 0 && (hiCount += hist[hi]!) < total * 0.01) hi--;
   const range = Math.max(1, hi - lo);
   for (let i = 0; i < px.length; i += 4) {
     const v = Math.max(0, Math.min(255, ((px[i]! - lo) * 255) / range));
