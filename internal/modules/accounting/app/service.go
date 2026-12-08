@@ -19,6 +19,7 @@ import (
 	"errors"
 	"fmt"
 	"rechvix/internal/platform/geo"
+	ibanpkg "rechvix/internal/platform/iban"
 	"sort"
 	"strings"
 	"time"
@@ -1157,6 +1158,8 @@ type CreateBankAccountParams struct {
 	AccountNumber string
 	BankName      string
 	IFSCCode      string
+	IBAN          string
+	BIC           string
 	CurrencyCode  string
 	GLAccountCode string
 }
@@ -1169,9 +1172,20 @@ func (s *Service) CreateBankAccount(ctx context.Context, principal permissions.P
 	if err != nil {
 		return nil, fmt.Errorf("accounting: generating bank_account id: %w", err)
 	}
+	var iban, bic string
+	if strings.TrimSpace(p.IBAN) != "" {
+		if iban, err = ibanpkg.Normalize(p.IBAN); err != nil {
+			return nil, domain.Invalid(fmt.Sprintf("IBAN: %v", err))
+		}
+	}
+	if strings.TrimSpace(p.BIC) != "" {
+		if bic, err = ibanpkg.NormalizeBIC(p.BIC); err != nil {
+			return nil, domain.Invalid(fmt.Sprintf("BIC: %v", err))
+		}
+	}
 	b := &domain.BankAccount{ID: id, OrganisationID: principal.OrganisationID, LegalEntityID: p.LegalEntityID, Name: p.Name,
-		Kind: p.Kind, AccountNumber: p.AccountNumber, BankName: p.BankName, IFSCCode: p.IFSCCode, CurrencyCode: p.CurrencyCode,
-		IsActive: true, CreatedAt: s.now()}
+		Kind: p.Kind, AccountNumber: p.AccountNumber, BankName: p.BankName, IFSCCode: p.IFSCCode, IBAN: iban, BIC: bic,
+		CurrencyCode: p.CurrencyCode, IsActive: true, CreatedAt: s.now()}
 	err = s.pool.RunScoped(ctx, principal.OrganisationID, func(ctx context.Context) error {
 		glCode := p.GLAccountCode
 		if glCode == "" {

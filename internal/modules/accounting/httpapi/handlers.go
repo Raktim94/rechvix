@@ -518,6 +518,8 @@ type createBankAccountRequest struct {
 	AccountNumber string    `json:"account_number"`
 	BankName      string    `json:"bank_name"`
 	IFSCCode      string    `json:"ifsc_code"`
+	IBAN          string    `json:"iban"`
+	BIC           string    `json:"bic"`
 	CurrencyCode  string    `json:"currency_code"`
 }
 
@@ -529,7 +531,7 @@ func (h *Handlers) createBankAccount(w http.ResponseWriter, r *http.Request) {
 	}
 	b, err := h.svc.CreateBankAccount(r.Context(), principal(r), app.CreateBankAccountParams{
 		LegalEntityID: req.LegalEntityID, Name: req.Name, Kind: domain.BankAccountKind(req.Kind),
-		AccountNumber: req.AccountNumber, BankName: req.BankName, IFSCCode: req.IFSCCode, CurrencyCode: req.CurrencyCode,
+		AccountNumber: req.AccountNumber, BankName: req.BankName, IFSCCode: req.IFSCCode, IBAN: req.IBAN, BIC: req.BIC, CurrencyCode: req.CurrencyCode,
 	})
 	if err != nil {
 		writeServiceError(w, r, err)

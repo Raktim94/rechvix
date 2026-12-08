@@ -14,47 +14,31 @@ import (
 	"time"
 
 	"github.com/shopspring/decimal"
+
+	"rechvix/internal/platform/iban"
 )
 
 var (
-	ibanRe       = regexp.MustCompile(`^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$`)
-	bicRe        = regexp.MustCompile(`^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$`)
 	creditorIDRe = regexp.MustCompile(`^[A-Z]{2}[0-9]{2}[A-Z0-9]{3}[A-Za-z0-9]{1,28}$`)
 )
 
 // NormalizeIBAN removes spaces, upper-cases and checks the ISO 13616 checksum (mod 97).
 func NormalizeIBAN(s string) (string, error) {
-	iban := strings.ToUpper(strings.ReplaceAll(strings.ReplaceAll(s, " ", ""), "-", ""))
-	if !ibanRe.MatchString(iban) {
-		return "", errors.New("sepa: that does not look like an IBAN")
+	out, err := iban.Normalize(s)
+	if err != nil {
+		return "", fmt.Errorf("sepa: %w", err)
 	}
-	rearranged := iban[4:] + iban[:4]
-	rem := 0
-	for _, r := range rearranged {
-		var v int
-		switch {
-		case r >= '0' && r <= '9':
-			v = int(r - '0')
-			rem = (rem*10 + v) % 97
-		default:
-			v = int(r-'A') + 10
-			rem = (rem*100 + v) % 97
-		}
-	}
-	if rem != 1 {
-		return "", errors.New("sepa: the IBAN checksum is wrong, check for a typing mistake")
-	}
-	return iban, nil
+	return out, nil
 }
 
 // NormalizeBIC validates an optional BIC (empty is allowed, as SEPA no longer needs it within the euro area).
 func NormalizeBIC(s string) (string, error) {
-	b := strings.ToUpper(strings.ReplaceAll(s, " ", ""))
-	if b == "" {
+	if strings.TrimSpace(s) == "" {
 		return "", nil
 	}
-	if !bicRe.MatchString(b) {
-		return "", errors.New("sepa: that does not look like a BIC")
+	b, err := iban.NormalizeBIC(s)
+	if err != nil {
+		return "", fmt.Errorf("sepa: %w", err)
 	}
 	return b, nil
 }
