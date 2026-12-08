@@ -1,4 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { companyCurrency } from "./companyCurrency";
+export { companyCurrency, FALLBACK_CURRENCY } from "./companyCurrency";
 import { useState } from "react";
 import { api } from "./api-client";
 
@@ -147,6 +149,5 @@ export function useOrgContext() {
 /** The active company's currency: its base currency, else the organisation's
  * default. Replaces the hard-coded "INR" the screens used to assume. */
 export function useCompanyCurrency(): string {
-  const { legalEntity, organisation } = useOrgContext();
-  return legalEntity?.BaseCurrencyCode || organisation?.DefaultCurrencyCode || "INR";
+  return companyCurrency(useOrgContext());
 }

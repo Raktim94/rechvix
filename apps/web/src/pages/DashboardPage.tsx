@@ -12,7 +12,7 @@ import { toLocalIsoDate } from "../lib/calendarGrid";
 import { chartPalette } from "../lib/chartColors";
 import { buildSeries, formatPercent, isoDay, percentChange, sum, type DayPoint } from "../lib/dashboardMath";
 import { currencySymbol, formatMoney, formatMoneyWhole, isZeroMoney, moneyToApproxNumber, type Money } from "../lib/money";
-import { useOrgContext } from "../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../lib/useOrgContext";
 import { withLegalEntity } from "../lib/useReportTable";
 import { useTheme } from "../theme/ThemeProvider";
 
@@ -414,7 +414,7 @@ export function DashboardPage() {
   const dashboard = useDashboard();
   const trend = useSalesTrend(org.legalEntity?.ID, days);
   const followUps = useCrmFollowUps();
-  const currency = org.legalEntity?.BaseCurrencyCode || org.organisation?.DefaultCurrencyCode || "INR";
+  const currency = companyCurrency(org);
 
   const setDays = (d: Period) => {
     setDaysState(d);

@@ -6,7 +6,7 @@ import modal from "./Modal.module.css";
 import ui from "./ui.module.css";
 import { api, ApiError } from "../lib/api-client";
 import { slugCode } from "../lib/slug";
-import { useOrgContext } from "../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../lib/useOrgContext";
 
 interface Unit {
   ID: string;
@@ -99,7 +99,7 @@ export function QuickAddItemModal({
 
   const create = useMutation({
     mutationFn: async (): Promise<NewItem> => {
-      const currency = org.organisation?.DefaultCurrencyCode || "INR";
+      const currency = companyCurrency(org);
       const product = await api.post<{ ID: string; Name: string }>("/catalogue/products", {
         category_id: null,
         brand_id: null,

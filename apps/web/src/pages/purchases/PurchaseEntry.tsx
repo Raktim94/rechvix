@@ -7,7 +7,7 @@ import { QuickAddPartyModal } from "../../components/QuickAddPartyModal";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
 import type { Party } from "../../lib/partyTypes";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import layout from "../DashboardPage.module.css";
 import styles from "./PurchaseEntry.module.css";
 
@@ -68,7 +68,7 @@ function placeMenu(ul: HTMLUListElement | null) {
 export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved: (documentId: string) => void }) {
   const { t } = useTranslation();
   const org = useOrgContext();
-  const currency = org.organisation?.DefaultCurrencyCode || "INR";
+  const currency = companyCurrency(org);
   const today = new Date().toISOString().slice(0, 10);
 
   const [supplier, setSupplier] = useState<Party | null>(null);

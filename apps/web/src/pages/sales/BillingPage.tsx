@@ -15,7 +15,7 @@ import { LANGUAGES } from "../../i18n";
 import { useCurrencies } from "../../lib/reference";
 import { formatMoney } from "../../lib/money";
 import type { Party } from "../../lib/partyTypes";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import layout from "../DashboardPage.module.css";
 import styles from "./BillingPage.module.css";
 import { type DocumentType, type SalesDocument, type SalesDocumentLine } from "./types";
@@ -173,7 +173,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
   const supplierCountry = org.legalEntity?.CountryCode ?? "IN";
   const isIndia = supplierCountry === "IN";
   const currencies = useCurrencies();
-  const baseCurrency = org.organisation?.DefaultCurrencyCode || "INR";
+  const baseCurrency = companyCurrency(org);
   const [chosenCurrency, setChosenCurrency] = useState("");
   const { session } = useAuth();
   const preferenceKey = invoiceCurrencyKey(session?.organisationId ?? "", session?.userId ?? "", org.legalEntity?.ID ?? "");
@@ -223,7 +223,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
   // to call from every billing session with no separate setup step.
   const defaultPriceList = useQuery({
     queryKey: ["default-price-list", org.organisation?.DefaultCurrencyCode],
-    queryFn: () => api.post<{ ID: string }>("/pricing/price-lists/ensure-default", { currency_code: org.organisation?.DefaultCurrencyCode || "INR" }),
+    queryFn: () => api.post<{ ID: string }>("/pricing/price-lists/ensure-default", { currency_code: companyCurrency(org) }),
     enabled: !!org.organisation,
   });
   const priceListId = defaultPriceList.data?.ID ?? "";
@@ -421,7 +421,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
       return api.post<Party>("/contacts/parties", {
         party_type: "CUSTOMER",
         legal_name: "Walk-in Customer",
-        currency_code: org.organisation?.DefaultCurrencyCode || "INR",
+        currency_code: companyCurrency(org),
       });
     },
     onSuccess: (party) => {
@@ -517,7 +517,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
   // presented as the final amount, which is what "Grand total" alone
   // (once it exists, post-finalize) still means.
   const runningSubtotal = lines.reduce((sum, l) => sum + Number(l.LineTotal.amount), 0);
-  const currencyCode = grandTotal?.currency ?? doc.data?.document.CurrencyCode ?? org.legalEntity?.BaseCurrencyCode ?? org.organisation?.DefaultCurrencyCode ?? "INR";
+  const currencyCode = grandTotal?.currency ?? doc.data?.document.CurrencyCode ?? org.legalEntity?.BaseCurrencyCode ?? companyCurrency(org);
 
   // Counter shortcuts (brief §18): F2 product search, F3 customer search,
   // Ctrl+Enter finalize — the three real actions this screen actually
@@ -585,7 +585,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
                 {customerAgeing.data ? (
                   <span className={styles.customerBalance}>
                     {t("billing.outstanding", { amount: formatMoney(customerAgeing.data.Total) })}
-                    {customer.CreditLimitAmount ? ` · ${t("billing.creditLimit", { amount: formatMoney({ amount: customer.CreditLimitAmount, currency: org.organisation?.DefaultCurrencyCode ?? "INR" }) })}` : ""}
+                    {customer.CreditLimitAmount ? ` · ${t("billing.creditLimit", { amount: formatMoney({ amount: customer.CreditLimitAmount, currency: companyCurrency(org) }) })}` : ""}
                   </span>
                 ) : null}
                 <button
@@ -1025,7 +1025,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
         open={quickAddOpen}
         onOpenChange={setQuickAddOpen}
         partyType="CUSTOMER"
-        currencyCode={org.organisation?.DefaultCurrencyCode || "INR"}
+        currencyCode={companyCurrency(org)}
         initialLegalName={customerQuery.trim()}
         onCreated={(party) => {
           setCustomer(party);
