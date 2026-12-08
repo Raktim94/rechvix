@@ -10,7 +10,7 @@ import { formatDate } from "../../lib/dates";
 import { formatMoney } from "../../lib/money";
 import { runOcr } from "../../lib/ocr";
 import type { Party } from "../../lib/partyTypes";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import { withLegalEntity } from "../../lib/useReportTable";
 import layout from "../DashboardPage.module.css";
 import { CancelPurchaseModal } from "./CancelPurchaseModal";
@@ -123,7 +123,7 @@ export function PurchasesPage() {
         warehouse_id: org.warehouse.ID,
         supplier_party_id: supplier.ID,
         document_type: "PURCHASE_INVOICE",
-        currency_code: org.organisation?.DefaultCurrencyCode || "INR",
+        currency_code: companyCurrency(org),
         notes: "",
       });
     },
@@ -161,7 +161,7 @@ export function PurchasesPage() {
         warehouse_id: org.warehouse.ID,
         supplier_party_id: result.supplierId,
         document_type: "PURCHASE_INVOICE",
-        currency_code: org.organisation?.DefaultCurrencyCode || "INR",
+        currency_code: companyCurrency(org),
         notes: t("purchases.scanNote"),
       });
       for (const line of result.lines) {
@@ -319,7 +319,7 @@ export function PurchasesPage() {
               open={quickAddSupplierOpen}
               onOpenChange={setQuickAddSupplierOpen}
               partyType="SUPPLIER"
-              currencyCode={org.organisation?.DefaultCurrencyCode || "INR"}
+              currencyCode={companyCurrency(org)}
               initialLegalName={supplierQuery.trim()}
               onCreated={(party) => {
                 setSupplier(party);
@@ -449,7 +449,7 @@ export function PurchasesPage() {
                 onOpenChange={setCancelModalOpen}
                 documentId={activeDoc.data.document.ID}
                 documentNumber={activeDoc.data.document.DocumentNumber}
-                currencyCode={lines[0]?.LineTotal.currency ?? org.organisation?.DefaultCurrencyCode ?? "INR"}
+                currencyCode={lines[0]?.LineTotal.currency ?? companyCurrency(org)}
               />
             ) : null}
           </>
@@ -583,7 +583,7 @@ export function PurchasesPage() {
         open={reviewOpen}
         onOpenChange={setReviewOpen}
         parsedBill={parsedBill}
-        currencyCode={org.organisation?.DefaultCurrencyCode || "INR"}
+        currencyCode={companyCurrency(org)}
         committing={commitScan.isPending}
         onCommitted={(result) => commitScan.mutate(result)}
       />

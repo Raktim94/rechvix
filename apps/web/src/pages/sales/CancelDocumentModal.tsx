@@ -5,6 +5,7 @@ import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
 import { formatMoney, type Money } from "../../lib/money";
+import { FALLBACK_CURRENCY } from "../../lib/useOrgContext";
 import type { SalesDocument } from "./types";
 
 interface Receipt {
@@ -66,7 +67,7 @@ export function CancelDocumentModal({
           </p>
           {totalReceived > 0 ? (
             <p role="alert" style={{ color: "var(--color-warning, #b45309)" }}>
-              {formatMoney({ amount: String(totalReceived), currency: document.GrandTotalAmount?.currency ?? "INR" })} has already been received
+              {formatMoney({ amount: String(totalReceived), currency: document.GrandTotalAmount?.currency ?? FALLBACK_CURRENCY })} has already been received
               against this invoice. Cancelling does <strong>not</strong> refund or adjust that payment automatically — record a refund or apply it
               elsewhere yourself once this is cancelled.
             </p>

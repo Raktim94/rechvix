@@ -7,7 +7,7 @@ import { ImportPanel } from "../../components/ImportPanel";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
 import { formatMoney } from "../../lib/money";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import { useTaxReference } from "../../lib/reference";
 import { slugCode } from "../../lib/slug";
 import layout from "../DashboardPage.module.css";
@@ -271,7 +271,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
   // on every page load with no separate setup step.
   const defaultPriceList = useQuery({
     queryKey: ["default-price-list", org.organisation?.DefaultCurrencyCode],
-    queryFn: () => api.post<{ ID: string }>("/pricing/price-lists/ensure-default", { currency_code: org.organisation?.DefaultCurrencyCode || "INR" }),
+    queryFn: () => api.post<{ ID: string }>("/pricing/price-lists/ensure-default", { currency_code: companyCurrency(org) }),
     enabled: !!org.organisation,
   });
   const priceItems = useQuery({
@@ -282,7 +282,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
   const priceByVariantId = new Map(priceItems.data?.map((item) => [item.ProductVariantID, item]));
 
   async function ensureAndSetPrice(variantId: string, unitIdForPrice: string, amount: string) {
-    const currencyCode = org.organisation?.DefaultCurrencyCode || "INR";
+    const currencyCode = companyCurrency(org);
     const priceList = await api.post<{ ID: string }>("/pricing/price-lists/ensure-default", { currency_code: currencyCode });
     await api.post(`/pricing/price-lists/${priceList.ID}/items`, {
       product_variant_id: variantId,

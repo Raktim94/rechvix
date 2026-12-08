@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { api, ApiError } from "../../lib/api-client";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import type { ResolvedScanLine } from "./PurchaseScanReviewModal";
 
 /** The one "turn a resolved bill scan into a real purchase" operation —
@@ -24,7 +24,7 @@ export function useCommitScanToPurchase(onDone: () => void) {
         warehouse_id: org.warehouse.ID,
         supplier_party_id: result.supplierId,
         document_type: "PURCHASE_INVOICE",
-        currency_code: org.organisation?.DefaultCurrencyCode || "INR",
+        currency_code: companyCurrency(org),
         notes: result.notes,
       });
       for (const line of result.lines) {

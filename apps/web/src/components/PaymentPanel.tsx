@@ -6,6 +6,7 @@ import layout from "../pages/DashboardPage.module.css";
 import ui from "./ui.module.css";
 import { api, ApiError } from "../lib/api-client";
 import { formatMoney, type Money } from "../lib/money";
+import { FALLBACK_CURRENCY } from "../lib/useOrgContext";
 
 interface Transaction {
   ID: string;
@@ -94,7 +95,7 @@ export function PaymentPanel({
   const totalPaid = (transactions.data ?? []).filter((t) => !t.ReversedAt).reduce((sum, t) => sum + Math.round(Number(t.Amount.amount) * 100), 0) / 100; // whole paise/cents, so 0.1 + 0.2 cannot drift
   const grandTotalNumber = grandTotal ? Number(grandTotal.amount) : 0;
   const outstanding = Math.max(0, Math.round((grandTotalNumber - totalPaid) * 100) / 100);
-  const currency = grandTotal?.currency ?? "INR";
+  const currency = grandTotal?.currency ?? FALLBACK_CURRENCY;
 
   // Sets `amount` from a fraction of what's still outstanding — always a
   // clean, decimal.Decimal-parseable string (toFixed(2), never a raw float

@@ -3,7 +3,7 @@ import i18n from "../../i18n";
 import ui from "../../components/ui.module.css";
 import { parseBillText, type ParsedBill } from "../../lib/billParser";
 import { runOcr } from "../../lib/ocr";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import { PurchaseScanReviewModal } from "./PurchaseScanReviewModal";
 import { commitScanErrorMessage, useCommitScanToPurchase } from "./useCommitScanToPurchase";
 
@@ -70,7 +70,7 @@ export function ScanBillButton() {
         open={reviewOpen}
         onOpenChange={setReviewOpen}
         parsedBill={parsedBill}
-        currencyCode={org.organisation?.DefaultCurrencyCode || "INR"}
+        currencyCode={companyCurrency(org)}
         committing={commitScan.isPending}
         onCommitted={(result) => commitScan.mutate({ ...result, notes: i18n.t("msgs.scanBillButton.createdFromAScannedDistributor") })}
       />

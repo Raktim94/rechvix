@@ -10,7 +10,7 @@ import { api, ApiError } from "../lib/api-client";
 import { GST_STATE_CODES } from "../lib/gstStateCodes";
 import { countryName, sortByName } from "../lib/names";
 import { useCountries } from "../lib/reference";
-import { useOrgContext } from "../lib/useOrgContext";
+import { FALLBACK_CURRENCY, useOrgContext } from "../lib/useOrgContext";
 import { slugCode } from "../lib/slug";
 
 interface LegalEntityResponse {
@@ -66,7 +66,7 @@ function NewCompanyModal({ open, onOpenChange, onCreated }: { open: boolean; onO
       const legalEntity = await api.post<LegalEntityResponse>("/legal-entities", {
         legal_name: legalName,
         country_code: countryCode,
-        base_currency_code: isIndia ? "INR" : country?.default_currency || org.organisation?.DefaultCurrencyCode || "USD",
+        base_currency_code: isIndia ? "INR" : country?.default_currency || org.organisation?.DefaultCurrencyCode || FALLBACK_CURRENCY,
         gst_state_code: isIndia ? stateCode : undefined,
         gstin: isIndia ? gstin || undefined : undefined,
       });

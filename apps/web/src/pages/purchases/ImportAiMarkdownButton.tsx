@@ -5,7 +5,7 @@ import modal from "../../components/Modal.module.css";
 import ui from "../../components/ui.module.css";
 import { parseAiMarkdownBill } from "../../lib/aiMarkdownParser";
 import type { ParsedBill } from "../../lib/billParser";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import { PurchaseScanReviewModal } from "./PurchaseScanReviewModal";
 import { commitScanErrorMessage, useCommitScanToPurchase } from "./useCommitScanToPurchase";
 
@@ -169,7 +169,7 @@ export function ImportAiMarkdownButton() {
         open={reviewOpen}
         onOpenChange={setReviewOpen}
         parsedBill={parsedBill}
-        currencyCode={org.organisation?.DefaultCurrencyCode || "INR"}
+        currencyCode={companyCurrency(org)}
         committing={commitScan.isPending}
         onCommitted={(result) => commitScan.mutate({ ...result, notes: i18n.t("msgs.importAiMarkdownButton.createdFromAnAiParsed") })}
       />

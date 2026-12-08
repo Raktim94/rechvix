@@ -26,7 +26,7 @@ import { useAuth } from "../../auth/AuthProvider";
 import { api, ApiError } from "../../lib/api-client";
 import { GST_STATE_CODES } from "../../lib/gstStateCodes";
 import { useTaxReference } from "../../lib/reference";
-import { useOrgContext, type Branch, type LegalEntity, type Warehouse } from "../../lib/useOrgContext";
+import { companyCurrency, useOrgContext, type Branch, type LegalEntity, type Warehouse } from "../../lib/useOrgContext";
 import layout from "../DashboardPage.module.css";
 
 /** Mirrors app.TeamMember (internal/modules/identity/app/service.go) as
@@ -822,6 +822,7 @@ interface BankAccount {
 function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const org = useOrgContext();
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
   const [kind, setKind] = useState<"BANK" | "CASH">("BANK");
@@ -843,7 +844,7 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
         account_number: accountNumber,
         bank_name: bankName,
         ifsc_code: ifsc,
-        currency_code: "INR",
+        currency_code: companyCurrency(org),
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["bank-accounts"] });

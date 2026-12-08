@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
-import { useOrgContext } from "../../lib/useOrgContext";
+import { useOrgContext, companyCurrency } from "../../lib/useOrgContext";
 import type { Opp } from "./crm";
 import styles from "./CrmPage.module.css";
 
@@ -14,7 +14,7 @@ const EMPTY = { title: "", company: "", contact: "", email: "", phone: "", value
 export function NewLeadDialog({ open, onClose, onCreated }: { open: boolean; onClose: () => void; onCreated: (opp: Opp) => void }) {
   const { t } = useTranslation();
   const org = useOrgContext();
-  const defaultCurrency = org.legalEntity?.BaseCurrencyCode || org.organisation?.DefaultCurrencyCode || "INR";
+  const defaultCurrency = companyCurrency(org);
   const qc = useQueryClient();
   const ref = useRef<HTMLDialogElement>(null);
   const [form, setForm] = useState(EMPTY);
