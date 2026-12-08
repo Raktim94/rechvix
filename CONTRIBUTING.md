@@ -63,10 +63,18 @@ Frontend:
 
 ```bash
 cd apps/web
-npm run lint    # oxlint
-npx tsc -b      # TypeScript strict mode, must be zero errors
+npm test          # unit tests (Node's built-in runner, node --test)
+npm run i18n:check  # every locale has the same keys as en.json
+npm run lint      # oxlint
+npx tsc -b        # TypeScript strict mode, must be zero errors
 npm run build
 ```
+
+The web tests use Node's built-in test runner, not vitest. Do not run
+`npx vitest`: the project does not depend on it, so npx downloads an unpinned
+copy and reports every test file as "No test suite found". Add new web test
+files under `src/lib`, `src/i18n`, `src/pages/crm`, or `src/pages/sales`, or
+extend the glob in `apps/web/package.json` (`npm test` runs only those globs).
 
 A change isn't "done" until both unit and (where relevant) integration tests
 pass, and the frontend still builds clean under strict TypeScript.
