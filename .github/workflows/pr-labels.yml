@@ -1,0 +1,121 @@
+name: PR labels from comments
+
+# Lets PR authors add or remove a small set of labels by commenting on their
+# own pull request, and lets the repository owner use any label.
+#
+#   /label add bug
+#   /label remove documentation
+#
+# One command per line; several commands may share a comment.
+# Only lines that are new in a comment count. Editing a comment to change a
+# command applies the changed line; unchanged lines are ignored, so a typo fix
+# elsewhere in the comment does not re-apply an old decision.
+#
+# Security: this workflow never checks out or runs pull request code. It reads
+# only the event payload and calls the GitHub API with the job token.
+
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: pr-labels-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    # Only comments on pull requests (issues also fire issue_comment).
+    if: ${{ github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Apply /label commands
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        env:
+          OWNER: ${{ github.repository_owner }}
+        with:
+          script: |
+            const owner = process.env.OWNER;
+            const comment = context.payload.comment;
+            const pr = context.payload.issue;
+            const commenter = comment.user.login;
+            const isOwner = commenter.toLowerCase() === owner.toLowerCase();
+            const isAuthor = commenter === pr.user.login;
+
+            // Labels a PR author may manage. The owner may use any label.
+            const AUTHOR_ALLOWED = new Set([
+              'bug', 'enhancement', 'documentation', 'accessibility', 'dependencies',
+              'area: ci', 'area: installer', 'area: billing',
+              'area: accounting', 'area: inventory',
+            ]);
+
+            const parse = (body) => (body || '')
+              .split(/\r?\n/)
+              .map((l) => l.trim())
+              .map((l) => l.match(/^\/label\s+(add|remove)\s+(.+)$/i))
+              .filter(Boolean)
+              .map((m) => ({ action: m[1].toLowerCase(), label: m[2].trim() }));
+
+            let commands = parse(comment.body);
+
+            // On edit, only lines that were not already in the old body count.
+            if (context.payload.action === 'edited' && context.payload.changes?.body) {
+              const oldKeys = new Set(
+                parse(context.payload.changes.body.from).map((c) => `${c.action}\u0000${c.label}`)
+              );
+              commands = commands.filter((c) => !oldKeys.has(`${c.action}\u0000${c.label}`));
+            }
+
+            if (commands.length === 0) return;
+
+            const repoLabels = new Set(
+              (await github.paginate(github.rest.issues.listLabelsForRepo, {
+                owner: context.repo.owner, repo: context.repo.repo, per_page: 100,
+              })).map((l) => l.name)
+            );
+
+            const reject = async () => {
+              await github.rest.reactions.createForIssueComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                comment_id: comment.id, content: 'confused',
+              });
+            };
+
+            let applied = 0;
+            let refused = 0;
+            for (const cmd of commands) {
+              const allowed = isOwner || (isAuthor && AUTHOR_ALLOWED.has(cmd.label));
+              if (!allowed || !repoLabels.has(cmd.label)) {
+                refused++;
+                continue;
+              }
+              if (cmd.action === 'add') {
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner, repo: context.repo.repo,
+                  issue_number: pr.number, labels: [cmd.label],
+                });
+              } else {
+                try {
+                  await github.rest.issues.removeLabel({
+                    owner: context.repo.owner, repo: context.repo.repo,
+                    issue_number: pr.number, name: cmd.label,
+                  });
+                } catch (e) {
+                  if (e.status !== 404) throw e; // already absent
+                }
+              }
+              applied++;
+            }
+
+            if (applied > 0) {
+              await github.rest.reactions.createForIssueComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                comment_id: comment.id, content: '+1',
+              });
+            }
+            if (refused > 0) await reject();
