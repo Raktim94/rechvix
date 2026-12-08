@@ -20,7 +20,7 @@ export function whatsAppShareUrl(phone: string, message: string): string | null 
  * so window.location.origin is correct there; a deployment with
  * VITE_API_BASE_URL pointed at a separate origin already gets an
  * absolute URL out of apiUrl() itself, left untouched below. */
-function absoluteApiUrl(path: string): string {
+export function absoluteApiUrl(path: string): string {
   const url = apiUrl(path);
   return /^https?:\/\//.test(url) ? url : `${window.location.origin}${url}`;
 }

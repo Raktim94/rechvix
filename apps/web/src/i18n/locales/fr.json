@@ -451,6 +451,16 @@
       "DEBIT_NOTE": "Note de débit",
       "SALES_RETURN": "Retour client",
       "RECURRING_INVOICE": "Facture récurrente"
+    },
+    "bulk": {
+      "select": "Sélectionner {{number}}",
+      "count": "{{count}} sélectionné(s)",
+      "pdf": "Télécharger les PDF ({{count}})",
+      "csv": "Exporter en CSV",
+      "pdfFailed": "{{failed}} PDF sur {{total}} n'ont pas pu être téléchargés.",
+      "billOnly": "Facturer des bons de livraison ne fonctionne que si seuls des bons de livraison sont sélectionnés.",
+      "clear": "Effacer la sélection",
+      "selectAll": "Sélectionner tous les documents finalisés"
     }
   },
   "billing": {

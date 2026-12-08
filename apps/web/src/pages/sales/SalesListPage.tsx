@@ -9,6 +9,8 @@ import ui from "../../components/ui.module.css";
 import { api, ApiError } from "../../lib/api-client";
 import { formatLocale } from "../../i18n";
 import { formatMoney } from "../../lib/money";
+import { absoluteApiUrl } from "../../lib/whatsapp";
+import { buildSelectionCsv } from "./selectionCsv";
 
 /** What is still owed on a finalized receivable document ("—" when nothing is owed or it is not a receivable). */
 function balanceOf(d: SalesDocument): string {
@@ -136,6 +138,8 @@ export function SalesListPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkFailed, setBulkFailed] = useState<number | null>(null);
   const billNotes = useMutation({
     mutationFn: () => api.post<{ document: { ID: string } }>("/sales/documents/bill-delivery-notes", { document_ids: [...picked] }),
     onSuccess: (r) => {
@@ -178,6 +182,67 @@ export function SalesListPage() {
     }
     return true;
   });
+
+  // Bulk actions work on the selected rows, so they must be the documents
+  // the user can see right now, in the order they see them.
+  const pickedDocs = filtered.filter((d) => picked.has(d.ID));
+  const billNotesOnly = pickedDocs.length > 0 && pickedDocs.every((d) => d.DocumentType === "DELIVERY_CHALLAN");
+  const selectableVisible = filtered.filter((d) => d.Status === "FINALIZED");
+  const allVisibleSelected = selectableVisible.length > 0 && selectableVisible.every((d) => picked.has(d.ID));
+
+  function toggleAllVisible() {
+    setPicked(allVisibleSelected ? new Set() : new Set(selectableVisible.map((d) => d.ID)));
+  }
+
+  /** Downloads each selected document's PDF in turn. Browsers may ask
+   * permission for several downloads, so they are sequential, not parallel. */
+  async function downloadPdfs() {
+    setBulkBusy(true);
+    setBulkFailed(null);
+    let failed = 0;
+    for (const d of pickedDocs) {
+      try {
+        const res = await fetch(absoluteApiUrl(`/sales/documents/${d.ID}/print`), { credentials: "include" });
+        if (!res.ok) throw new Error(String(res.status));
+        const url = URL.createObjectURL(await res.blob());
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${d.DocumentNumber || "document"}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      } catch {
+        failed++;
+      }
+    }
+    setBulkBusy(false);
+    if (failed > 0) setBulkFailed(failed);
+  }
+
+  /** Exports the selected rows as a CSV file with the columns shown on screen. */
+  function exportSelectedCsv() {
+    const header = ["number", "date", "type", "status", "customer", "total", "currency", "balance"];
+    const rows = pickedDocs.map((d) => [
+      d.DocumentNumber,
+      d.IssueDate.slice(0, 10),
+      d.DocumentType,
+      d.Status,
+      customerNameById.get(d.CustomerPartyID) ?? "",
+      d.GrandTotalAmount?.amount ?? "",
+      d.GrandTotalAmount?.currency ?? "",
+      balanceOf(d) === "—" ? "" : balanceOf(d),
+    ]);
+    const blob = new Blob([buildSelectionCsv(header, rows)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sales-selection.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  }
 
   const assignments = useDocAssignments(filtered.slice(0, 200).map((d) => d.ID));
   const workflowByDoc = new Map((assignments.data ?? []).map((a) => [a.document_id, a]));
@@ -295,19 +360,33 @@ export function SalesListPage() {
         ) : (
           <div>
             {picked.size > 0 ? (
-              <div className={ui.formActions} style={{ justifyContent: "flex-start", margin: "8px 0" }}>
-                <button type="button" className={ui.btnPrimary} disabled={billNotes.isPending} onClick={() => billNotes.mutate()}>
+              <div className={ui.formActions} style={{ justifyContent: "flex-start", margin: "8px 0" }} role="toolbar" aria-label={t("salesList.bulk.count", { count: picked.size })}>
+                <span className={ui.muted}>{t("salesList.bulk.count", { count: picked.size })}</span>
+                <button type="button" className={ui.btnPrimary} disabled={billNotes.isPending || !billNotesOnly} title={billNotesOnly ? undefined : t("salesList.bulk.billOnly")} onClick={() => billNotes.mutate()}>
                   {billNotes.isPending ? t("salesList.creating") : t("salesList.billNotes", { count: picked.size })}
                 </button>
-                <button type="button" className={ui.btnSecondary} onClick={() => setPicked(new Set())}>{t("salesList.clear")}</button>
+                <button type="button" className={ui.btnSecondary} disabled={bulkBusy} onClick={() => void downloadPdfs()}>
+                  {bulkBusy ? t("salesList.creating") : t("salesList.bulk.pdf", { count: picked.size })}
+                </button>
+                <button type="button" className={ui.btnSecondary} onClick={exportSelectedCsv}>{t("salesList.bulk.csv")}</button>
+                <button type="button" className={ui.btnSecondary} onClick={() => setPicked(new Set())}>{t("salesList.bulk.clear")}</button>
               </div>
             ) : null}
+            {bulkFailed !== null ? <p role="alert">{t("salesList.bulk.pdfFailed", { failed: bulkFailed, total: pickedDocs.length })}</p> : null}
             {billNotes.isError ? <p role="alert">{billNotes.error instanceof ApiError ? billNotes.error.message : t("salesList.createFailed")}</p> : null}
           <div className={ui.tableScroll} tabIndex={0}>
             <table className={`${ui.table} ${ui.tableStack}`}>
               <thead>
                 <tr>
-                  <th scope="col"><span className="srOnly">{t("salesList.col.select")}</span></th>
+                  <th scope="col">
+                    <input
+                      type="checkbox"
+                      aria-label={t("salesList.bulk.selectAll")}
+                      checked={allVisibleSelected}
+                      disabled={selectableVisible.length === 0}
+                      onChange={toggleAllVisible}
+                    />
+                  </th>
                   <th scope="col">{t("salesList.col.number")}</th>
                   <th scope="col">{t("salesList.col.date")}</th>
                   <th scope="col">{t("salesList.col.status")}</th>
@@ -322,10 +401,10 @@ export function SalesListPage() {
                 {filtered.map((d) => (
                   <tr key={d.ID}>
                     <td>
-                      {d.DocumentType === "DELIVERY_CHALLAN" && d.Status === "FINALIZED" ? (
+                      {d.Status === "FINALIZED" ? (
                         <input
                           type="checkbox"
-                          aria-label={t("salesList.billNote", { number: d.DocumentNumber })}
+                          aria-label={t("salesList.bulk.select", { number: d.DocumentNumber })}
                           checked={picked.has(d.ID)}
                           onChange={(e) => {
                             const next = new Set(picked);

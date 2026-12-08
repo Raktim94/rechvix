@@ -450,6 +450,16 @@
       "DEBIT_NOTE": "Debit note",
       "SALES_RETURN": "Sales return",
       "RECURRING_INVOICE": "Recurring invoice"
+    },
+    "bulk": {
+      "select": "Select {{number}}",
+      "count": "{{count}} selected",
+      "pdf": "Download PDFs ({{count}})",
+      "csv": "Export CSV",
+      "pdfFailed": "{{failed}} of {{total}} PDFs could not be downloaded.",
+      "billOnly": "Bill delivery notes needs only delivery notes selected.",
+      "clear": "Clear selection",
+      "selectAll": "Select all finalized"
     }
   },
   "billing": {

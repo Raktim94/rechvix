@@ -451,6 +451,16 @@
       "DEBIT_NOTE": "Nota di debito",
       "SALES_RETURN": "Reso di vendita",
       "RECURRING_INVOICE": "Fattura ricorrente"
+    },
+    "bulk": {
+      "select": "Seleziona {{number}}",
+      "count": "{{count}} selezionati",
+      "pdf": "Scarica PDF ({{count}})",
+      "csv": "Esporta CSV",
+      "pdfFailed": "Impossibile scaricare {{failed}} PDF su {{total}}.",
+      "billOnly": "Fattura i DDT solo se sono selezionati solo DDT.",
+      "clear": "Svuota selezione",
+      "selectAll": "Seleziona tutti i finalizzati"
     }
   },
   "billing": {

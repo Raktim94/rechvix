@@ -450,6 +450,16 @@
       "DEBIT_NOTE": "Nota de débito",
       "SALES_RETURN": "Devolución de venta",
       "RECURRING_INVOICE": "Factura recurrente"
+    },
+    "bulk": {
+      "select": "Seleccionar {{number}}",
+      "count": "{{count}} seleccionados",
+      "pdf": "Descargar PDF ({{count}})",
+      "csv": "Exportar CSV",
+      "pdfFailed": "No se pudieron descargar {{failed}} de {{total}} PDF.",
+      "billOnly": "Facturar albaranes solo funciona si solo hay albaranes seleccionados.",
+      "clear": "Quitar selección",
+      "selectAll": "Seleccionar todos los finalizados"
     }
   },
   "billing": {
