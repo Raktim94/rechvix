@@ -372,23 +372,24 @@ func NewBankAccountRepo(pool *database.Pool) *BankAccountRepo { return &BankAcco
 
 func (r *BankAccountRepo) Create(ctx context.Context, b *domain.BankAccount) error {
 	const q = `
-		INSERT INTO bank_accounts (id, organisation_id, legal_entity_id, name, account_kind, account_number, bank_name, ifsc_code, currency_code, gl_account_id, is_active, created_at)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`
+		INSERT INTO bank_accounts (id, organisation_id, legal_entity_id, name, account_kind, account_number, bank_name, ifsc_code, currency_code, gl_account_id, is_active, created_at, iban, bic)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`
 	_, err := r.pool.Q(ctx).Exec(ctx, q, b.ID, b.OrganisationID, b.LegalEntityID, b.Name, string(b.Kind),
-		nullIfEmpty(b.AccountNumber), nullIfEmpty(b.BankName), nullIfEmpty(b.IFSCCode), b.CurrencyCode, b.GLAccountID, b.IsActive, b.CreatedAt)
+		nullIfEmpty(b.AccountNumber), nullIfEmpty(b.BankName), nullIfEmpty(b.IFSCCode), b.CurrencyCode, b.GLAccountID, b.IsActive, b.CreatedAt,
+		nullIfEmpty(b.IBAN), nullIfEmpty(b.BIC))
 	if err != nil {
 		return fmt.Errorf("accounting: inserting bank_account: %w", err)
 	}
 	return nil
 }
 
-const bankAccountCols = `id, organisation_id, legal_entity_id, name, account_kind, COALESCE(account_number, ''), COALESCE(bank_name, ''), COALESCE(ifsc_code, ''), currency_code, gl_account_id, is_active, created_at`
+const bankAccountCols = `id, organisation_id, legal_entity_id, name, account_kind, COALESCE(account_number, ''), COALESCE(bank_name, ''), COALESCE(ifsc_code, ''), currency_code, gl_account_id, is_active, created_at, COALESCE(iban, ''), COALESCE(bic, '')`
 
 func scanBankAccount(row pgx.Row) (*domain.BankAccount, error) {
 	var b domain.BankAccount
 	var kind string
 	if err := row.Scan(&b.ID, &b.OrganisationID, &b.LegalEntityID, &b.Name, &kind, &b.AccountNumber,
-		&b.BankName, &b.IFSCCode, &b.CurrencyCode, &b.GLAccountID, &b.IsActive, &b.CreatedAt); err != nil {
+		&b.BankName, &b.IFSCCode, &b.CurrencyCode, &b.GLAccountID, &b.IsActive, &b.CreatedAt, &b.IBAN, &b.BIC); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, domain.ErrNotFound
 		}

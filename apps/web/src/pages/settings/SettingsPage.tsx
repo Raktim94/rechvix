@@ -808,6 +808,8 @@ interface BankAccount {
   AccountNumber: string;
   BankName: string;
   IFSCCode: string;
+  IBAN?: string;
+  BIC?: string;
   IsActive: boolean;
 }
 
@@ -829,6 +831,11 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
   const [accountNumber, setAccountNumber] = useState("");
   const [bankName, setBankName] = useState("");
   const [ifsc, setIfsc] = useState("");
+  const [iban, setIban] = useState("");
+  const [bic, setBic] = useState("");
+  // IFSC is an Indian identifier. Everywhere else the account is an IBAN plus BIC.
+  // A blank country counts as India, as in the company branding form.
+  const usesIfsc = !org.legalEntity?.CountryCode || org.legalEntity.CountryCode === "IN";
 
   const accounts = useQuery({
     queryKey: ["bank-accounts"],
@@ -843,7 +850,9 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
         kind,
         account_number: accountNumber,
         bank_name: bankName,
-        ifsc_code: ifsc,
+        ifsc_code: usesIfsc ? ifsc : "",
+        iban: usesIfsc ? "" : iban,
+        bic: usesIfsc ? "" : bic,
         currency_code: companyCurrency(org),
       }),
     onSuccess: () => {
@@ -852,6 +861,8 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
       setAccountNumber("");
       setBankName("");
       setIfsc("");
+      setIban("");
+      setBic("");
       setShowForm(false);
     },
   });
@@ -901,10 +912,23 @@ function BankAccountsPanel({ legalEntityId }: { legalEntityId: string }) {
                   <label htmlFor="bank-account-number">{t("settings.accountNumber")}</label>
                   <input id="bank-account-number" className={ui.input} value={accountNumber} onChange={(e) => setAccountNumber(e.target.value)} />
                 </div>
-                <div className={ui.field}>
-                  <label htmlFor="bank-ifsc">{t("settings.ifsc")}</label>
-                  <input id="bank-ifsc" className={ui.input} value={ifsc} onChange={(e) => setIfsc(e.target.value)} />
-                </div>
+                {usesIfsc ? (
+                  <div className={ui.field}>
+                    <label htmlFor="bank-ifsc">{t("settings.ifsc")}</label>
+                    <input id="bank-ifsc" className={ui.input} value={ifsc} onChange={(e) => setIfsc(e.target.value)} />
+                  </div>
+                ) : (
+                  <>
+                    <div className={ui.field}>
+                      <label htmlFor="bank-iban">IBAN</label>
+                      <input id="bank-iban" className={ui.input} value={iban} onChange={(e) => setIban(e.target.value)} autoComplete="off" spellCheck={false} />
+                    </div>
+                    <div className={ui.field}>
+                      <label htmlFor="bank-bic">BIC / SWIFT</label>
+                      <input id="bank-bic" className={ui.input} value={bic} onChange={(e) => setBic(e.target.value)} autoComplete="off" spellCheck={false} />
+                    </div>
+                  </>
+                )}
               </>
             ) : null}
           </div>

@@ -1,0 +1,2 @@
+ALTER TABLE bank_accounts DROP COLUMN IF EXISTS bic;
+ALTER TABLE bank_accounts DROP COLUMN IF EXISTS iban;

@@ -130,6 +130,8 @@ type BankAccount struct {
 	AccountNumber  string
 	BankName       string
 	IFSCCode       string
+	IBAN           string
+	BIC            string
 	CurrencyCode   string
 	GLAccountID    uuid.UUID
 	IsActive       bool
