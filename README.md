@@ -94,6 +94,28 @@ Rechvix separates **recorded tax calculation**, **accountant preparation** and *
 
 The country dispatcher also supports configured VAT calculations for EU member states; this is not a claim that every country's invoicing, reporting or filing obligations are implemented. The verified accountant-workpaper mapping year is **2026**. These exports do not cover every corporate, payroll or personal income tax.
 
+### Country coverage at a glance
+
+Rechvix accepts any country for invoices, accounts and contacts. Tax **preparation** is only built for the countries below. For a country with no rate data, the Tax page shows a "not supported" message instead of guessing rates.
+
+Ranks are approximate (2026 IMF-based sources disagree on places 5 to 10, and on Russia versus Brazil).
+
+| Country | Approx. GDP rank | Tax status in Rechvix |
+|---|---|---|
+| United States | 1 | State sales-tax preparation (see table above) |
+| China | 2 | No tax rates or workpapers. Invoicing and accounts only |
+| Germany | 3 | EU VAT calculation (member state). No German workpapers |
+| Japan | 4 | No tax rates or workpapers. Invoicing and accounts only |
+| United Kingdom | 5 | VAT calculation and nine-box worksheet (see table above) |
+| India | 6 | GST preparation and GSTR workpapers (see table above) |
+| France | 7 | EU VAT calculation (member state). No French workpapers |
+| Italy | 8 | EU VAT calculation (member state). No Italian workpapers |
+| Russia | 9 | No tax rates or workpapers. Invoicing and accounts only |
+| Brazil | 10 | No tax rates or workpapers. Invoicing and accounts only |
+| Spain | outside top 10 | Modelo 303 preparation, IVA/recargo (see table above) |
+
+"EU VAT calculation" means the configured VAT rate tables for EU member states. It is not a claim that invoicing, reporting or filing obligations are implemented for that country. Check the [tax regimes](docs/tax-regimes.md) document before relying on any country.
+
 The ZIP package includes an XLSX workbook, CSV registers, exact-decimal source JSON, review checklist, README and SHA-256 manifest. Blank statutory fields stay blank for accountant input. Read the [accountant export contract](docs/accountant-exports.md) and [tax-regime limitations](docs/tax-regimes.md) before relying on a country workflow.
 
 ## Install Rechvix
