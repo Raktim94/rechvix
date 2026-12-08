@@ -10,7 +10,7 @@ import { ContactActions } from "./ContactActions";
 import { KIND_LABEL, leadScore, whenLabel, who, type Activity, type Opp, type Owner, type Stage } from "./crm";
 import styles from "./CrmPage.module.css";
 import extras from "./CrmExtras.module.css";
-import { useMoveWithReason } from "./LossReason";
+import { useMoveWithReason } from "./useMoveWithReason";
 
 /** A deal in a side sheet: where it stands, who owns it, what happened, what is next. */
 export function OpportunityDrawer({ opp, stages, owners, onClose }: { opp: Opp | undefined; stages: Stage[]; owners: Owner[] | undefined; onClose: () => void }) {

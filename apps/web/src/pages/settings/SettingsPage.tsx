@@ -22,7 +22,7 @@ import { LANGUAGES } from "../../i18n";
 import modal from "../../components/Modal.module.css";
 import { PasswordInput } from "../../components/PasswordInput";
 import ui from "../../components/ui.module.css";
-import { useAuth } from "../../auth/AuthProvider";
+import { useAuth } from "../../auth/useAuth";
 import { api, ApiError } from "../../lib/api-client";
 import { GST_STATE_CODES } from "../../lib/gstStateCodes";
 import { useTaxReference } from "../../lib/reference";

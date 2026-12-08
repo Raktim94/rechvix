@@ -1,6 +1,6 @@
-import { createContext, use, useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { ThemeContext, type Theme } from "./themeContext";
 
-type Theme = "light" | "dark";
 
 const KEY = "rechvix:theme";
 
@@ -13,12 +13,6 @@ function readStoredTheme(): Theme {
   return stored === "light" || stored === "dark" ? stored : systemTheme();
 }
 
-interface ThemeContextValue {
-  theme: Theme;
-  toggle: () => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => readStoredTheme());
@@ -35,8 +29,3 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return <ThemeContext value={{ theme, toggle }}>{children}</ThemeContext>;
 }
 
-export function useTheme(): ThemeContextValue {
-  const ctx = use(ThemeContext);
-  if (!ctx) throw new Error("useTheme must be used within ThemeProvider");
-  return ctx;
-}

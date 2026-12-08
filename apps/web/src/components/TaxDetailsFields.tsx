@@ -17,8 +17,6 @@ export interface TaxDetails {
   pricesIncludeTax: boolean; // prices entered are tax-inclusive (retail)
 }
 
-export const EMPTY_TAX_DETAILS: TaxDetails = { customerCountry: "", supplyRegion: "", taxExempt: false, surcharge: false, registrationId: "", pricesIncludeTax: false };
-
 interface Registration {
   ID: string;
   CountryCode: string;
@@ -26,10 +24,6 @@ interface Registration {
 }
 
 /** True when the details are complete enough to start a sale. */
-export function taxDetailsReady(supplierCountry: string, d: TaxDetails): boolean {
-  const destination = d.customerCountry || supplierCountry;
-  return !(supplierCountry === "US" && destination === "US" && !d.supplyRegion);
-}
 
 export function TaxDetailsFields({
   supplierCountry,

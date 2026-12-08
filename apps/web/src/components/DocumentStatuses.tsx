@@ -1,29 +1,18 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import i18n from "../i18n";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { api, ApiError } from "../lib/api-client";
 import layout from "../pages/DashboardPage.module.css";
 import ui from "./ui.module.css";
+import { useDocStatuses, useDocAssignments } from "./documentStatusHooks";
 
 export interface DocStatus { id: string; name: string; color: string; sort_order: number; active: boolean; in_use: number }
 export interface DocAssignment { document_id: string; status_id: string; name: string; color: string }
 
 const tone: Record<string, string> = { neutral: "neutral", blue: "info", green: "positive", amber: "warning", red: "negative", purple: "neutral" };
 
-export function useDocStatuses() {
-  return useQuery({ queryKey: ["doc-statuses"], queryFn: () => api.getListField<DocStatus>("/document-statuses", "statuses") });
-}
-
 /** Statuses assigned to a set of documents, for showing a badge in a list. */
-export function useDocAssignments(ids: string[]) {
-  const key = ids.join(",");
-  return useQuery({
-    queryKey: ["doc-assignments", key],
-    enabled: ids.length > 0,
-    queryFn: () => api.getListField<DocAssignment>(`/document-statuses/assignments?ids=${key}`, "assignments"),
-  });
-}
 
 export function StatusBadge({ name, color }: { name: string; color: string }) {
   return <span className={ui.badge} data-tone={tone[color] ?? "neutral"}>{name}</span>;

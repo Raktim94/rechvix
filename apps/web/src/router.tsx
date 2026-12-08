@@ -4,7 +4,7 @@ import { AppShell } from "./components/AppShell";
 import { LoginPage } from "./pages/LoginPage";
 import { BootstrapPage } from "./pages/BootstrapPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
-import { ResetPasswordPage } from "./pages/ResetPasswordPage";
+import { ResetPasswordRoute } from "./pages/ResetPasswordRoute";
 import { readSessionHint } from "./auth/session";
 import {
   AccountingPage,
@@ -135,11 +135,6 @@ const resetPasswordRoute = createRoute({
   }),
   component: ResetPasswordRoute,
 });
-
-function ResetPasswordRoute() {
-  const { token } = useSearch({ from: resetPasswordRoute.id });
-  return <ResetPasswordPage token={token} />;
-}
 
 const dashboardRoute = createRoute({
   getParentRoute: () => rootRoute,

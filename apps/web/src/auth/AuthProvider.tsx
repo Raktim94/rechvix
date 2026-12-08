@@ -1,7 +1,8 @@
-import { createContext, use, useCallback, useEffect, useState, type ReactNode } from "react";
-import { api, AUTH_EVENT, ApiError } from "../lib/api-client";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { api, AUTH_EVENT } from "../lib/api-client";
 import { router } from "../router";
 import { clearSessionHint, readSessionHint, writeSessionHint, type SessionHint } from "./session";
+import { AuthContext } from "./authContext";
 
 // Routes reachable without a session — never bounce a visitor already
 // sitting on one of these back to /login (e.g. mid-reset-password link,
@@ -18,14 +19,6 @@ interface LoginResponse {
   idle_expires_at: string;
   absolute_expires_at: string;
 }
-
-interface AuthContextValue {
-  session: SessionHint | null;
-  login: (email: string, password: string, mfaCode?: string) => Promise<void>;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<SessionHint | null>(() => readSessionHint());
@@ -81,12 +74,3 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext value={{ session, login, logout }}>{children}</AuthContext>;
 }
 
-export function useAuth(): AuthContextValue {
-  const ctx = use(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
-  return ctx;
-}
-
-export function isUnauthorized(err: unknown): boolean {
-  return err instanceof ApiError && err.status === 401;
-}
