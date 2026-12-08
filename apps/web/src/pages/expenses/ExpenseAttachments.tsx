@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import ui from "../../components/ui.module.css";
 import { api, apiUrl, ApiError } from "../../lib/api-client";
+import { MAX_ATTACHMENT_BYTES, ALLOWED_TYPES, readFileAsBase64 } from "./attachmentRules";
 
 interface Attachment {
   ID: string;
@@ -14,25 +15,10 @@ interface Attachment {
   CreatedAt: string;
 }
 
-export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024; // mirrors accounting.app's maxExpenseAttachmentBytes
-export const ALLOWED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "application/pdf"]);
-
 function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
   return `${(n / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-export function readFileAsBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = reader.result as string;
-      resolve(dataUrl.slice(dataUrl.indexOf(",") + 1));
-    };
-    reader.onerror = () => reject(new Error(i18n.t("msgs.expenseAttachments.couldNotReadThisFile")));
-    reader.readAsDataURL(file);
-  });
 }
 
 /** A receipt/bill for one manual expense (ExpensesPage) — a small,

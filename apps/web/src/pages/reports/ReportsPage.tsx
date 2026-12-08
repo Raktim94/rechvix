@@ -9,7 +9,7 @@ import { formatMoney, moneyToApproxNumber } from "../../lib/money";
 import { useCompanyCurrency, useOrgContext } from "../../lib/useOrgContext";
 import { chartPalette } from "../../lib/chartColors";
 import { useReportTable, withLegalEntity } from "../../lib/useReportTable";
-import { useTheme } from "../../theme/ThemeProvider";
+import { useTheme } from "../../theme/useTheme";
 import layout from "../DashboardPage.module.css";
 
 const PERIOD_KEYS: PeriodKey[] = ["30d", "month", "lastMonth", "quarter", "fy", "custom"];

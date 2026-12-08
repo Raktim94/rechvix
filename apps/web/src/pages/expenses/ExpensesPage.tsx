@@ -11,7 +11,8 @@ import { formatDate } from "../../lib/dates";
 import { formatMoney } from "../../lib/money";
 import { useCompanyCurrency } from "../../lib/useOrgContext";
 import layout from "../DashboardPage.module.css";
-import { ALLOWED_TYPES, ExpenseAttachments, MAX_ATTACHMENT_BYTES, readFileAsBase64 } from "./ExpenseAttachments";
+import { ExpenseAttachments } from "./ExpenseAttachments";
+import { ALLOWED_TYPES, MAX_ATTACHMENT_BYTES, readFileAsBase64 } from "./attachmentRules";
 
 interface Account {
   ID: string;

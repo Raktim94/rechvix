@@ -14,7 +14,7 @@ import { buildSeries, formatPercent, isoDay, percentChange, sum, type DayPoint }
 import { currencySymbol, formatMoney, formatMoneyWhole, isZeroMoney, moneyToApproxNumber, type Money } from "../lib/money";
 import { useOrgContext, companyCurrency } from "../lib/useOrgContext";
 import { withLegalEntity } from "../lib/useReportTable";
-import { useTheme } from "../theme/ThemeProvider";
+import { useTheme } from "../theme/useTheme";
 
 interface StaffMember {
   ID: string;

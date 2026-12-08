@@ -9,7 +9,7 @@ import styles from "./auth.module.css";
 import { Logo } from "../components/Logo";
 import { PasswordInput } from "../components/PasswordInput";
 import { LanguageSelect } from "../components/LanguageSelect";
-import { useAuth } from "../auth/AuthProvider";
+import { useAuth } from "../auth/useAuth";
 import { api, ApiError } from "../lib/api-client";
 
 type FormValues = { email: string; password: string };

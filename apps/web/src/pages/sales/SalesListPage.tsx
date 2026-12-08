@@ -1,4 +1,5 @@
-import { StatusBadge, useDocAssignments } from "../../components/DocumentStatuses";
+import { StatusBadge } from "../../components/DocumentStatuses";
+import { useDocAssignments } from "../../components/documentStatusHooks";
 import { RecurringList } from "../../components/RecurringPanel";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
