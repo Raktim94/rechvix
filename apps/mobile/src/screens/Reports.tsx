@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FlatList, ScrollView, View } from "react-native";
 import { allCreditNotes, allPayments, listExpenses, listSales, searchProducts, type CreditNote, type Expense, type Payment, type Product } from "../db/repo";
 import { allSupplierPayments, listPurchases, type Purchase, type SupplierPayment } from "../db/purchases";
@@ -14,7 +14,7 @@ import { fonts, radius, space, usePalette } from "../theme";
 import { Badge, Card, Chip, Divider, Empty, Field, Header, Icon, Screen, Tap, type IconName } from "../ui/kit";
 import { T } from "../ui/text";
 
-type Kind = "sales" | "customers" | "items" | "money" | "profit" | "cashflow" | "stock";
+type Kind = "sales" | "customers" | "items" | "money" | "profit" | "cashflow" | "balance" | "stock";
 const KINDS: { k: Kind; t: string; icon: IconName; sub: string }[] = [
   { k: "sales", t: "Sales", icon: "receipt-outline", sub: "Billed, count and average bill" },
   { k: "customers", t: "By customer", icon: "people-outline", sub: "Who bought the most" },
@@ -22,13 +22,14 @@ const KINDS: { k: Kind; t: string; icon: IconName; sub: string }[] = [
   { k: "money", t: "Money in", icon: "cash-outline", sub: "Received, by how it was paid" },
   { k: "profit", t: "Profit and loss", icon: "trending-up-outline", sub: "Sales less what you bought and spent" },
   { k: "cashflow", t: "Cash flow", icon: "swap-vertical-outline", sub: "Money in and money out" },
+  { k: "balance", t: "Balance sheet", icon: "scale-outline", sub: "From your books on the server (needs a connection)" },
   { k: "stock", t: "Stock", icon: "layers-outline", sub: "What to reorder, and what it is worth" },
 ];
 
 /** Reports from this phone's own records (they work offline). Every figure is for the chosen period except stock, which is as of now. */
 export function Reports({ onBack, openCustomer }: { onBack: () => void; openCustomer: (partyId: string) => void }) {
   const c = usePalette();
-  const { currency, profile } = useApp();
+  const { currency, profile, linked } = useApp();
   const now = useNow();
   const [kind, setKind] = useState<Kind | null>(null);
   const [period, setPeriod] = useState<Period>("month");
@@ -227,6 +228,8 @@ export function Reports({ onBack, openCustomer }: { onBack: () => void; openCust
         <T v="small" muted>Only money that actually moved: sales still owed are not counted until they are paid.</T>
       </View>
     );
+  } else if (kind === "balance") {
+    body = <View style={{ paddingHorizontal: space.lg, gap: space.md }}><ServerTable path="/reports/accounting/balance-sheet?format=json" linked={linked} /></View>;
   } else if (kind === "stock") {
     const r = stockReport(items);
     body = (
@@ -267,5 +270,45 @@ function Stat({ label, value, bg, tone }: { label: string; value: string; bg: st
       <T v="label" color={tone}>{label}</T>
       <T v="money" adjustsFontSizeToFit numberOfLines={1} style={{ fontFamily: fonts.monoBold, fontSize: 16 }}>{value}</T>
     </View>
+  );
+}
+
+type Table = { title: string; headers: string[]; rows: string[][] };
+/** A report straight from the linked server's books (the phone does not keep a ledger). Says plainly when it can't be had. */
+function ServerTable({ path, linked }: { path: string; linked: boolean }) {
+  const c = usePalette();
+  const { serverReport, online } = useApp();
+  const [state, setState] = useState<{ t: Table | null; error: string | null } | null>(null);
+  useEffect(() => {
+    if (!linked || !online) return;
+    let live = true;
+    serverReport(path).then((t) => { if (live) setState({ t, error: null }); }, (e: unknown) => { if (live) setState({ t: null, error: e instanceof Error && e.message ? e.message : "The server could not make this report." }); });
+    return () => { live = false; };
+  }, [path, linked, online, serverReport]);
+  if (!linked) return <Card><Empty icon="cloud-offline-outline" title="Connect to a server first" hint="The balance sheet comes from your books on the server, which this phone does not keep." /></Card>;
+  if (!online) return <Card><Empty icon="cloud-offline-outline" title="You are offline" hint="Connect to the internet to see the balance sheet." /></Card>;
+  if (!state) return <Card><T v="body" muted>Loading…</T></Card>;
+  if (state.error || !state.t) return <Card style={{ backgroundColor: c.negativeSoft, borderColor: c.negative }}><T v="small" color={c.negative}>{state.error}</T></Card>;
+  const t = state.t;
+  return (
+    <>
+      <T v="small" muted>{t.title}</T>
+      <Card style={{ padding: 0 }}>
+        {t.rows.map((r, i) => {
+          const [section, , account, amount] = r;
+          const head = !!section && !account && !amount;
+          const total = !!section && !!amount && !account;
+          return (
+            <View key={i}>
+              <View style={{ padding: space.md, paddingHorizontal: space.lg, flexDirection: "row", justifyContent: "space-between", gap: 12, backgroundColor: head ? c.surfaceAlt : undefined }}>
+                <T v={head || total ? "strong" : "body"} style={{ flex: 1 }}>{head || total ? section : account}</T>
+                {!head ? <T v="money" style={{ fontFamily: total ? fonts.monoBold : undefined }}>{amount}</T> : null}
+              </View>
+              {i < t.rows.length - 1 ? <Divider /> : null}
+            </View>
+          );
+        })}
+      </Card>
+    </>
   );
 }
