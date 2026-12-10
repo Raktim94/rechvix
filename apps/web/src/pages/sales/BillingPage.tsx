@@ -207,6 +207,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
 
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [newItemOpen, setNewItemOpen] = useState(false);
+  const [chargePreset, setChargePreset] = useState("");
   const [productQuery, setProductQuery] = useState("");
   const [productResults, setProductResults] = useState<BillingLookupResult[]>([]);
   // A sales line carries only its ProductVariantID — there's no
@@ -823,8 +824,14 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
                 }}
                 autoComplete="off"
               />
-              <button type="button" className={ui.btnSecondary} disabled={!documentId} onClick={() => setNewItemOpen(true)}>
+              <button type="button" className={ui.btnSecondary} disabled={!documentId} onClick={() => { setChargePreset(""); setNewItemOpen(true); }}>
                 {t("billing.addNewItem")}
+              </button>
+              <button type="button" className={ui.btnSecondary} disabled={!documentId} onClick={() => { setChargePreset(t("billing.shipping")); setNewItemOpen(true); }}>
+                {t("billing.addShipping")}
+              </button>
+              <button type="button" className={ui.btnSecondary} disabled={!documentId} onClick={() => { setChargePreset(t("billing.installation")); setNewItemOpen(true); }}>
+                {t("billing.addInstallation")}
               </button>
             </div>
             {/* Browsing the whole catalogue helps on an empty sale; once items are
@@ -1041,7 +1048,7 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
           </div>
         </>
 
-      <QuickAddItemModal open={newItemOpen} onOpenChange={setNewItemOpen} defaultName={productQuery.trim()} onCreated={addNewItem} />
+      <QuickAddItemModal open={newItemOpen} onOpenChange={setNewItemOpen} defaultName={chargePreset || productQuery.trim()} onCreated={addNewItem} />
       <QuickAddPartyModal
         open={quickAddOpen}
         onOpenChange={setQuickAddOpen}

@@ -555,7 +555,11 @@
     "dueOnReceipt": "प्राप्ति पर देय",
     "netDays": "{{days}} दिनों में देय",
     "notes": "बिल पर टिप्पणी",
-    "termsAndConditions": "नियम और शर्तें"
+    "termsAndConditions": "नियम और शर्तें",
+    "shipping": "शिपिंग",
+    "installation": "इंस्टॉलेशन",
+    "addShipping": "+ शिपिंग",
+    "addInstallation": "+ इंस्टॉलेशन"
   },
   "purchases": {
     "title": "खरीद",

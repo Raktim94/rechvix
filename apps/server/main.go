@@ -90,6 +90,7 @@ import (
 	saleshttp "rechvix/internal/modules/sales/httpapi"
 	salespg "rechvix/internal/modules/sales/pg"
 	"rechvix/internal/modules/sales/printing"
+	"rechvix/internal/modules/salesattach"
 	"rechvix/internal/modules/sepa"
 	"rechvix/internal/modules/shop"
 	staffapp "rechvix/internal/modules/staff/app"
@@ -665,6 +666,7 @@ func run() error {
 			pricerules.NewHandlers(priceRulesSvc).Mount(r)
 			stockprojection.NewHandlers(stockprojection.NewService(pool, permissionsChecker)).Mount(r)
 			whoami.NewHandlers(whoami.NewService(pool, permissionsChecker)).Mount(r)
+			salesattach.NewHandlers(salesattach.NewService(pool, permissionsChecker, auditRecorder)).Mount(r)
 			fieldservice.NewHandlers(fieldservice.NewService(pool, permissionsChecker, auditRecorder, logger)).Mount(r)
 			crm.NewHandlers(crm.NewService(pool, contactsSvc, permissionsChecker, auditRecorder)).Mount(r)
 			docstatus.NewHandlers(docstatus.NewService(pool, permissionsChecker, auditRecorder)).Mount(r)

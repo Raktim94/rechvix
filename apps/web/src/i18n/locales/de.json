@@ -555,7 +555,11 @@
     "dueOnReceipt": "Fällig bei Erhalt",
     "netDays": "Netto {{days}} Tage",
     "notes": "Hinweis auf der Rechnung",
-    "termsAndConditions": "Allgemeine Geschäftsbedingungen"
+    "termsAndConditions": "Allgemeine Geschäftsbedingungen",
+    "shipping": "Versand",
+    "installation": "Installation",
+    "addShipping": "+ Versand",
+    "addInstallation": "+ Installation"
   },
   "purchases": {
     "title": "Einkäufe",

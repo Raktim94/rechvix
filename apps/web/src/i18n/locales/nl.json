@@ -555,7 +555,11 @@
     "dueOnReceipt": "Betaalbaar bij ontvangst",
     "netDays": "Netto {{days}} dagen",
     "notes": "Opmerking op de factuur",
-    "termsAndConditions": "Algemene voorwaarden"
+    "termsAndConditions": "Algemene voorwaarden",
+    "shipping": "Verzending",
+    "installation": "Installatie",
+    "addShipping": "+ Verzending",
+    "addInstallation": "+ Installatie"
   },
   "purchases": {
     "title": "Inkopen",

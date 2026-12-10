@@ -556,7 +556,11 @@
     "dueOnReceipt": "Pagamento ao receber",
     "netDays": "Líquido em {{days}} dias",
     "notes": "Nota na fatura",
-    "termsAndConditions": "Termos e condições"
+    "termsAndConditions": "Termos e condições",
+    "shipping": "Envio",
+    "installation": "Instalação",
+    "addShipping": "+ Envio",
+    "addInstallation": "+ Instalação"
   },
   "purchases": {
     "title": "Compras",

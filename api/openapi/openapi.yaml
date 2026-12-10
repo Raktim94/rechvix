@@ -1805,6 +1805,30 @@ paths:
       parameters: [{ name: as_of, in: query, schema: { type: string, format: date } }, { $ref: "#/components/parameters/ReportFormat" }]
       responses: { "200": { $ref: "#/components/responses/ReportTableOK" } }
 
+  /sales/documents/{id}/attachments:
+    get:
+      tags: [Sales]
+      summary: "List the files kept with a sales document (photo or PDF, up to 20)."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses: { "200": { description: "{ attachments: [{ id, sales_document_id, filename, content_type, file_size_bytes, created_at }] }" } }
+    post:
+      tags: [Sales]
+      summary: "Attach a PNG, JPEG, WEBP or PDF (max 8 MB) to a sales document. Body: { filename, content_type, data_base64 }. Needs sales.create."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses: { "201": { description: "The new attachment." }, "400": { description: "INVALID_ATTACHMENT: wrong type, empty, too large, or too many files." } }
+
+  /sales/attachments/{id}:
+    get:
+      tags: [Sales]
+      summary: "Download one attached file, with its original content type."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses: { "200": { description: "The file bytes." } }
+    delete:
+      tags: [Sales]
+      summary: "Remove an attached file."
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses: { "204": { description: "Removed." } }
+
   /reports/accounting/profit-loss:
     get:
       tags: [Reporting]

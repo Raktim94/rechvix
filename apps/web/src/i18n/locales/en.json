@@ -555,7 +555,11 @@
     "dueOnReceipt": "Due on receipt",
     "netDays": "Net {{days}} days",
     "notes": "Note on the invoice",
-    "termsAndConditions": "Terms and conditions"
+    "termsAndConditions": "Terms and conditions",
+    "shipping": "Shipping",
+    "installation": "Installation",
+    "addShipping": "+ Shipping",
+    "addInstallation": "+ Installation"
   },
   "purchases": {
     "title": "Purchases",

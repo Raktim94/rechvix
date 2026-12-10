@@ -556,7 +556,11 @@
     "dueOnReceipt": "Payable à réception",
     "netDays": "Net à {{days}} jours",
     "notes": "Note sur la facture",
-    "termsAndConditions": "Conditions générales"
+    "termsAndConditions": "Conditions générales",
+    "shipping": "Livraison",
+    "installation": "Installation",
+    "addShipping": "+ Livraison",
+    "addInstallation": "+ Installation"
   },
   "purchases": {
     "title": "Achats",
