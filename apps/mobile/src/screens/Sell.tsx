@@ -12,7 +12,8 @@ import { formatMinor } from "../lib/money";
 import { unitPriceFor } from "../lib/sale";
 import { afterSale } from "../lib/stock";
 import { shareSale } from "../lib/share";
-import { GST_RATES, stateFromGstin } from "../lib/tax";
+import { roundDownDiscountMinor } from "../lib/billDiscount";
+import { GST_RATES, calcInvoice, isInterState, stateFromGstin } from "../lib/tax";
 import { cartActions, cartHasErrors, useCart, type Cart, type CartLine } from "../state/cart";
 import { CheckoutError, billDiscountFor, priceCart, receivedFor } from "../state/checkout";
 import { uid, useApp } from "../state/app";
@@ -53,7 +54,9 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
   }, [cart.customerId, cart.editing, walkIn]);
 
   const customer = useLocal((d) => (cart.customerId ? d.first<Party>("SELECT * FROM parties WHERE id=?", [cart.customerId]) : Promise.resolve(null)), null, [cart.customerId]);
-  const calc = priceCart(cart, profile?.gstState || null, stateFromGstin(customer?.gstin) ?? null);
+  const supplyState = cart.supplyState ?? stateFromGstin(customer?.gstin) ?? null;
+  const calc = priceCart(cart, profile?.gstState || null, supplyState);
+  const interState = isInterState(profile?.gstState || null, supplyState);
   const received = receivedFor(cart, calc.totalMinor);
   const balance = calc.totalMinor - received;
   const errors = cartHasErrors(cart) || calc.lines.some((l) => l.invalid);
@@ -223,7 +226,7 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
                 ))}
               </Card>
 
-              <BillDiscountRow cart={cart} currency={currency} />
+              <BillDiscountRow cart={cart} currency={currency} interState={interState} />
 
               {!cart.editing ? (
                 <>
@@ -473,8 +476,23 @@ export function CustomerPicker({ visible, onClose, onPick, noWalkIn }: { visible
   );
 }
 
+/** Takes the loose paise off the bill so it comes to a whole rupee. It is an ordinary discount underneath, so GST on every item stays correct. */
+function RoundDown({ cart, currency, interState }: { cart: Cart; currency: string; interState: boolean }) {
+  const c = usePalette();
+  const lines = cart.lines.map((l) => ({ qty: l.qty, price: l.price, discount: l.discount, gstRate: l.gstRate }));
+  const d = roundDownDiscountMinor(lines, cart.mode, interState, cart.billDiscount);
+  const whole = calcInvoice(lines.map((l, i) => { const b = billDiscountFor(cart); return { ...l, discount: b.ok ? b.discounts[i]! : l.discount }; }), cart.mode, interState).totalMinor % 100n === 0n;
+  if (whole) return null;
+  return (
+    <View style={{ gap: 6 }}>
+      {d !== null ? <Chip title={`Round down to a whole ${currency === "INR" ? "rupee" : "unit"} (takes off ${formatMinor(d - (billDiscountFor(cart).ok ? (billDiscountFor(cart) as { totalMinor: bigint }).totalMinor : 0n), currency)})`} onPress={() => { cartActions.patch({ billDiscount: { kind: "amount", text: minorToString(d) } }); }} /> : null}
+      {d === null && !whole ? <T v="small" muted>{"This bill can't be rounded down exactly with GST added on top. Switch to prices that include GST, or change a price slightly."}</T> : null}
+    </View>
+  );
+}
+
 /** "Discount on the whole bill": typed once as an amount or a percentage, and shared over the items so each keeps a correct GST figure. */
-function BillDiscountRow({ cart, currency }: { cart: Cart; currency: string }) {
+function BillDiscountRow({ cart, currency, interState }: { cart: Cart; currency: string; interState: boolean }) {
   const c = usePalette();
   const bd = cart.billDiscount;
   const r = billDiscountFor(cart);
@@ -495,6 +513,7 @@ function BillDiscountRow({ cart, currency }: { cart: Cart; currency: string }) {
           style={{ flex: 1, minHeight: 48, borderRadius: radius.md, borderWidth: 1, borderColor: r.ok ? c.borderStrong : c.negative, paddingHorizontal: 12, fontSize: 17, color: c.text, fontFamily: fonts.mono, backgroundColor: c.bg }} />
       </View>
       {!r.ok ? <T v="small" color={c.negative}>{r.error}</T> : r.totalMinor > 0n ? <T v="small" muted>Takes {formatMinor(r.totalMinor, currency)} off the bill, shared over the items by price.</T> : null}
+      <RoundDown cart={cart} currency={currency} interState={interState} />
     </View>
   );
 }

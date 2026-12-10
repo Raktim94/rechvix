@@ -45,3 +45,22 @@ export function allocateBillDiscount(lines: TaxLineIn[], mode: PricingMode, spec
   const discounts = lines.map((l, i) => minorToString(toMinor(dec(l.discount || "0")) + share[i]!));
   return { ok: true, discounts, totalMinor: want };
 }
+
+/** The bill discount that makes the total a whole rupee by taking off the loose paise (never adding to the bill). Found by trying
+ *  the next few paise of discount until the real GST calculation lands on a whole total, so tax stays correct on every item.
+ *  Returns the discount in minor units, or null when the bill is already whole or can't be rounded down by under a rupee. */
+export function roundDownDiscountMinor(lines: TaxLineIn[], mode: PricingMode, interState: boolean, spec: BillDiscount | null | undefined): bigint | null {
+  const cur = allocateBillDiscount(lines, mode, spec);
+  if (!cur.ok) return null;
+  const totalWith = (discounts: string[]): bigint => calcInvoice(lines.map((l, i) => ({ ...l, discount: discounts[i]! })), mode, interState).totalMinor;
+  const start = totalWith(cur.discounts);
+  if (start % 100n === 0n) return null;
+  for (let k = 1n; k <= 300n; k++) {
+    const next = allocateBillDiscount(lines, mode, { kind: "amount", text: minorToString(cur.totalMinor + k) });
+    if (!next.ok) return null;
+    const t = totalWith(next.discounts);
+    if (start - t >= 100n) return null;      // the next whole rupee down is out of reach: GST rounds per item, so some totals can't be hit
+    if (t > 0n && t % 100n === 0n) return cur.totalMinor + k;
+  }
+  return null;
+}
