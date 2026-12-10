@@ -1842,7 +1842,12 @@
     "chooseInvoiceLayoutAndDesign": "Factuurindeling en -ontwerp kiezen",
     "invoiceLayoutAndDesign": "Factuurindeling en -ontwerp",
     "layout": "Indeling",
-    "design": "Ontwerp"
+    "design": "Ontwerp",
+    "copy": "Exemplaar",
+    "copyNone": "Geen label",
+    "copyOriginal": "Origineel voor de ontvanger",
+    "copyDuplicate": "Duplicaat voor de vervoerder",
+    "copyTriplicate": "Triplicaat voor de leverancier"
   },
   "purchaseEntry": {
     "pickTheSupplierTypeThe": "Kies de leverancier, typ de artikelen en druk op Ctrl+Enter om op te slaan.",

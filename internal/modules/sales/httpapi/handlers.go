@@ -470,6 +470,9 @@ func (h *Handlers) printDocument(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.enrichWithEWayBill(r.Context(), principal(r).OrganisationID, id, data)
+	if label := copyLabel(r.URL.Query().Get("copy")); label != "" {
+		data.DocumentTypeLabel = strings.TrimSpace(data.DocumentTypeLabel + " (" + label + ")")
+	}
 	if r.URL.Query().Get("format") == "html" || printing.NeedsBrowserPrint(*data) {
 		body, err := printing.RenderHTML(tpl, *data)
 		if err != nil {
@@ -595,4 +598,18 @@ func (h *Handlers) billDeliveryNotes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteJSON(w, http.StatusCreated, map[string]any{"document": target})
+}
+
+// copyLabel maps the print menu's "copy" choice to the wording printed beside the document title. Only these three values
+// are accepted (anything else prints no label), so the query string can never inject text into a printed invoice.
+func copyLabel(v string) string {
+	switch strings.ToLower(strings.TrimSpace(v)) {
+	case "original":
+		return "Original for recipient"
+	case "duplicate":
+		return "Duplicate for transporter"
+	case "triplicate":
+		return "Triplicate for supplier"
+	}
+	return ""
 }

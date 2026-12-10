@@ -1842,7 +1842,12 @@
     "chooseInvoiceLayoutAndDesign": "Elegir diseño y maquetación de la factura",
     "invoiceLayoutAndDesign": "Diseño y maquetación de la factura",
     "layout": "Maquetación",
-    "design": "Diseño"
+    "design": "Diseño",
+    "copy": "Copia",
+    "copyNone": "Sin etiqueta",
+    "copyOriginal": "Original para el destinatario",
+    "copyDuplicate": "Duplicado para el transportista",
+    "copyTriplicate": "Triplicado para el proveedor"
   },
   "purchaseEntry": {
     "pickTheSupplierTypeThe": "Elige el proveedor, escribe los artículos y pulsa Ctrl+Intro para guardar.",

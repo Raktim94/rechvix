@@ -1842,7 +1842,12 @@
     "chooseInvoiceLayoutAndDesign": "चालान का लेआउट और डिज़ाइन चुनें",
     "invoiceLayoutAndDesign": "चालान का लेआउट और डिज़ाइन",
     "layout": "लेआउट",
-    "design": "डिज़ाइन"
+    "design": "डिज़ाइन",
+    "copy": "प्रति",
+    "copyNone": "कोई लेबल नहीं",
+    "copyOriginal": "प्राप्तकर्ता के लिए मूल",
+    "copyDuplicate": "ट्रांसपोर्टर के लिए डुप्लिकेट",
+    "copyTriplicate": "आपूर्तिकर्ता के लिए ट्रिप्लिकेट"
   },
   "purchaseEntry": {
     "pickTheSupplierTypeThe": "आपूर्तिकर्ता चुनें, आइटम टाइप करें और सहेजने के लिए Ctrl+Enter दबाएं।",

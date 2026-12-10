@@ -1842,7 +1842,12 @@
     "chooseInvoiceLayoutAndDesign": "Choose invoice layout and design",
     "invoiceLayoutAndDesign": "Invoice layout and design",
     "layout": "Layout",
-    "design": "Design"
+    "design": "Design",
+    "copy": "Copy",
+    "copyNone": "No label",
+    "copyOriginal": "Original for recipient",
+    "copyDuplicate": "Duplicate for transporter",
+    "copyTriplicate": "Triplicate for supplier"
   },
   "purchaseEntry": {
     "pickTheSupplierTypeThe": "Pick the supplier, type the items, press Ctrl+Enter to save.",

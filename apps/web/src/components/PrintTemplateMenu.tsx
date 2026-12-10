@@ -25,6 +25,7 @@ export function PrintTemplateMenu({ documentId }: { documentId: string }) {
   const [selectedTemplate, setSelectedTemplate] = useState(getDefaultPrintTemplate);
   const [selectedTheme, setSelectedTheme] = useState(getDefaultPrintTheme);
   const [language, setLanguage] = useState("");
+  const [copy, setCopy] = useState("");
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,7 +45,7 @@ export function PrintTemplateMenu({ documentId }: { documentId: string }) {
   }, [open]);
 
   const printUrl = (template: string, theme: string) =>
-    `/api/v1/sales/documents/${documentId}/print?template=${encodeURIComponent(template)}&theme=${encodeURIComponent(theme)}${language ? `&lang=${encodeURIComponent(language)}` : ""}`;
+    `/api/v1/sales/documents/${documentId}/print?template=${encodeURIComponent(template)}&theme=${encodeURIComponent(theme)}${language ? `&lang=${encodeURIComponent(language)}` : ""}${copy ? `&copy=${encodeURIComponent(copy)}` : ""}`;
 
   return (
     <div className={styles.wrap} ref={ref}>
@@ -52,6 +53,14 @@ export function PrintTemplateMenu({ documentId }: { documentId: string }) {
         <select aria-label={t("printTemplateMenu.printLanguage")} value={language} onChange={e => setLanguage(e.target.value)}>
           <option value="">{t("printTemplateMenu.invoiceDefault")}</option>
           {LANGUAGES.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
+        </select>
+      </label>
+      <label className={styles.language}>{t("printTemplateMenu.copy")}
+        <select aria-label={t("printTemplateMenu.copy")} value={copy} onChange={e => setCopy(e.target.value)}>
+          <option value="">{t("printTemplateMenu.copyNone")}</option>
+          <option value="original">{t("printTemplateMenu.copyOriginal")}</option>
+          <option value="duplicate">{t("printTemplateMenu.copyDuplicate")}</option>
+          <option value="triplicate">{t("printTemplateMenu.copyTriplicate")}</option>
         </select>
       </label>
       <div className={styles.split}>

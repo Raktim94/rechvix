@@ -1843,7 +1843,12 @@
     "chooseInvoiceLayoutAndDesign": "Choisir la mise en page et le design de la facture",
     "invoiceLayoutAndDesign": "Mise en page et design de la facture",
     "layout": "Mise en page",
-    "design": "Design"
+    "design": "Design",
+    "copy": "Exemplaire",
+    "copyNone": "Sans mention",
+    "copyOriginal": "Original pour le destinataire",
+    "copyDuplicate": "Duplicata pour le transporteur",
+    "copyTriplicate": "Triplicata pour le fournisseur"
   },
   "purchaseEntry": {
     "pickTheSupplierTypeThe": "Choisissez le fournisseur, saisissez les articles, appuyez sur Ctrl+Entrée pour enregistrer.",

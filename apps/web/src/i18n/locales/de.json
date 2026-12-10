@@ -1842,7 +1842,12 @@
     "chooseInvoiceLayoutAndDesign": "Rechnungslayout und -design wählen",
     "invoiceLayoutAndDesign": "Rechnungslayout und -design",
     "layout": "Layout",
-    "design": "Design"
+    "design": "Design",
+    "copy": "Exemplar",
+    "copyNone": "Ohne Kennzeichnung",
+    "copyOriginal": "Original für den Empfänger",
+    "copyDuplicate": "Duplikat für den Spediteur",
+    "copyTriplicate": "Triplikat für den Lieferanten"
   },
   "purchaseEntry": {
     "pickTheSupplierTypeThe": "Lieferanten wählen, Artikel eintippen, mit Strg+Enter speichern.",
