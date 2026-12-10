@@ -268,7 +268,7 @@ export function ExpensesPage() {
                   <th scope="col">{t("expenses.date")}</th>
                   <th scope="col">{t("expenses.category")}</th>
                   <th scope="col">{t("expenses.note")}</th>
-                  <th scope="col">{t("expenses.amount")}</th>
+                  <th scope="col" className={ui.numCol}>{t("expenses.amount")}</th>
                   <th scope="col">{t("expenses.documents")}</th>
                 </tr>
               </thead>
@@ -278,7 +278,7 @@ export function ExpensesPage() {
                     <td>{formatDate(e.JournalDate)}</td>
                     <td>{e.AccountCode ? accountLabel(t, e.AccountCode, e.AccountName) : e.AccountName}</td>
                     <td>{e.Description || "—"}</td>
-                    <td className="num">{formatMoney(e.Amount)}</td>
+                    <td className={`num ${ui.numCol}`}>{formatMoney(e.Amount)}</td>
                     <td>
                       <ExpenseAttachments journalId={e.JournalID} />
                     </td>

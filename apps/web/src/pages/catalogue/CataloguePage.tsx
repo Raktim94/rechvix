@@ -881,7 +881,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                     </th>
                     <th scope="col">{t("catalogue.name")}</th>
                     <th scope="col">{isIndia ? "HSN/SAC" : t("tax.category")}</th>
-                    <th scope="col">{t("catalogue.price")}</th>
+                    <th scope="col" className={ui.numCol}>{t("catalogue.price")}</th>
                     <th scope="col">{t("catalogue.category")}</th>
                     <th scope="col">{t("catalogue.brand")}</th>
                     <th scope="col">{t("catalogue.status")}</th>
@@ -898,7 +898,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                         </td>
                         <td data-primary>{p.Name}</td>
                         <td data-label={t("catalogue.hsnSac")}>{p.HSNSACCode}</td>
-                        <td data-end>{priceItem ? formatMoney(priceItem.Price) : <span className={ui.muted}>{t("catalogue.priceNotSet")}</span>}</td>
+                        <td data-end className={`num ${ui.numCol}`}>{priceItem ? formatMoney(priceItem.Price) : <span className={ui.muted}>{t("catalogue.priceNotSet")}</span>}</td>
                         <td data-label={t("catalogue.category")}>{p.CategoryID ? (categoryNameById.get(p.CategoryID) ?? "—") : "—"}</td>
                         <td data-label={t("catalogue.brand")}>{p.BrandID ? (brandNameById.get(p.BrandID) ?? "—") : "—"}</td>
                         {/* "Active" is the normal state and says nothing; only flag the exception. */}
@@ -917,7 +917,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                             {p.Status === "ACTIVE" ? (
                               confirmingDeleteId === p.ID ? (
                                 <>
-                                  <button type="button" className={ui.btnGhost} disabled={deleteProducts.isPending} onClick={() => deleteProducts.mutate([p.ID])}>
+                                  <button type="button" className={`${ui.btnGhost} ${ui.btnGhostDanger}`} disabled={deleteProducts.isPending} onClick={() => deleteProducts.mutate([p.ID])}>
                                     {t("catalogue.confirm")}
                                   </button>
                                   <button type="button" className={ui.btnGhost} onClick={() => setConfirmingDeleteId(null)}>
@@ -925,7 +925,7 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
                                   </button>
                                 </>
                               ) : (
-                                <button type="button" className={ui.btnGhost} onClick={() => setConfirmingDeleteId(p.ID)}>
+                                <button type="button" className={`${ui.btnGhost} ${ui.btnGhostDanger}`} onClick={() => setConfirmingDeleteId(p.ID)}>
                                   {t("catalogue.delete")}
                                 </button>
                               )

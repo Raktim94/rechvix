@@ -103,6 +103,92 @@ button {
   cursor: pointer;
 }
 
+/* Baseline for every form control, including the many that carry no
+   class: one height (40px), one font size (15px; 16px on phones so iOS
+   does not zoom on focus), one radius, one border. :where() keeps the
+   specificity at zero so any component class still wins. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"]), select, textarea) {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+:where(textarea) {
+  min-height: 84px;
+  line-height: 1.5;
+  resize: vertical;
+}
+/* One chevron instead of three different native ones. */
+:where(select) {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2373857f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 8px;
+}
+:where(input, select, textarea)::placeholder {
+  color: var(--color-text-faint);
+  opacity: 1;
+}
+:where(input, select, textarea):where(:hover:not(:disabled)) {
+  border-color: var(--color-text-faint);
+}
+:where(input, select, textarea):where(:focus-visible) {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+:where(input, select, textarea):where(:disabled) {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+:where(input[type="checkbox"], input[type="radio"]) {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  vertical-align: middle;
+  flex: none;
+}
+/* The native "Choose File" button, restyled to match .btnSecondary. */
+:where(input[type="file"]) {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+:where(input[type="file"])::file-selector-button {
+  margin-right: 12px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 0.8125rem/1 inherit;
+  cursor: pointer;
+}
+:where(input[type="file"])::file-selector-button:hover {
+  background: var(--color-surface-alt);
+}
+@media (max-width: 640px) {
+  :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+}
+
+/* Figures line up wherever they appear in a table. */
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

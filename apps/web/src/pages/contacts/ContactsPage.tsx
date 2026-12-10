@@ -32,9 +32,7 @@ function PartyBalanceCell({ partyId }: { partyId: string }) {
   if (ageing.isError || !ageing.data) return <span className={ui.muted}>—</span>;
   const zero = isZeroMoney(ageing.data.Total);
   return (
-    <span className={ui.badge} data-tone={zero ? "neutral" : "warning"}>
-      {formatMoney(ageing.data.Total)}
-    </span>
+    <span style={zero ? { color: "var(--color-text-muted)" } : { fontWeight: 600 }}>{formatMoney(ageing.data.Total)}</span>
   );
 }
 
@@ -190,7 +188,7 @@ export function ContactsPage() {
                   <th scope="col">{t("contacts.type")}</th>
                   <th scope="col">{t("contacts.phone")}</th>
                   <th scope="col">{t("contacts.email")}</th>
-                  <th scope="col">{t("contacts.balance")}</th>
+                  <th scope="col" className={ui.numCol}>{t("contacts.balance")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -206,9 +204,9 @@ export function ContactsPage() {
                         {t(`contacts.${p.PartyType === "BOTH" ? "both" : p.PartyType === "SUPPLIER" ? "supplier" : "customer"}`)}
                       </span>
                     </td>
-                    <td data-label={t("contacts.phone")}>{p.Phone}</td>
-                    <td data-label={t("contacts.email")}>{p.Email}</td>
-                    <td className="num" data-end>
+                    <td data-label={t("contacts.phone")}>{p.Phone || <span className={ui.muted}>—</span>}</td>
+                    <td data-label={t("contacts.email")}>{p.Email || <span className={ui.muted}>—</span>}</td>
+                    <td className={`num ${ui.numCol}`} data-end>
                       <PartyBalanceCell partyId={p.ID} />
                     </td>
                   </tr>

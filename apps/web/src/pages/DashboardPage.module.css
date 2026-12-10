@@ -518,3 +518,18 @@ a.cell:focus-visible {
   outline: 2px solid var(--color-focus, var(--color-accent));
   outline-offset: -2px;
 }
+
+/* The shell header already carries "Create Invoice" on desktop; keeping a
+   second copy right under it only adds noise. Phones keep this one because
+   the shell button collapses to a bare "+". */
+@media (min-width: 768px) {
+  .createInvoice {
+    display: none;
+  }
+}
+
+/* When the companion panel has nothing to show, the chart takes the row
+   instead of leaving half of it empty. */
+.lowerRow > :only-child {
+  grid-column: 1 / -1;
+}

@@ -24,6 +24,8 @@
   font-weight: 600;
   border-radius: var(--radius-md);
   padding: var(--space-2) var(--space-4);
+  min-height: 40px;
+  justify-content: center;
   border: 1px solid transparent;
   white-space: nowrap;
   /* These classes get applied to <Link>/<a> as often as <button> (e.g.
@@ -44,7 +46,7 @@
   transform: translateY(1px);
 }
 .btnPrimary:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
   box-shadow: none;
 }
@@ -119,13 +121,23 @@
 
 .input,
 .select {
-  font-size: var(--text-base);
+  font-size: 0.9375rem;
+  min-height: 40px;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   color: var(--color-text);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.select {
+  padding-right: 34px;
+}
+
+.input[type="file"] {
+  padding: 3px 8px;
+  min-height: 40px;
 }
 
 .input:hover,
@@ -418,4 +430,93 @@
   .tableStack td[data-end]::before {
     content: none;
   }
+}
+
+/* Numeric columns: right-aligned header and cells so figures line up. */
+.table th.numCol,
+.table td.numCol {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A <summary> that reads as a control (it is one), not as stray text. */
+.disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.disclosure::-webkit-details-marker {
+  display: none;
+}
+.disclosure::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+}
+details[open] > .disclosure::after {
+  transform: rotate(-135deg);
+}
+.disclosure:hover {
+  background: var(--color-surface-alt);
+}
+
+/* Phone quick-filter strip: fade the right edge so it is obvious more tabs scroll. */
+@media (max-width: 640px) {
+  .segmented {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .tableStack tr {
+    position: relative;
+  }
+  /* Row checkbox: tuck it under the amount instead of giving it its own line. */
+  .tableStack td:has(> input[type="checkbox"]) {
+    position: absolute;
+    right: -10px;
+    top: 28px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .tableStack td[data-primary] {
+    grid-row: 1;
+  }
+}
+
+.btnGhostDanger {
+  color: var(--color-negative);
+}
+.btnGhostDanger:hover {
+  background: var(--color-negative-soft);
+  color: var(--color-negative);
+}
+
+/* Helper copy under a control or table reads as secondary text, not body text. */
+p.muted {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  max-width: 72ch;
+}
+
+/* Inline filter labels ("From", "To") match field labels instead of body size. */
+.toolbar > label {
+  font-size: var(--text-sm);
+  font-weight: 500;
 }

@@ -290,11 +290,11 @@ export function SalesListPage() {
             aria-label={t("salesList.searchLabel")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            style={{ maxWidth: 280 }}
+            style={{ maxWidth: 320, width: "100%" }}
           />
         </div>
-        <details style={{ marginBottom: 12 }}>
-          <summary style={{ cursor: "pointer", minHeight: 36, display: "flex", alignItems: "center", fontSize: "var(--text-sm)", fontWeight: 600, color: "var(--color-text-muted)" }}>
+        <details style={{ marginBottom: 16 }}>
+          <summary className={ui.disclosure}>
             {from || to || !VIEWS.some((v) => v.status === status && v.type === type && (v.pay ?? "ANY") === pay) ? t("salesList.moreFiltersActive") : t("salesList.moreFilters")}
           </summary>
           <div className={ui.toolbar} style={{ marginTop: 8 }}>
