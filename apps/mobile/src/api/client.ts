@@ -37,6 +37,7 @@ export class Api {
 
   get<T>(path: string): Promise<T> { return this.request<T>("GET", path); }
   post<T>(path: string, body?: unknown): Promise<T> { return this.request<T>("POST", path, body ?? {}); }
+  delete<T>(path: string): Promise<T> { return this.request<T>("DELETE", path); }
 
   async request<T>(method: string, path: string, body?: unknown): Promise<T> {
     const base = this.o.baseUrl();

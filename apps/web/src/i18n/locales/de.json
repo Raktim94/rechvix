@@ -2475,5 +2475,16 @@
   },
   "appShell": {
     "breadcrumb": "Brotkrumen-Navigation"
+  },
+  "salesAttachments": {
+    "title": "Angehängte Dateien",
+    "loading": "Wird geladen…",
+    "none": "Noch nichts angehängt.",
+    "remove": "Entfernen",
+    "add": "+ Datei hinzufügen",
+    "uploading": "Wird hochgeladen…",
+    "tooLarge": "Diese Datei ist größer als 8 MB. Bitte eine kleinere verwenden.",
+    "wrongType": "Hängen Sie eine PNG-, JPEG-, WEBP- oder PDF-Datei an.",
+    "couldNotUpload": "Diese Datei konnte nicht hochgeladen werden."
   }
 }

@@ -2475,5 +2475,16 @@
   },
   "appShell": {
     "breadcrumb": "Breadcrumb"
+  },
+  "salesAttachments": {
+    "title": "Attached files",
+    "loading": "Loading…",
+    "none": "Nothing attached yet.",
+    "remove": "Remove",
+    "add": "+ Add file",
+    "uploading": "Uploading…",
+    "tooLarge": "This file is over 8 MB. Use a smaller one.",
+    "wrongType": "Attach a PNG, JPEG, WEBP or PDF file.",
+    "couldNotUpload": "Could not upload this file."
   }
 }

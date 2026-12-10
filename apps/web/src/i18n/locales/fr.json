@@ -2476,5 +2476,16 @@
   },
   "appShell": {
     "breadcrumb": "Fil d'Ariane"
+  },
+  "salesAttachments": {
+    "title": "Fichiers joints",
+    "loading": "Chargement…",
+    "none": "Aucun fichier joint.",
+    "remove": "Retirer",
+    "add": "+ Ajouter un fichier",
+    "uploading": "Envoi…",
+    "tooLarge": "Ce fichier dépasse 8 Mo. Utilisez-en un plus petit.",
+    "wrongType": "Joignez un fichier PNG, JPEG, WEBP ou PDF.",
+    "couldNotUpload": "Impossible d'envoyer ce fichier."
   }
 }

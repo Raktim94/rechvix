@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Alert, FlatList, Modal, ScrollView, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
@@ -7,6 +7,8 @@ import {
 } from "../db/repo";
 import { dec, decToString, minorToString, parseMinor } from "../lib/decimal";
 import { useLocal } from "../lib/hooks";
+import { listAttachments, pickAndAttach, removeAttachment } from "../lib/attachments";
+import { type Attached, formatSize } from "../lib/attachmentRules";
 import { COPY_LABELS, TEMPLATES, invoiceTitle, type InvoiceTemplate } from "../lib/invoice";
 import { formatMinor } from "../lib/money";
 import { creditsBySale, payloadCalc, payStatus, saleTotalMinor, salePaidMinor, totalMismatch, livePayments } from "../lib/sale";
@@ -152,7 +154,7 @@ export function Sales({ open }: { open: (id: string) => void }) {
 }
 
 export function SaleDetail({ id, onClose, goSell, openCustomer }: { id: string; onClose: () => void; goSell: () => void; openCustomer: (partyId: string) => void }) {
-  const { db, org, syncNow, syncing, online, linked, currency, profile, changed, correctInvoice, creditInvoice } = useApp();
+  const { db, org, syncNow, syncing, online, linked, currency, profile, changed, correctInvoice, creditInvoice, serverApi } = useApp();
   const c = usePalette();
   const sale = useLocal((d) => getSale(d, id), null as Sale | null, [id]);
   const pays = useLocal((d) => paymentsForSale(d, id), [] as Payment[], [id]);
@@ -163,6 +165,31 @@ export function SaleDetail({ id, onClose, goSell, openCustomer }: { id: string; 
   const [template, setTemplate] = useState<InvoiceTemplate | null>(null);
   const [sharing, setSharing] = useState(false);
   const [copyLabel, setCopyLabel] = useState<string | null>(null);
+  const [files, setFiles] = useState<Attached[] | null>(null);
+  const [fileBusy, setFileBusy] = useState(false);
+  const attachDocId = sale?.progress.docId ?? null;
+  const canAttach = linked && online && !!attachDocId && !sale?.cancelled;
+  // Files live on the server, so they can only be listed and added while connected and once the invoice has reached it.
+  useEffect(() => {
+    if (!canAttach || !attachDocId) return;
+    let live = true;
+    listAttachments(serverApi, attachDocId).then((l) => { if (live) setFiles(l); }, () => { if (live) setFiles(null); });
+    return () => { live = false; };
+  }, [canAttach, attachDocId, serverApi]);
+  async function attach() {
+    if (!attachDocId || fileBusy) return;
+    setFileBusy(true); setMsg(null);
+    try { const a = await pickAndAttach(serverApi, attachDocId); if (a) setFiles((f) => [...(f ?? []), a]); }
+    catch (e) { setMsg(e instanceof Error && e.message ? e.message : "Couldn't attach this file. Try again."); }
+    finally { setFileBusy(false); }
+  }
+  async function detach(id: string) {
+    if (fileBusy) return;
+    setFileBusy(true); setMsg(null);
+    try { await removeAttachment(serverApi, id); setFiles((f) => (f ?? []).filter((x) => x.id !== id)); }
+    catch { setMsg("Couldn't remove this file. Try again."); }
+    finally { setFileBusy(false); }
+  }
   const [paying, setPaying] = useState(false);
   const [reminding, setReminding] = useState(false);
   const [previewing, setPreviewing] = useState(false);
@@ -316,6 +343,20 @@ export function SaleDetail({ id, onClose, goSell, openCustomer }: { id: string; 
               {COPY_LABELS.map((l) => <Chip key={l} title={l} active={copyLabel === l} onPress={() => setCopyLabel(l)} />)}
             </ScrollView>
           </View>
+          {canAttach ? (
+            <View style={{ gap: 8 }}>
+              <Label>Attached files</Label>
+              {(files ?? []).map((f) => (
+                <View key={f.id} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  <View style={{ flex: 1 }}><T v="body" numberOfLines={1}>{f.filename}</T><T v="small" muted>{formatSize(f.file_size_bytes)}</T></View>
+                  <Tap label={`Remove ${f.filename}`} onPress={() => void detach(f.id)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><Icon name="trash-outline" size={20} color={c.negative} /></Tap>
+                </View>
+              ))}
+              {files && files.length === 0 ? <T v="small" muted>Nothing attached yet. Add a photo or PDF, such as a signed challan.</T> : null}
+              <Button title="Attach a photo or PDF" icon="attach-outline" kind="quiet" onPress={() => void attach()} busy={fileBusy} />
+              <T v="small" muted>Kept on your server with this invoice. Open them from the web app.</T>
+            </View>
+          ) : null}
           <Button title="Preview PDF" icon="eye-outline" kind="quiet" onPress={() => void preview()} busy={previewing} />
           <Button title={`Share ${invoiceTitle({ ...(profile ?? {}), gstRegistered: !!org?.gstStateCode }) === "BILL OF SUPPLY" ? "bill of supply" : "invoice"} (PDF)`} icon="share-outline" onPress={() => void share()} busy={sharing} />
           {!sale.cancelled ? <Button title="Share delivery note (PDF, no prices)" icon="cube-outline" kind="quiet" onPress={() => { if (db && profile) void shareDeliveryNote(db, sale.local_id, profile, currency).catch(() => setMsg("Couldn't create the PDF. Try again.")); }} /> : null}

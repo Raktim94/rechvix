@@ -58,6 +58,8 @@ export interface AppCtx {
   syncNow(): Promise<SyncResult | null>;
   /** A report table from the linked server (e.g. the balance sheet, which needs the full books). Rejects when offline or not allowed. */
   serverReport(path: string): Promise<{ title: string; headers: string[]; rows: string[][] }>;
+  /** The linked server's API, for the few online-only actions (files attached to an invoice). */
+  serverApi: Api;
   /** Call after any local edit: refreshes screens and, if linked, uploads in the background. */
   changed(): void;
   completeSetup(p: Profile): Promise<void>;
@@ -320,7 +322,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     currency: org?.currency ?? profile?.currency ?? "INR",
     businessName: profile?.name || org?.legalName || "Rechvix",
     linked, server, email, linking, online, syncing, counts, other, lastSyncAt, sessionExpired, lastSync, version,
-    startLinking, cancelLinking, connect, login, logout, disconnect, syncNow, changed, completeSetup, saveProfile, saveCart, correctInvoice, saveQuoteCart, creditInvoice, serverReport,
+    startLinking, cancelLinking, connect, login, logout, disconnect, syncNow, changed, completeSetup, saveProfile, saveCart, correctInvoice, saveQuoteCart, creditInvoice, serverReport, serverApi: api,
   };
   return <Ctx value={value}>{children}</Ctx>;
 }

@@ -7,6 +7,7 @@ import { EInvoiceCard } from "../../components/EInvoiceCard";
 import { EwayBillCard } from "../../components/EwayBillCard";
 import { WhatsAppIcon } from "../../components/icons";
 import { PaymentPanel } from "../../components/PaymentPanel";
+import { SalesAttachments } from "./SalesAttachments";
 import { PrintTemplateMenu } from "../../components/PrintTemplateMenu";
 import { PaymentLinksPanel } from "../../components/OnlinePayPanels";
 import { SignatureRequestPanel } from "../../components/SignatureRequestPanel";
@@ -283,6 +284,8 @@ export function SalesDetailPage({ id }: { id: string }) {
         ) : (
           <InvoicePaper documentId={document.ID} company={org.legalEntities?.find((le) => le.ID === document.LegalEntityID)} stamp={document.Status === "CANCELLED" ? "Cancelled" : undefined} />
         )}
+
+        <SalesAttachments documentId={document.ID} />
 
         {isIndia && document.Status === "FINALIZED" && EWB_ELIGIBLE_TYPES.has(document.DocumentType) ? (
           <EwayBillCard documentId={document.ID} />

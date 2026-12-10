@@ -2475,5 +2475,16 @@
   },
   "appShell": {
     "breadcrumb": "Kruimelpad"
+  },
+  "salesAttachments": {
+    "title": "Bijgevoegde bestanden",
+    "loading": "Laden…",
+    "none": "Nog niets bijgevoegd.",
+    "remove": "Verwijderen",
+    "add": "+ Bestand toevoegen",
+    "uploading": "Uploaden…",
+    "tooLarge": "Dit bestand is groter dan 8 MB. Gebruik een kleiner bestand.",
+    "wrongType": "Voeg een PNG-, JPEG-, WEBP- of PDF-bestand toe.",
+    "couldNotUpload": "Dit bestand kon niet worden geüpload."
   }
 }

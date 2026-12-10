@@ -2476,5 +2476,16 @@
   },
   "appShell": {
     "breadcrumb": "Caminho de navegação"
+  },
+  "salesAttachments": {
+    "title": "Ficheiros anexados",
+    "loading": "A carregar…",
+    "none": "Nada anexado ainda.",
+    "remove": "Remover",
+    "add": "+ Adicionar ficheiro",
+    "uploading": "A enviar…",
+    "tooLarge": "Este ficheiro excede 8 MB. Use um mais pequeno.",
+    "wrongType": "Anexe um ficheiro PNG, JPEG, WEBP ou PDF.",
+    "couldNotUpload": "Não foi possível enviar este ficheiro."
   }
 }

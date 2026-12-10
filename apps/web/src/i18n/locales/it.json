@@ -2476,5 +2476,16 @@
   },
   "appShell": {
     "breadcrumb": "Percorso di navigazione"
+  },
+  "salesAttachments": {
+    "title": "File allegati",
+    "loading": "Caricamento…",
+    "none": "Nessun allegato.",
+    "remove": "Rimuovi",
+    "add": "+ Aggiungi file",
+    "uploading": "Caricamento in corso…",
+    "tooLarge": "Questo file supera 8 MB. Usane uno più piccolo.",
+    "wrongType": "Allega un file PNG, JPEG, WEBP o PDF.",
+    "couldNotUpload": "Impossibile caricare questo file."
   }
 }

@@ -2475,5 +2475,16 @@
   },
   "appShell": {
     "breadcrumb": "Ruta de navegación"
+  },
+  "salesAttachments": {
+    "title": "Archivos adjuntos",
+    "loading": "Cargando…",
+    "none": "Aún no hay nada adjunto.",
+    "remove": "Quitar",
+    "add": "+ Añadir archivo",
+    "uploading": "Subiendo…",
+    "tooLarge": "Este archivo supera 8 MB. Usa uno más pequeño.",
+    "wrongType": "Adjunta un archivo PNG, JPEG, WEBP o PDF.",
+    "couldNotUpload": "No se pudo subir este archivo."
   }
 }
