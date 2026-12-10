@@ -106,6 +106,7 @@ import (
 	webhooksapp "rechvix/internal/modules/webhooks/app"
 	webhookshttp "rechvix/internal/modules/webhooks/httpapi"
 	webhookspg "rechvix/internal/modules/webhooks/pg"
+	"rechvix/internal/modules/whoami"
 	"rechvix/internal/platform/audit"
 	"rechvix/internal/platform/config"
 	appcrypto "rechvix/internal/platform/crypto"
@@ -663,6 +664,7 @@ func run() error {
 			recurring.NewHandlers(recurringSvc).Mount(r)
 			pricerules.NewHandlers(priceRulesSvc).Mount(r)
 			stockprojection.NewHandlers(stockprojection.NewService(pool, permissionsChecker)).Mount(r)
+			whoami.NewHandlers(whoami.NewService(pool, permissionsChecker)).Mount(r)
 			fieldservice.NewHandlers(fieldservice.NewService(pool, permissionsChecker, auditRecorder, logger)).Mount(r)
 			crm.NewHandlers(crm.NewService(pool, contactsSvc, permissionsChecker, auditRecorder)).Mount(r)
 			docstatus.NewHandlers(docstatus.NewService(pool, permissionsChecker, auditRecorder)).Mount(r)

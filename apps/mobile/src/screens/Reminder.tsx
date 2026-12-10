@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import * as Clipboard from "expo-clipboard";
 import { Linking, Modal, ScrollView, Share, Switch, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { addReminder, getParty, remindersFor, setReminderStatus, type Party, type Payment, type ReminderRow } from "../db/repo";
@@ -81,6 +82,9 @@ export function ReminderComposer({ partyId, invoiceId, onClose }: { partyId: str
     if (!db || !profile || !ledger || busy) return;
     setBusy("pdf"); setNote(null);
     try {
+      // Apps take a file or text, not both. Copy the message first so it can be pasted as the caption once WhatsApp has the PDF.
+      let copied = false;
+      try { await Clipboard.setStringAsync(message); copied = true; } catch { copied = false; }
       let opened: boolean;
       if (single) {
         const d = await buildInvoiceData(db, plan.invoices[0]!.id, profile, currency);
@@ -91,7 +95,9 @@ export function ReminderComposer({ partyId, invoiceId, onClose }: { partyId: str
       }
       if (!opened) { setNote({ tone: "bad", text: "This phone has no share sheet, so the PDF could not be handed to another app." }); return; }
       await log("pdf", "share_opened", true);
-      setNote({ tone: "ok", text: `The ${single ? "invoice" : "statement"} PDF was opened for sharing. If you also want the message to go, use WhatsApp or Share message too: apps do not take a message and a file together.` });
+      setNote({ tone: "ok", text: copied
+        ? `Your message is copied. Pick WhatsApp and the customer, then paste it as the caption of the ${single ? "invoice" : "statement"} PDF and send.`
+        : `The ${single ? "invoice" : "statement"} PDF was opened for sharing. The message could not be copied, so use WhatsApp or Share message too.` });
     } catch { setNote({ tone: "bad", text: "The PDF could not be created. Nothing was shared. Try again." }); } finally { setBusy(null); }
   }
 
@@ -153,9 +159,9 @@ export function ReminderComposer({ partyId, invoiceId, onClose }: { partyId: str
               <View style={{ gap: 10 }}>
                 <Label>Send it</Label>
                 <Button title="Open WhatsApp with this message" icon="logo-whatsapp" onPress={() => void openWhatsApp()} disabled={!wa} busy={busy === "wa"} />
-                {withPdf ? <Button title={single ? "Share invoice PDF" : "Share statement PDF"} icon="document-attach-outline" kind="quiet" onPress={() => void sharePdf()} busy={busy === "pdf"} /> : null}
+                {withPdf ? <Button title={single ? "Send invoice PDF + message" : "Send statement PDF + message"} icon="document-attach-outline" onPress={() => void sharePdf()} busy={busy === "pdf"} /> : null}
                 <Button title="Share message as text" icon="share-outline" kind="quiet" onPress={() => void shareText()} busy={busy === "text"} />
-                {withPdf ? <T v="small" muted>WhatsApp and most apps take either a message or a file, not both together, so this is two taps: message first, then the PDF to the same chat.</T> : null}
+                {withPdf ? <T v="small" muted>WhatsApp cannot be handed a file and a message together, so the message is copied for you: choose the chat, paste it as the caption, send.</T> : null}
                 <Tap label="I sent this myself" onPress={() => void markSent()} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}><T v="small" color={c.accent} style={{ fontFamily: fonts.bodySemi }}>I sent this myself, note it down</T></Tap>
               </View>
             </>

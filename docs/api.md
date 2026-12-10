@@ -37,6 +37,13 @@ first-run bootstrap, password-reset request/completion) are mounted
 outside `RequireAuth`/`RequireAuthOrAPIKey` — see the route tree in
 `apps/server/main.go`.
 
+### Who am I (`GET /api/v1/me`)
+
+A website that has signed a user in (`POST /auth/login`, cookie) or holds an API key calls `GET /me` to get the user, the
+organisation, the companies they can see and the permission codes in effect (narrowed to the key's scopes for a key).
+`auth_method` says which one was used. The response is `Cache-Control: no-store`. Permissions are for hiding buttons only;
+every action is still checked server-side. Headline numbers come from `GET /reports/dashboard` (needs `reports:read` for a key).
+
 ## Errors
 
 Every error response is the same JSON envelope

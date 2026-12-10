@@ -7,6 +7,7 @@ package permissions
 import (
 	"context"
 	"fmt"
+	"sort"
 
 	"github.com/google/uuid"
 
@@ -234,6 +235,27 @@ func ResolveLegalEntityFilter(unrestricted bool, allowed []uuid.UUID, requested 
 		}
 	}
 	return []uuid.UUID{}
+}
+
+// EffectivePermissions lists the distinct permission codes the caller holds, narrowed by the API-key scope restriction when
+// the request came in on a key. It is informational (a client can hide buttons); every action is still checked on its own.
+func (c *Checker) EffectivePermissions(ctx context.Context, principal Principal) ([]string, error) {
+	grants, err := c.grants(ctx, principal)
+	if err != nil {
+		return nil, err
+	}
+	restricted, isKey := apiKeyScopeFromContext(ctx)
+	seen := map[string]bool{}
+	out := []string{}
+	for _, g := range grants {
+		if seen[g.PermissionCode] || (isKey && !restricted[g.PermissionCode]) {
+			continue
+		}
+		seen[g.PermissionCode] = true
+		out = append(out, g.PermissionCode)
+	}
+	sort.Strings(out)
+	return out, nil
 }
 
 func (c *Checker) grants(ctx context.Context, principal Principal) ([]Grant, error) {
