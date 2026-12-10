@@ -863,7 +863,9 @@
     "noPeriods": "Nessun periodo fiscale: senza uno, i libri non possono mai essere bloccati.",
     "unlock": "Sblocca",
     "lock": "Blocca",
-    "lockFailed": "Impossibile modificare il blocco di questo periodo."
+    "lockFailed": "Impossibile modificare il blocco di questo periodo.",
+    "profitLoss": "Conto economico",
+    "balanceSheet": "Stato patrimoniale"
   },
   "reports": {
     "title": "Report",

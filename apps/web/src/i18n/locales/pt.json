@@ -863,7 +863,9 @@
     "noPeriods": "Ainda não há períodos fiscais — sem um, os livros nunca poderão ser bloqueados.",
     "unlock": "Desbloquear",
     "lock": "Bloquear",
-    "lockFailed": "Não foi possível alterar o bloqueio deste período."
+    "lockFailed": "Não foi possível alterar o bloqueio deste período.",
+    "profitLoss": "Demonstração de resultados",
+    "balanceSheet": "Balanço patrimonial"
   },
   "reports": {
     "title": "Relatórios",

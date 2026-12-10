@@ -862,7 +862,9 @@
     "noPeriods": "Noch keine Geschäftsperioden – ohne eine können die Bücher nie gesperrt werden.",
     "unlock": "Entsperren",
     "lock": "Sperren",
-    "lockFailed": "Die Sperre dieser Periode konnte nicht geändert werden."
+    "lockFailed": "Die Sperre dieser Periode konnte nicht geändert werden.",
+    "profitLoss": "Gewinn- und Verlustrechnung",
+    "balanceSheet": "Bilanz"
   },
   "reports": {
     "title": "Berichte",

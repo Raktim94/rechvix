@@ -38,6 +38,8 @@ func (h *Handlers) Mount(r chi.Router) {
 	r.Get("/reports/accounting/cash-flow", h.cashFlow)
 	r.Get("/reports/inventory/movements", h.stockMovements)
 	r.Get("/reports/accounting/trial-balance", h.trialBalance)
+	r.Get("/reports/accounting/profit-loss", h.profitLoss)
+	r.Get("/reports/accounting/balance-sheet", h.balanceSheet)
 	r.Get("/reports/accounting/receivables", h.receivables)
 	r.Get("/reports/accounting/receivables/detailed", h.receivablesDetailed)
 	r.Post("/reports/accounting/receivables/{partyId}/reminders", h.recordReminder)

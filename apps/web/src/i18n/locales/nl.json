@@ -862,7 +862,9 @@
     "noPeriods": "Nog geen perioden — zonder periode kunnen de boeken nooit worden vergrendeld.",
     "unlock": "Ontgrendelen",
     "lock": "Vergrendelen",
-    "lockFailed": "De vergrendeling van deze periode kon niet worden gewijzigd."
+    "lockFailed": "De vergrendeling van deze periode kon niet worden gewijzigd.",
+    "profitLoss": "Winst- en verliesrekening",
+    "balanceSheet": "Balans"
   },
   "reports": {
     "title": "Rapporten",

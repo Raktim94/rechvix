@@ -102,6 +102,14 @@ export function ReportsPage() {
           reporting/pg.Repo.TrialBalance's own doc comment; these three
           stay organisation-wide on purpose. */}
       <div className={layout.panel}>
+        <h2>{t("accounting.profitLoss")}</h2>
+        <ReportTable path={withPeriod("/reports/accounting/profit-loss?format=json", period)} />
+      </div>
+      <div className={layout.panel}>
+        <h2>{t("accounting.balanceSheet")}</h2>
+        <ReportTable path="/reports/accounting/balance-sheet?format=json" />
+      </div>
+      <div className={layout.panel}>
         <h2>{t("accounting.trialBalance")}</h2>
         <ReportTable path="/reports/accounting/trial-balance?format=json" />
       </div>

@@ -863,7 +863,9 @@
     "noPeriods": "Aucune période fiscale : sans elle, les livres ne peuvent jamais être verrouillés.",
     "unlock": "Déverrouiller",
     "lock": "Verrouiller",
-    "lockFailed": "Impossible de modifier le verrouillage de cette période."
+    "lockFailed": "Impossible de modifier le verrouillage de cette période.",
+    "profitLoss": "Compte de résultat",
+    "balanceSheet": "Bilan"
   },
   "reports": {
     "title": "Rapports",

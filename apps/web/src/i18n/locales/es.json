@@ -862,7 +862,9 @@
     "noPeriods": "Aún no hay periodos fiscales: sin uno, los libros nunca podrán bloquearse.",
     "unlock": "Desbloquear",
     "lock": "Bloquear",
-    "lockFailed": "No se pudo cambiar el bloqueo de este periodo."
+    "lockFailed": "No se pudo cambiar el bloqueo de este periodo.",
+    "profitLoss": "Pérdidas y ganancias",
+    "balanceSheet": "Balance general"
   },
   "reports": {
     "title": "Informes",

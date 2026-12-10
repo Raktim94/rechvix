@@ -862,7 +862,9 @@
     "noPeriods": "No fiscal periods yet — without one, books can never be locked closed.",
     "unlock": "Unlock",
     "lock": "Lock",
-    "lockFailed": "Could not change this period's lock."
+    "lockFailed": "Could not change this period's lock.",
+    "profitLoss": "Profit and loss",
+    "balanceSheet": "Balance sheet"
   },
   "reports": {
     "title": "Reports",

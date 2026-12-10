@@ -889,3 +889,30 @@ func TestInventory_StockPolicy_DefaultSetAndDashboardLowStock(t *testing.T) {
 		t.Fatalf("LowStockCount with 90 on hand and a level of 100 = %d, want 1", d.LowStockCount)
 	}
 }
+
+// The balance sheet and profit-and-loss are read from the real ledger after a finalized sale: assets equal liabilities plus
+// equity, and the sale shows up as income.
+func TestReporting_BalanceSheetBalancesAndProfitShowsTheSale(t *testing.T) {
+	ctx := context.Background()
+	salesSvc, _, accountingSvc, _ := newTestAccountingServices(t)
+	reportingSvc := newTestReportingService(t, accountingSvc)
+	fx := setupAccountingFixture(t, ctx, accountingSvc)
+	finalizeSimpleTaxInvoice(t, ctx, salesSvc, fx, "10", "100")
+
+	tomorrow := time.Now().AddDate(0, 0, 1)
+	tb, err := reportingSvc.TrialBalance(ctx, fx.Principal, tomorrow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assets, liabilities, equity, balanced := reportingdomain.BalanceSheet(tb)
+	if !balanced {
+		t.Fatalf("balance sheet out of balance: assets %s, liabilities %s, equity %s", assets.Total, liabilities.Total, equity.Total)
+	}
+	if assets.Total.IsZero() {
+		t.Fatal("a finalized sale should leave assets (receivable or stock)")
+	}
+	income, _, net := reportingdomain.ProfitAndLoss(tb, nil)
+	if income.Total.IsZero() || net.IsZero() {
+		t.Fatalf("the sale should show as income: income %s net %s", income.Total, net)
+	}
+}
