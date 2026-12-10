@@ -74,6 +74,8 @@ export async function runSale(
       // field existed carries no pricingMode and keeps the EXCLUSIVE meaning it was made under.
       pricing_mode: payload.pricingMode ?? "EXCLUSIVE",
       ...(payload.dueDate ? { due_date: new Date(payload.dueDate).toISOString() } : {}),
+      // The note typed on the phone appears on the server's invoice too, not only on the phone's PDF.
+      ...(payload.note?.trim() ? { notes: payload.note.trim().slice(0, 1000) } : {}),
     });
     p.docId = created.ID;
     await save(p);

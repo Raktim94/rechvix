@@ -102,3 +102,15 @@ test("Api maps network failure, 401 and error envelopes", async () => {
   await mk((async () => new Response("{}", { status: 200, headers: { "set-cookie": "bp_session=abc123; Path=/; HttpOnly; Secure" } })) as typeof fetch).post("/auth/login", {});
   assert.equal(cookie, "bp_session=abc123");
 });
+
+test("the note and due date typed on the phone are sent to the server with the sale", async () => {
+  const { db, srv, eng } = await setup();
+  await insertSale(db, "n", { ...sale("N"), note: "  Deliver after 5 pm  ", dueDate: Date.UTC(2026, 11, 31) }, 1);
+  const bodies: Record<string, unknown>[] = [];
+  const orig = srv.post.bind(srv);
+  srv.post = async (p, b) => { if (p === "/sales/documents") bodies.push(b as Record<string, unknown>); return orig(p, b); };
+  await eng.syncNow();
+  assert.equal(bodies.length, 1);
+  assert.equal(bodies[0]!.notes, "Deliver after 5 pm");
+  assert.equal(bodies[0]!.due_date, "2026-12-31T00:00:00.000Z");
+});
