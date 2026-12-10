@@ -550,7 +550,12 @@
     "finalizeFailed": "Could not finalize this sale.",
     "updateFailed": "Could not update that line.",
     "removeFailed": "Could not remove that item.",
-    "pricesIncludeGst": "Prices include GST"
+    "pricesIncludeGst": "Prices include GST",
+    "paymentTerms": "Payment terms",
+    "dueOnReceipt": "Due on receipt",
+    "netDays": "Net {{days}} days",
+    "notes": "Note on the invoice",
+    "termsAndConditions": "Terms and conditions"
   },
   "purchases": {
     "title": "Purchases",

@@ -551,7 +551,12 @@
     "finalizeFailed": "Impossible de finaliser cette vente.",
     "updateFailed": "Impossible de modifier cette ligne.",
     "removeFailed": "Impossible de retirer cet article.",
-    "pricesIncludeGst": "Les prix incluent la TVA"
+    "pricesIncludeGst": "Les prix incluent la TVA",
+    "paymentTerms": "Conditions de paiement",
+    "dueOnReceipt": "Payable à réception",
+    "netDays": "Net à {{days}} jours",
+    "notes": "Note sur la facture",
+    "termsAndConditions": "Conditions générales"
   },
   "purchases": {
     "title": "Achats",

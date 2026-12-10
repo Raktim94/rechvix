@@ -550,7 +550,12 @@
     "finalizeFailed": "No se pudo finalizar esta venta.",
     "updateFailed": "No se pudo actualizar esa línea.",
     "removeFailed": "No se pudo quitar ese artículo.",
-    "pricesIncludeGst": "Los precios incluyen IVA"
+    "pricesIncludeGst": "Los precios incluyen IVA",
+    "paymentTerms": "Condiciones de pago",
+    "dueOnReceipt": "Pago al recibir",
+    "netDays": "Neto a {{days}} días",
+    "notes": "Nota en la factura",
+    "termsAndConditions": "Términos y condiciones"
   },
   "purchases": {
     "title": "Compras",

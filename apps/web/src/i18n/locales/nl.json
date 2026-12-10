@@ -550,7 +550,12 @@
     "finalizeFailed": "Deze verkoop kon niet worden afgerond.",
     "updateFailed": "Die regel kon niet worden bijgewerkt.",
     "removeFailed": "Dat artikel kon niet worden verwijderd.",
-    "pricesIncludeGst": "Prijzen inclusief btw"
+    "pricesIncludeGst": "Prijzen inclusief btw",
+    "paymentTerms": "Betalingsvoorwaarden",
+    "dueOnReceipt": "Betaalbaar bij ontvangst",
+    "netDays": "Netto {{days}} dagen",
+    "notes": "Opmerking op de factuur",
+    "termsAndConditions": "Algemene voorwaarden"
   },
   "purchases": {
     "title": "Inkopen",

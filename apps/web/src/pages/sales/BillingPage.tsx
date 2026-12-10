@@ -180,6 +180,9 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
   const preferenceKey = invoiceCurrencyKey(session?.organisationId ?? "", session?.userId ?? "", org.legalEntity?.ID ?? "");
   const invoiceCurrency = chosenCurrency || readInvoiceCurrency(preferenceKey, baseCurrency);
   const [invoiceLanguage, setInvoiceLanguage] = useState("");
+  const [termsDays, setTermsDays] = useState("0");
+  const [saleNotes, setSaleNotes] = useState("");
+  const [saleTerms, setSaleTerms] = useState("");
   const [exchangeRate, setExchangeRate] = useState("");
   const foreignCurrency = invoiceCurrency !== baseCurrency;
   const validRate = !foreignCurrency || (/^\d+(\.\d{1,12})?$/.test(exchangeRate) && Number(exchangeRate) > 0);
@@ -364,6 +367,9 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
         invoice_language: invoiceLanguage || org.legalEntity.InvoiceLanguage || "",
 
         pricing_mode: taxDetails.pricesIncludeTax ? "INCLUSIVE" : "EXCLUSIVE",
+        ...(Number(termsDays) > 0 ? { payment_terms_days: Number(termsDays), due_date: dueDateFor(Number(termsDays)) } : {}),
+        ...(saleNotes.trim() ? { notes: saleNotes.trim() } : {}),
+        ...(saleTerms.trim() ? { terms_and_conditions: saleTerms.trim() } : {}),
       });
     },
     onSuccess: (d) => {
@@ -733,6 +739,20 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
             </select>
             {currencies.isError ? <p role="alert">{t("billing.currenciesFailed")} <button type="button" onClick={() => void currencies.refetch()}>{t("billing.retry")}</button></p> : null}
           </div>
+          <div className={ui.field}>
+            <label htmlFor="payment-terms">{t("billing.paymentTerms")}</label>
+            <select id="payment-terms" className={ui.select} disabled={!!documentId} value={doc.data?.document.PaymentTermsDays?.toString() ?? termsDays} onChange={e => setTermsDays(e.target.value)}>
+              {[0, 7, 15, 30, 45, 60].map(d => <option key={d} value={d}>{d === 0 ? t("billing.dueOnReceipt") : t("billing.netDays", { days: d })}</option>)}
+            </select>
+          </div>
+          <div className={ui.field}>
+            <label htmlFor="sale-notes">{t("billing.notes")}</label>
+            <textarea id="sale-notes" className={ui.input} rows={2} maxLength={1000} disabled={!!documentId} value={doc.data?.document.Notes ?? saleNotes} onChange={e => setSaleNotes(e.target.value)} />
+          </div>
+          <div className={ui.field}>
+            <label htmlFor="sale-terms">{t("billing.termsAndConditions")}</label>
+            <textarea id="sale-terms" className={ui.input} rows={3} maxLength={2000} disabled={!!documentId} value={doc.data?.document.TermsAndConditions ?? saleTerms} onChange={e => setSaleTerms(e.target.value)} />
+          </div>
           {(doc.data?.document.CurrencyCode ? doc.data.document.CurrencyCode !== baseCurrency : foreignCurrency) ? <div className={ui.field}>
             <label htmlFor="invoice-rate">{t("billing.exchangeRate", { base: baseCurrency, currency: doc.data?.document.CurrencyCode ?? invoiceCurrency })}</label>
             <input id="invoice-rate" className={ui.input} inputMode="decimal" value={doc.data?.document.ExchangeRate ?? exchangeRate} disabled={!!documentId} onChange={e => setExchangeRate(e.target.value)} aria-describedby="invoice-rate-help" />
@@ -1037,4 +1057,12 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
       />
     </div>
   );
+}
+
+/** Due date for an invoice issued today with the given payment terms (RFC 3339, midnight UTC of the local date). */
+function dueDateFor(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T00:00:00Z`;
 }

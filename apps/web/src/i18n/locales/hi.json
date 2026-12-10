@@ -550,7 +550,12 @@
     "finalizeFailed": "यह बिक्री अंतिम नहीं हो सकी।",
     "updateFailed": "वह पंक्ति अपडेट नहीं हो सकी।",
     "removeFailed": "वह आइटम हटाया नहीं जा सका।",
-    "pricesIncludeGst": "कीमतों में जीएसटी शामिल है"
+    "pricesIncludeGst": "कीमतों में जीएसटी शामिल है",
+    "paymentTerms": "भुगतान की शर्तें",
+    "dueOnReceipt": "प्राप्ति पर देय",
+    "netDays": "{{days}} दिनों में देय",
+    "notes": "बिल पर टिप्पणी",
+    "termsAndConditions": "नियम और शर्तें"
   },
   "purchases": {
     "title": "खरीद",

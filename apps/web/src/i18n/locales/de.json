@@ -550,7 +550,12 @@
     "finalizeFailed": "Dieser Verkauf konnte nicht abgeschlossen werden.",
     "updateFailed": "Diese Zeile konnte nicht aktualisiert werden.",
     "removeFailed": "Dieser Artikel konnte nicht entfernt werden.",
-    "pricesIncludeGst": "Preise inkl. Steuer"
+    "pricesIncludeGst": "Preise inkl. Steuer",
+    "paymentTerms": "Zahlungsbedingungen",
+    "dueOnReceipt": "Fällig bei Erhalt",
+    "netDays": "Netto {{days}} Tage",
+    "notes": "Hinweis auf der Rechnung",
+    "termsAndConditions": "Allgemeine Geschäftsbedingungen"
   },
   "purchases": {
     "title": "Einkäufe",
