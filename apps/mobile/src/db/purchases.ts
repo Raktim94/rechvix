@@ -92,6 +92,7 @@ export interface SupplierPayment { id: string; supplier_id: string; purchase_id:
 export const addSupplierPayment = async (db: Db, p: { id: string; supplierId: string; amount: string; method: string; note: string; paidAt: number }, now: number): Promise<void> =>
   db.run("INSERT INTO supplier_payments(id,supplier_id,purchase_id,amount,method,note,paid_at,created_at) VALUES(?,?,?,?,?,?,?,?)", [p.id, await canonicalSupplierId(db, p.supplierId), null, p.amount, p.method, p.note.trim(), p.paidAt, now]);
 export const paymentsForSupplier = (db: Db, supplierId: string): Promise<SupplierPayment[]> => db.all<SupplierPayment>("SELECT * FROM supplier_payments WHERE supplier_id=? ORDER BY paid_at DESC, created_at DESC", [supplierId]);
+export const allSupplierPayments = (db: Db): Promise<SupplierPayment[]> => db.all<SupplierPayment>("SELECT * FROM supplier_payments ORDER BY paid_at DESC LIMIT 5000");
 export const pendingSupplierPayments = (db: Db): Promise<SupplierPayment[]> => db.all<SupplierPayment>("SELECT * FROM supplier_payments WHERE state='pending' ORDER BY paid_at, created_at LIMIT 200");
 export const markSupplierPaymentPosted = (db: Db, id: string, serverId: string): Promise<void> => db.run("UPDATE supplier_payments SET state='synced', server_payment_id=?, error=NULL WHERE id=?", [serverId, id]);
 export const markSupplierPaymentFailed = (db: Db, id: string, error: string, attempts: number): Promise<void> => db.run("UPDATE supplier_payments SET state='failed', error=?, attempts=? WHERE id=?", [error, attempts, id]);

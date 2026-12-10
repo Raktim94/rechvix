@@ -55,7 +55,12 @@ export interface InvoiceData {
   /** Number of the invoice this one corrects, when it is a re-issue. */
   corrects?: string | null;
   note?: string;
+  /** Printed under the invoice number, e.g. "Original for recipient" (the GST convention for the copies of one invoice). */
+  copyLabel?: string;
 }
+
+/** The three copies a GST invoice traditionally has. */
+export const COPY_LABELS = ["Original for recipient", "Duplicate for transporter", "Triplicate for supplier"] as const;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const nl2br = (s: string) => esc(s).replace(/\n/g, "<br>");
@@ -101,7 +106,7 @@ const headerInfo = (d: InvoiceData) => `${nl2br(d.business.address)}${d.business
 const customerBlock = (d: InvoiceData) => `<div class="k">Billed to</div><div class="big">${esc(d.customerName)}</div>${d.customerGstin ? `<div>GSTIN ${esc(d.customerGstin)}</div>` : ""}${d.customerPhone ? `<div>${esc(d.customerPhone)}</div>` : ""}<div class="muted">Place of supply: ${d.placeOfSupply ? esc(d.placeOfSupply) : "same state as seller (customer state not recorded)"}</div>`;
 /** The business's standing terms, on invoices and quotations only (a credit note or delivery note is not the place for them). */
 const termsBlock = (d: InvoiceData, cls = "muted") => ((!d.kind || d.kind === "invoice" || d.kind === "quotation") && d.business.terms?.trim() ? `<div class="${cls}" style="margin-top:14px;font-size:10.5px"><b>Terms and conditions</b><br>${nl2br(d.business.terms.trim())}</div>` : "");
-const flags = (d: InvoiceData) => `${d.cancelled ? `<div class="stamp">CANCELLED</div>` : ""}${d.corrects ? `<div class="muted">Corrects invoice ${esc(d.corrects)}</div>` : ""}`;
+const flags = (d: InvoiceData) => `${d.copyLabel ? `<div class="muted" style="font-weight:700">${esc(d.copyLabel)}</div>` : ""}${d.cancelled ? `<div class="stamp">CANCELLED</div>` : ""}${d.corrects ? `<div class="muted">Corrects invoice ${esc(d.corrects)}</div>` : ""}`;
 
 /** Classic: bordered A4 tax invoice. */
 function classic(d: InvoiceData): string {

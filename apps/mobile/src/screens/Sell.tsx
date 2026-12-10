@@ -31,6 +31,7 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
   const [q, setQ] = useState("");
   const [pickCustomer, setPickCustomer] = useState(false);
   const [custom, setCustom] = useState(false);
+  const [customPreset, setCustomPreset] = useState("");
   const [scanning, setScanning] = useState(false);
   const [scanHint, setScanHint] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -160,7 +161,9 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
 
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
             <Chip title="+ New item" onPress={addItem} />
-            <Chip title="+ One-off item" onPress={() => setCustom(true)} />
+            <Chip title="+ One-off item" onPress={() => { setCustomPreset(""); setCustom(true); }} />
+            <Chip title="+ Shipping" onPress={() => { setCustomPreset("Shipping"); setCustom(true); }} />
+            <Chip title="+ Installation" onPress={() => { setCustomPreset("Installation"); setCustom(true); }} />
           </View>
 
           {anyItems === 0 && !q ? (
@@ -261,7 +264,7 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
       </View>
 
       <CustomerPicker visible={pickCustomer} onClose={() => setPickCustomer(false)} onPick={(p) => { cartActions.patch({ customerId: p.id, customerName: p.name }); setPickCustomer(false); }} />
-      <OneOff visible={custom} onClose={() => setCustom(false)} mode={cart.mode} onMade={(p) => { setCustom(false); add(p); changed(); }} />
+      <OneOff visible={custom} preset={customPreset} onClose={() => setCustom(false)} mode={cart.mode} onMade={(p) => { setCustom(false); add(p); changed(); }} />
       <Scanner visible={scanning} onCode={(code) => void onScan(code)} onClose={() => setScanning(false)} hint={scanHint} />
     </Screen>
   );
@@ -325,23 +328,26 @@ function Stepper({ label, icon, onPress }: { label: string; icon: "add" | "remov
 }
 
 /** A thing sold once, without cluttering the catalogue: still a real item underneath so it posts to the server like any other. */
-function OneOff({ visible, onClose, mode, onMade }: { visible: boolean; onClose: () => void; mode: "INCLUSIVE" | "EXCLUSIVE"; onMade: (p: Product) => void }) {
+function OneOff({ visible, preset, onClose, mode, onMade }: { visible: boolean; preset: string; onClose: () => void; mode: "INCLUSIVE" | "EXCLUSIVE"; onMade: (p: Product) => void }) {
   const c = usePalette();
   const { db, profile } = useApp();
-  const [name, setName] = useState(""); const [price, setPrice] = useState(""); const [rate, setRate] = useState(profile?.defaultGst ?? "18");
+  const [typed, setName] = useState<string | null>(null); const [price, setPrice] = useState(""); const [rate, setRate] = useState(profile?.defaultGst ?? "18");
+  const name = typed ?? preset;
   const ok = name.trim().length > 0 && dec(price) > 0n;
+  // Opened from a "+ Shipping" / "+ Installation" shortcut: start with that name, the amount is what the seller types.
+  const close = () => { setName(null); setPrice(""); onClose(); };
   async function make() {
     if (!db || !ok) return;
     const id = uid();
     await createItem(db, id, { name: name.trim(), sku: "", barcode: "", hsn: "", price, gstRate: rate, stock: "", unitLabel: "pcs", priceBasis: mode === "INCLUSIVE" ? "INCL" : "EXCL", isCustom: true }, Date.now());
     const p = await db.first<Product>("SELECT * FROM products WHERE variant_id=?", [id]);
-    setName(""); setPrice("");
+    setName(null); setPrice("");
     if (p) onMade(p);
   }
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} animationType="slide" onRequestClose={close}>
       <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
-        <Header title="One-off item" onBack={onClose} sub="For something you sell once. It won't clutter your item list." />
+        <Header title={preset || "One-off item"} onBack={close} sub={preset ? "Charged on this bill, with GST at the rate you choose." : "For something you sell once. It won't clutter your item list."} />
         <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg }} keyboardShouldPersistTaps="handled">
           <Field label="What is it?" value={name} onChangeText={setName} autoFocus />
           <Field label={mode === "INCLUSIVE" ? "Price including GST" : "Price before GST"} value={price} onChangeText={(t) => setPrice(t.replace(/[^0-9.]/g, ""))} keyboardType="decimal-pad" />

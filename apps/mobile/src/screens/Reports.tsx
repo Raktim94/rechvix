@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { FlatList, ScrollView, View } from "react-native";
-import { allCreditNotes, allPayments, listSales, searchProducts, type CreditNote, type Payment, type Product } from "../db/repo";
+import { allCreditNotes, allPayments, listExpenses, listSales, searchProducts, type CreditNote, type Expense, type Payment, type Product } from "../db/repo";
+import { allSupplierPayments, listPurchases, type Purchase, type SupplierPayment } from "../db/purchases";
+import { cashFlowReport, profitReport } from "../lib/profit";
 import { PERIODS, customRange, periodRange, type Period } from "../lib/daybook";
 import { dayBookInput } from "../lib/daybookData";
 import { useLocal, useNow } from "../lib/hooks";
@@ -12,12 +14,14 @@ import { fonts, radius, space, usePalette } from "../theme";
 import { Badge, Card, Chip, Divider, Empty, Field, Header, Icon, Screen, Tap, type IconName } from "../ui/kit";
 import { T } from "../ui/text";
 
-type Kind = "sales" | "customers" | "items" | "money" | "stock";
+type Kind = "sales" | "customers" | "items" | "money" | "profit" | "cashflow" | "stock";
 const KINDS: { k: Kind; t: string; icon: IconName; sub: string }[] = [
   { k: "sales", t: "Sales", icon: "receipt-outline", sub: "Billed, count and average bill" },
   { k: "customers", t: "By customer", icon: "people-outline", sub: "Who bought the most" },
   { k: "items", t: "By item", icon: "cube-outline", sub: "What sold, and for how much" },
   { k: "money", t: "Money in", icon: "cash-outline", sub: "Received, by how it was paid" },
+  { k: "profit", t: "Profit and loss", icon: "trending-up-outline", sub: "Sales less what you bought and spent" },
+  { k: "cashflow", t: "Cash flow", icon: "swap-vertical-outline", sub: "Money in and money out" },
   { k: "stock", t: "Stock", icon: "layers-outline", sub: "What to reorder, and what it is worth" },
 ];
 
@@ -33,6 +37,9 @@ export function Reports({ onBack, openCustomer }: { onBack: () => void; openCust
   const pays = useLocal((d) => allPayments(d), [] as Payment[]);
   const credits = useLocal((d) => allCreditNotes(d), [] as CreditNote[]);
   const items = useLocal((d) => searchProducts(d, "", 5000), [] as Product[]);
+  const expenses = useLocal((d) => listExpenses(d), [] as Expense[]);
+  const purchases = useLocal((d) => listPurchases(d, 5000), [] as Purchase[]);
+  const supplierPays = useLocal((d) => allSupplierPayments(d), [] as SupplierPayment[]);
   const ledgers = useLedgers();
   const m = (x: bigint) => formatMinor(x, currency);
   const fy = (profile?.country ?? "IN") === "IN" ? 4 : 1;
@@ -164,6 +171,60 @@ export function Reports({ onBack, openCustomer }: { onBack: () => void; openCust
             ))}
           </Card>
         )}
+      </View>
+    );
+  } else if (kind === "profit" && range) {
+    const r = profitReport({ sales, credits, purchases, expenses }, range);
+    const row = (label: string, v: bigint, tone?: string, strong?: boolean) => (
+      <View style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 10 }}>
+        <T v={strong ? "strong" : "body"}>{label}</T><T v="money" color={tone} style={{ fontFamily: strong ? fonts.monoBold : undefined }}>{m(v)}</T>
+      </View>
+    );
+    body = (
+      <View style={{ paddingHorizontal: space.lg, gap: space.md }}>
+        <Card>
+          <T v="label" color={r.profitMinor >= 0n ? c.positive : c.negative}>{r.profitMinor >= 0n ? "Profit" : "Loss"} · {periodLabel.toLowerCase()}</T>
+          <T v="moneyHero" adjustsFontSizeToFit numberOfLines={1}>{m(r.profitMinor < 0n ? -r.profitMinor : r.profitMinor)}</T>
+        </Card>
+        <Card>
+          {row("Sales (before GST)", r.salesMinor)}
+          {r.returnsMinor > 0n ? row("Less credit notes", -r.returnsMinor) : null}
+          <Divider />
+          {row("Bought from suppliers", -r.purchasesMinor)}
+          {row("Expenses", -r.expensesMinor)}
+          <Divider />
+          {row(r.profitMinor >= 0n ? "Profit" : "Loss", r.profitMinor, r.profitMinor >= 0n ? c.positive : c.negative, true)}
+        </Card>
+        {r.expensesByCategory.length > 0 ? (
+          <Card style={{ padding: 0 }}>
+            <View style={{ padding: space.lg, paddingBottom: 4 }}><T v="label">Expenses by kind</T></View>
+            {r.expensesByCategory.map((x, i) => (
+              <View key={x.name}><View style={{ padding: space.lg, flexDirection: "row", justifyContent: "space-between" }}><T v="body">{x.name}</T><T v="money">{m(x.amountMinor)}</T></View>{i < r.expensesByCategory.length - 1 ? <Divider /> : null}</View>
+            ))}
+          </Card>
+        ) : null}
+        <T v="small" muted>A guide from the records on this phone, not your books. Cost is what suppliers billed you in the period, not the cost of what was sold, and GST is left out of sales.</T>
+      </View>
+    );
+  } else if (kind === "cashflow" && range) {
+    const dbk = dayBookInput(sales, pays, credits, ledgers, new Map());
+    const r = cashFlowReport({ received: dbk.payments, supplierPayments: supplierPays, expenses }, range);
+    const row = (label: string, v: bigint, tone?: string) => (
+      <View style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 10 }}><T v="body">{label}</T><T v="money" color={tone}>{m(v)}</T></View>
+    );
+    body = (
+      <View style={{ paddingHorizontal: space.lg, gap: space.md }}>
+        <Card>
+          <T v="label" color={r.netMinor >= 0n ? c.positive : c.negative}>{r.netMinor >= 0n ? "Money left over" : "Money short"} · {periodLabel.toLowerCase()}</T>
+          <T v="moneyHero" adjustsFontSizeToFit numberOfLines={1}>{m(r.netMinor < 0n ? -r.netMinor : r.netMinor)}</T>
+        </Card>
+        <Card>
+          {row("Received from customers", r.inMinor, c.positive)}
+          <Divider />
+          {row("Paid to suppliers", -r.suppliersMinor, c.negative)}
+          {row("Expenses", -r.expensesMinor, c.negative)}
+        </Card>
+        <T v="small" muted>Only money that actually moved: sales still owed are not counted until they are paid.</T>
       </View>
     );
   } else if (kind === "stock") {

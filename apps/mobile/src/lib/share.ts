@@ -73,9 +73,9 @@ export async function shareCredit(db: Db, creditId: string, business: Profile, c
   if (d) await shareInvoice(d, template ?? business.invoiceTemplate);
 }
 
-export async function shareSale(db: Db, localId: string, business: Profile, currency: string, template?: InvoiceTemplate): Promise<void> {
+export async function shareSale(db: Db, localId: string, business: Profile, currency: string, template?: InvoiceTemplate, copyLabel?: string): Promise<void> {
   const d = await buildInvoiceData(db, localId, business, currency);
-  if (d) await shareInvoice(d, template ?? business.invoiceTemplate);
+  if (d) await shareInvoice(copyLabel ? { ...d, copyLabel } : d, template ?? business.invoiceTemplate);
 }
 
 const docWord = (d: InvoiceData) => (d.kind === "quotation" ? "Quotation" : d.kind === "credit" ? "CreditNote" : d.kind === "delivery" ? "DeliveryNote" : invoiceTitle({ ...d.business, gstRegistered: d.gstRegistered }) === "BILL OF SUPPLY" ? "BillOfSupply" : "Invoice");

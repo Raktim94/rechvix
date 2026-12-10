@@ -7,7 +7,7 @@ import {
 } from "../db/repo";
 import { dec, decToString, minorToString, parseMinor } from "../lib/decimal";
 import { useLocal } from "../lib/hooks";
-import { TEMPLATES, invoiceTitle, type InvoiceTemplate } from "../lib/invoice";
+import { COPY_LABELS, TEMPLATES, invoiceTitle, type InvoiceTemplate } from "../lib/invoice";
 import { formatMinor } from "../lib/money";
 import { creditsBySale, payloadCalc, payStatus, saleTotalMinor, salePaidMinor, totalMismatch, livePayments } from "../lib/sale";
 import { statusOf, STATUS_LABEL, CHANNEL_LABEL, type ReminderChannel } from "../lib/reminder";
@@ -162,6 +162,7 @@ export function SaleDetail({ id, onClose, goSell, openCustomer }: { id: string; 
   const ledger = useLedgers().find((l) => l.partyId === sale?.payload.customerId);
   const [template, setTemplate] = useState<InvoiceTemplate | null>(null);
   const [sharing, setSharing] = useState(false);
+  const [copyLabel, setCopyLabel] = useState<string | null>(null);
   const [paying, setPaying] = useState(false);
   const [reminding, setReminding] = useState(false);
   const [previewing, setPreviewing] = useState(false);
@@ -187,7 +188,7 @@ export function SaleDetail({ id, onClose, goSell, openCustomer }: { id: string; 
   async function share() {
     if (!db || !profile || !sale) return;
     setSharing(true); setMsg(null);
-    try { await shareSale(db, sale.local_id, profile, currency, tpl); } catch { setMsg("Couldn't create the PDF. Try again."); } finally { setSharing(false); }
+    try { await shareSale(db, sale.local_id, profile, currency, tpl, copyLabel ?? undefined); } catch { setMsg("Couldn't create the PDF. Try again."); } finally { setSharing(false); }
   }
   async function preview() {
     if (!db || !profile || !sale) return;
@@ -195,7 +196,7 @@ export function SaleDetail({ id, onClose, goSell, openCustomer }: { id: string; 
     try {
       const d = await buildInvoiceData(db, sale.local_id, profile, currency);
       if (!d) throw new Error("missing");
-      await previewInvoice(d, tpl);
+      await previewInvoice(copyLabel ? { ...d, copyLabel } : d, tpl);
     } catch { setMsg("Couldn't open the PDF preview. Try again."); } finally { setPreviewing(false); }
   }
   function startEdit() {
@@ -306,6 +307,13 @@ export function SaleDetail({ id, onClose, goSell, openCustomer }: { id: string; 
             <Label>Invoice design</Label>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
               {TEMPLATES.map((t) => <Chip key={t.key} title={t.label} active={tpl === t.key} onPress={() => setTemplate(t.key)} />)}
+            </ScrollView>
+          </View>
+          <View style={{ gap: 8 }}>
+            <Label>Copy</Label>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+              <Chip title="No label" active={copyLabel === null} onPress={() => setCopyLabel(null)} />
+              {COPY_LABELS.map((l) => <Chip key={l} title={l} active={copyLabel === l} onPress={() => setCopyLabel(l)} />)}
             </ScrollView>
           </View>
           <Button title="Preview PDF" icon="eye-outline" kind="quiet" onPress={() => void preview()} busy={previewing} />

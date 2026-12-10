@@ -91,3 +91,11 @@ test("terms and conditions print on invoices and quotations (escaped), in every 
   assert.doesNotMatch(invoiceHtml(mk("delivery"), "classic"), /Terms and conditions/);
   assert.doesNotMatch(invoiceHtml({ ...mk("invoice"), business: { ...DEFAULT_PROFILE, name: "Shop" } }, "classic"), /Terms and conditions/, "no terms set, nothing printed");
 });
+
+test("a copy label prints on the invoice (and is escaped); without one nothing extra appears", () => {
+  for (const t of ["classic", "modern"] as InvoiceTemplate[]) {
+    const withLabel = invoiceHtml({ ...mk("EXCLUSIVE"), copyLabel: "Duplicate for <transporter>" }, t);
+    assert.match(withLabel, /Duplicate for &lt;transporter&gt;/, t);
+    assert.doesNotMatch(invoiceHtml(mk("EXCLUSIVE"), t), /for recipient|for transporter|for supplier/, t);
+  }
+});
