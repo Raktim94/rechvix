@@ -123,3 +123,21 @@ test("a whole-bill discount is saved as item discounts: stored lines, stored fig
   await assert.rejects(() => checkout(db, build({ kind: "amount", text: "9999" }), { uid: () => "third", now: 3000 }), /more than the bill/);
   assert.equal(await getSale(db, "third"), null);
 });
+
+test("a place of supply chosen by hand decides CGST+SGST versus IGST, and is saved on the sale", async () => {
+  const db = await setup();   // seller is in state 27
+  const rice = (await getItem(db, "i2"))!;
+  const gen = ids();
+  const make = async (supplyState: string | null) => {
+    cartActions.clear("EXCLUSIVE");
+    cartActions.patch({ customerId: "c1", customerName: "Gupta", supplyState });
+    cartActions.addProduct(rice, "EXCLUSIVE", unitPriceFor(rice, "EXCLUSIVE"));
+    cartActions.patch({ payMethod: "CASH", receivedText: "105" });
+    return (await getSale(db, (await checkout(db, getCart(), gen)).localId))!;
+  };
+  const home = await make(null);                       // customer has no GSTIN: seller's state
+  const away = await make("29");                       // chosen: Karnataka
+  assert.equal(home.payload.calc!.interState, false);
+  assert.equal(away.payload.calc!.interState, true);
+  assert.equal(away.payload.customerState, "29");
+});

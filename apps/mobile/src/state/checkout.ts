@@ -44,7 +44,7 @@ export async function checkout(db: Db, cart: Cart, ids: { uid: () => string; now
   const profile = (await getProfile(db)) ?? DEFAULT_PROFILE;
   const party = await getParty(db, cart.customerId);
   const sellerState = profile.gstState || null;
-  const customerState = stateFromGstin(party?.gstin) ?? null;
+  const customerState = cart.supplyState ?? stateFromGstin(party?.gstin) ?? null;
   const bd = billDiscountFor(cart);
   if (!bd.ok) throw new CheckoutError(bd.error);
   const calc = priceCart(cart, sellerState, customerState);
@@ -101,7 +101,7 @@ export async function saveQuote(db: Db, cart: Cart, ids: { now: number }, validD
   const profile = (await getProfile(db)) ?? DEFAULT_PROFILE;
   const party = await getParty(db, cart.customerId);
   const sellerState = profile.gstState || null;
-  const customerState = stateFromGstin(party?.gstin) ?? null;
+  const customerState = cart.supplyState ?? stateFromGstin(party?.gstin) ?? null;
   const bd = billDiscountFor(cart);
   if (!bd.ok) throw new CheckoutError(bd.error);
   const calc = priceCart(cart, sellerState, customerState);

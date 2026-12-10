@@ -22,6 +22,8 @@ export interface Cart {
   mode: PricingMode;
   payMethod: string | null;       // null = pay later
   receivedText: string | null;    // null = the full amount; otherwise what was typed
+  /** Place of supply chosen by hand (GST state code). null = worked out from the customer's GSTIN, as before. */
+  supplyState: string | null;
   dueDays: number | null;         // for pay-later / part-paid bills
   note: string;
   /** A discount on the whole bill (see lib/billDiscount). Turned into item discounts when the bill is priced and saved. */
@@ -43,7 +45,7 @@ const uid = (): string => {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 };
 
-export const emptyCart = (mode: PricingMode): Cart => ({ customerId: null, customerName: "", lines: [], mode, payMethod: "CASH", receivedText: null, dueDays: null, note: "", billDiscount: null, saveId: uid(), editing: null, corrects: null });
+export const emptyCart = (mode: PricingMode): Cart => ({ customerId: null, customerName: "", lines: [], mode, payMethod: "CASH", receivedText: null, supplyState: null, dueDays: null, note: "", billDiscount: null, saveId: uid(), editing: null, corrects: null });
 
 let cart: Cart = emptyCart("INCLUSIVE");
 const listeners = new Set<() => void>();
@@ -108,7 +110,7 @@ export const cartActions = {
       const decimals = unitDecimals(l.unitLabel);
       return { key: uid(), variantId: l.variantId, name: l.name, unitId: l.unitId, unitLabel: l.unitLabel ?? "pcs", hsn: l.hsn ?? "", custom: !!l.custom, qtyText: l.qty, qty: l.qty, qtyError: null, qtyDecimals: decimals, price: l.price, discount: l.discount, gstRate: l.gstRate ?? null, stock: opts.stockOf?.(l.variantId) ?? null };
     });
-    set({ ...emptyCart(payload.pricingMode ?? "EXCLUSIVE"), customerId: payload.customerId, customerName: payload.customerName, lines, mode: payload.pricingMode ?? "EXCLUSIVE", payMethod: null, note: payload.note ?? "", editing: opts.editing ?? null, corrects: opts.corrects ?? null, fromQuote: opts.fromQuote ?? null });
+    set({ ...emptyCart(payload.pricingMode ?? "EXCLUSIVE"), customerId: payload.customerId, customerName: payload.customerName, lines, mode: payload.pricingMode ?? "EXCLUSIVE", payMethod: null, supplyState: payload.customerState ?? null, note: payload.note ?? "", editing: opts.editing ?? null, corrects: opts.corrects ?? null, fromQuote: opts.fromQuote ?? null });
   },
 };
 

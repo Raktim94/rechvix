@@ -17,6 +17,7 @@ import { cartActions, cartHasErrors, useCart, type Cart, type CartLine } from ".
 import { CheckoutError, billDiscountFor, priceCart, receivedFor } from "../state/checkout";
 import { uid, useApp } from "../state/app";
 import { fonts, radius, space, usePalette } from "../theme";
+import { GST_STATES } from "../lib/gstStates";
 import { Badge, Button, Card, Chip, Divider, Empty, Field, Header, Icon, IconButton, Label, Screen, Tap } from "../ui/kit";
 import { T } from "../ui/text";
 import { QuoteDone } from "./Quotes";
@@ -32,6 +33,7 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
   const [pickCustomer, setPickCustomer] = useState(false);
   const [custom, setCustom] = useState(false);
   const [customPreset, setCustomPreset] = useState("");
+  const [pickState, setPickState] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [scanHint, setScanHint] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -139,6 +141,18 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
             <View style={{ flex: 1 }}><T v="label" muted>Customer</T><T v="h3" numberOfLines={1}>{cart.customerName || "Choose…"}</T></View>
             <T v="small" color={c.accent} style={{ fontFamily: fonts.bodySemi }}>Change</T>
           </Tap>
+
+          {profile?.gstState ? (
+            <Tap label={`State of supply: ${cart.supplyState ? GST_STATES.find((x) => x.code === cart.supplyState)?.name ?? cart.supplyState : "from the customer's GSTIN"}. Change`} onPress={() => setPickState(true)}
+              style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, paddingHorizontal: space.lg }}>
+              <View style={{ flex: 1 }}>
+                <T v="label" muted>State of supply</T>
+                <T v="strong" numberOfLines={1}>{cart.supplyState ? GST_STATES.find((x) => x.code === cart.supplyState)?.name ?? cart.supplyState : "Same as the customer's GSTIN"}</T>
+              </View>
+              <T v="small" color={c.accent} style={{ fontFamily: fonts.bodySemi }}>Change</T>
+            </Tap>
+          ) : null}
+          <StatePicker visible={pickState} current={cart.supplyState} onClose={() => setPickState(false)} onPick={(code) => { cartActions.patch({ supplyState: code }); setPickState(false); }} />
 
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, paddingHorizontal: space.lg, minHeight: 56, paddingVertical: 8 }}>
             <View style={{ flex: 1 }}>
@@ -324,6 +338,26 @@ function Stepper({ label, icon, onPress }: { label: string; icon: "add" | "remov
     <Tap label={label} onPress={onPress} style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: c.surfaceAlt }}>
       <Icon name={icon} size={22} />
     </Tap>
+  );
+}
+
+/** Chooses the state goods or services are supplied to. Same state as the seller = CGST + SGST; another state = IGST. */
+function StatePicker({ visible, current, onClose, onPick }: { visible: boolean; current: string | null; onClose: () => void; onPick: (code: string | null) => void }) {
+  const c = usePalette();
+  const [q, setQ] = useState("");
+  const list = GST_STATES.filter((x) => x.name.toLowerCase().includes(q.trim().toLowerCase()));
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
+        <Header title="State of supply" onBack={onClose} sub="Decides CGST + SGST (same state as you) or IGST (another state)." />
+        <View style={{ padding: space.lg, gap: space.md, flex: 1 }}>
+          <Field label="Search state" value={q} onChangeText={setQ} />
+          <Chip title="Same as the customer's GSTIN" active={current === null} onPress={() => onPick(null)} />
+          <FlatList data={list} keyExtractor={(x) => x.code} keyboardShouldPersistTaps="handled"
+            renderItem={({ item }) => <Tap label={item.name} onPress={() => onPick(item.code)} style={{ minHeight: 48, justifyContent: "center", paddingHorizontal: 4 }}><T v={current === item.code ? "strong" : "body"} color={current === item.code ? c.accent : undefined}>{item.name}</T></Tap>} />
+        </View>
+      </SafeAreaView>
+    </Modal>
   );
 }
 
