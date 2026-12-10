@@ -57,6 +57,7 @@ function ShareRowButton({ document, customer }: { document: SalesDocument; custo
       }
     >
       <WhatsAppIcon />
+      <span className={ui.phoneOnlyLabel}>{t("salesList.share.whatsapp")}</span>
     </button>
   );
 }

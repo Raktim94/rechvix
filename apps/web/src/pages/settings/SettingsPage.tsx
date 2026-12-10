@@ -1235,7 +1235,7 @@ export function SettingsPage() {
           </p>
         ) : (
           <>
-            <dl style={{ display: "grid", gridTemplateColumns: "180px 1fr", rowGap: 12 }}>
+            <dl className={ui.facts}>
               <dt className={layout.subtitle}>{t("settings.business")}</dt>
               <dd>{org.organisation?.Name}</dd>
               <dt className={layout.subtitle}>{t("settings.legalEntity")}</dt>
