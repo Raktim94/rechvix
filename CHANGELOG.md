@@ -13,6 +13,15 @@
 
 # Changelog
 
+## 0.28.0
+
+- **Reports:** profit and loss and balance sheet, built from the ledger (API, OpenAPI, web reports page, 8 languages).
+- **Sales documents:** attach photos and PDFs (migration 0073); payment terms, due date, note and terms on the sale form; copy label (original, duplicate, triplicate) in the print menu and server print endpoint; shipping and installation shortcuts.
+- `GET /me` for websites that sign in against the server.
+- Web: uniform form controls, right-aligned numeric columns, calmer dashboard and sales list, labelled share buttons on phone-width sales rows.
+- Phone app 2.6.3 (code 17): profit and loss, cash flow and balance sheet from the linked server, choose the state of supply by hand on a sale (decides CGST+SGST or IGST), attach and list photos on a synced invoice, invoice copy labels, sale note sent with the invoice, reminder PDF with the message copied for WhatsApp, bill rounded down to a whole rupee.
+- One database migration (0073, additive).
+
 ## 0.27.0
 
 - **Web app: translated in full.** Every page, dialog, button, message and help text now follows the chosen language (English, Spanish, French, German, Italian, Portuguese, Dutch, Hindi), including the dashboard, setup checklist, Settings, Catalogue, GST, backup and cancel dialogs. Translations are machine-made and await native-speaker review.
