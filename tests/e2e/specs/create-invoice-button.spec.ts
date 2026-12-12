@@ -42,8 +42,10 @@ for (const width of [375, 768, 1440]) {
     const dash = page.getByRole("link", { name: "Create Invoice" });
     await expect(dash.first()).toBeVisible();
     await page.screenshot({ path: `test-results/create-invoice-dashboard-${width}.png` });
-    // Dashboard header button (the page's main landmark), not just the top bar.
-    await page.getByRole("main").getByRole("link", { name: "Create Invoice" }).first().click();
+    // Phones keep the dashboard's own button (the shell one collapses to "+");
+    // from 768px up the shell header carries it and the dashboard copy is hidden.
+    const target = width < 768 ? page.getByRole("main").getByRole("link", { name: "Create Invoice" }) : dash;
+    await target.first().click();
     await expect(page).toHaveURL(/\/sales\/new$/);
     await expect(page.getByPlaceholder("Customer name or phone")).toBeVisible();
 
