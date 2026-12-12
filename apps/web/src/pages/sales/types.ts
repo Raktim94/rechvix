@@ -34,6 +34,9 @@ export interface SalesDocument {
   InvoiceLanguage: string;
   GrandTotalAmount: Money | null;
   DueDate: string | null;
+  PaymentTermsDays?: number | null;
+  Notes?: string | null;
+  TermsAndConditions?: string | null;
   /** Sum of receipts recorded against the document (read-only, from the API). */
   PaidAmount: string;
   CreatedAt: string;
