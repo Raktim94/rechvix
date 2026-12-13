@@ -15,6 +15,7 @@ import { useLedgers } from "../state/ledgers";
 import { PaymentSheet } from "./Dues";
 import { ReminderComposer } from "./Reminder";
 import { T } from "../ui/text";
+import { useUrgentCount } from "./Quick";
 import { SaleRow, useSaleRows } from "./Sales";
 
 type Go = "sell" | "sales" | "items" | "dues" | "more";
@@ -50,13 +51,14 @@ function Trend({ points, currency }: { points: { dayStart: number; salesMinor: b
   );
 }
 
-export function Home({ go, open, openCustomer, addItem, addCustomer }: { go: (t: Go) => void; open: (id: string) => void; openCustomer: (partyId: string) => void; addItem: () => void; addCustomer: () => void }) {
+export function Home({ go, open, openCustomer, addItem, addCustomer, openInbox, openReceive }: { openInbox: () => void; openReceive: () => void; go: (t: Go) => void; open: (id: string) => void; openCustomer: (partyId: string) => void; addItem: () => void; addCustomer: () => void }) {
   const { businessName, currency, linked, counts, lastSyncAt, syncNow, online, changed } = useApp();
   const ledgers = useLedgers();
   const collect = owing(ledgers).slice(0, 3);
   const [reminding, setReminding] = useState<string | null>(null);
   const [paying, setPaying] = useState<CustomerLedger | null>(null);
   const c = usePalette();
+  const urgent = useUrgentCount();
   const [range, setRange] = useState<Range>("today");
   const now = useNow();
   const rows = useSaleRows();
@@ -80,7 +82,13 @@ export function Home({ go, open, openCustomer, addItem, addCustomer }: { go: (t:
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: 36 }}>
-        <View style={{ gap: 2 }}><T v="small" muted>{greet}</T><T v="title" numberOfLines={2}>{businessName}</T></View>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+          <View style={{ gap: 2, flex: 1 }}><T v="small" muted>{greet}</T><T v="title" numberOfLines={2}>{businessName}</T></View>
+          <Tap label={urgent ? `Inbox, ${urgent} need attention` : "Inbox, nothing needs attention"} onPress={openInbox} style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, alignItems: "center", justifyContent: "center" }}>
+            <Icon name="notifications-outline" size={22} color={c.text} />
+            {urgent ? <View style={{ position: "absolute", top: -2, right: -2, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: c.negative, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 }}><T v="small" color="#fff" style={{ fontSize: 11, fontFamily: fonts.bodySemi }}>{urgent > 9 ? "9+" : urgent}</T></View> : null}
+          </Tap>
+        </View>
 
         <View style={{ flexDirection: "row", gap: 8 }}>{RANGES.map((x) => <Chip key={x.k} title={x.t} active={range === x.k} onPress={() => setRange(x.k)} />)}</View>
 
@@ -162,9 +170,9 @@ export function Home({ go, open, openCustomer, addItem, addCustomer }: { go: (t:
           </Card>
         ) : null}
 
-        <View style={{ flexDirection: "row", gap: 12 }}>
-          {([["pricetag-outline", "Add item", addItem], ["person-add-outline", "Add customer", addCustomer]] as [IconName, string, () => void][]).map(([ic, t, fn]) => (
-            <Tap key={t} label={t} onPress={fn} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: radius.lg, padding: 14 }}>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
+          {([["qr-code-outline", "Receive payment", openReceive], ["pricetag-outline", "Add item", addItem], ["person-add-outline", "Add customer", addCustomer]] as [IconName, string, () => void][]).map(([ic, t, fn]) => (
+            <Tap key={t} label={t} onPress={fn} style={{ flexGrow: 1, flexBasis: "45%", flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: radius.lg, padding: 14 }}>
               <Icon name={ic} size={22} color={c.accent} /><T v="strong">{t}</T>
             </Tap>
           ))}

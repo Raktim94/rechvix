@@ -132,6 +132,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
           <Field label="Phone" value={p.phone} onChangeText={(v) => set("phone", v)} keyboardType="phone-pad" />
           <Field label="Address" value={p.address} onChangeText={(v) => set("address", v)} multiline style={{ minHeight: 76, paddingTop: 12, textAlignVertical: "top" }} />
           <Field label="GSTIN" value={p.gstin} onChangeText={(v) => { const g = v.toUpperCase(); set("gstin", g); if (/^\d\d/.test(g)) set("gstState", g.slice(0, 2)); }} autoCapitalize="characters" autoCorrect={false} />
+          <Field label="UPI ID for payment QR (optional)" value={p.upiId} onChangeText={(v) => set("upiId", v.trim())} autoCapitalize="none" autoCorrect={false} hint="For example shop@bank. Shown as a scan-to-pay QR under Receive payment." />
           <Field label="Terms and conditions on invoices (optional)" value={p.terms} onChangeText={(v) => set("terms", v)} multiline hint="Printed at the foot of invoices and quotations, for example payment terms or a returns policy." style={{ minHeight: 96, paddingTop: 12, textAlignVertical: "top" }} />
           <Field label="Invoice number prefix" value={p.invoicePrefix} onChangeText={(v) => set("invoicePrefix", v)} autoCapitalize="characters" hint={org ? "Used until a sale reaches your server, which then numbers it." : "Invoices are numbered INV-0001, INV-0002…"} />
           {p.country === "IN" ? (

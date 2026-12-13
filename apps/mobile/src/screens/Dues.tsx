@@ -1,3 +1,4 @@
+import { buildTimeline } from "../lib/timeline";
 import React, { useState } from "react";
 import { Modal, ScrollView, Share, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -8,7 +9,7 @@ import {
 import { minorToString, parseMinor, toMinor, dec } from "../lib/decimal";
 import { nowMs, useLocal, useNow } from "../lib/hooks";
 import { allocatePayment, ageBucket, daysOverdue, dueOf, dueState } from "../lib/ledger";
-import { BUCKETS, agingOf, bucketPercent } from "../lib/reminder";
+import { BUCKETS, agingOf, bucketPercent, statusOf } from "../lib/reminder";
 import { shareStatement } from "../lib/share";
 import { statementPayments } from "../lib/statement";
 import { formatMinor } from "../lib/money";
@@ -135,6 +136,7 @@ export function CustomerLedgerScreen({ partyId, onBack, openSale }: { partyId: s
   const pays = useLocal((d) => d.all<Payment>("SELECT * FROM payments WHERE party_id=? ORDER BY paid_at DESC, created_at DESC", [partyId]), [] as Payment[], [partyId]);
   const reminders = useLocal((d) => remindersFor(d, partyId), [] as ReminderRow[], [partyId]);
   const [reminding, setReminding] = useState<{ invoiceId?: string } | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [stmt, setStmt] = useState(false);
   const [stmtMsg, setStmtMsg] = useState<string | null>(null);
   const [paying, setPaying] = useState<{ invoiceId?: string } | null>(null);
@@ -142,6 +144,7 @@ export function CustomerLedgerScreen({ partyId, onBack, openSale }: { partyId: s
   const m = (x: bigint) => formatMinor(x, currency);
   const now = useNow();
   if (!ledger) return <Screen><Header title="Customer" onBack={onBack} /><Empty title="No invoices for this customer yet" /></Screen>;
+  const thread = buildTimeline(ledger.invoices, pays.map((p) => ({ id: p.id, paidAt: p.paid_at, amountMinor: parseMinor(p.amount), method: p.method, saleId: p.sale_local_id, reversed: p.reversed_at != null || p.state === "void" })), reminders.map((r) => ({ id: r.id, at: r.at, status: statusOf(r.status), channel: r.channel })));
   const b = ledger.balance;
   const open = ledger.invoices.filter((i) => dueOf(i) > 0n).sort((a, z) => a.issuedAt - z.issuedAt);
   const settled = ledger.invoices.filter((i) => dueOf(i) === 0n && !i.cancelled).sort((a, z) => z.issuedAt - a.issuedAt);
@@ -176,6 +179,27 @@ export function CustomerLedgerScreen({ partyId, onBack, openSale }: { partyId: s
           ) : <Button title="Record an advance payment" kind="quiet" icon="cash-outline" onPress={() => setPaying({})} />}
           <Button title="Share account statement (PDF)" icon="document-text-outline" kind="quiet" onPress={() => void statement()} busy={stmt} />
           {stmtMsg ? <T v="small" muted>{stmtMsg}</T> : null}
+
+          {thread.length > 0 ? (
+            <View style={{ gap: 8 }}>
+              <Label>Activity</Label>
+              <Card style={{ padding: 0 }}>
+                {thread.slice(0, showAll ? 200 : 6).map((e, k, a) => (
+                  <View key={e.id}>
+                    <Tap label={`${e.title}${e.amountMinor != null ? ` ${m(e.amountMinor)}` : ""}. ${e.detail}`} onPress={e.saleId ? () => openSale(e.saleId!) : undefined} disabled={!e.saleId} style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, padding: space.md }}>
+                      <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+                        <Icon name={e.kind === "invoice" ? "receipt-outline" : e.kind === "payment" ? "arrow-down-circle-outline" : "notifications-outline"} size={18} color={e.kind === "payment" && e.direction === "in" ? c.positive : c.muted} />
+                      </View>
+                      <View style={{ flex: 1 }}><T v="strong" numberOfLines={1}>{e.title}</T><T v="small" muted numberOfLines={1}>{new Date(e.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · {e.detail}</T></View>
+                      {e.amountMinor != null ? <T v="money" color={e.direction === "in" ? c.positive : undefined}>{e.direction === "in" ? "+" : ""}{m(e.amountMinor)}</T> : null}
+                    </Tap>
+                    {k < a.length - 1 && k < (showAll ? 199 : 5) ? <Divider /> : null}
+                  </View>
+                ))}
+              </Card>
+              {thread.length > 6 ? <Tap label={showAll ? "Show fewer" : "Show full activity"} onPress={() => setShowAll(!showAll)} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}><T v="small" color={c.accent} style={{ fontFamily: fonts.bodySemi }}>{showAll ? "Show fewer" : `Show all ${thread.length}`}</T></Tap> : null}
+            </View>
+          ) : null}
 
           {open.length > 0 ? (
             <View style={{ gap: 8 }}>

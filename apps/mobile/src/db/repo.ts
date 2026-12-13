@@ -150,8 +150,10 @@ export interface Profile {
   invoiceTemplate: "classic" | "modern" | "thermal";
   /** Printed at the foot of invoices and quotations (payment terms, interest on late payment, return policy...). Empty = nothing printed. */
   terms: string;
+  /** UPI ID (like shop@bank) that "Receive payment" turns into a scan-to-pay QR. Empty = the QR is off. */
+  upiId: string;
 }
-export const DEFAULT_PROFILE: Profile = { name: "", phone: "", address: "", gstin: "", country: "IN", currency: "INR", gstState: "", defaultGst: "18", invoicePrefix: "INV-", pricingMode: "INCLUSIVE", invoiceTemplate: "classic", terms: "" };
+export const DEFAULT_PROFILE: Profile = { name: "", phone: "", address: "", gstin: "", country: "IN", currency: "INR", gstState: "", defaultGst: "18", invoicePrefix: "INV-", pricingMode: "INCLUSIVE", invoiceTemplate: "classic", terms: "", upiId: "" };
 export async function getProfile(db: Db): Promise<Profile | null> {
   const v = await kvGet(db, "profile");
   return v ? { ...DEFAULT_PROFILE, ...(JSON.parse(v) as Partial<Profile>) } : null;

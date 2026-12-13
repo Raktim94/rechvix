@@ -21,6 +21,7 @@ import { Sell } from "./src/screens/Sell";
 import { QuoteDetail, Quotes } from "./src/screens/Quotes";
 import { Expenses } from "./src/screens/Expenses";
 import { Suppliers, suppliersBack } from "./src/screens/Suppliers";
+import { BulkReminders, Inbox, QuickActions, ReceivePayment } from "./src/screens/Quick";
 import { Welcome } from "./src/screens/Welcome";
 import { AppProvider, useApp } from "./src/state/app";
 import { usePalette } from "./src/theme";
@@ -61,6 +62,10 @@ function Shell() {
   const [suppliersOpen, setSuppliersOpen] = useState(false);
   const [dayBookOpen, setDayBookOpen] = useState(false);
   const [reportsOpen, setReportsOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [receiveOpen, setReceiveOpen] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [inboxOpen, setInboxOpen] = useState(false);
   const [quote, setQuote] = useState<string | null>(null);
   const [ledger, setLedger] = useState<string | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -75,6 +80,10 @@ function Shell() {
       if (profileOpen) { setProfileOpen(false); return true; }
       if (dayBookOpen) { setDayBookOpen(false); return true; }
       if (reportsOpen) { setReportsOpen(false); return true; }
+      if (quickOpen) { setQuickOpen(false); return true; }
+      if (receiveOpen) { setReceiveOpen(false); return true; }
+      if (bulkOpen) { setBulkOpen(false); return true; }
+      if (inboxOpen) { if (ledger) setLedger(null); else if (sale) setSale(null); else setInboxOpen(false); return true; }
       if (quote) { setQuote(null); return true; }
       if (expensesOpen) { setExpensesOpen(false); return true; }
       if (suppliersOpen) { if (!suppliersBack.current?.()) setSuppliersOpen(false); return true; }
@@ -88,7 +97,7 @@ function Shell() {
       return false;
     });
     return () => sub.remove();
-  }, [linking, cancelLinking, sale, customers, tab, profileOpen, itemEditor, custEditor, designOpen, itemsOpen, ledger, quotesOpen, expensesOpen, suppliersOpen, quote, dayBookOpen, reportsOpen]);
+  }, [linking, cancelLinking, sale, customers, tab, profileOpen, itemEditor, custEditor, designOpen, itemsOpen, ledger, quotesOpen, expensesOpen, suppliersOpen, quote, dayBookOpen, reportsOpen, quickOpen, receiveOpen, bulkOpen, inboxOpen]);
 
   if (phase === "boot") return <Splash />;
   // Linking comes before the welcome screen: a first-time user who chooses "my server" signs in here, and the app builds their business from it.
@@ -96,10 +105,14 @@ function Shell() {
   if (linking === "login" || (linked && sessionExpired)) return <Login />;
   if (phase === "welcome") return <Welcome />;
 
-  const go = (t: Tab | "items") => { setQuote(null); setQuotesOpen(false); setExpensesOpen(false); setSuppliersOpen(false); setDayBookOpen(false); setReportsOpen(false); setSale(null); setCustomers(false); setProfileOpen(false); setDesignOpen(false); setLedger(null); if (t === "items") { setItemsOpen(true); return; } setItemsOpen(false); setTab(t); };
+  const go = (t: Tab | "items") => { setReceiveOpen(false); setBulkOpen(false); setInboxOpen(false); setQuote(null); setQuotesOpen(false); setExpensesOpen(false); setSuppliersOpen(false); setDayBookOpen(false); setReportsOpen(false); setSale(null); setCustomers(false); setProfileOpen(false); setDesignOpen(false); setLedger(null); if (t === "items") { setItemsOpen(true); return; } setItemsOpen(false); setTab(t); };
   const openLedger = (id: string) => { setSale(null); setLedger(id); };
 
-  const body = quote ? <QuoteDetail id={quote} onClose={() => setQuote(null)} goSell={() => { setQuote(null); setQuotesOpen(false); setTab("sell"); }} />
+  const body = receiveOpen ? <ReceivePayment onBack={() => setReceiveOpen(false)} openProfile={() => { setReceiveOpen(false); setProfileOpen(true); }} />
+    : bulkOpen ? <BulkReminders onBack={() => setBulkOpen(false)} />
+    : inboxOpen && ledger ? <CustomerLedgerScreen partyId={ledger} onBack={() => setLedger(null)} openSale={(id) => { setLedger(null); setSale(id); }} />
+    : inboxOpen ? <Inbox onBack={() => setInboxOpen(false)} go={(t) => go(t)} openCustomer={setLedger} />
+    : quote ? <QuoteDetail id={quote} onClose={() => setQuote(null)} goSell={() => { setQuote(null); setQuotesOpen(false); setTab("sell"); }} />
     : sale && dayBookOpen ? <SaleDetail id={sale} onClose={() => setSale(null)} goSell={() => { setSale(null); setDayBookOpen(false); setTab("sell"); }} openCustomer={openLedger} />
     : ledger && dayBookOpen ? <CustomerLedgerScreen partyId={ledger} onBack={() => setLedger(null)} openSale={(id) => { setLedger(null); setSale(id); }} />
     : ledger && reportsOpen ? <CustomerLedgerScreen partyId={ledger} onBack={() => setLedger(null)} openSale={(id) => { setLedger(null); setSale(id); }} />
@@ -114,7 +127,7 @@ function Shell() {
     : sale ? <SaleDetail id={sale} onClose={() => setSale(null)} goSell={() => { setSale(null); setTab("sell"); }} openCustomer={openLedger} />
     : ledger ? <CustomerLedgerScreen partyId={ledger} onBack={() => setLedger(null)} openSale={(id) => { setLedger(null); setSale(id); }} />
     : customers ? <Customers onBack={() => setCustomers(false)} openEditor={setCustEditor} />
-    : tab === "home" ? <Home go={(t) => go(t)} open={setSale} openCustomer={setLedger} addItem={() => setItemEditor(null)} addCustomer={() => setCustEditor(null)} />
+    : tab === "home" ? <Home go={(t) => go(t)} openInbox={() => setInboxOpen(true)} openReceive={() => setReceiveOpen(true)} open={setSale} openCustomer={setLedger} addItem={() => setItemEditor(null)} addCustomer={() => setCustEditor(null)} />
     : tab === "sell" ? <Sell onDone={(id) => { setTab("sales"); setSale(id); }} addItem={() => setItemEditor(null)} />
     : tab === "sales" ? <Sales open={setSale} />
     : tab === "dues" ? <Dues open={setLedger} />
@@ -128,13 +141,20 @@ function Shell() {
       {itemEditor !== undefined ? <ItemEditor id={itemEditor} onClose={() => setItemEditor(undefined)} /> : null}
       {custEditor !== undefined ? <CustomerEditor id={custEditor} onClose={() => setCustEditor(undefined)} /> : null}
 
+      <QuickActions visible={quickOpen} onClose={() => setQuickOpen(false)} items={[
+        { icon: "add-circle", title: "New sale", hint: "Make an invoice", primary: true, onPress: () => go("sell") },
+        { icon: "qr-code-outline", title: "Receive payment", hint: "Show a scan-to-pay QR", onPress: () => { go("home"); setReceiveOpen(true); } },
+        { icon: "notifications-outline", title: "Remind overdue customers", hint: "One reminder after another", onPress: () => { go("home"); setBulkOpen(true); } },
+        { icon: "wallet-outline", title: "Add expense", hint: "Rent, stock, wages", onPress: () => { go("home"); setExpensesOpen(true); } },
+        { icon: "pricetag-outline", title: "Add item", hint: "New product or service", onPress: () => setItemEditor(null) },
+      ]} />
       <View style={{ flexDirection: "row", backgroundColor: c.bar, paddingBottom: insets.bottom, alignItems: "flex-end" }} accessibilityRole="tablist">
         {TABS.map((t) => {
-          const on = tab === t.key && !sale && !customers && !profileOpen && !itemsOpen && !designOpen && !ledger && !quotesOpen && !expensesOpen && !suppliersOpen && !quote && !dayBookOpen && !reportsOpen;
+          const on = tab === t.key && !receiveOpen && !bulkOpen && !inboxOpen && !sale && !customers && !profileOpen && !itemsOpen && !designOpen && !ledger && !quotesOpen && !expensesOpen && !suppliersOpen && !quote && !dayBookOpen && !reportsOpen;
           if (t.key === "sell") {
             return (
               <View key={t.key} style={{ flex: 1, alignItems: "center" }}>
-                <Tap label="New sale" onPress={() => go("sell")} style={{ marginTop: -22, marginBottom: 6, width: 62, height: 62, borderRadius: 31, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", borderWidth: 4, borderColor: c.bar }}>
+                <Tap label="Quick actions" onPress={() => setQuickOpen(true)} style={{ marginTop: -22, marginBottom: 6, width: 62, height: 62, borderRadius: 31, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", borderWidth: 4, borderColor: c.bar }}>
                   <Icon name="add" size={34} color={c.onAccent} />
                 </Tap>
               </View>
