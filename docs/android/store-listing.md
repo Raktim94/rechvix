@@ -31,7 +31,7 @@ WHO IT IS FOR
 • Kirana and general stores, mobile and electronics shops, medical and stationery shops
 • Wholesalers, distributors and traders
 • Freelancers, tailors, repair and service businesses
-• Anyone who needs a free-to-try billing app, invoice generator or bill book on a phone
+• Anyone who needs a billing app, invoice generator or bill book on a phone
 
 EXAMPLE USES
 
