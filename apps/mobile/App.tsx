@@ -5,7 +5,7 @@ import { SpaceGrotesk_500Medium, SpaceGrotesk_700Bold } from "@expo-google-fonts
 import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, BackHandler, Image, View, useColorScheme } from "react-native";
+import { ActivityIndicator, Alert, BackHandler, Image, View, useColorScheme } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Connect } from "./src/screens/Connect";
 import { CustomerEditor, Customers } from "./src/screens/Customers";
@@ -94,7 +94,11 @@ function Shell() {
       if (ledger) { setLedger(null); return true; }
       if (customers) { setCustomers(false); return true; }
       if (tab !== "home") { setTab("home"); return true; }
-      return false;
+      Alert.alert("Exit Rechvix?", "Do you want to exit the app?", [
+        { text: "Stay", style: "cancel" },
+        { text: "Exit", style: "destructive", onPress: () => BackHandler.exitApp() },
+      ]);
+      return true;
     });
     return () => sub.remove();
   }, [linking, cancelLinking, sale, customers, tab, profileOpen, itemEditor, custEditor, designOpen, itemsOpen, ledger, quotesOpen, expensesOpen, suppliersOpen, quote, dayBookOpen, reportsOpen, quickOpen, receiveOpen, bulkOpen, inboxOpen]);

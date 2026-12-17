@@ -1,6 +1,6 @@
 import * as Print from "expo-print";
 import React, { useState } from "react";
-import { Alert, ScrollView, Switch, View } from "react-native";
+import { Alert, Linking, ScrollView, Share, Switch, View } from "react-native";
 import { exportBackup, pickBackup, saveSafetyCopy } from "../lib/share";
 import { BackupError, inspectBackup, restoreBackup } from "../lib/backup";
 import { ago } from "../lib/hooks";
@@ -12,6 +12,18 @@ import { useApp } from "../state/app";
 import { space, usePalette } from "../theme";
 import { Button, Card, Chip, Field, Header, Icon, Label, Screen, Tap, type IconName } from "../ui/kit";
 import { T } from "../ui/text";
+
+const PLAY_ID = "in.nodedr.rechvix";
+const PLAY_WEB = `https://play.google.com/store/apps/details?id=${PLAY_ID}`;
+
+async function rateApp() {
+  try { await Linking.openURL(`market://details?id=${PLAY_ID}`); }
+  catch { await Linking.openURL(PLAY_WEB).catch(() => Alert.alert("Could not open Google Play")); }
+}
+
+async function shareApp() {
+  await Share.share({ message: `I use Rechvix for GST billing and invoices on my phone: ${PLAY_WEB}` }).catch(() => undefined);
+}
 
 function Row({ icon, title, sub, onPress, tone }: { icon: IconName; title: string; sub?: string; onPress: () => void; tone?: string }) {
   const c = usePalette();
@@ -107,6 +119,12 @@ export function More({ openCustomers, openProfile, openItems, openDesign, openQu
             <Row icon="download-outline" title="Export a backup" sub="One file with everything on this phone, payments included" onPress={() => db && void exportBackup(db)} />
             <View style={{ height: 1, backgroundColor: c.border }} />
             <Row icon="cloud-upload-outline" title="Restore from a backup" sub="Replaces everything on this phone with a backup file" onPress={() => void startRestore()} />
+          </Card>
+          <Label>About</Label>
+          <Card style={{ padding: 0 }}>
+            <Row icon="star-outline" title="Rate Rechvix" sub="Tell others what you think on Google Play" onPress={() => void rateApp()} />
+            <View style={{ height: 1, backgroundColor: c.border }} />
+            <Row icon="share-social-outline" title="Share Rechvix" sub="Send the Google Play link to a friend or another shop" onPress={() => void shareApp()} />
           </Card>
           <T v="small" muted style={{ textAlign: "center" }}>Rechvix {version}</T>
         </View>
