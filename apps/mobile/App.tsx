@@ -133,7 +133,7 @@ function Shell() {
     : customers ? <Customers onBack={() => setCustomers(false)} openEditor={setCustEditor} />
     : tab === "home" ? <Home go={(t) => go(t)} openInbox={() => setInboxOpen(true)} openReceive={() => setReceiveOpen(true)} open={setSale} openCustomer={setLedger} addItem={() => setItemEditor(null)} addCustomer={() => setCustEditor(null)} />
     : tab === "sell" ? <Sell onDone={(id) => { setTab("sales"); setSale(id); }} addItem={() => setItemEditor(null)} />
-    : tab === "sales" ? <Sales open={setSale} />
+    : tab === "sales" ? <Sales open={setSale} goSell={() => setTab("sell")} />
     : tab === "dues" ? <Dues open={setLedger} />
     : <More openCustomers={() => setCustomers(true)} openProfile={() => setProfileOpen(true)} openItems={() => setItemsOpen(true)} openDesign={() => setDesignOpen(true)} openQuotes={() => setQuotesOpen(true)} openExpenses={() => setExpensesOpen(true)} openSuppliers={() => setSuppliersOpen(true)} openDayBook={() => setDayBookOpen(true)} openReports={() => setReportsOpen(true)} />;
 

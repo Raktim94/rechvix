@@ -83,7 +83,7 @@ type Filter = "all" | "due" | "paid" | "waiting" | "attention" | "cancelled";
 type Span = "all" | "today" | "7d" | "30d";
 const DAY = 86_400_000;
 
-export function Sales({ open }: { open: (id: string) => void }) {
+export function Sales({ open, goSell }: { open: (id: string) => void; goSell?: () => void }) {
   const { counts, linked } = useApp();
   const c = usePalette();
   const [f, setF] = useState<Filter>("all");
@@ -134,7 +134,7 @@ export function Sales({ open }: { open: (id: string) => void }) {
         data={[...shown.map((r) => ({ kind: "local" as const, r })), ...others.map((d) => ({ kind: "server" as const, d }))]}
         keyExtractor={(x) => (x.kind === "local" ? x.r.sale.local_id : x.d.id)}
         contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: 32 }}
-        ListEmptyComponent={<Empty icon="receipt-outline" title={f === "all" && !needle ? "No invoices yet" : "Nothing matches"} hint={f === "all" && !needle ? "Invoices you make appear here." : "Try a different filter or search."} />}
+        ListEmptyComponent={<Empty icon="receipt-outline" title={f === "all" && !needle ? "No invoices yet" : "Nothing matches"} hint={f === "all" && !needle ? "Invoices you make appear here." : "Try a different filter or search."} action={f === "all" && !needle && goSell ? { title: "Make your first invoice", onPress: goSell } : undefined} />}
         renderItem={({ item }) =>
           item.kind === "local" ? (
             <Card style={{ padding: 0, marginBottom: 10 }}><SaleRow row={item.r} last onPress={() => open(item.r.sale.local_id)} /></Card>

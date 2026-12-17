@@ -21,8 +21,22 @@ import { SaleRow, useSaleRows } from "./Sales";
 type Go = "sell" | "sales" | "items" | "dues" | "more";
 const RANGES: { k: Range; t: string; long: string }[] = [{ k: "today", t: "Today", long: "today" }, { k: "7d", t: "7 days", long: "in the last 7 days" }, { k: "30d", t: "30 days", long: "in the last 30 days" }];
 
-function Stat({ icon, label, value, sub, tone, onPress }: { icon: IconName; label: string; value: string; sub?: string; tone: string; onPress?: () => void }) {
+function Stat({ icon, label, value, sub, tone, onPress, compact }: { icon: IconName; label: string; value: string; sub?: string; tone: string; onPress?: () => void; compact?: boolean }) {
   const c = usePalette();
+  if (compact) {
+    return (
+      <Tap label={`${label}: ${value}`} onPress={onPress}>
+        <Card style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 14 }}>
+          <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: c.surfaceAlt, alignItems: "center", justifyContent: "center" }}><Icon name={icon} size={21} color={tone} /></View>
+          <View style={{ flex: 1 }}>
+            <T v="strong">{label}</T>
+            {sub ? <T v="small" muted>{sub}</T> : null}
+          </View>
+          <T v="moneyLg" style={{ fontSize: 24 }} color={tone}>{value}</T>
+        </Card>
+      </Tap>
+    );
+  }
   return (
     <Tap label={`${label}: ${value}`} onPress={onPress} style={{ flex: 1 }}>
       <Card style={{ gap: 8, minHeight: 118 }}>
@@ -159,7 +173,7 @@ export function Home({ go, open, openCustomer, addItem, addCustomer, openInbox, 
           </View>
         ) : null}
 
-        <Stat icon="cube-outline" label="Low stock" value={String(lowCount)} sub={lowCount ? (outCount ? `${outCount} out of stock` : "At or below their low level") : "All stocked"} tone={lowCount ? c.negative : c.positive} onPress={() => go("items")} />
+        <Stat compact icon="cube-outline" label="Low stock" value={String(lowCount)} sub={lowCount ? (outCount ? `${outCount} out of stock` : "At or below their low level") : "All stocked"} tone={lowCount ? c.negative : c.positive} onPress={() => go("items")} />
         {low.length > 0 ? (
           <Card style={{ padding: 0 }}>
             {low.map((p, i) => (
