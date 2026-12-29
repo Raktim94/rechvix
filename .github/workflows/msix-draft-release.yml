@@ -1,0 +1,37 @@
+name: MSIX to draft release
+
+# Attaches the packages of a finished "Desktop MSIX" run to a DRAFT release (visible to collaborators only). Release downloads are far faster
+# than workflow artifacts on some networks. It copies the exact bytes that run tested; nothing is rebuilt and nothing is published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of the Desktop MSIX run"
+        required: true
+        type: string
+      tag:
+        description: "Draft release tag, for example msix-0.28.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rechvix-desktop-msix
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: pkg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          gh release create "$TAG" pkg/* -R "$GITHUB_REPOSITORY" --draft --title "$TAG" --notes "Packages from Desktop MSIX run $RUN_ID"
