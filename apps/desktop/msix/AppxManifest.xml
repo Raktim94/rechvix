@@ -31,7 +31,7 @@
 
   <Identity
     Name="NODEDRINFOTECHLIMITED.Rechvix"
-    Version="0.26.2.0"
+    Version="0.28.0.0"
     Publisher="CN=11C721FC-E399-4888-B532-7BFCD5C491B3"
     ProcessorArchitecture="x64" />
 
@@ -58,7 +58,7 @@
          supports uap10:RuntimeBehavior below (see the Application
          element). WebView2's evergreen runtime itself needs Windows 10
          1803 or later; 2004 is the tighter constraint here. -->
-    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.22631.0" />
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
 
   <Capabilities>

@@ -1537,7 +1537,8 @@
   },
   "connectPhone": {
     "connectAPhone": "Connecter un téléphone",
-    "inTheRechvixPhoneApp": "Dans l'application mobile Rechvix, choisissez Connecter un serveur, puis Scanner le code QR. Chaque téléphone ou ordinateur connecté voit les mêmes données."
+    "inTheRechvixPhoneApp": "Dans l'application mobile Rechvix, choisissez Connecter un serveur, puis Scanner le code QR. Chaque téléphone ou ordinateur connecté voit les mêmes données.",
+    "thisComputerOnly": "{{address}} ne fonctionne que sur cet ordinateur : un téléphone ne peut pas y accéder. Pour connecter des téléphones, ouvrez Rechvix depuis un serveur Rechvix de votre réseau."
   },
   "contactActions": {
     "call": "Appeler",

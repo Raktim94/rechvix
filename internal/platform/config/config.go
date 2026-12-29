@@ -29,6 +29,9 @@ type ServerConfig struct {
 	// TLS termination is the deployment operator's responsibility
 	// (docs/architecture.md §12) — this process always speaks plain HTTP.
 	HTTPPort int
+	// HTTPHost limits which address the server listens on. Empty (the default) means every interface, which containers need.
+	// The desktop app sets 127.0.0.1 so its database-backed server is never reachable from the network.
+	HTTPHost string
 	// AllowedOrigins is the explicit CORS allow-list. Never a wildcard
 	// when credentials are involved (brief §59).
 	AllowedOrigins []string
@@ -157,6 +160,7 @@ func Load() (Config, error) {
 	cfg := Config{
 		Server: ServerConfig{
 			HTTPPort:        optInt("HTTP_PORT", 8080),
+			HTTPHost:        optString("HTTP_HOST", ""),
 			AllowedOrigins:  splitCSV(optString("CORS_ALLOWED_ORIGINS", "")),
 			ShutdownTimeout: optDuration("SHUTDOWN_TIMEOUT", 15*time.Second),
 			WebDistDir:      optString("WEB_DIST_DIR", "/app/web"),

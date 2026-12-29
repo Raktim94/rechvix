@@ -1536,7 +1536,8 @@
   },
   "connectPhone": {
     "connectAPhone": "Een telefoon koppelen",
-    "inTheRechvixPhoneApp": "Kies in de Rechvix-app Verbinden met een server en scan daarna de QR-code. Elke telefoon of computer die u koppelt ziet dezelfde bedrijfsgegevens."
+    "inTheRechvixPhoneApp": "Kies in de Rechvix-app Verbinden met een server en scan daarna de QR-code. Elke telefoon of computer die u koppelt ziet dezelfde bedrijfsgegevens.",
+    "thisComputerOnly": "{{address}} werkt alleen op deze computer, dus een telefoon kan het niet bereiken. Open Rechvix vanaf een Rechvix-server in je netwerk om telefoons te koppelen."
   },
   "contactActions": {
     "call": "Bellen",

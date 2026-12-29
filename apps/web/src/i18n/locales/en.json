@@ -1536,7 +1536,8 @@
   },
   "connectPhone": {
     "connectAPhone": "Connect a phone",
-    "inTheRechvixPhoneApp": "In the Rechvix phone app choose Connect a server, then Scan the QR code. Each phone or computer you connect sees the same business data."
+    "inTheRechvixPhoneApp": "In the Rechvix phone app choose Connect a server, then Scan the QR code. Each phone or computer you connect sees the same business data.",
+    "thisComputerOnly": "{{address}} only works on this computer, so a phone cannot reach it. To connect phones, open Rechvix from a Rechvix server on your network."
   },
   "contactActions": {
     "call": "Call",

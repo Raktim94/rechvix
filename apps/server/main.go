@@ -10,6 +10,7 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -681,7 +682,7 @@ func run() error {
 	httpx.MountSPA(router, cfg.Server.WebDistDir)
 
 	server := &http.Server{
-		Addr:              ":" + strconv.Itoa(cfg.Server.HTTPPort),
+		Addr:              net.JoinHostPort(cfg.Server.HTTPHost, strconv.Itoa(cfg.Server.HTTPPort)),
 		Handler:           router,
 		ReadHeaderTimeout: 10 * time.Second,
 	}

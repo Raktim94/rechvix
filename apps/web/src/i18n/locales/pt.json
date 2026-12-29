@@ -1537,7 +1537,8 @@
   },
   "connectPhone": {
     "connectAPhone": "Conectar um telefone",
-    "inTheRechvixPhoneApp": "No aplicativo móvel do Rechvix escolha Conectar a um servidor e depois Escanear o código QR. Cada telefone ou computador conectado vê os mesmos dados do negócio."
+    "inTheRechvixPhoneApp": "No aplicativo móvel do Rechvix escolha Conectar a um servidor e depois Escanear o código QR. Cada telefone ou computador conectado vê os mesmos dados do negócio.",
+    "thisComputerOnly": "{{address}} só funciona neste computador, por isso um telemóvel não consegue aceder. Para ligar telemóveis, abra o Rechvix a partir de um servidor Rechvix na sua rede."
   },
   "contactActions": {
     "call": "Ligar",

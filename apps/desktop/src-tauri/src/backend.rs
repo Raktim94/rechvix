@@ -357,6 +357,7 @@ pub fn start_backend(paths: &AppPaths) -> Result<RunningBackend, StartupError> {
     cmd.env("DATABASE_DSN", &dsn)
         .env("DATABASE_AUTO_MIGRATE", "true")
         .env("HTTP_PORT", http_port.to_string())
+        .env("HTTP_HOST", "127.0.0.1") // loopback only: without this the server listens on the LAN too
         .env("WEB_DIST_DIR", paths.web_dist_dir())
         .env("SESSION_COOKIE_SECURE", "false") // plain HTTP on loopback only
         .env("ENABLE_BOOTSTRAP", "true") // safe to leave on: self-disables once an org exists

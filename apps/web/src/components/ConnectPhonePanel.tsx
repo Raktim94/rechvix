@@ -26,14 +26,15 @@ export function ConnectPhonePanel() {
         {t("connectPhone.inTheRechvixPhoneApp")}
       </p>
       {loopback ? (
-        <p role="alert">
-          You opened Rechvix as {window.location.host}, which a phone can't reach. Open it from this computer using its network address (for example 192.168.1.20:8090) and this code will work.
-        </p>
-      ) : null}
-      {png ? <img src={png} width={240} height={240} alt={`QR code for ${origin}`} style={{ background: "#fff", borderRadius: 8 }} /> : null}
-      <p className={ui.muted}>
-        Address: <code>{origin}</code>
-      </p>
+        <p role="note">{t("connectPhone.thisComputerOnly", { address: window.location.host })}</p>
+      ) : (
+        <>
+          {png ? <img src={png} width={240} height={240} alt={`QR code for ${origin}`} style={{ background: "#fff", borderRadius: 8 }} /> : null}
+          <p className={ui.muted}>
+            Address: <code>{origin}</code>
+          </p>
+        </>
+      )}
     </section>
   );
 }
