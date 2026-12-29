@@ -220,6 +220,13 @@ fn exe_name(base: &str) -> String {
     }
 }
 
+/// The current PATH with `dir` in front, for the server process only.
+fn path_with(dir: &std::path::Path) -> std::ffi::OsString {
+    let current = std::env::var_os("PATH").unwrap_or_default();
+    let dirs = std::iter::once(dir.to_path_buf()).chain(std::env::split_paths(&current));
+    std::env::join_paths(dirs).unwrap_or(current)
+}
+
 fn run_initdb(paths: &AppPaths) -> Result<(), StartupError> {
     if pgdata_initialised(paths) {
         return Ok(()); // already initialised on a previous launch
@@ -356,6 +363,10 @@ pub fn start_backend(paths: &AppPaths) -> Result<RunningBackend, StartupError> {
     let mut cmd = Command::new(paths.server_exe());
     cmd.env("DATABASE_DSN", &dsn)
         .env("DATABASE_AUTO_MIGRATE", "true")
+        // Backup and restore (Settings) shell out to pg_dump/pg_restore, which ship in the bundled Postgres but are not on the user's PATH.
+        // Without these two the desktop app cannot save its books at all, and uninstalling deletes them.
+        .env("BACKUP_DATABASE_DSN", &dsn)
+        .env("PATH", path_with(&paths.pg_bin_dir()))
         .env("HTTP_PORT", http_port.to_string())
         .env("HTTP_HOST", "127.0.0.1") // loopback only: without this the server listens on the LAN too
         .env("WEB_DIST_DIR", paths.web_dist_dir())
