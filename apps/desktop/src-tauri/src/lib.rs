@@ -112,7 +112,9 @@ pub fn run() {
     }
 
     let app = builder
-        .plugin(tauri_plugin_opener::init())
+        // The plugin's default injects a script that swallows every target="_blank" click and calls a command the served page is not allowed to
+        // use, so the link did nothing. Off: the window's own new-window handler below decides instead.
+        .plugin(tauri_plugin_opener::Builder::new().open_js_links_on_click(false).build())
         .manage(BackendState(Mutex::new(None)))
         .invoke_handler(tauri::generate_handler![retry_startup])
         .setup(|app| {
