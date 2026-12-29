@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import * as StoreReview from "expo-store-review";
 import React, { useEffect, useState } from "react";
 import { Animated, FlatList, Modal, Pressable, ScrollView, Switch, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -10,6 +11,7 @@ import { useLocal } from "../lib/hooks";
 import { useKeyboardLift } from "../lib/keyboard";
 import { formatMinor } from "../lib/money";
 import { unitPriceFor } from "../lib/sale";
+import { maybeAskForReview } from "../lib/rate";
 import { afterSale } from "../lib/stock";
 import { shareSale } from "../lib/share";
 import { roundDownDiscountMinor } from "../lib/billDiscount";
@@ -91,6 +93,8 @@ export function Sell({ onDone, addItem }: { onDone: (localId: string) => void; a
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setDone({ id: r.localId, number: r.number, totalMinor: r.totalMinor, receivedMinor: r.receivedMinor });
       setQ("");
+      // After the "Invoice saved" screen has been seen, not on top of it.
+      if (db) setTimeout(() => void maybeAskForReview(db, StoreReview), 2500);
     } catch (e) {
       setProblem(e instanceof CheckoutError || e instanceof Error ? e.message : "Couldn't save. Nothing was lost; try again.");
     } finally { setSaving(false); }
