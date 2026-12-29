@@ -7,15 +7,16 @@ Only claims the app actually supports. Keep wording plain; no incentives for rat
 Rechvix: GST Billing & Invoice
 
 ## Short description (80 chars max)
-GST invoice maker, billing, stock and customer dues for shops and traders
+GST billing app: invoice maker, stock, customer dues and UPI QR. Works offline.
 
 ## Full description (4000 chars max)
-Rechvix is a simple GST billing and invoice app for small shops, traders and service businesses in India. Make a GST invoice on your phone in seconds, keep track of who owes you money, and see how your business is doing, even without internet.
+Rechvix is a GST billing app and invoice maker for shops, traders and service businesses in India. Make a GST bill on your phone in seconds, share it on WhatsApp, collect by UPI QR and see who still owes you. It works without internet and you need no account to start.
 
 WHAT YOU CAN DO
 
 • GST invoice maker: create tax invoices with CGST, SGST and IGST worked out for you, HSN codes, discounts and round-off.
-• Share invoices: send a PDF invoice on WhatsApp, SMS or email, or print it.
+• Share invoices: send a PDF invoice on WhatsApp, SMS or email, or print it, including a compact thermal receipt layout.
+• Barcode billing: scan an item with the camera to add it to the bill.
 • UPI payment QR: show a QR on the screen so a customer can pay you straight away.
 • Customers and dues: see who owes you, record payments, and send a payment reminder to one customer or many at once.
 • Items and stock: keep your product list with prices and GST rates, and watch stock levels.

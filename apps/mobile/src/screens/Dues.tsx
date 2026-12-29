@@ -1,6 +1,6 @@
 import { buildTimeline } from "../lib/timeline";
 import React, { useState } from "react";
-import { Modal, ScrollView, Share, TextInput, View } from "react-native";
+import { FlatList, Modal, ScrollView, Share, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
   allReminders, getParty, insertPayments, remindersFor, reversePayment, serverBalances,
@@ -59,7 +59,14 @@ export function Dues({ open }: { open: (partyId: string) => void }) {
     .sort((a, z) => by === "recent" ? z.lastBilledAt - a.lastBilledAt : (z.balance.overdueMinor > 0n ? 1 : 0) - (a.balance.overdueMinor > 0n ? 1 : 0) || (z.balance.owedMinor > a.balance.owedMinor ? 1 : z.balance.owedMinor < a.balance.owedMinor ? -1 : 0));
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      {/* A list, not a ScrollView: a shop with hundreds of customers must not draw them all at once. */}
+      <FlatList
+        data={list}
+        keyExtractor={(l) => l.partyId}
+        contentContainerStyle={{ padding: space.lg, paddingBottom: 40 }}
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={
+          <View style={{ gap: space.lg, marginBottom: space.lg }}>
         <T v="title">To collect</T>
         <View style={{ backgroundColor: total > 0n ? c.warningSoft : c.positiveSoft, borderRadius: radius.lg + 4, padding: space.xl, gap: 6 }}>
           <T v="label" color={total > 0n ? c.warning : c.positive}>Customers owe you</T>
@@ -88,25 +95,26 @@ export function Dues({ open }: { open: (partyId: string) => void }) {
           <Icon name="search" size={18} color={c.faint} />
           <TextInput accessibilityLabel="Search customers" value={q} onChangeText={setQ} placeholder="Name or phone" placeholderTextColor={c.faint} style={{ flex: 1, minHeight: 48, paddingHorizontal: 10, fontSize: 16, color: c.text, fontFamily: fonts.body }} />
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {([["due", "Due"], ["overdue", "Overdue"], ["settled", "Settled"], ["all", "All"]] as [DueFilter, string][]).map(([k, t]) => <Chip key={k} title={t} active={f === k} onPress={() => setF(k)} />)}
           <Chip title={by === "amount" ? "Sort: biggest" : "Sort: recent"} onPress={() => setBy(by === "amount" ? "recent" : "amount")} />
-        </ScrollView>
-        {list.length === 0 ? (
+        </View>
+          </View>
+        }
+        ListEmptyComponent={
           <Card><Empty icon="checkmark-done-outline" title={f === "due" && !needle ? "Nothing to collect" : "No customers match"} hint={f === "due" && !needle ? "When a sale isn't fully paid, it shows up here so you can follow up." : "Try another filter or search."} /></Card>
-        ) : (
-          <Card style={{ padding: 0 }}>
-            {list.map((l, i) => {
+        }
+        renderItem={({ item: l, index: i }) => {
               const st = dueState(l.balance);
               const phone = phoneOf.get(l.partyId);
               return (
-                <View key={l.partyId}>
+                <View style={[{ backgroundColor: c.surface, borderColor: c.border, borderLeftWidth: 1, borderRightWidth: 1 }, i === 0 && { borderTopWidth: 1, borderTopLeftRadius: radius.lg + 2, borderTopRightRadius: radius.lg + 2 }, i === list.length - 1 && { borderBottomWidth: 1, borderBottomLeftRadius: radius.lg + 2, borderBottomRightRadius: radius.lg + 2 }]}>
                   <Tap label={`${l.name} ${l.balance.owedMinor > 0n ? `owes ${m(l.balance.owedMinor)}` : "settled"}`} onPress={() => open(l.partyId)} style={{ minHeight: 72, flexDirection: "row", alignItems: "center", gap: 12, padding: space.lg }}>
                     <View style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: st === "overdue" ? c.negativeSoft : st === "due" ? c.warningSoft : c.positiveSoft, alignItems: "center", justifyContent: "center" }}>
                       <T v="strong" color={st === "overdue" ? c.negative : st === "due" ? c.warning : c.positive}>{l.name.slice(0, 1).toUpperCase()}</T>
                     </View>
                     <View style={{ flex: 1 }}>
-                      <T v="strong" numberOfLines={1}>{l.name}</T>
+                      <T v="strong" numberOfLines={2}>{l.name}</T>
                       {phone ? <T v="small" muted numberOfLines={1}>{phone}</T> : null}
                       <T v="small" muted numberOfLines={1}>Last bill {new Date(l.lastBilledAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</T>
                       {l.balance.owedMinor > 0n && lastReminderText(lastBy.get(l.partyId) ?? [], now) ? <T v="small" color={c.info} numberOfLines={1}>{lastReminderText(lastBy.get(l.partyId) ?? [], now)}</T> : null}
@@ -119,10 +127,8 @@ export function Dues({ open }: { open: (partyId: string) => void }) {
                   {i < list.length - 1 ? <Divider /> : null}
                 </View>
               );
-            })}
-          </Card>
-        )}
-      </ScrollView>
+        }}
+      />
     </Screen>
   );
 }

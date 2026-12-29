@@ -9,11 +9,11 @@ const base: Record<Variant, TextStyle> = {
   h3: { fontFamily: fonts.bodySemi, fontSize: 17, lineHeight: 23 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
   strong: { fontFamily: fonts.bodySemi, fontSize: 15, lineHeight: 22 },
-  small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
-  label: { fontFamily: fonts.bodySemi, fontSize: 11.5, lineHeight: 16, letterSpacing: 0.8, textTransform: "uppercase" },
+  small: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20 },
+  label: { fontFamily: fonts.bodySemi, fontSize: 12, lineHeight: 17, letterSpacing: 0.8, textTransform: "uppercase" },
   money: { fontFamily: fonts.mono, fontSize: 15, lineHeight: 22 },
   moneyLg: { fontFamily: fonts.monoBold, fontSize: 22, lineHeight: 28, letterSpacing: -0.3 },
-  moneyHero: { fontFamily: fonts.monoBold, fontSize: 38, lineHeight: 44, letterSpacing: -1 },
+  moneyHero: { fontFamily: fonts.monoBold, fontSize: 38, lineHeight: 46, letterSpacing: 38 * -0.04 },
 };
 
 export interface TProps extends TextProps { v?: Variant; muted?: boolean; color?: string; style?: StyleProp<TextStyle> }
