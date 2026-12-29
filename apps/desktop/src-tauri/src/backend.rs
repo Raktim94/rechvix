@@ -25,6 +25,7 @@ use std::time::{Duration, Instant};
 pub struct RunningBackend {
     server_process: Child,
     pub http_port: u16,
+    pub needs_setup: bool,
 }
 
 #[derive(Debug)]
@@ -399,7 +400,18 @@ pub fn start_backend(paths: &AppPaths) -> Result<RunningBackend, StartupError> {
 
     write_runtime_info(paths, http_port, pg_port, server_process.id());
 
-    Ok(RunningBackend { server_process, http_port })
+    let needs_setup = has_no_organisation(paths, pg_port);
+    Ok(RunningBackend { server_process, http_port, needs_setup })
+}
+
+/// True only when the database positively reports zero businesses; any error means "show sign-in", which is right for an existing install.
+fn has_no_organisation(paths: &AppPaths, pg_port: u16) -> bool {
+    let mut cmd = Command::new(paths.pg_bin("psql"));
+    cmd.arg("-h").arg("127.0.0.1").arg("-p").arg(pg_port.to_string()).arg("-U").arg("rechvix").arg("-d").arg("postgres")
+        .arg("-X").arg("-t").arg("-A").arg("-c").arg("SELECT count(*) FROM organisations")
+        .current_dir(&paths.data_dir);
+    no_window(&mut cmd);
+    cmd.output().map(|o| o.status.success() && String::from_utf8_lossy(&o.stdout).trim() == "0").unwrap_or(false)
 }
 
 fn pg_process_stop(paths: &AppPaths) -> std::io::Result<std::process::ExitStatus> {

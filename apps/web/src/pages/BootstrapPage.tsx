@@ -50,6 +50,8 @@ interface BootstrapResponse {
 
 /** The browser's own region ("es-ES" -> "ES") as a starting guess; the user confirms it. */
 function guessCountry(): string {
+  // An India time zone beats the browser language, which is often left at en-US on Indian PCs.
+  if (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return "IN";
   for (const tag of navigator.languages ?? [navigator.language]) {
     const region = tag.split("-")[1];
     if (region && /^[A-Za-z]{2}$/.test(region)) return region.toUpperCase();

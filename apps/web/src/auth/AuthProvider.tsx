@@ -7,7 +7,7 @@ import { AuthContext } from "./authContext";
 // Routes reachable without a session — never bounce a visitor already
 // sitting on one of these back to /login (e.g. mid-reset-password link,
 // or first-run bootstrap, both unauthenticated by design).
-const PUBLIC_PATHS = ["/login", "/bootstrap", "/forgot-password", "/reset-password"];
+const PUBLIC_PATHS = ["/login", "/setup", "/forgot-password", "/reset-password"];
 
 function isOnPublicPath(): boolean {
   return PUBLIC_PATHS.some((p) => router.state.location.pathname.startsWith(p));

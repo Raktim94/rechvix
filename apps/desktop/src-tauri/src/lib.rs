@@ -26,7 +26,8 @@ use backend::RunningBackend;
 use paths::AppPaths;
 use std::sync::Mutex;
 use tauri::menu::{MenuBuilder, SubmenuBuilder};
-use tauri::{AppHandle, Manager};
+use tauri::webview::NewWindowResponse;
+use tauri::{AppHandle, Manager, WebviewWindowBuilder};
 use tauri_plugin_opener::OpenerExt;
 use url::Url;
 
@@ -51,11 +52,13 @@ fn attempt_startup(app: AppHandle) {
         Ok(running) => {
             let _ = std::fs::remove_file(&paths.startup_error_file); // clear any stale failure from a previous attempt
             let port = running.http_port;
+            // A brand-new install has no account to sign in to, so it starts on business setup.
+            let start = if running.needs_setup { "setup" } else { "" };
             if let Some(state) = app.try_state::<BackendState>() {
                 *state.0.lock().unwrap() = Some(running);
             }
             if let Some(window) = app.get_webview_window("main") {
-                if let Ok(url) = Url::parse(&format!("http://127.0.0.1:{port}/")) {
+                if let Ok(url) = Url::parse(&format!("http://127.0.0.1:{port}/{start}")) {
                     let _ = window.navigate(url);
                 }
             }
@@ -140,7 +143,23 @@ pub fn run() {
                 _ => {}
             });
 
-            let main = app.get_webview_window("main").expect("main window must exist");
+            // Built here rather than from tauri.conf.json alone ("create": false there) because only the builder can take a new-window handler.
+            // Without one, WebView2 silently drops window.open and target="_blank": invoice print, PDF attachments and WhatsApp links did nothing.
+            let config = app.config().app.windows.iter().find(|w| w.label == "main").expect("main window config").clone();
+            let handle = app.handle().clone();
+            let main = WebviewWindowBuilder::from_config(app, &config)?
+                .on_new_window(move |url, _features| {
+                    // Our own pages (print preview, PDFs) need the signed-in session, so they open in an app window. Everything else is for
+                    // the person's browser or mail program.
+                    if url.host_str() == Some("127.0.0.1") {
+                        return NewWindowResponse::Allow;
+                    }
+                    if matches!(url.scheme(), "https" | "http" | "mailto" | "tel") {
+                        let _ = handle.opener().open_url(url.as_str(), None::<&str>);
+                    }
+                    NewWindowResponse::Deny
+                })
+                .build()?;
             main.show()?;
             main.set_focus()?;
 

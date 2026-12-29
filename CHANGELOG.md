@@ -15,7 +15,7 @@
 
 ## 0.28.0
 
-- **Windows app (0.28.0.0):** the bundled server now listens on this computer only (it was reachable from the local network). New `HTTP_HOST` setting; servers and containers are unchanged. Startup screen carries the Rechvix mark; the phone QR code is hidden where no phone could reach it. Backup and restore now work in the Windows app (they were not configured).
+- **Windows app (0.28.0.0):** the bundled server now listens on this computer only (it was reachable from the local network). New `HTTP_HOST` setting; servers and containers are unchanged. Startup screen carries the Rechvix mark; the phone QR code is hidden where no phone could reach it. Backup and restore now work in the Windows app (they were not configured). Print, attachment, WhatsApp and web links now open (they did nothing in the Windows app). A new install opens on business setup, and India is preselected on PCs in the India time zone.
 
 - **Reports:** profit and loss and balance sheet, built from the ledger (API, OpenAPI, web reports page, 8 languages).
 - **Sales documents:** attach photos and PDFs (migration 0073); payment terms, due date, note and terms on the sale form; copy label (original, duplicate, triplicate) in the print menu and server print endpoint; shipping and installation shortcuts.
