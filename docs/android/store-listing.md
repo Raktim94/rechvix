@@ -42,3 +42,11 @@ EXAMPLE USES
 • An owner exports a backup before changing phones.
 
 Rechvix is made by NodeDR. Questions or feedback: use the contact email on this page.
+
+## Hindi listing (hi-IN)
+App name: Rechvix: GST बिल और इनवॉइस
+Short description: GST बिलिंग ऐप: इनवॉइस, स्टॉक, उधार और UPI QR। बिना इंटरनेट भी चलता है।
+Full description: kept in Play Console (says the app's screens are in English).
+
+## Promo video
+https://www.youtube.com/watch?v=D5jPgfmoTRQ (unlisted; screens from 2.7.3, no music)
