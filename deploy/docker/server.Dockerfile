@@ -9,7 +9,8 @@
 # toolchains stay independent and this stage can be skipped entirely by
 # anything that only wants the API, e.g. a horizontally-scaled deployment
 # behind a CDN/static host for the frontend instead).
-FROM node:26-alpine AS webbuild
+# Build stages run natively and cross-compile; only the runtime stage is emulated for arm64.
+FROM --platform=$BUILDPLATFORM node:26-alpine AS webbuild
 WORKDIR /web
 COPY apps/web/package.json apps/web/package-lock.json* ./
 RUN npm ci
@@ -31,7 +32,7 @@ RUN npm run build
 # docs.
 FROM postgres:18 AS pgtools
 
-FROM golang:1.27.5-bookworm AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm AS build
 WORKDIR /src
 
 # Cache module downloads separately from source changes.
@@ -42,7 +43,8 @@ COPY . .
 
 # CGO_ENABLED=0: pgx's default driver is pure Go, no libpq/cgo needed, so a
 # fully static binary works on Alpine's musl runtime with zero native deps.
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/server ./apps/server
+ARG TARGETARCH
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/server ./apps/server
 
 # Alpine, not distroless: HEALTHCHECK below needs *something* to make an
 # HTTP request, and distroless images ship no shell/wget/curl at all —

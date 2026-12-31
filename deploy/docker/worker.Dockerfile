@@ -3,7 +3,7 @@
 # Genuinely a separate process/container from billing-server, never sharing
 # its request path (docs/architecture.md §9, brief Rule 12).
 
-FROM golang:1.27.5-bookworm AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm AS build
 WORKDIR /src
 
 COPY go.mod go.sum ./
@@ -11,7 +11,8 @@ RUN go mod download
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/worker ./apps/worker
+ARG TARGETARCH
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/worker ./apps/worker
 
 FROM alpine:3.22 AS runtime
 # apps/worker has no HTTP endpoint (it's a pure background poller, not a
