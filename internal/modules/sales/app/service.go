@@ -1230,3 +1230,6 @@ func (s *Service) recordVerifactuIssued(ctx context.Context, principal permissio
 	_, err := s.verifactu.RecordIssued(ctx, req)
 	return err
 }
+
+// SetClock replaces the wall clock, for tests whose documents must fall in a given period.
+func (s *Service) SetClock(now func() time.Time) { s.now = now }

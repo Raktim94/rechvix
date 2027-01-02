@@ -772,3 +772,6 @@ func (s *Service) LineProductNames(ctx context.Context, principal permissions.Pr
 	}
 	return names
 }
+
+// SetClock replaces the wall clock, for tests whose documents must fall in a given period.
+func (s *Service) SetClock(now func() time.Time) { s.now = now }

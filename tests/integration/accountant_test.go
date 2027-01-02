@@ -19,6 +19,8 @@ import (
 func TestAccountantPackage_SpainReconcilesCorrectionsAndPurchases(t *testing.T) {
 	ctx := context.Background()
 	sales, _, acct, _ := newTestAccountingServices(t)
+	sales.SetClock(in2026)
+	acct.SetClock(in2026)
 	fx := setupRegimeFixture(t, ctx, "ES", "EUR", "STANDARD")
 	if err := acct.EnsureDefaultChartOfAccounts(ctx, fx.Principal, fx.Principal.OrganisationID); err != nil {
 		t.Fatal(err)
@@ -36,6 +38,7 @@ func TestAccountantPackage_SpainReconcilesCorrectionsAndPurchases(t *testing.T) 
 		t.Fatal(err)
 	}
 	purchases, _ := newPurchasesFor(t)
+	purchases.SetClock(in2026)
 	if _, err := purchaseInvoice(t, ctx, purchases, fx, fx.CustomerID, "EUR", "5", "100"); err != nil {
 		t.Fatal(err)
 	}
@@ -99,9 +102,15 @@ func TestAccountantPackage_SpainReconcilesCorrectionsAndPurchases(t *testing.T) 
 	}
 }
 
+// The export only covers 2026, the year its tax mappings are verified for, so
+// these documents are dated inside it whatever today is.
+func in2026() time.Time { return time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC) }
+
 func TestAccountantPackage_CountryIsolationAndExactDecimals(t *testing.T) {
 	ctx := context.Background()
 	sales, _, acct, _ := newTestAccountingServices(t)
+	sales.SetClock(in2026)
+	acct.SetClock(in2026)
 	report := newTestReportingService(t, acct)
 	for _, tc := range []struct{ country, currency, region string }{{"GB", "GBP", ""}, {"US", "USD", "US-CA"}} {
 		code := "STANDARD"

@@ -1257,3 +1257,6 @@ func (s *Service) RecordReconciliation(ctx context.Context, principal permission
 	}
 	return rec, nil
 }
+
+// SetClock replaces the wall clock, for tests whose documents must fall in a given period.
+func (s *Service) SetClock(now func() time.Time) { s.now = now }
