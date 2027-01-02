@@ -81,14 +81,17 @@ type MFASecret struct {
 type APIScope string
 
 const (
-	ScopeProductsRead   APIScope = "products:read"
-	ScopeInventoryRead  APIScope = "inventory:read"
-	ScopeCustomersRead  APIScope = "customers:read"
-	ScopeCustomersWrite APIScope = "customers:write"
-	ScopeInvoicesRead   APIScope = "invoices:read"
-	ScopeInvoicesWrite  APIScope = "invoices:write"
-	ScopeReportsRead    APIScope = "reports:read"
-	ScopeSync           APIScope = "sync:readwrite"
+	ScopeProductsRead     APIScope = "products:read"
+	ScopeInventoryRead    APIScope = "inventory:read"
+	ScopeCustomersRead    APIScope = "customers:read"
+	ScopeCustomersWrite   APIScope = "customers:write"
+	ScopeInvoicesRead     APIScope = "invoices:read"
+	ScopeInvoicesWrite    APIScope = "invoices:write"
+	ScopeReportsRead      APIScope = "reports:read"
+	ScopeSync             APIScope = "sync:readwrite"
+	ScopeProductsWrite    APIScope = "products:write"
+	ScopeInvoicesFinalize APIScope = "invoices:finalize"
+	ScopePaymentsWrite    APIScope = "payments:write"
 )
 
 // ValidScopes is the complete, closed vocabulary — CreateAPIKey rejects
@@ -102,6 +105,7 @@ var ValidScopes = map[APIScope]bool{
 	ScopeCustomersRead: true, ScopeCustomersWrite: true,
 	ScopeInvoicesRead: true, ScopeInvoicesWrite: true,
 	ScopeReportsRead: true, ScopeSync: true,
+	ScopeProductsWrite: true, ScopeInvoicesFinalize: true, ScopePaymentsWrite: true,
 }
 
 type APIKey struct {

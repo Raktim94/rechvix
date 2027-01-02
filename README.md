@@ -18,7 +18,7 @@ Run it on your own server with Docker Compose or CasaOS/ZimaOS, and use the resp
 
 ## Integrate with AI Coding Agents
 
-Use [`prompts/AI_INTEGRATION_PROMPT.md`](prompts/AI_INTEGRATION_PROMPT.md) to have a coding agent build dashboards or sync against Rechvix (scoped API keys, signed webhooks, read-only MCP). See [`AGENTS.md`](AGENTS.md) and [`llms.txt`](llms.txt).
+Use [`prompts/AI_INTEGRATION_PROMPT.md`](prompts/AI_INTEGRATION_PROMPT.md) to have a coding agent build dashboards or sync against Rechvix (scoped API keys, signed webhooks, MCP at `/mcp`). See [`AGENTS.md`](AGENTS.md) and [`llms.txt`](llms.txt).
 
 ## What you can do with Rechvix
 
@@ -32,7 +32,7 @@ Use [`prompts/AI_INTEGRATION_PROMPT.md`](prompts/AI_INTEGRATION_PROMPT.md) to ha
 - **Prepare files for an accountant.** Download company-scoped tax workbooks, source registers, review checks and audit evidence for India, Spain, the UK and the US. Unknown statutory inputs remain visibly unresolved instead of being guessed as zero.
 - **Sell and serve.** Recurring invoices, workflow statuses, delivery-note billing, a CRM pipeline, field service (customer equipment, incidents, maintenance plans), electronic signatures, card and PayPal payment links, SEPA direct-debit files, emailed documents with read receipts, overdue reminders, and an online shop with a client area. Each is opt-in; see the [changelog](CHANGELOG.md) for what each does and does not do.
 - **Organize the daily workload.** Record staff, attendance and calendar tasks; use global search, keyboard shortcuts, light/dark themes and responsive navigation.
-- **Connect and protect your installation.** Use scoped API keys, signed webhooks and a permission-checked read-only MCP interface. Server-managed sessions, Argon2id passwords, TOTP MFA support, audit records and tenant Row-Level Security form the security foundation.
+- **Connect and protect your installation.** Use scoped API keys, signed webhooks and a permission-checked MCP address (`/mcp`) for AI apps. Server-managed sessions, Argon2id passwords, TOTP MFA support, audit records and tenant Row-Level Security form the security foundation.
 
 Some document types and administrative capabilities are exposed through APIs rather than equivalent dedicated screens. The [illustrated tutorial](tutorial.md) explains what is available in the current UI; [OpenAPI](api/openapi/openapi.yaml) documents the API surface.
 
@@ -176,7 +176,7 @@ Rechvix is a **Go modular monolith with PostgreSQL**, designed to keep related i
 | Money and stock | Decimal calculations; append-only stock movements and recorded cost data |
 | Accounting | Double-entry journals, database posting constraints and immutable posted records |
 | Authentication | Server-side sessions, Argon2id, TOTP MFA support, scoped authorization |
-| Integrations | Transactional outbox/worker, API keys, signed webhooks, read-only MCP tools |
+| Integrations | Transactional outbox/worker, API keys, signed webhooks, MCP tools |
 | Distribution | Docker Compose, GHCR server/worker images, CasaOS/ZimaOS, Tauri desktop shell |
 | Verification | Go unit/integration tests, static/security checks, frontend build/tests, Playwright accessibility and keyboard checks, container builds |
 

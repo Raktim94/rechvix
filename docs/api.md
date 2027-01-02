@@ -102,7 +102,26 @@ This is why `apps/web`'s `ReportTable` component can be one generic
 renderer pointed at any report path rather than one hand-built component
 per report.
 
-## MCP (read-only AI access)
+## MCP over HTTP (`/mcp`)
+
+`https://your-server/mcp` is a Streamable HTTP MCP endpoint (stateless, JSON responses). Send `Authorization: Bearer <api key>`; session cookies are not accepted. Client configuration, for example Antigravity's `mcp_config.json`:
+
+```json
+{"mcpServers": {"rechvix": {"serverUrl": "https://your-server/mcp", "headers": {"Authorization": "Bearer bp_live_..."}}}}
+```
+
+Every tool calls the REST routes with your key, so scopes and user permissions apply unchanged. There is no delete or cancel tool. `create_invoice` only saves a draft; `finalize_invoice` issues it.
+
+| Tools | Scopes |
+|---|---|
+| search and get products, contacts, invoices; reports | `products:read`, `customers:read`, `invoices:read`, `reports:read` |
+| `create_contact` | `customers:write` |
+| `create_product` | `products:write` |
+| `create_invoice`, `add_invoice_line`, `remove_invoice_line` | `invoices:write`, `products:read`, `customers:read` |
+| `finalize_invoice` | `invoices:finalize` |
+| `record_payment_received` | `payments:write`, `invoices:read` (`payments:write` also allows journals, expenses and supplier payments through REST) |
+
+## MCP, local process (read-only)
 
 `apps/mcp` exposes the same application-layer methods a REST client would
 call, over the Model Context Protocol instead of HTTP — 10 read-only

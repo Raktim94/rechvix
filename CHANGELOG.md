@@ -13,6 +13,12 @@
 
 # Changelog
 
+## 0.29.0
+
+- **Use Rechvix from an AI app on your phone or computer.** The server now has an MCP address, `https://your-server/mcp`, that needs only an API key. It can add customers and products, prepare invoices, issue them and record payments, as well as look things up. Nothing can be deleted or cancelled through it.
+- New API-key permissions: *Products and stock settings — write*, *Invoices — finalize*, *Payments and accounting — write*. Existing keys gain nothing, except that *Products — read* now also reads sale prices.
+- No database migration.
+
 ## 0.28.1
 
 - **Web: nothing typed is lost in a power cut.** Invoices, purchase bills, products, contacts and expenses in progress are kept on the computer as you type. After the next sign-in a notice says what was left unsaved and when, with Continue and Discard. Signing out on purpose, or 14 days, erases these copies. An attached receipt photo is not kept. No database migration.

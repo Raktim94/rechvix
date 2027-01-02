@@ -10,14 +10,19 @@ import "context"
 // value, which is exactly what domain.APIScope's underlying type already
 // is.
 var APIScopePermissions = map[string][]string{
-	"products:read":   {"catalogue.view"},
+	"products:read":   {"catalogue.view", "pricing.view"},
+	"products:write":  {"catalogue.view", "catalogue.manage", "pricing.view", "pricing.manage", "inventory.view", "inventory.manage"},
 	"inventory:read":  {"inventory.view"},
 	"customers:read":  {"contacts.view"},
 	"customers:write": {"contacts.view", "contacts.manage"},
 	"invoices:read":   {"sales.view"},
 	"invoices:write":  {"sales.view", "sales.create", "sales.edit_draft"},
 	"reports:read":    {"reports.view"},
-	"sync:readwrite":  {"sync.manage"},
+	// Separate from invoices:write: finalizing issues the document and books it.
+	"invoices:finalize": {"sales.view", "sales.finalize"},
+	// accounting.post also covers journals, expenses and supplier payments.
+	"payments:write": {"accounting.view", "accounting.post"},
+	"sync:readwrite": {"sync.manage"},
 }
 
 // PermissionsForScopes expands a list of API-key scope strings into the

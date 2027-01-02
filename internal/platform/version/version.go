@@ -3,4 +3,4 @@
 package version
 
 // Version is the Rechvix release this binary was built from.
-const Version = "0.28.1"
+const Version = "0.29.0"

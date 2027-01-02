@@ -66,6 +66,7 @@ import (
 	logisticsapp "rechvix/internal/modules/logistics/app"
 	logisticshttp "rechvix/internal/modules/logistics/httpapi"
 	logisticspg "rechvix/internal/modules/logistics/pg"
+	"rechvix/internal/modules/mcphttp"
 	notificationsapp "rechvix/internal/modules/notifications/app"
 	notificationsdomain "rechvix/internal/modules/notifications/domain"
 	notificationshttp "rechvix/internal/modules/notifications/httpapi"
@@ -673,6 +674,9 @@ func run() error {
 			docstatus.NewHandlers(docstatus.NewService(pool, permissionsChecker, auditRecorder)).Mount(r)
 		})
 	})
+
+	// MCP for AI clients (API key only); its tools call the routes above.
+	router.Handle("/mcp", mcphttp.NewHandler(router, pool))
 
 	// Serves apps/web's built SPA (if present — see WebDistDir's doc
 	// comment) for everything that isn't an /api/* or /health/* route

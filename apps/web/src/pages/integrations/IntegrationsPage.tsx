@@ -12,11 +12,14 @@ import layout from "../DashboardPage.module.css";
  * set app.Service.CreateAPIKey validates against. */
 const API_SCOPES = [
   { value: "products:read", label: "Products — read" },
+  { value: "products:write", label: "Products and stock settings — write" },
   { value: "inventory:read", label: "Inventory — read" },
   { value: "customers:read", label: "Customers — read" },
   { value: "customers:write", label: "Customers — write" },
   { value: "invoices:read", label: "Invoices — read" },
-  { value: "invoices:write", label: "Invoices — write" },
+  { value: "invoices:write", label: "Invoices — write drafts" },
+  { value: "invoices:finalize", label: "Invoices — finalize (issue)" },
+  { value: "payments:write", label: "Payments and accounting — write" },
   { value: "reports:read", label: "Reports — read" },
   { value: "sync:readwrite", label: "Sync a desktop install — products and contacts, both ways" },
 ] as const;
