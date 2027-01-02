@@ -2487,5 +2487,17 @@
     "tooLarge": "Este archivo supera 8 MB. Usa uno más pequeño.",
     "wrongType": "Adjunta un archivo PNG, JPEG, WEBP o PDF.",
     "couldNotUpload": "No se pudo subir este archivo."
+  },
+  "unsaved": {
+    "title": "Trabajo sin guardar",
+    "sale": "Tienes una factura sin guardar de {{when}}.",
+    "purchase": "Tienes una factura de compra sin guardar de {{when}}.",
+    "product": "Tienes un producto sin guardar de {{when}}.",
+    "contact": "Tienes un contacto sin guardar de {{when}}.",
+    "expense": "Tienes un gasto sin guardar de {{when}}.",
+    "resume": "Continuar",
+    "discard": "Descartar",
+    "confirmDiscard": "¿Descartar definitivamente?",
+    "partlySaved": "Parte de esta factura ya se guardó como borrador. Revisa Compras antes de guardar o podría quedar duplicada."
   }
 }

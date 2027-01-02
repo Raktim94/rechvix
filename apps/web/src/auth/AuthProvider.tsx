@@ -3,6 +3,7 @@ import { api, AUTH_EVENT } from "../lib/api-client";
 import { router } from "../router";
 import { clearSessionHint, readSessionHint, writeSessionHint, type SessionHint } from "./session";
 import { AuthContext } from "./authContext";
+import { discardAllUnsaved } from "../lib/useUnsavedWork";
 
 // Routes reachable without a session — never bounce a visitor already
 // sitting on one of these back to /login (e.g. mid-reset-password link,
@@ -62,6 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // shouldn't block the user from clearing local state and landing
       // back on the login screen.
     }
+    await discardAllUnsaved();
     clearSessionHint();
     setSession(null);
     // AppShell's "Log out" button used to call only this function and

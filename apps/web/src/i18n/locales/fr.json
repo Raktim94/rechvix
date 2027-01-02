@@ -2488,5 +2488,17 @@
     "tooLarge": "Ce fichier dépasse 8 Mo. Utilisez-en un plus petit.",
     "wrongType": "Joignez un fichier PNG, JPEG, WEBP ou PDF.",
     "couldNotUpload": "Impossible d'envoyer ce fichier."
+  },
+  "unsaved": {
+    "title": "Travail non enregistré",
+    "sale": "Vous avez une facture non enregistrée ({{when}}).",
+    "purchase": "Vous avez une facture d’achat non enregistrée ({{when}}).",
+    "product": "Vous avez un produit non enregistré ({{when}}).",
+    "contact": "Vous avez un contact non enregistré ({{when}}).",
+    "expense": "Vous avez une dépense non enregistrée ({{when}}).",
+    "resume": "Reprendre",
+    "discard": "Supprimer",
+    "confirmDiscard": "Supprimer définitivement ?",
+    "partlySaved": "Une partie de cette facture est déjà enregistrée en brouillon. Vérifiez les achats avant d’enregistrer, sinon elle pourrait être en double."
   }
 }

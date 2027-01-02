@@ -2487,5 +2487,17 @@
     "tooLarge": "Dit bestand is groter dan 8 MB. Gebruik een kleiner bestand.",
     "wrongType": "Voeg een PNG-, JPEG-, WEBP- of PDF-bestand toe.",
     "couldNotUpload": "Dit bestand kon niet worden geüpload."
+  },
+  "unsaved": {
+    "title": "Niet-opgeslagen werk",
+    "sale": "Je hebt een niet-opgeslagen factuur van {{when}}.",
+    "purchase": "Je hebt een niet-opgeslagen inkoopfactuur van {{when}}.",
+    "product": "Je hebt een niet-opgeslagen product van {{when}}.",
+    "contact": "Je hebt een niet-opgeslagen contact van {{when}}.",
+    "expense": "Je hebt een niet-opgeslagen uitgave van {{when}}.",
+    "resume": "Doorgaan",
+    "discard": "Verwijderen",
+    "confirmDiscard": "Definitief verwijderen?",
+    "partlySaved": "Een deel van deze factuur is al als concept opgeslagen. Controleer Inkopen voordat je opslaat, anders staat hij er dubbel in."
   }
 }

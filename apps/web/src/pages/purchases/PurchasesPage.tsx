@@ -16,6 +16,7 @@ import layout from "../DashboardPage.module.css";
 import { CancelPurchaseModal } from "./CancelPurchaseModal";
 import { ImportAiMarkdownButton } from "./ImportAiMarkdownButton";
 import { PurchaseEntry } from "./PurchaseEntry";
+import { useRestoreRequested } from "../../lib/useUnsavedWork";
 import { PurchaseScanReviewModal, type ResolvedScanLine } from "./PurchaseScanReviewModal";
 
 type PurchaseStatus = "DRAFT" | "FINALIZED" | "CANCELLED";
@@ -225,6 +226,11 @@ export function PurchasesPage() {
       queryClient.invalidateQueries({ queryKey: ["purchase-document", activeDocId] });
       queryClient.invalidateQueries({ queryKey: ["purchase-documents"] });
     },
+  });
+
+  useRestoreRequested("purchase", () => {
+    setActiveDocId(null);
+    setCreating(true);
   });
 
   if (creating && !activeDocId) {

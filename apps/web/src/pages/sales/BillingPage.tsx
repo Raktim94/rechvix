@@ -11,6 +11,7 @@ import { GST_STATE_CODES } from "../../lib/gstStateCodes";
 import { TaxDetailsFields, type TaxDetails } from "../../components/TaxDetailsFields";
 import { EMPTY_TAX_DETAILS, taxDetailsReady } from "../../components/taxDetails";
 import { useAuth } from "../../auth/useAuth";
+import { useUnsavedWork } from "../../lib/useUnsavedWork";
 import { invoiceCurrencyKey, readInvoiceCurrency } from "../../lib/invoicePreferences";
 import { LANGUAGES } from "../../i18n";
 import { useCurrencies } from "../../lib/reference";
@@ -440,9 +441,43 @@ export function BillingPage({ resumeDocumentId, initialCustomerId, initialDocume
     },
   });
 
+  // Lines are already on the server once a sale has started; this also keeps
+  // the choices made before that, and remembers which sale was on screen.
+  const unsaved = useUnsavedWork({
+    kind: "sale",
+    keepOnExit: !documentId,
+    dirty: !!documentId || !!customer || !!saleNotes.trim(),
+    label: customer?.LegalName ?? "",
+    data: { documentId, documentType, customer, termsDays, saleNotes, saleTerms, placeOfSupplyOverride, chosenCurrency, invoiceLanguage, exchangeRate, taxDetails },
+    restore: (d) => {
+      setDocumentId(d.documentId);
+      setDocumentType(d.documentType);
+      setCustomer(d.customer);
+      setTermsDays(d.termsDays);
+      setSaleNotes(d.saleNotes);
+      setSaleTerms(d.saleTerms);
+      setPlaceOfSupplyOverride(d.placeOfSupplyOverride);
+      setChosenCurrency(d.chosenCurrency);
+      setInvoiceLanguage(d.invoiceLanguage);
+      setExchangeRate(d.exchangeRate);
+      setTaxDetails(d.taxDetails);
+    },
+  });
+  // The power can go after finalizing reached the server but before the screen moved on.
+  const status = doc.data?.document.Status;
+  useEffect(() => {
+    if (!documentId || !status || status === "DRAFT") return;
+    unsaved.done();
+    void navigate({ to: "/sales/$id", params: { id: documentId } });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [documentId, status]);
+
   const finalize = useMutation({
     mutationFn: () => api.post<SalesDocument>(`/sales/documents/${documentId}/finalize`),
-    onSuccess: (d) => navigate({ to: "/sales/$id", params: { id: d.ID } }),
+    onSuccess: (d) => {
+      unsaved.done();
+      void navigate({ to: "/sales/$id", params: { id: d.ID } });
+    },
   });
 
   async function handleAddProduct(result: BillingLookupResult) {

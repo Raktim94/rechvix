@@ -2488,5 +2488,17 @@
     "tooLarge": "Este ficheiro excede 8 MB. Use um mais pequeno.",
     "wrongType": "Anexe um ficheiro PNG, JPEG, WEBP ou PDF.",
     "couldNotUpload": "Não foi possível enviar este ficheiro."
+  },
+  "unsaved": {
+    "title": "Trabalho não guardado",
+    "sale": "Tem uma fatura não guardada ({{when}}).",
+    "purchase": "Tem uma fatura de compra não guardada ({{when}}).",
+    "product": "Tem um produto não guardado ({{when}}).",
+    "contact": "Tem um contacto não guardado ({{when}}).",
+    "expense": "Tem uma despesa não guardada ({{when}}).",
+    "resume": "Continuar",
+    "discard": "Descartar",
+    "confirmDiscard": "Descartar definitivamente?",
+    "partlySaved": "Parte desta fatura já foi guardada como rascunho. Verifique as Compras antes de guardar ou poderá ficar em duplicado."
   }
 }

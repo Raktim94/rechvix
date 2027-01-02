@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useUnsavedWork } from "../../lib/useUnsavedWork";
 import { Trans, useTranslation } from "react-i18next";
 import { StatCard } from "../../components/StatCard";
 import { WalletIcon } from "../../components/icons";
@@ -43,6 +44,12 @@ const CASH_BANK_CODES = new Set(["1000", "1010"]);
 // double-entry chart of accounts.
 const OTHER_CATEGORY_CODE = "5990";
 
+function checksum(s: string): string {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
 function todayIsoDate(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -65,6 +72,20 @@ export function ExpensesPage() {
   const [note, setNote] = useState("");
   const [attachFile, setAttachFile] = useState<File | null>(null);
   const [attachError, setAttachError] = useState<string | null>(null);
+
+  const unsaved = useUnsavedWork({
+    kind: "expense",
+    dirty: !!amount.trim() || !!note.trim(),
+    label: [note.trim(), amount.trim()].filter(Boolean).join(" · "),
+    data: { category, paidVia, amount, date, note },
+    restore: (d) => {
+      setCategory(d.category);
+      setPaidVia(d.paidVia);
+      setAmount(d.amount);
+      setDate(d.date);
+      setNote(d.note);
+    },
+  });
 
   const accounts = useQuery({
     queryKey: ["accounts"],
@@ -101,6 +122,8 @@ export function ExpensesPage() {
     mutationFn: async () => {
       const journal = await api.post<{ ID: string }>("/accounting/journals", {
         source_type: "manual_expense",
+        // Same entry sent twice (power cut before the reply) books once; a changed one books anew.
+        client_ref: `web-${unsaved.id()}-${checksum(JSON.stringify([category, paidVia, amount, date, note]))}`,
         journal_date: new Date(date).toISOString(),
         description: note,
         lines: [

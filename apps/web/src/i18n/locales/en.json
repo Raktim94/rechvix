@@ -2487,5 +2487,17 @@
     "tooLarge": "This file is over 8 MB. Use a smaller one.",
     "wrongType": "Attach a PNG, JPEG, WEBP or PDF file.",
     "couldNotUpload": "Could not upload this file."
+  },
+  "unsaved": {
+    "title": "Unsaved work",
+    "sale": "You have an unsaved invoice from {{when}}.",
+    "purchase": "You have an unsaved purchase bill from {{when}}.",
+    "product": "You have an unsaved product from {{when}}.",
+    "contact": "You have an unsaved contact from {{when}}.",
+    "expense": "You have an unsaved expense from {{when}}.",
+    "resume": "Continue",
+    "discard": "Discard",
+    "confirmDiscard": "Discard for good?",
+    "partlySaved": "Part of this bill was already saved as a draft. Check Purchases before saving, or you may get it twice."
   }
 }

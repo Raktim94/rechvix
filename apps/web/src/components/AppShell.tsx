@@ -12,6 +12,7 @@ import { useTheme } from "../theme/useTheme";
 import { MobileNav } from "./MobileNav";
 import { LanguageMenuItems } from "./LanguageMenuItems";
 import { navLabel } from "./navLabel";
+import { UnsavedBanner } from "./UnsavedBanner";
 import { setFormatRegion } from "../i18n";
 import { useOrgContext } from "../lib/useOrgContext";
 import { useRetailMode, visibleNavGroups } from "../lib/retailMode";
@@ -261,6 +262,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {crumb.deeper ? <Link to={crumb.item.to} className={styles.crumbLink}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
           </nav>
         ) : null}
+        <UnsavedBanner />
         {children}
       </main>
 

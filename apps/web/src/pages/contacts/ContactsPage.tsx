@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useUnsavedWork } from "../../lib/useUnsavedWork";
 import { useTranslation } from "react-i18next";
 import { ImportPanel } from "../../components/ImportPanel";
 import ui from "../../components/ui.module.css";
@@ -48,6 +49,21 @@ export function ContactsPage() {
   const [email, setEmail] = useState("");
   const [partyType, setPartyType] = useState<PartyType>("CUSTOMER");
   const [creditLimit, setCreditLimit] = useState("");
+
+  useUnsavedWork({
+    kind: "contact",
+    dirty: showForm && [legalName, phone, email, creditLimit].some((v) => v.trim()),
+    label: legalName,
+    data: { legalName, phone, email, partyType, creditLimit },
+    restore: (d) => {
+      setLegalName(d.legalName);
+      setPhone(d.phone);
+      setEmail(d.email);
+      setPartyType(d.partyType);
+      setCreditLimit(d.creditLimit);
+      setShowForm(true);
+    },
+  });
 
   const parties = useQuery({
     queryKey: ["parties", query],

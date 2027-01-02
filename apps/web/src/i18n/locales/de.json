@@ -2487,5 +2487,17 @@
     "tooLarge": "Diese Datei ist größer als 8 MB. Bitte eine kleinere verwenden.",
     "wrongType": "Hängen Sie eine PNG-, JPEG-, WEBP- oder PDF-Datei an.",
     "couldNotUpload": "Diese Datei konnte nicht hochgeladen werden."
+  },
+  "unsaved": {
+    "title": "Nicht gespeicherte Arbeit",
+    "sale": "Sie haben eine nicht gespeicherte Rechnung ({{when}}).",
+    "purchase": "Sie haben eine nicht gespeicherte Einkaufsrechnung ({{when}}).",
+    "product": "Sie haben ein nicht gespeichertes Produkt ({{when}}).",
+    "contact": "Sie haben einen nicht gespeicherten Kontakt ({{when}}).",
+    "expense": "Sie haben eine nicht gespeicherte Ausgabe ({{when}}).",
+    "resume": "Fortsetzen",
+    "discard": "Verwerfen",
+    "confirmDiscard": "Endgültig verwerfen?",
+    "partlySaved": "Ein Teil dieser Rechnung wurde bereits als Entwurf gespeichert. Prüfen Sie vor dem Speichern die Einkäufe, sonst entsteht sie doppelt."
   }
 }

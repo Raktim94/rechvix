@@ -2488,5 +2488,17 @@
     "tooLarge": "Questo file supera 8 MB. Usane uno più piccolo.",
     "wrongType": "Allega un file PNG, JPEG, WEBP o PDF.",
     "couldNotUpload": "Impossibile caricare questo file."
+  },
+  "unsaved": {
+    "title": "Lavoro non salvato",
+    "sale": "Hai una fattura non salvata ({{when}}).",
+    "purchase": "Hai una fattura di acquisto non salvata ({{when}}).",
+    "product": "Hai un prodotto non salvato ({{when}}).",
+    "contact": "Hai un contatto non salvato ({{when}}).",
+    "expense": "Hai una spesa non salvata ({{when}}).",
+    "resume": "Continua",
+    "discard": "Elimina",
+    "confirmDiscard": "Eliminare definitivamente?",
+    "partlySaved": "Parte di questa fattura è già salvata come bozza. Controlla gli Acquisti prima di salvare o potresti averla due volte."
   }
 }

@@ -13,6 +13,10 @@
 
 # Changelog
 
+## 0.28.1
+
+- **Web: nothing typed is lost in a power cut.** Invoices, purchase bills, products, contacts and expenses in progress are kept on the computer as you type. After the next sign-in a notice says what was left unsaved and when, with Continue and Discard. Signing out on purpose, or 14 days, erases these copies. An attached receipt photo is not kept. No database migration.
+
 ## 0.28.0
 
 - **Windows app (0.28.0.0):** the bundled server now listens on this computer only (it was reachable from the local network). New `HTTP_HOST` setting; servers and containers are unchanged. Startup screen carries the Rechvix mark; the phone QR code is hidden where no phone could reach it. Backup and restore now work in the Windows app (they were not configured). Print, attachment, WhatsApp and web links now open (they did nothing in the Windows app). A new install opens on business setup, and India is preselected on PCs in the India time zone.

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import i18n from "../../i18n";
 import { useEffect, useRef, useState } from "react";
+import { useUnsavedWork } from "../../lib/useUnsavedWork";
 import { useTranslation } from "react-i18next";
 import { humanize } from "../../lib/humanize";
 import { ImportPanel } from "../../components/ImportPanel";
@@ -223,6 +224,33 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
   const [openingCost, setOpeningCost] = useState("");
   const [barcode, setBarcode] = useState("");
 
+  // What an edit started from, so only a real change counts as unsaved.
+  const [editBaseline, setEditBaseline] = useState("");
+  const editable = JSON.stringify([name, hsn, unitId, categoryId, brandId, price]);
+  useUnsavedWork({
+    kind: "product",
+    dirty: showForm && (editingId ? editable !== editBaseline : [name, hsn, price, skuCode, barcode, openingQty, openingCost].some((v) => v.trim())),
+    label: name,
+    data: { editingId, editingVariantId, editBaseline, name, hsn, unitId, categoryId, brandId, gstRate, price, skuCode, openingQty, openingCost, barcode },
+    restore: (d) => {
+      setEditingId(d.editingId);
+      setEditingVariantId(d.editingVariantId);
+      setEditBaseline(d.editBaseline);
+      setName(d.name);
+      setHsn(d.hsn);
+      setUnitId(d.unitId);
+      setCategoryId(d.categoryId);
+      setBrandId(d.brandId);
+      setGstRate(d.gstRate);
+      setPrice(d.price);
+      setSkuCode(d.skuCode);
+      setOpeningQty(d.openingQty);
+      setOpeningCost(d.openingCost);
+      setBarcode(d.barcode);
+      setShowForm(true);
+    },
+  });
+
   useEffect(() => {
     if (showForm) formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [showForm, editingId]);
@@ -442,7 +470,9 @@ export function CataloguePage({ openNewForm = false }: { openNewForm?: boolean }
     setUnitId(p.BaseUOMID);
     setCategoryId(p.CategoryID ?? "");
     setBrandId(p.BrandID ?? "");
-    setPrice(p.DefaultVariantID ? (priceByVariantId.get(p.DefaultVariantID)?.Price.amount ?? "") : "");
+    const currentPrice = p.DefaultVariantID ? (priceByVariantId.get(p.DefaultVariantID)?.Price.amount ?? "") : "";
+    setPrice(currentPrice);
+    setEditBaseline(JSON.stringify([p.Name, p.HSNSACCode, p.BaseUOMID, p.CategoryID ?? "", p.BrandID ?? "", currentPrice]));
     setShowForm(true);
   }
 

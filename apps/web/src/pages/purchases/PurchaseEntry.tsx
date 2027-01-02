@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useUnsavedWork } from "../../lib/useUnsavedWork";
 import { QuickAddItemModal, type NewItem } from "../../components/QuickAddItemModal";
 import { QuickAddPartyModal } from "../../components/QuickAddPartyModal";
 import ui from "../../components/ui.module.css";
@@ -65,6 +66,14 @@ function placeMenu(ul: HTMLUListElement | null) {
   ul.style.top = below >= h + 8 || a.top < h + 8 ? `${a.bottom + 4}px` : `${a.top - h - 4}px`;
 }
 
+interface UnsavedPurchase {
+  supplier: Party | null;
+  billNo: string;
+  billDate: string;
+  rows: Row[];
+  savedDocumentId: string;
+}
+
 export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved: (documentId: string) => void }) {
   const { t } = useTranslation();
   const org = useOrgContext();
@@ -85,6 +94,34 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
   const [error, setError] = useState<string | null>(null);
   const cells = useRef(new Map<string, HTMLInputElement>());
   const supplierBox = useRef<HTMLDivElement>(null);
+  // Set once the server has created the bill, so a retry after a power cut is not blind.
+  const [savedDocumentId, setSavedDocumentId] = useState("");
+
+  const unsaved = useUnsavedWork<UnsavedPurchase>({
+    kind: "purchase",
+    dirty: !!supplier || !!billNo.trim() || rows.some((r) => r.query.trim()),
+    label: [supplier?.LegalName, billNo.trim()].filter(Boolean).join(" · "),
+    data: { supplier, billNo, billDate, rows, savedDocumentId },
+    restore: (d) => {
+      rowKey = Math.max(rowKey, ...d.rows.map((r) => r.key + 1));
+      setSupplier(d.supplier);
+      setBillNo(d.billNo);
+      setBillDate(d.billDate);
+      setRows(d.rows);
+      setSavedDocumentId(d.savedDocumentId);
+      if (!d.savedDocumentId) return;
+      api
+        .get<{ document: { Status: string } }>(`/purchases/documents/${d.savedDocumentId}`)
+        .then(({ document }) => {
+          if (document.Status === "DRAFT") setError(t("unsaved.partlySaved"));
+          else {
+            unsaved.done();
+            onSaved(d.savedDocumentId);
+          }
+        })
+        .catch(() => setError(t("unsaved.partlySaved")));
+    },
+  });
 
   const suppliers = useQuery({
     queryKey: ["supplier-search", supplierQuery],
@@ -197,6 +234,7 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
         supplier_invoice_date: billDate ? `${billDate}T00:00:00Z` : null,
         notes: discountTotal > 0 ? `Discount allowed: ${money(discountTotal)}` : "",
       });
+      setSavedDocumentId(doc.ID);
       for (const r of filled) {
         await api.post(`/purchases/documents/${doc.ID}/lines`, {
           product_variant_id: r.variantId,
@@ -209,7 +247,10 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
       if (finalize) await api.post(`/purchases/documents/${doc.ID}/finalize`);
       return doc.ID;
     },
-    onSuccess: (id) => onSaved(id),
+    onSuccess: (id) => {
+      unsaved.done();
+      onSaved(id);
+    },
     onError: (e) => setError(e instanceof ApiError ? e.message : e instanceof Error ? e.message : i18n.t("msgs.purchaseEntry.couldNotSaveThisPurchase")),
   });
 
@@ -280,7 +321,10 @@ export function PurchaseEntry({ onBack, onSaved }: { onBack: () => void; onSaved
           type="button"
           className={ui.btnSecondary}
           onClick={() => {
-            if (filled.length === 0 || window.confirm("Discard this purchase? The items you entered will be lost.")) onBack();
+            if (filled.length === 0 || window.confirm("Discard this purchase? The items you entered will be lost.")) {
+              unsaved.done();
+              onBack();
+            }
           }}
         >
           {t("purchaseEntry.backToList")}
